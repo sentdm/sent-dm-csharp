@@ -176,6 +176,34 @@ public sealed record class ComplianceRequirement : JsonModel
     }
 
     /// <summary>
+    /// Regular expression the value must match, where the market sets one. Matched
+    /// against the trimmed value; a number is matched as written.
+    /// </summary>
+    public string? Pattern
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("pattern");
+        }
+        init { this._rawData.Set("pattern", value); }
+    }
+
+    /// <summary>
+    /// What a value that does not match pattern is refused with, where the market
+    /// words it.
+    /// </summary>
+    public string? PatternMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("pattern_message");
+        }
+        init { this._rawData.Set("pattern_message", value); }
+    }
+
+    /// <summary>
     /// Whether the market always demands this value.
     /// </summary>
     public bool? Required
@@ -248,6 +276,8 @@ public sealed record class ComplianceRequirement : JsonModel
         _ = this.MinLength;
         _ = this.Notes;
         _ = this.Options;
+        _ = this.Pattern;
+        _ = this.PatternMessage;
         _ = this.Required;
         _ = this.RequiredWhen;
         _ = this.Type;

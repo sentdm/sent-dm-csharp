@@ -27,6 +27,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -40,6 +42,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             Required = true,
             RequiredWhen = "required_when",
             Type = "type",
@@ -60,6 +64,8 @@ public class ComplianceRequirementTest : TestBase
                 MinLength = 0,
                 Notes = "notes",
                 Options = ["string"],
+                Pattern = "pattern",
+                PatternMessage = "pattern_message",
                 Required = true,
                 RequiredWhen = "required_when",
                 Type = "type",
@@ -73,6 +79,8 @@ public class ComplianceRequirementTest : TestBase
         int expectedMinLength = 0;
         string expectedNotes = "notes";
         List<string> expectedOptions = ["string"];
+        string expectedPattern = "pattern";
+        string expectedPatternMessage = "pattern_message";
         bool expectedRequired = true;
         string expectedRequiredWhen = "required_when";
         string expectedType = "type";
@@ -97,6 +105,8 @@ public class ComplianceRequirementTest : TestBase
         {
             Assert.Equal(expectedOptions[i], model.Options[i]);
         }
+        Assert.Equal(expectedPattern, model.Pattern);
+        Assert.Equal(expectedPatternMessage, model.PatternMessage);
         Assert.Equal(expectedRequired, model.Required);
         Assert.Equal(expectedRequiredWhen, model.RequiredWhen);
         Assert.Equal(expectedType, model.Type);
@@ -122,6 +132,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -135,6 +147,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             Required = true,
             RequiredWhen = "required_when",
             Type = "type",
@@ -169,6 +183,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -182,6 +198,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             Required = true,
             RequiredWhen = "required_when",
             Type = "type",
@@ -209,6 +227,8 @@ public class ComplianceRequirementTest : TestBase
                 MinLength = 0,
                 Notes = "notes",
                 Options = ["string"],
+                Pattern = "pattern",
+                PatternMessage = "pattern_message",
                 Required = true,
                 RequiredWhen = "required_when",
                 Type = "type",
@@ -222,6 +242,8 @@ public class ComplianceRequirementTest : TestBase
         int expectedMinLength = 0;
         string expectedNotes = "notes";
         List<string> expectedOptions = ["string"];
+        string expectedPattern = "pattern";
+        string expectedPatternMessage = "pattern_message";
         bool expectedRequired = true;
         string expectedRequiredWhen = "required_when";
         string expectedType = "type";
@@ -246,6 +268,8 @@ public class ComplianceRequirementTest : TestBase
         {
             Assert.Equal(expectedOptions[i], deserialized.Options[i]);
         }
+        Assert.Equal(expectedPattern, deserialized.Pattern);
+        Assert.Equal(expectedPatternMessage, deserialized.PatternMessage);
         Assert.Equal(expectedRequired, deserialized.Required);
         Assert.Equal(expectedRequiredWhen, deserialized.RequiredWhen);
         Assert.Equal(expectedType, deserialized.Type);
@@ -271,6 +295,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -284,6 +310,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             Required = true,
             RequiredWhen = "required_when",
             Type = "type",
@@ -312,6 +340,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -324,6 +354,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             RequiredWhen = "required_when",
         };
 
@@ -355,6 +387,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -367,6 +401,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             RequiredWhen = "required_when",
         };
 
@@ -393,6 +429,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -405,6 +443,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             RequiredWhen = "required_when",
 
             // Null should be interpreted as omitted for these properties
@@ -441,6 +481,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -453,6 +495,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             RequiredWhen = "required_when",
 
             // Null should be interpreted as omitted for these properties
@@ -492,6 +536,10 @@ public class ComplianceRequirementTest : TestBase
         Assert.False(model.RawData.ContainsKey("notes"));
         Assert.Null(model.Options);
         Assert.False(model.RawData.ContainsKey("options"));
+        Assert.Null(model.Pattern);
+        Assert.False(model.RawData.ContainsKey("pattern"));
+        Assert.Null(model.PatternMessage);
+        Assert.False(model.RawData.ContainsKey("pattern_message"));
         Assert.Null(model.RequiredWhen);
         Assert.False(model.RawData.ContainsKey("required_when"));
     }
@@ -527,6 +575,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = null,
             Notes = null,
             Options = null,
+            Pattern = null,
+            PatternMessage = null,
             RequiredWhen = null,
         };
 
@@ -548,6 +598,10 @@ public class ComplianceRequirementTest : TestBase
         Assert.True(model.RawData.ContainsKey("notes"));
         Assert.Null(model.Options);
         Assert.True(model.RawData.ContainsKey("options"));
+        Assert.Null(model.Pattern);
+        Assert.True(model.RawData.ContainsKey("pattern"));
+        Assert.Null(model.PatternMessage);
+        Assert.True(model.RawData.ContainsKey("pattern_message"));
         Assert.Null(model.RequiredWhen);
         Assert.True(model.RawData.ContainsKey("required_when"));
     }
@@ -570,6 +624,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = null,
             Notes = null,
             Options = null,
+            Pattern = null,
+            PatternMessage = null,
             RequiredWhen = null,
         };
 
@@ -596,6 +652,8 @@ public class ComplianceRequirementTest : TestBase
                     MinLength = 0,
                     Notes = "notes",
                     Options = ["string"],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
@@ -609,6 +667,8 @@ public class ComplianceRequirementTest : TestBase
             MinLength = 0,
             Notes = "notes",
             Options = ["string"],
+            Pattern = "pattern",
+            PatternMessage = "pattern_message",
             Required = true,
             RequiredWhen = "required_when",
             Type = "type",

@@ -59,6 +59,13 @@ public interface IVoiceService
     /// refused. Nothing registers, so the number can carry calls as soon as this
     /// returns.
     ///
+    /// <para>A number given to you this way carries calls only: it is not on an SMS
+    /// campaign and cannot send messages. To call and text from the same US number, get
+    /// it on one of your campaigns with `POST /v3/channels/sms/US/TEN_DLC/numbers`
+    /// (`campaign_id`) first and, once it has a `sender_value` in `GET
+    /// /v3/channels/sms/US/TEN_DLC/numbers`, send it here as `number`. Turning calls on
+    /// for a number you already hold leaves its SMS as it was.</para>
+    ///
     /// <para>What happens on a call is decided by your `callback_url`: when a call
     /// arrives on the number, or a caller presses a key on a menu, Sent POSTs a signed
     /// question there and follows the answer. The response carries the
