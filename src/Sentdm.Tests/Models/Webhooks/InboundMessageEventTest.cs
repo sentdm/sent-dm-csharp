@@ -19,6 +19,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -31,7 +32,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -49,6 +52,7 @@ public class InboundMessageEventTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -61,7 +65,9 @@ public class InboundMessageEventTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -90,6 +96,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -102,7 +109,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -134,6 +143,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -146,7 +156,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -171,6 +183,7 @@ public class InboundMessageEventTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -183,7 +196,9 @@ public class InboundMessageEventTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -212,6 +227,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -224,7 +240,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -249,6 +267,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -261,7 +280,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -288,6 +309,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -300,7 +322,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -324,6 +348,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -336,7 +361,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -367,6 +394,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -379,7 +407,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
@@ -466,6 +496,7 @@ public class InboundMessageEventTest : TestBase
                 ReceivedAt = "received_at",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
+                Currency = "currency",
                 Media =
                 [
                     new()
@@ -478,7 +509,9 @@ public class InboundMessageEventTest : TestBase
                 ],
                 MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 OutboundNumber = "outbound_number",
+                Price = 0,
                 Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Segments = 0,
                 SentAgentID = "sent_agent_id",
                 SentInstanceID = "sent_instance_id",
                 Text = "text",
