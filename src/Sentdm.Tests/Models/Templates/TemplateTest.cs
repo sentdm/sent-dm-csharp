@@ -16,6 +16,9 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -264,6 +267,9 @@ public class TemplateTest : TestBase
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAutoReplyAction = "auto_reply_action";
+        string expectedAutoReplyChannel = "auto_reply_channel";
+        string expectedAutoReplyNumberType = "auto_reply_number_type";
+        string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
         List<string> expectedChannels = ["string"];
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -511,6 +517,9 @@ public class TemplateTest : TestBase
         Assert.Equal(expectedCustomerID, model.CustomerID);
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAutoReplyAction, model.AutoReplyAction);
+        Assert.Equal(expectedAutoReplyChannel, model.AutoReplyChannel);
+        Assert.Equal(expectedAutoReplyNumberType, model.AutoReplyNumberType);
+        Assert.Equal(expectedAutoReplySender, model.AutoReplySender);
         Assert.Equal(expectedCategory, model.Category);
         Assert.NotNull(model.Channels);
         Assert.Equal(expectedChannels.Count, model.Channels.Count);
@@ -542,6 +551,9 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -801,6 +813,9 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1056,6 +1071,9 @@ public class TemplateTest : TestBase
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAutoReplyAction = "auto_reply_action";
+        string expectedAutoReplyChannel = "auto_reply_channel";
+        string expectedAutoReplyNumberType = "auto_reply_number_type";
+        string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
         List<string> expectedChannels = ["string"];
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -1303,6 +1321,9 @@ public class TemplateTest : TestBase
         Assert.Equal(expectedCustomerID, deserialized.CustomerID);
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAutoReplyAction, deserialized.AutoReplyAction);
+        Assert.Equal(expectedAutoReplyChannel, deserialized.AutoReplyChannel);
+        Assert.Equal(expectedAutoReplyNumberType, deserialized.AutoReplyNumberType);
+        Assert.Equal(expectedAutoReplySender, deserialized.AutoReplySender);
         Assert.Equal(expectedCategory, deserialized.Category);
         Assert.NotNull(deserialized.Channels);
         Assert.Equal(expectedChannels.Count, deserialized.Channels.Count);
@@ -1334,6 +1355,9 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1589,6 +1613,9 @@ public class TemplateTest : TestBase
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
             Definition = new()
             {
@@ -1851,6 +1878,9 @@ public class TemplateTest : TestBase
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
             Definition = new()
             {
@@ -2100,6 +2130,9 @@ public class TemplateTest : TestBase
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
             Definition = new()
             {
@@ -2371,6 +2404,9 @@ public class TemplateTest : TestBase
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
             Definition = new()
             {
@@ -2639,6 +2675,12 @@ public class TemplateTest : TestBase
 
         Assert.Null(model.AutoReplyAction);
         Assert.False(model.RawData.ContainsKey("auto_reply_action"));
+        Assert.Null(model.AutoReplyChannel);
+        Assert.False(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyNumberType);
+        Assert.False(model.RawData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(model.AutoReplySender);
+        Assert.False(model.RawData.ContainsKey("auto_reply_sender"));
         Assert.Null(model.Channels);
         Assert.False(model.RawData.ContainsKey("channels"));
         Assert.Null(model.Definition);
@@ -2684,6 +2726,9 @@ public class TemplateTest : TestBase
             Status = "status",
 
             AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Channels = null,
             Definition = null,
             Slug = null,
@@ -2693,6 +2738,12 @@ public class TemplateTest : TestBase
 
         Assert.Null(model.AutoReplyAction);
         Assert.True(model.RawData.ContainsKey("auto_reply_action"));
+        Assert.Null(model.AutoReplyChannel);
+        Assert.True(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyNumberType);
+        Assert.True(model.RawData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(model.AutoReplySender);
+        Assert.True(model.RawData.ContainsKey("auto_reply_sender"));
         Assert.Null(model.Channels);
         Assert.True(model.RawData.ContainsKey("channels"));
         Assert.Null(model.Definition);
@@ -2720,6 +2771,9 @@ public class TemplateTest : TestBase
             Status = "status",
 
             AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Channels = null,
             Definition = null,
             Slug = null,
@@ -2738,6 +2792,9 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

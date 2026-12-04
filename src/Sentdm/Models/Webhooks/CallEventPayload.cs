@@ -94,6 +94,19 @@ public sealed record class CallEventPayload : JsonModel
     }
 
     /// <summary>
+    /// The currency of price: always USD. Sent with price and omitted without it.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
     /// How long the call lasted. Only on call.completed.
     /// </summary>
     public int? DurationSeconds
@@ -219,6 +232,7 @@ public sealed record class CallEventPayload : JsonModel
         _ = this.AccountID;
         _ = this.AgentID;
         _ = this.Channel;
+        _ = this.Currency;
         _ = this.DurationSeconds;
         _ = this.Mode;
         _ = this.Number;

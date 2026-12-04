@@ -100,6 +100,35 @@ public sealed record class MessageEventPayload : JsonModel
     }
 
     /// <summary>
+    /// message.charged only: the charge this event reports, stable across a redelivery
+    /// of it. A message can be charged more than once (a carrier-reported failure,
+    /// then the delivery of the attempt it was rerouted to), and each charge is
+    /// its own event with its own charge_id. Omitted on every other sub-type.
+    /// </summary>
+    public string? ChargeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("charge_id");
+        }
+        init { this._rawData.Set("charge_id", value); }
+    }
+
+    /// <summary>
+    /// The currency of price: always USD. Sent with price and omitted without it.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
     /// The message this event describes. Stable across every event in the message's
     /// lifecycle, so use it to correlate them.
     /// </summary>
@@ -156,6 +185,21 @@ public sealed record class MessageEventPayload : JsonModel
             return this._rawData.GetNullableClass<string>("parent_message_id");
         }
         init { this._rawData.Set("parent_message_id", value); }
+    }
+
+    /// <summary>
+    /// message.charged only: what the message was charged, in USD, channel cost plus
+    /// markup, for every segment. Omitted on every other sub-type, message.delivered
+    /// and message.failed included.
+    /// </summary>
+    public double? Price
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("price");
+        }
+        init { this._rawData.Set("price", value); }
     }
 
     /// <summary>
@@ -221,6 +265,20 @@ public sealed record class MessageEventPayload : JsonModel
             return this._rawData.GetNullableClass<string>("scheduled_at");
         }
         init { this._rawData.Set("scheduled_at", value); }
+    }
+
+    /// <summary>
+    /// The SMS segments Price was charged for; 1 on every other channel. Sent with
+    ///             price and omitted with it or when not known.
+    /// </summary>
+    public int? Segments
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("segments");
+        }
+        init { this._rawData.Set("segments", value); }
     }
 
     /// <summary>
@@ -307,13 +365,17 @@ public sealed record class MessageEventPayload : JsonModel
         _ = this.AgentID;
         _ = this.Body;
         _ = this.Channel;
+        _ = this.ChargeID;
+        _ = this.Currency;
         _ = this.MessageID;
         _ = this.OutboundNumber;
         _ = this.ParentMessageID;
+        _ = this.Price;
         _ = this.Reason;
         _ = this.ReasonCode;
         _ = this.ScheduleReason;
         _ = this.ScheduledAt;
+        _ = this.Segments;
         _ = this.SentAgentID;
         _ = this.SentInstanceID;
         _ = this.TemplateID;
