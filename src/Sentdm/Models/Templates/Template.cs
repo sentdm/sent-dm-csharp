@@ -74,6 +74,42 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
+    /// Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
+    /// the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one
+    /// of the account's own numbers. All absent: the whole account. Read-only here;
+    /// set in the dashboard.
+    /// </summary>
+    public string? AutoReplyChannel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("auto_reply_channel");
+        }
+        init { this._rawData.Set("auto_reply_channel", value); }
+    }
+
+    public string? AutoReplyNumberType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("auto_reply_number_type");
+        }
+        init { this._rawData.Set("auto_reply_number_type", value); }
+    }
+
+    public string? AutoReplySender
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("auto_reply_sender");
+        }
+        init { this._rawData.Set("auto_reply_sender", value); }
+    }
+
+    /// <summary>
     /// Template category: MARKETING, UTILITY, AUTHENTICATION
     /// </summary>
     public string? Category
@@ -295,6 +331,9 @@ public sealed record class Template : JsonModel
         _ = this.CustomerID;
         _ = this.ID;
         _ = this.AutoReplyAction;
+        _ = this.AutoReplyChannel;
+        _ = this.AutoReplyNumberType;
+        _ = this.AutoReplySender;
         _ = this.Category;
         _ = this.Channels;
         _ = this.CreatedAt;
