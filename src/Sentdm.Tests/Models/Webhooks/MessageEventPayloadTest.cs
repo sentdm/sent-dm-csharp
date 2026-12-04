@@ -16,13 +16,17 @@ public class MessageEventPayloadTest : TestBase
             AgentID = "agent_id",
             Body = "body",
             Channel = "channel",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -35,13 +39,17 @@ public class MessageEventPayloadTest : TestBase
         string expectedAgentID = "agent_id";
         string expectedBody = "body";
         string expectedChannel = "channel";
+        string expectedChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        string expectedCurrency = "currency";
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedOutboundNumber = "outbound_number";
         string expectedParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        double expectedPrice = 0;
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedScheduleReason = "schedule_reason";
         string expectedScheduledAt = "scheduled_at";
+        int expectedSegments = 0;
         string expectedSentAgentID = "sent_agent_id";
         string expectedSentInstanceID = "sent_instance_id";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -53,13 +61,17 @@ public class MessageEventPayloadTest : TestBase
         Assert.Equal(expectedAgentID, model.AgentID);
         Assert.Equal(expectedBody, model.Body);
         Assert.Equal(expectedChannel, model.Channel);
+        Assert.Equal(expectedChargeID, model.ChargeID);
+        Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedMessageID, model.MessageID);
         Assert.Equal(expectedOutboundNumber, model.OutboundNumber);
         Assert.Equal(expectedParentMessageID, model.ParentMessageID);
+        Assert.Equal(expectedPrice, model.Price);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedReasonCode, model.ReasonCode);
         Assert.Equal(expectedScheduleReason, model.ScheduleReason);
         Assert.Equal(expectedScheduledAt, model.ScheduledAt);
+        Assert.Equal(expectedSegments, model.Segments);
         Assert.Equal(expectedSentAgentID, model.SentAgentID);
         Assert.Equal(expectedSentInstanceID, model.SentInstanceID);
         Assert.Equal(expectedTemplateID, model.TemplateID);
@@ -77,13 +89,17 @@ public class MessageEventPayloadTest : TestBase
             AgentID = "agent_id",
             Body = "body",
             Channel = "channel",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -110,13 +126,17 @@ public class MessageEventPayloadTest : TestBase
             AgentID = "agent_id",
             Body = "body",
             Channel = "channel",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -136,13 +156,17 @@ public class MessageEventPayloadTest : TestBase
         string expectedAgentID = "agent_id";
         string expectedBody = "body";
         string expectedChannel = "channel";
+        string expectedChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        string expectedCurrency = "currency";
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedOutboundNumber = "outbound_number";
         string expectedParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        double expectedPrice = 0;
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedScheduleReason = "schedule_reason";
         string expectedScheduledAt = "scheduled_at";
+        int expectedSegments = 0;
         string expectedSentAgentID = "sent_agent_id";
         string expectedSentInstanceID = "sent_instance_id";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -154,13 +178,17 @@ public class MessageEventPayloadTest : TestBase
         Assert.Equal(expectedAgentID, deserialized.AgentID);
         Assert.Equal(expectedBody, deserialized.Body);
         Assert.Equal(expectedChannel, deserialized.Channel);
+        Assert.Equal(expectedChargeID, deserialized.ChargeID);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedMessageID, deserialized.MessageID);
         Assert.Equal(expectedOutboundNumber, deserialized.OutboundNumber);
         Assert.Equal(expectedParentMessageID, deserialized.ParentMessageID);
+        Assert.Equal(expectedPrice, deserialized.Price);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedReasonCode, deserialized.ReasonCode);
         Assert.Equal(expectedScheduleReason, deserialized.ScheduleReason);
         Assert.Equal(expectedScheduledAt, deserialized.ScheduledAt);
+        Assert.Equal(expectedSegments, deserialized.Segments);
         Assert.Equal(expectedSentAgentID, deserialized.SentAgentID);
         Assert.Equal(expectedSentInstanceID, deserialized.SentInstanceID);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
@@ -178,13 +206,17 @@ public class MessageEventPayloadTest : TestBase
             AgentID = "agent_id",
             Body = "body",
             Channel = "channel",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -203,11 +235,15 @@ public class MessageEventPayloadTest : TestBase
             MessageStatus = "message_status",
             AgentID = "agent_id",
             Body = "body",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -234,11 +270,15 @@ public class MessageEventPayloadTest : TestBase
             MessageStatus = "message_status",
             AgentID = "agent_id",
             Body = "body",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -256,11 +296,15 @@ public class MessageEventPayloadTest : TestBase
             MessageStatus = "message_status",
             AgentID = "agent_id",
             Body = "body",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -294,11 +338,15 @@ public class MessageEventPayloadTest : TestBase
             MessageStatus = "message_status",
             AgentID = "agent_id",
             Body = "body",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -332,8 +380,14 @@ public class MessageEventPayloadTest : TestBase
         Assert.False(model.RawData.ContainsKey("agent_id"));
         Assert.Null(model.Body);
         Assert.False(model.RawData.ContainsKey("body"));
+        Assert.Null(model.ChargeID);
+        Assert.False(model.RawData.ContainsKey("charge_id"));
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ParentMessageID);
         Assert.False(model.RawData.ContainsKey("parent_message_id"));
+        Assert.Null(model.Price);
+        Assert.False(model.RawData.ContainsKey("price"));
         Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
@@ -342,6 +396,8 @@ public class MessageEventPayloadTest : TestBase
         Assert.False(model.RawData.ContainsKey("schedule_reason"));
         Assert.Null(model.ScheduledAt);
         Assert.False(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Segments);
+        Assert.False(model.RawData.ContainsKey("segments"));
         Assert.Null(model.SentAgentID);
         Assert.False(model.RawData.ContainsKey("sent_agent_id"));
         Assert.Null(model.SentInstanceID);
@@ -382,11 +438,15 @@ public class MessageEventPayloadTest : TestBase
 
             AgentID = null,
             Body = null,
+            ChargeID = null,
+            Currency = null,
             ParentMessageID = null,
+            Price = null,
             Reason = null,
             ReasonCode = null,
             ScheduleReason = null,
             ScheduledAt = null,
+            Segments = null,
             SentAgentID = null,
             SentInstanceID = null,
             TemplateID = null,
@@ -397,8 +457,14 @@ public class MessageEventPayloadTest : TestBase
         Assert.True(model.RawData.ContainsKey("agent_id"));
         Assert.Null(model.Body);
         Assert.True(model.RawData.ContainsKey("body"));
+        Assert.Null(model.ChargeID);
+        Assert.True(model.RawData.ContainsKey("charge_id"));
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ParentMessageID);
         Assert.True(model.RawData.ContainsKey("parent_message_id"));
+        Assert.Null(model.Price);
+        Assert.True(model.RawData.ContainsKey("price"));
         Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
@@ -407,6 +473,8 @@ public class MessageEventPayloadTest : TestBase
         Assert.True(model.RawData.ContainsKey("schedule_reason"));
         Assert.Null(model.ScheduledAt);
         Assert.True(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Segments);
+        Assert.True(model.RawData.ContainsKey("segments"));
         Assert.Null(model.SentAgentID);
         Assert.True(model.RawData.ContainsKey("sent_agent_id"));
         Assert.Null(model.SentInstanceID);
@@ -431,11 +499,15 @@ public class MessageEventPayloadTest : TestBase
 
             AgentID = null,
             Body = null,
+            ChargeID = null,
+            Currency = null,
             ParentMessageID = null,
+            Price = null,
             Reason = null,
             ReasonCode = null,
             ScheduleReason = null,
             ScheduledAt = null,
+            Segments = null,
             SentAgentID = null,
             SentInstanceID = null,
             TemplateID = null,
@@ -455,13 +527,17 @@ public class MessageEventPayloadTest : TestBase
             AgentID = "agent_id",
             Body = "body",
             Channel = "channel",
+            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Currency = "currency",
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
             ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
             ScheduleReason = "schedule_reason",
             ScheduledAt = "scheduled_at",
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

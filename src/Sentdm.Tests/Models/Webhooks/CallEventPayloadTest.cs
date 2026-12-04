@@ -15,6 +15,7 @@ public class CallEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "agent_id",
             Channel = "channel",
+            Currency = "currency",
             DurationSeconds = 0,
             Mode = "mode",
             Number = "number",
@@ -28,6 +29,7 @@ public class CallEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAgentID = "agent_id";
         string expectedChannel = "channel";
+        string expectedCurrency = "currency";
         int expectedDurationSeconds = 0;
         string expectedMode = "mode";
         string expectedNumber = "number";
@@ -40,6 +42,7 @@ public class CallEventPayloadTest : TestBase
         Assert.Equal(expectedAccountID, model.AccountID);
         Assert.Equal(expectedAgentID, model.AgentID);
         Assert.Equal(expectedChannel, model.Channel);
+        Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedDurationSeconds, model.DurationSeconds);
         Assert.Equal(expectedMode, model.Mode);
         Assert.Equal(expectedNumber, model.Number);
@@ -58,6 +61,7 @@ public class CallEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "agent_id",
             Channel = "channel",
+            Currency = "currency",
             DurationSeconds = 0,
             Mode = "mode",
             Number = "number",
@@ -85,6 +89,7 @@ public class CallEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "agent_id",
             Channel = "channel",
+            Currency = "currency",
             DurationSeconds = 0,
             Mode = "mode",
             Number = "number",
@@ -105,6 +110,7 @@ public class CallEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAgentID = "agent_id";
         string expectedChannel = "channel";
+        string expectedCurrency = "currency";
         int expectedDurationSeconds = 0;
         string expectedMode = "mode";
         string expectedNumber = "number";
@@ -117,6 +123,7 @@ public class CallEventPayloadTest : TestBase
         Assert.Equal(expectedAccountID, deserialized.AccountID);
         Assert.Equal(expectedAgentID, deserialized.AgentID);
         Assert.Equal(expectedChannel, deserialized.Channel);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedDurationSeconds, deserialized.DurationSeconds);
         Assert.Equal(expectedMode, deserialized.Mode);
         Assert.Equal(expectedNumber, deserialized.Number);
@@ -135,6 +142,7 @@ public class CallEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "agent_id",
             Channel = "channel",
+            Currency = "currency",
             DurationSeconds = 0,
             Mode = "mode",
             Number = "number",
@@ -154,6 +162,7 @@ public class CallEventPayloadTest : TestBase
         {
             CallID = "call_id",
             AgentID = "agent_id",
+            Currency = "currency",
             DurationSeconds = 0,
             Price = 0,
             Reason = "reason",
@@ -179,6 +188,7 @@ public class CallEventPayloadTest : TestBase
         {
             CallID = "call_id",
             AgentID = "agent_id",
+            Currency = "currency",
             DurationSeconds = 0,
             Price = 0,
             Reason = "reason",
@@ -195,6 +205,7 @@ public class CallEventPayloadTest : TestBase
         {
             CallID = "call_id",
             AgentID = "agent_id",
+            Currency = "currency",
             DurationSeconds = 0,
             Price = 0,
             Reason = "reason",
@@ -227,6 +238,7 @@ public class CallEventPayloadTest : TestBase
         {
             CallID = "call_id",
             AgentID = "agent_id",
+            Currency = "currency",
             DurationSeconds = 0,
             Price = 0,
             Reason = "reason",
@@ -258,6 +270,8 @@ public class CallEventPayloadTest : TestBase
 
         Assert.Null(model.AgentID);
         Assert.False(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
         Assert.Null(model.DurationSeconds);
         Assert.False(model.RawData.ContainsKey("duration_seconds"));
         Assert.Null(model.Price);
@@ -297,6 +311,7 @@ public class CallEventPayloadTest : TestBase
             UpdatedAt = "updated_at",
 
             AgentID = null,
+            Currency = null,
             DurationSeconds = null,
             Price = null,
             Reason = null,
@@ -305,6 +320,8 @@ public class CallEventPayloadTest : TestBase
 
         Assert.Null(model.AgentID);
         Assert.True(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
         Assert.Null(model.DurationSeconds);
         Assert.True(model.RawData.ContainsKey("duration_seconds"));
         Assert.Null(model.Price);
@@ -328,6 +345,7 @@ public class CallEventPayloadTest : TestBase
             UpdatedAt = "updated_at",
 
             AgentID = null,
+            Currency = null,
             DurationSeconds = null,
             Price = null,
             Reason = null,
@@ -346,6 +364,7 @@ public class CallEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "agent_id",
             Channel = "channel",
+            Currency = "currency",
             DurationSeconds = 0,
             Mode = "mode",
             Number = "number",

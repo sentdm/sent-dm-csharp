@@ -85,6 +85,19 @@ public sealed record class InboundMessageEventPayload : JsonModel
     }
 
     /// <summary>
+    /// The currency of price: always USD. Sent with price and omitted without it.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
     /// Attachments the contact sent, present only on channels that carry them (mms
     /// today) and omitted entirely otherwise.              Each url points at the
     /// carrier's own copy of the file — sent.dm records where the attachment is,
@@ -154,6 +167,19 @@ public sealed record class InboundMessageEventPayload : JsonModel
     }
 
     /// <summary>
+    /// What receiving this message was charged, in USD. Omitted when it cost nothing.
+    /// </summary>
+    public double? Price
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("price");
+        }
+        init { this._rawData.Set("price", value); }
+    }
+
+    /// <summary>
     /// The ad the contact tapped to start the conversation, present only on whatsapp
     /// messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
     ///              This is Meta's referral object passed through unchanged, with
@@ -171,6 +197,20 @@ public sealed record class InboundMessageEventPayload : JsonModel
             return this._rawData.GetNullableStruct<JsonElement>("referral");
         }
         init { this._rawData.Set("referral", value); }
+    }
+
+    /// <summary>
+    /// The segments Price was charged for: always 1 for a received message. Omitted
+    /// with             price.
+    /// </summary>
+    public int? Segments
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("segments");
+        }
+        init { this._rawData.Set("segments", value); }
     }
 
     /// <summary>
@@ -245,13 +285,16 @@ public sealed record class InboundMessageEventPayload : JsonModel
         _ = this.ReceivedAt;
         _ = this.AccountID;
         _ = this.Channel;
+        _ = this.Currency;
         foreach (var item in this.Media ?? [])
         {
             item.Validate();
         }
         _ = this.MessageID;
         _ = this.OutboundNumber;
+        _ = this.Price;
         _ = this.Referral;
+        _ = this.Segments;
         _ = this.SentAgentID;
         _ = this.SentInstanceID;
         _ = this.Text;
