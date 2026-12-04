@@ -16,6 +16,7 @@ public class InboundMessageEventPayloadTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -28,7 +29,9 @@ public class InboundMessageEventPayloadTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -39,6 +42,7 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedReceivedAt = "received_at";
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
+        string expectedCurrency = "currency";
         List<InboundMedia> expectedMedia =
         [
             new()
@@ -51,7 +55,9 @@ public class InboundMessageEventPayloadTest : TestBase
         ];
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedOutboundNumber = "outbound_number";
+        double expectedPrice = 0;
         JsonElement expectedReferral = JsonSerializer.Deserialize<JsonElement>("{}");
+        int expectedSegments = 0;
         string expectedSentAgentID = "sent_agent_id";
         string expectedSentInstanceID = "sent_instance_id";
         string expectedText = "text";
@@ -61,6 +67,7 @@ public class InboundMessageEventPayloadTest : TestBase
         Assert.Equal(expectedReceivedAt, model.ReceivedAt);
         Assert.Equal(expectedAccountID, model.AccountID);
         Assert.Equal(expectedChannel, model.Channel);
+        Assert.Equal(expectedCurrency, model.Currency);
         Assert.NotNull(model.Media);
         Assert.Equal(expectedMedia.Count, model.Media.Count);
         for (int i = 0; i < expectedMedia.Count; i++)
@@ -69,8 +76,10 @@ public class InboundMessageEventPayloadTest : TestBase
         }
         Assert.Equal(expectedMessageID, model.MessageID);
         Assert.Equal(expectedOutboundNumber, model.OutboundNumber);
+        Assert.Equal(expectedPrice, model.Price);
         Assert.NotNull(model.Referral);
         Assert.True(JsonElement.DeepEquals(expectedReferral, model.Referral.Value));
+        Assert.Equal(expectedSegments, model.Segments);
         Assert.Equal(expectedSentAgentID, model.SentAgentID);
         Assert.Equal(expectedSentInstanceID, model.SentInstanceID);
         Assert.Equal(expectedText, model.Text);
@@ -86,6 +95,7 @@ public class InboundMessageEventPayloadTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -98,7 +108,9 @@ public class InboundMessageEventPayloadTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -123,6 +135,7 @@ public class InboundMessageEventPayloadTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -135,7 +148,9 @@ public class InboundMessageEventPayloadTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -153,6 +168,7 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedReceivedAt = "received_at";
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
+        string expectedCurrency = "currency";
         List<InboundMedia> expectedMedia =
         [
             new()
@@ -165,7 +181,9 @@ public class InboundMessageEventPayloadTest : TestBase
         ];
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedOutboundNumber = "outbound_number";
+        double expectedPrice = 0;
         JsonElement expectedReferral = JsonSerializer.Deserialize<JsonElement>("{}");
+        int expectedSegments = 0;
         string expectedSentAgentID = "sent_agent_id";
         string expectedSentInstanceID = "sent_instance_id";
         string expectedText = "text";
@@ -175,6 +193,7 @@ public class InboundMessageEventPayloadTest : TestBase
         Assert.Equal(expectedReceivedAt, deserialized.ReceivedAt);
         Assert.Equal(expectedAccountID, deserialized.AccountID);
         Assert.Equal(expectedChannel, deserialized.Channel);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.NotNull(deserialized.Media);
         Assert.Equal(expectedMedia.Count, deserialized.Media.Count);
         for (int i = 0; i < expectedMedia.Count; i++)
@@ -183,8 +202,10 @@ public class InboundMessageEventPayloadTest : TestBase
         }
         Assert.Equal(expectedMessageID, deserialized.MessageID);
         Assert.Equal(expectedOutboundNumber, deserialized.OutboundNumber);
+        Assert.Equal(expectedPrice, deserialized.Price);
         Assert.NotNull(deserialized.Referral);
         Assert.True(JsonElement.DeepEquals(expectedReferral, deserialized.Referral.Value));
+        Assert.Equal(expectedSegments, deserialized.Segments);
         Assert.Equal(expectedSentAgentID, deserialized.SentAgentID);
         Assert.Equal(expectedSentInstanceID, deserialized.SentInstanceID);
         Assert.Equal(expectedText, deserialized.Text);
@@ -200,6 +221,7 @@ public class InboundMessageEventPayloadTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -212,7 +234,9 @@ public class InboundMessageEventPayloadTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -229,6 +253,7 @@ public class InboundMessageEventPayloadTest : TestBase
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -239,7 +264,9 @@ public class InboundMessageEventPayloadTest : TestBase
                     Url = "url",
                 },
             ],
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -264,6 +291,7 @@ public class InboundMessageEventPayloadTest : TestBase
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -274,7 +302,9 @@ public class InboundMessageEventPayloadTest : TestBase
                     Url = "url",
                 },
             ],
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -290,6 +320,7 @@ public class InboundMessageEventPayloadTest : TestBase
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -300,7 +331,9 @@ public class InboundMessageEventPayloadTest : TestBase
                     Url = "url",
                 },
             ],
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -332,6 +365,7 @@ public class InboundMessageEventPayloadTest : TestBase
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -342,7 +376,9 @@ public class InboundMessageEventPayloadTest : TestBase
                     Url = "url",
                 },
             ],
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",
@@ -372,10 +408,16 @@ public class InboundMessageEventPayloadTest : TestBase
             UpdatedAt = "updated_at",
         };
 
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
         Assert.Null(model.Media);
         Assert.False(model.RawData.ContainsKey("media"));
+        Assert.Null(model.Price);
+        Assert.False(model.RawData.ContainsKey("price"));
         Assert.Null(model.Referral);
         Assert.False(model.RawData.ContainsKey("referral"));
+        Assert.Null(model.Segments);
+        Assert.False(model.RawData.ContainsKey("segments"));
         Assert.Null(model.SentAgentID);
         Assert.False(model.RawData.ContainsKey("sent_agent_id"));
         Assert.Null(model.SentInstanceID);
@@ -414,17 +456,26 @@ public class InboundMessageEventPayloadTest : TestBase
             OutboundNumber = "outbound_number",
             UpdatedAt = "updated_at",
 
+            Currency = null,
             Media = null,
+            Price = null,
             Referral = null,
+            Segments = null,
             SentAgentID = null,
             SentInstanceID = null,
             Text = null,
         };
 
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
         Assert.Null(model.Media);
         Assert.True(model.RawData.ContainsKey("media"));
+        Assert.Null(model.Price);
+        Assert.True(model.RawData.ContainsKey("price"));
         Assert.Null(model.Referral);
         Assert.True(model.RawData.ContainsKey("referral"));
+        Assert.Null(model.Segments);
+        Assert.True(model.RawData.ContainsKey("segments"));
         Assert.Null(model.SentAgentID);
         Assert.True(model.RawData.ContainsKey("sent_agent_id"));
         Assert.Null(model.SentInstanceID);
@@ -446,8 +497,11 @@ public class InboundMessageEventPayloadTest : TestBase
             OutboundNumber = "outbound_number",
             UpdatedAt = "updated_at",
 
+            Currency = null,
             Media = null,
+            Price = null,
             Referral = null,
+            Segments = null,
             SentAgentID = null,
             SentInstanceID = null,
             Text = null,
@@ -465,6 +519,7 @@ public class InboundMessageEventPayloadTest : TestBase
             ReceivedAt = "received_at",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
+            Currency = "currency",
             Media =
             [
                 new()
@@ -477,7 +532,9 @@ public class InboundMessageEventPayloadTest : TestBase
             ],
             MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             OutboundNumber = "outbound_number",
+            Price = 0,
             Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Segments = 0,
             SentAgentID = "sent_agent_id",
             SentInstanceID = "sent_instance_id",
             Text = "text",

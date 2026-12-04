@@ -11,14 +11,15 @@ using Sentdm.Models.Channels.Sms;
 namespace Sentdm.Models.Channels.Markets;
 
 /// <summary>
-/// Supplies the market's identity and documents, and answers with the market as
-/// stored — the same shape `GET` on this path returns.
+/// Supplies the market's identity or its answers, and its documents, and answers
+/// with the market as stored — the same shape `GET` on this path returns.
 ///
 /// <para>| To change | Send | | --- | --- | | a `brand` value (US `TEN_DLC`) | `compliance.brand`,
 /// as below | | a registration sent back for correction | `compliance.brand` — the
 /// identity is accepted even once filed, and the registration goes back for review
-/// | | a document, in any market | a multipart file named after the document's key
-/// | | a campaign | `PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{id}` — `compliance.campaign`
+/// | | an answer, in any market | `compliance.&lt;key&gt;`, a key `GET /v3/channels/{channel}/{country}/compliance`
+/// lists | | a document, in any market | a multipart file named after the document's
+/// key | | a campaign | `PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{id}` — `compliance.campaign`
 /// here is `400` | | the numbers | `POST /v3/channels/{channel}/{country}/{type}/numbers`
 /// — `numbers` here is `400` |</para>
 ///
@@ -41,8 +42,21 @@ namespace Sentdm.Models.Channels.Markets;
 ///
 /// <para>## Every other market</para>
 ///
-/// <para>Markets that register with no regime have no brand, so `compliance` is
-/// `400` there. Their compliance is documents, sent here as multipart.</para>
+/// <para>Markets that register with no regime have no brand or campaign: `compliance.brand`
+/// and `compliance.campaign` are `400` there. Their compliance is the answers their
+/// requirements list, each directly under `compliance` by its key, and their documents.</para>
+///
+/// <para>```json { "compliance": { "website": "https://example.com" } } ```</para>
+///
+/// <para>The same partial rules apply: an omitted answer is left as saved and `null`
+/// clears one, and a group is amended member by member the same way (a list is replaced
+/// whole). The answers are checked whole, so clearing a required one is `400`. They
+/// can change while the request is a draft or has been sent back for changes; while
+/// it waits for review or once it is live, `409`. Saving does not send a request
+/// that was sent back for changes for review again.</para>
+///
+/// <para>US `TEN_DLC` takes the answers to its own fields the same way, directly
+/// under `compliance` beside `brand`.</para>
 ///
 /// <para>## Documents</para>
 ///
@@ -59,6 +73,9 @@ namespace Sentdm.Models.Channels.Markets;
 /// The exception is a registration sent back for correction: the identity is accepted,
 /// and the registration goes back for review. Refiling it with The Campaign Registry
 /// stays with Sent.</para>
+///
+/// <para>**Answers or documents for a request in review or live are `409`**: they
+/// change only while the request is a draft or sent back for changes.</para>
 ///
 /// <para>Nothing is submitted to a regime here. Send `x-profile-id` with an organization
 /// key to write one of your profiles' markets.</para>
