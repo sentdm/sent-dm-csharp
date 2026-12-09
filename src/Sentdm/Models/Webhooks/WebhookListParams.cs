@@ -9,8 +9,7 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Retrieves a paginated list of webhooks for the authenticated customer. Each version
-/// 1 webhook includes its sender_profile selection.
+/// Retrieves a paginated list of webhooks for the authenticated customer.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

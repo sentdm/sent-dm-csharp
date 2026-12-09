@@ -11,12 +11,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Updates an existing webhook for the authenticated customer. Its version does not
-/// change. sender_profile is accepted and ignored: a webhook reaches sender profiles
-/// through is_inheritable, which applies to a version 2 webhook. retry_count and
-/// timeout_seconds apply to version 1 only. A version 1 webhook's response returns
-/// the sender_profile selection it already has; a version 2 webhook's response leaves
-/// sender_profile out.
+/// Updates an existing webhook for the authenticated customer. sender_profile, retry_count
+/// and timeout_seconds are accepted and ignored: a webhook reaches sender profiles
+/// through is_inheritable, and Svix retries it on its own schedule.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -179,9 +176,8 @@ public record class WebhookUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Request-only: the events an organization webhook's sender profile clones receive,
-    /// one clone per existing and future profile. A version 1 webhook's responses
-    /// report it as WebhookSenderProfileV3Response.
+    /// Request-only, accepted and ignored: the selection sender profile copies of
+    /// a webhook once received.
     /// </summary>
     public WebhookSenderProfileConfig? SenderProfile
     {

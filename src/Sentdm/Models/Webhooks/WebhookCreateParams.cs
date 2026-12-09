@@ -11,12 +11,11 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Creates a new webhook endpoint for the authenticated customer. Every new webhook
-/// is version 2: Svix delivers it, signed with the webhook-id, webhook-timestamp
-/// and webhook-signature headers, and retries it on its own schedule. webhook_version,
-/// sender_profile, retry_count and timeout_seconds are accepted and ignored; an organization's
-/// webhook reaches its sender profiles through is_inheritable. The response leaves
-/// sender_profile out.
+/// Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
+/// signed with the webhook-id, webhook-timestamp and webhook-signature headers,
+/// and retries it on its own schedule. sender_profile, retry_count and timeout_seconds
+/// are accepted and ignored; an organization's webhook reaches its sender profiles
+/// through is_inheritable.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -205,9 +204,8 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Request-only: the events an organization webhook's sender profile clones receive,
-    /// one clone per existing and future profile. A version 1 webhook's responses
-    /// report it as WebhookSenderProfileV3Response.
+    /// Request-only, accepted and ignored: the selection sender profile copies of
+    /// a webhook once received.
     /// </summary>
     public WebhookSenderProfileConfig? SenderProfile
     {
@@ -238,21 +236,6 @@ public record class WebhookCreateParams : ParamsBase
 
             this._rawBodyData.Set("timeout_seconds", value);
         }
-    }
-
-    /// <summary>
-    /// Accepted and ignored: every new webhook is version 2, delivered by Svix and
-    /// signed with the webhook-id, webhook-timestamp and webhook-signature headers.
-    /// 1 was the older delivery, signed with the X-Webhook-* headers, which is being retired.
-    /// </summary>
-    public long? WebhookVersion
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<long>("webhook_version");
-        }
-        init { this._rawBodyData.Set("webhook_version", value); }
     }
 
     public string? IdempotencyKey
