@@ -11,14 +11,11 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Creates a new webhook endpoint for the authenticated customer. A webhook is version
-/// 2 unless the request sets webhook_version to 1: Svix delivers it, signed with
-/// the webhook-id, webhook-timestamp and webhook-signature headers, and retries
-/// it on its own schedule, so retry_count and timeout_seconds apply to version 1
-/// only. sender_profile applies to version 1 only and is ignored on version 2; is_inheritable
-/// applies to version 2 only. A version 1 webhook's response returns its sender_profile
-/// selection, with an empty event_types when it is not cloned onto sender profiles;
-/// a version 2 webhook's response leaves sender_profile out.
+/// Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
+/// signed with the webhook-id, webhook-timestamp and webhook-signature headers,
+/// and retries it on its own schedule. sender_profile, retry_count and timeout_seconds
+/// are accepted and ignored; an organization's webhook reaches its sender profiles
+/// through is_inheritable.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -164,8 +161,7 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Delivery retries. Applies to version 1 only: Svix retries a version 2 webhook
-    /// on its own schedule.
+    /// Accepted and ignored: Svix retries a webhook on its own schedule.
     /// </summary>
     public int? RetryCount
     {
@@ -208,9 +204,8 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Request-only: the events an organization webhook's sender profile clones receive,
-    /// one clone per existing and future profile. A version 1 webhook's responses
-    /// report it as WebhookSenderProfileV3Response.
+    /// Request-only, accepted and ignored: the selection sender profile copies of
+    /// a webhook once received.
     /// </summary>
     public WebhookSenderProfileConfig? SenderProfile
     {
@@ -223,7 +218,7 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Delivery timeout. Applies to version 1 only.
+    /// Accepted and ignored: the delivery timeout is Svix's.
     /// </summary>
     public int? TimeoutSeconds
     {
@@ -241,21 +236,6 @@ public record class WebhookCreateParams : ParamsBase
 
             this._rawBodyData.Set("timeout_seconds", value);
         }
-    }
-
-    /// <summary>
-    /// Who delivers the webhook: 2, the default, is delivered by Svix and signed
-    /// with the webhook-id, webhook-timestamp and webhook-signature headers; 1 is
-    /// the older delivery, signed with the X-Webhook-* headers, which will be retired.
-    /// </summary>
-    public long? WebhookVersion
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<long>("webhook_version");
-        }
-        init { this._rawBodyData.Set("webhook_version", value); }
     }
 
     public string? IdempotencyKey

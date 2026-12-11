@@ -33,7 +33,6 @@ public class WebhookCreateParamsTest : TestBase
                 EventTypes = ["string"],
             },
             TimeoutSeconds = 30,
-            WebhookVersion = null,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -87,7 +86,6 @@ public class WebhookCreateParamsTest : TestBase
         Assert.Equal(expectedSandbox, parameters.Sandbox);
         Assert.Equal(expectedSenderProfile, parameters.SenderProfile);
         Assert.Equal(expectedTimeoutSeconds, parameters.TimeoutSeconds);
-        Assert.Null(parameters.WebhookVersion);
         Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedXProfileID, parameters.XProfileID);
     }
@@ -111,7 +109,6 @@ public class WebhookCreateParamsTest : TestBase
                 },
                 EventTypes = ["string"],
             },
-            WebhookVersion = null,
         };
 
         Assert.Null(parameters.DisplayName);
@@ -153,7 +150,6 @@ public class WebhookCreateParamsTest : TestBase
                 },
                 EventTypes = ["string"],
             },
-            WebhookVersion = null,
 
             // Null should be interpreted as omitted for these properties
             DisplayName = null,
@@ -209,8 +205,6 @@ public class WebhookCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("event_filters"));
         Assert.Null(parameters.SenderProfile);
         Assert.False(parameters.RawBodyData.ContainsKey("sender_profile"));
-        Assert.Null(parameters.WebhookVersion);
-        Assert.False(parameters.RawBodyData.ContainsKey("webhook_version"));
     }
 
     [Fact]
@@ -231,7 +225,6 @@ public class WebhookCreateParamsTest : TestBase
             AgentID = null,
             EventFilters = null,
             SenderProfile = null,
-            WebhookVersion = null,
         };
 
         Assert.Null(parameters.AgentID);
@@ -240,8 +233,6 @@ public class WebhookCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("event_filters"));
         Assert.Null(parameters.SenderProfile);
         Assert.True(parameters.RawBodyData.ContainsKey("sender_profile"));
-        Assert.Null(parameters.WebhookVersion);
-        Assert.True(parameters.RawBodyData.ContainsKey("webhook_version"));
     }
 
     [Fact]
@@ -299,7 +290,6 @@ public class WebhookCreateParamsTest : TestBase
                 EventTypes = ["string"],
             },
             TimeoutSeconds = 30,
-            WebhookVersion = null,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };

@@ -45,8 +45,7 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// Failed attempts since the last success. Version 1 only: always 0 on a version
-    /// 2 webhook, whose deliveries are in its events (GET /v3/webhooks/{id}/events).
+    /// Always 0: a webhook's deliveries are in its events (GET /v3/webhooks/{id}/events).
     /// </summary>
     public int? ConsecutiveFailures
     {
@@ -217,8 +216,7 @@ public sealed record class WebhookResponse : JsonModel
 
     /// <summary>
     /// Whether the webhook also receives its organization's sender profiles' events,
-    /// and each profile sees it and reads the events about itself. Always false on
-    /// a version 1 webhook.
+    /// and each profile sees it and reads the events about itself.
     /// </summary>
     public bool? IsInheritable
     {
@@ -239,8 +237,7 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// When the webhook was last attempted. Version 1 only: always null on a version
-    /// 2 webhook.
+    /// Always null: a webhook's deliveries are in its events (GET /v3/webhooks/{id}/events).
     /// </summary>
     public DateTimeOffset? LastDeliveryAttemptAt
     {
@@ -253,8 +250,7 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// When the webhook last received an event. Version 1 only: always null on a
-    /// version 2 webhook.
+    /// Always null: a webhook's deliveries are in its events (GET /v3/webhooks/{id}/events).
     /// </summary>
     public DateTimeOffset? LastSuccessfulDeliveryAt
     {
@@ -282,21 +278,6 @@ public sealed record class WebhookResponse : JsonModel
 
             this._rawData.Set("retry_count", value);
         }
-    }
-
-    /// <summary>
-    /// The events a version 1 webhook's sender profile clones receive, as a response
-    /// reports them.              Its own type, field for field the same as the request's
-    /// sender_profile. A response is not a request, whatever it carries.
-    /// </summary>
-    public WebhookSenderProfile? SenderProfile
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<WebhookSenderProfile>("sender_profile");
-        }
-        init { this._rawData.Set("sender_profile", value); }
     }
 
     public string? SigningSecret
@@ -338,8 +319,7 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// Who delivers the webhook: 1 the older delivery, which will be retired, or
-    /// 2 Svix. A webhook is created as version 2 unless the request asks for 1.
+    /// Always 2: Svix delivers the webhook.
     /// </summary>
     public long? WebhookVersion
     {
@@ -376,7 +356,6 @@ public sealed record class WebhookResponse : JsonModel
         _ = this.LastDeliveryAttemptAt;
         _ = this.LastSuccessfulDeliveryAt;
         _ = this.RetryCount;
-        this.SenderProfile?.Validate();
         _ = this.SigningSecret;
         _ = this.TimeoutSeconds;
         _ = this.UpdatedAt;
