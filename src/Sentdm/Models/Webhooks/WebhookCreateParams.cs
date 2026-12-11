@@ -239,7 +239,7 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Deprecated and ignored: every webhook is version 2, delivered by Svix.
+    /// Deprecated and ignored: every webhook is version 2.
     /// </summary>
     [Obsolete("deprecated")]
     public long? WebhookVersion
