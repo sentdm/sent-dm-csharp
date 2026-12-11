@@ -13,7 +13,7 @@ namespace Sentdm.Models.Webhooks;
 /// <summary>
 /// Updates an existing webhook for the authenticated customer. sender_profile, retry_count
 /// and timeout_seconds are accepted and ignored: a webhook reaches sender profiles
-/// through is_inheritable, and Svix retries it on its own schedule.
+/// through is_inheritable, and deliveries are retried on a fixed schedule.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
