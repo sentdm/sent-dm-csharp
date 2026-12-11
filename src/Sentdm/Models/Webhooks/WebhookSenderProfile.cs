@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -9,10 +10,10 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// The events a version 1 webhook's sender profile clones receive, as a response
-/// reports them.              Its own type, field for field the same as the request's
-/// sender_profile. A response is not a request, whatever it carries.
+/// Deprecated: no longer returned. The events a version 1 webhook's sender profile
+/// copies received.
 /// </summary>
+[Obsolete("deprecated")]
 [JsonConverter(typeof(JsonModelConverter<WebhookSenderProfile, WebhookSenderProfileFromRaw>))]
 public sealed record class WebhookSenderProfile : JsonModel
 {
