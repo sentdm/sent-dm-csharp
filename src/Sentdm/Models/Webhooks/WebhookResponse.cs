@@ -280,6 +280,21 @@ public sealed record class WebhookResponse : JsonModel
         }
     }
 
+    /// <summary>
+    /// Deprecated: no longer returned. The events a version 1 webhook's sender profile
+    /// copies received.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public WebhookSenderProfile? SenderProfile
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<WebhookSenderProfile>("sender_profile");
+        }
+        init { this._rawData.Set("sender_profile", value); }
+    }
+
     public string? SigningSecret
     {
         get
@@ -356,6 +371,7 @@ public sealed record class WebhookResponse : JsonModel
         _ = this.LastDeliveryAttemptAt;
         _ = this.LastSuccessfulDeliveryAt;
         _ = this.RetryCount;
+        this.SenderProfile?.Validate();
         _ = this.SigningSecret;
         _ = this.TimeoutSeconds;
         _ = this.UpdatedAt;

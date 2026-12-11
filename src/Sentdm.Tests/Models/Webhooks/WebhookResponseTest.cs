@@ -30,6 +30,14 @@ public class WebhookResponseTest : TestBase
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             RetryCount = 0,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             TimeoutSeconds = 0,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -54,6 +62,14 @@ public class WebhookResponseTest : TestBase
             "2019-12-27T18:11:19.117Z"
         );
         int expectedRetryCount = 0;
+        WebhookSenderProfile expectedSenderProfile = new()
+        {
+            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+            EventTypes = ["string"],
+        };
         string expectedSigningSecret = "signing_secret";
         int expectedTimeoutSeconds = 0;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -89,6 +105,7 @@ public class WebhookResponseTest : TestBase
         Assert.Equal(expectedLastDeliveryAttemptAt, model.LastDeliveryAttemptAt);
         Assert.Equal(expectedLastSuccessfulDeliveryAt, model.LastSuccessfulDeliveryAt);
         Assert.Equal(expectedRetryCount, model.RetryCount);
+        Assert.Equal(expectedSenderProfile, model.SenderProfile);
         Assert.Equal(expectedSigningSecret, model.SigningSecret);
         Assert.Equal(expectedTimeoutSeconds, model.TimeoutSeconds);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
@@ -117,6 +134,14 @@ public class WebhookResponseTest : TestBase
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             RetryCount = 0,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             TimeoutSeconds = 0,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -154,6 +179,14 @@ public class WebhookResponseTest : TestBase
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             RetryCount = 0,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             TimeoutSeconds = 0,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -185,6 +218,14 @@ public class WebhookResponseTest : TestBase
             "2019-12-27T18:11:19.117Z"
         );
         int expectedRetryCount = 0;
+        WebhookSenderProfile expectedSenderProfile = new()
+        {
+            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+            EventTypes = ["string"],
+        };
         string expectedSigningSecret = "signing_secret";
         int expectedTimeoutSeconds = 0;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -220,6 +261,7 @@ public class WebhookResponseTest : TestBase
         Assert.Equal(expectedLastDeliveryAttemptAt, deserialized.LastDeliveryAttemptAt);
         Assert.Equal(expectedLastSuccessfulDeliveryAt, deserialized.LastSuccessfulDeliveryAt);
         Assert.Equal(expectedRetryCount, deserialized.RetryCount);
+        Assert.Equal(expectedSenderProfile, deserialized.SenderProfile);
         Assert.Equal(expectedSigningSecret, deserialized.SigningSecret);
         Assert.Equal(expectedTimeoutSeconds, deserialized.TimeoutSeconds);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
@@ -248,6 +290,14 @@ public class WebhookResponseTest : TestBase
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             RetryCount = 0,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             TimeoutSeconds = 0,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -269,6 +319,14 @@ public class WebhookResponseTest : TestBase
             },
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -311,6 +369,14 @@ public class WebhookResponseTest : TestBase
             },
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -330,6 +396,14 @@ public class WebhookResponseTest : TestBase
             },
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -386,6 +460,14 @@ public class WebhookResponseTest : TestBase
             },
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -434,6 +516,8 @@ public class WebhookResponseTest : TestBase
         Assert.False(model.RawData.ContainsKey("last_delivery_attempt_at"));
         Assert.Null(model.LastSuccessfulDeliveryAt);
         Assert.False(model.RawData.ContainsKey("last_successful_delivery_at"));
+        Assert.Null(model.SenderProfile);
+        Assert.False(model.RawData.ContainsKey("sender_profile"));
         Assert.Null(model.SigningSecret);
         Assert.False(model.RawData.ContainsKey("signing_secret"));
         Assert.Null(model.UpdatedAt);
@@ -484,6 +568,7 @@ public class WebhookResponseTest : TestBase
             EventFilters = null,
             LastDeliveryAttemptAt = null,
             LastSuccessfulDeliveryAt = null,
+            SenderProfile = null,
             SigningSecret = null,
             UpdatedAt = null,
         };
@@ -496,6 +581,8 @@ public class WebhookResponseTest : TestBase
         Assert.True(model.RawData.ContainsKey("last_delivery_attempt_at"));
         Assert.Null(model.LastSuccessfulDeliveryAt);
         Assert.True(model.RawData.ContainsKey("last_successful_delivery_at"));
+        Assert.Null(model.SenderProfile);
+        Assert.True(model.RawData.ContainsKey("sender_profile"));
         Assert.Null(model.SigningSecret);
         Assert.True(model.RawData.ContainsKey("signing_secret"));
         Assert.Null(model.UpdatedAt);
@@ -524,6 +611,7 @@ public class WebhookResponseTest : TestBase
             EventFilters = null,
             LastDeliveryAttemptAt = null,
             LastSuccessfulDeliveryAt = null,
+            SenderProfile = null,
             SigningSecret = null,
             UpdatedAt = null,
         };
@@ -553,6 +641,14 @@ public class WebhookResponseTest : TestBase
             LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             RetryCount = 0,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+                EventTypes = ["string"],
+            },
             SigningSecret = "signing_secret",
             TimeoutSeconds = 0,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

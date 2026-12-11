@@ -238,6 +238,20 @@ public record class WebhookCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Deprecated and ignored: every webhook is version 2, delivered by Svix.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public long? WebhookVersion
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<long>("webhook_version");
+        }
+        init { this._rawBodyData.Set("webhook_version", value); }
+    }
+
     public string? IdempotencyKey
     {
         get

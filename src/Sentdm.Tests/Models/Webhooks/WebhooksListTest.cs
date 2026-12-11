@@ -43,6 +43,14 @@ public class WebhooksListTest : TestBase
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     RetryCount = 0,
+                    SenderProfile = new()
+                    {
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                        {
+                            { "foo", ["string"] },
+                        },
+                        EventTypes = ["string"],
+                    },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -81,6 +89,14 @@ public class WebhooksListTest : TestBase
                 LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 RetryCount = 0,
+                SenderProfile = new()
+                {
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                    {
+                        { "foo", ["string"] },
+                    },
+                    EventTypes = ["string"],
+                },
                 SigningSecret = "signing_secret",
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -132,6 +148,14 @@ public class WebhooksListTest : TestBase
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     RetryCount = 0,
+                    SenderProfile = new()
+                    {
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                        {
+                            { "foo", ["string"] },
+                        },
+                        EventTypes = ["string"],
+                    },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -184,6 +208,14 @@ public class WebhooksListTest : TestBase
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     RetryCount = 0,
+                    SenderProfile = new()
+                    {
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                        {
+                            { "foo", ["string"] },
+                        },
+                        EventTypes = ["string"],
+                    },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -229,6 +261,14 @@ public class WebhooksListTest : TestBase
                 LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 RetryCount = 0,
+                SenderProfile = new()
+                {
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                    {
+                        { "foo", ["string"] },
+                    },
+                    EventTypes = ["string"],
+                },
                 SigningSecret = "signing_secret",
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -280,6 +320,14 @@ public class WebhooksListTest : TestBase
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     RetryCount = 0,
+                    SenderProfile = new()
+                    {
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                        {
+                            { "foo", ["string"] },
+                        },
+                        EventTypes = ["string"],
+                    },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -374,6 +422,14 @@ public class WebhooksListTest : TestBase
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     RetryCount = 0,
+                    SenderProfile = new()
+                    {
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                        {
+                            { "foo", ["string"] },
+                        },
+                        EventTypes = ["string"],
+                    },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
