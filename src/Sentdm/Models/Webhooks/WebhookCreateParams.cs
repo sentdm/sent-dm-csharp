@@ -11,11 +11,10 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
-/// signed with the webhook-id, webhook-timestamp and webhook-signature headers,
-/// and retries it on its own schedule. sender_profile, retry_count and timeout_seconds
-/// are accepted and ignored; an organization's webhook reaches its sender profiles
-/// through is_inheritable.
+/// Creates a new webhook endpoint for the authenticated customer. Deliveries are
+/// signed with the webhook-id, webhook-timestamp and webhook-signature headers and
+/// retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
+/// accepted and ignored; an organization's webhook reaches its sender profiles through is_inheritable.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -161,7 +160,7 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Accepted and ignored: Svix retries a webhook on its own schedule.
+    /// Accepted and ignored: a webhook is retried on a fixed schedule.
     /// </summary>
     public int? RetryCount
     {
@@ -218,7 +217,7 @@ public record class WebhookCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Accepted and ignored: the delivery timeout is Svix's.
+    /// Accepted and ignored: the delivery timeout is fixed.
     /// </summary>
     public int? TimeoutSeconds
     {
