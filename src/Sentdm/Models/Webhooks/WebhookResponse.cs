@@ -334,7 +334,7 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// Always 2: Svix delivers the webhook.
+    /// Always 2.
     /// </summary>
     public long? WebhookVersion
     {
