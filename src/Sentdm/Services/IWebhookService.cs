@@ -39,10 +39,10 @@ public interface IWebhookService
     IWebhookService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
-    /// signed with the webhook-id, webhook-timestamp and webhook-signature headers, and
-    /// retries it on its own schedule. sender_profile, retry_count and timeout_seconds
-    /// are accepted and ignored; an organization's webhook reaches its sender profiles
+    /// Creates a new webhook endpoint for the authenticated customer. Deliveries are
+    /// signed with the webhook-id, webhook-timestamp and webhook-signature headers and
+    /// retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
+    /// accepted and ignored; an organization's webhook reaches its sender profiles
     /// through is_inheritable.
     /// </summary>
     Task<ApiResponseWebhook> Create(
@@ -68,7 +68,8 @@ public interface IWebhookService
     /// <summary>
     /// Updates an existing webhook for the authenticated customer. sender_profile,
     /// retry_count and timeout_seconds are accepted and ignored: a webhook reaches
-    /// sender profiles through is_inheritable, and Svix retries it on its own schedule.
+    /// sender profiles through is_inheritable, and deliveries are retried on a fixed
+    /// schedule.
     /// </summary>
     Task<ApiResponseWebhook> Update(
         WebhookUpdateParams parameters,
@@ -150,8 +151,8 @@ public interface IWebhookService
     /// <summary>
     /// Sends a test event to the specified webhook endpoint to verify connectivity. A
     /// version 1 webhook is tested at once and the answer says whether it was
-    /// delivered; a version 2 webhook's test is queued with Svix, which delivers it
-    /// right after, and the answer says it was queued.
+    /// delivered; a version 2 webhook's test is queued and delivered right after, and
+    /// the answer says it was queued.
     /// </summary>
     Task<ApiResponseOfWebhookTest> Test(
         WebhookTestParams parameters,
