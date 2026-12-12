@@ -136,9 +136,12 @@ public interface IMarketService
     /// ```</para>
     ///
     /// <para>| Body | Effect | | --- | --- | | `"brand": { … }` | supplies or corrects
-    /// the identity, and takes one of your own | | `"brand": { "inherit": true }` |
-    /// runs on your organization's, giving up your own | | `"brand": null` | the same
-    /// thing, said the short way | | key omitted | left exactly as it is |</para>
+    /// the identity, and takes one of your own | | `"brand": { "field": null }` |
+    /// clears that field of your own; a field the brand must have is `400` | |
+    /// `"brand": { "inherit": true }` | runs on your organization's, giving up your
+    /// own: `409` once it is in review or has campaigns, `400` for an organization | |
+    /// `"brand": null` | the same thing, said the short way | | key omitted | left
+    /// exactly as it is |</para>
     ///
     /// <para>The brand read on this path, its `id` and `vetting` included, can be sent
     /// back unchanged: both are read-only and ignored.</para>

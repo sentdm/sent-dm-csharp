@@ -10,8 +10,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Users;
 
 /// <summary>
-/// Removes a user's access to an organization or profile. Requires admin role. You
-/// cannot remove yourself or remove the last admin.
+/// Removes a user's access to an organization or profile. Requires admin role: a
+/// signed-in admin, or an API key issued with the admin role. You cannot remove yourself
+/// or remove the last admin.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
