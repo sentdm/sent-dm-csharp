@@ -18,7 +18,8 @@ namespace Sentdm.Models.Profiles;
 /// <para>Soft deletes a sender profile. The profile will be marked as deleted but
 /// data is retained. Anything it still held is released first: phone numbers return
 /// to our inventory and can go to whoever asks next, its own WhatsApp account is
-/// deregistered, and its routing rules stop being used. Requires admin role in the organization.</para>
+/// deregistered, and its routing rules stop being used. Requires admin role in the
+/// organization: a signed-in admin, or an API key issued with the admin role.</para>
 ///
 /// <para>A number it holds that your WhatsApp Business Account still carries refuses
 /// the delete with a `409 CONFLICT_012`, and nothing is deleted: the number would
