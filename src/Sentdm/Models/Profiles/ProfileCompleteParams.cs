@@ -23,9 +23,10 @@ namespace Sentdm.Models.Profiles;
 /// 200 and does nothing. Otherwise it returns 202 and calls the provided webhook
 /// URL when background processing finishes.</para>
 ///
-/// <para>Callable with the organization's API key or the profile's own key. The
-/// key's user must be an admin or owner of the profile, or of the organization it
-/// belongs to.</para>
+/// <para>Requires admin role: a signed-in admin, or an API key issued with the admin
+/// role. The key can be the organization's or the profile's own, and its account
+/// must be an admin or owner of the profile, or of the organization it belongs to.
+/// The key a new profile is issued is a developer key and is refused.</para>
 ///
 /// <para>Prerequisites (all but the last are checked before the already-onboarded
 /// short-circuit, matching the previous contract; the last is checked after it, so
