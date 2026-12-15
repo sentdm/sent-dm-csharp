@@ -10,8 +10,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Users;
 
 /// <summary>
-/// Updates a user's role in the organization or profile. Requires admin role. You
-/// cannot change your own role or demote the last admin.
+/// Updates a user's role in the organization or profile. Requires admin role: a signed-in
+/// admin, or an API key issued with the admin role. You cannot change your own role
+/// or demote the last admin.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
