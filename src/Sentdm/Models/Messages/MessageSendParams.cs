@@ -45,7 +45,14 @@ namespace Sentdm.Models.Messages;
 /// that message is moved to the next allowed time at release and a second message.scheduled
 /// webhook reports the new scheduled_at. An account may hold at most 1,000,000 scheduled
 /// messages at once: a message scheduled past that is reported as BLOCKED (LIMIT_001)
-/// instead of being held.
+/// instead of being held. Pass an optional agent_id (UUID of one of your non-retired
+/// Sent Agents) to hand off each recipient to that agent once their message is accepted
+/// by the provider (SENT). For scheduled messages, enrollment runs after release
+/// when the message is sent; cancelled, blocked, or failed sends (including carrier
+/// failures received before enrollment runs) are not enrolled, and a carrier failure
+/// arriving after enrollment ends the newly created instance if no turn has started
+/// yet. The agent's configured mode governs routing and wakes, and the transactional
+/// send does not count against the agent's spend cap.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -57,6 +64,27 @@ public record class MessageSendParams : ParamsBase
     public IReadOnlyDictionary<string, JsonElement> RawBodyData
     {
         get { return this._rawBodyData.Freeze(); }
+    }
+
+    /// <summary>
+    /// Optional Sent Agent ID to hand this conversation off to. The agent must belong
+    /// to your account and must not be stopped or archived. Each recipient is enrolled
+    /// with the agent asynchronously once their message is accepted by the provider
+    /// (SENT), including when a scheduled message is released, and the agent's configured
+    /// mode governs routing and wakes. Cancelled, blocked, or failed sends (including
+    /// carrier failures received before enrollment runs) are not enrolled, and a
+    /// carrier failure arriving after enrollment ends the newly created instance
+    /// if no turn has started yet. Transactional sends with agent_id do not count
+    /// against the agent's spend cap or billing.
+    /// </summary>
+    public string? AgentID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("agent_id");
+        }
+        init { this._rawBodyData.Set("agent_id", value); }
     }
 
     /// <summary>

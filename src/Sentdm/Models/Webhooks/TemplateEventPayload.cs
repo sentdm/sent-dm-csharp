@@ -66,7 +66,7 @@ public sealed record class TemplateEventPayload : JsonModel
     /// Which consent keyword this template answers, when it is one of Sent's auto-replies:
     /// OPT_IN, OPT_OUT, HELP, or OTHER for a customer-defined keyword.
     ///     Omitted for an ordinary template, so its presence is the answer to "is
-    /// this an auto-reply". Sent creates the three compliance auto-replies at signup
+    /// this an auto-reply". Sent creates the three compliance auto-replies at onboarding
     /// and they go through review like any other template, so their events arrive
     /// mixed in with the customer's own with nothing else to tell them apart.
     ///            Named for the reader rather than after Template.OptAction, which
