@@ -9,7 +9,10 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceAgentSecret { SigningSecret = "signing_secret" };
+        var model = new VoiceAgentSecret
+        {
+            SigningSecret = "signing_secret",
+        };
 
         string expectedSigningSecret = "signing_secret";
 
@@ -19,13 +22,13 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceAgentSecret { SigningSecret = "signing_secret" };
+        var model = new VoiceAgentSecret
+        {
+            SigningSecret = "signing_secret",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSecret>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentSecret>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -33,13 +36,13 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceAgentSecret { SigningSecret = "signing_secret" };
+        var model = new VoiceAgentSecret
+        {
+            SigningSecret = "signing_secret",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSecret>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedSigningSecret = "signing_secret";
@@ -50,7 +53,10 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceAgentSecret { SigningSecret = "signing_secret" };
+        var model = new VoiceAgentSecret
+        {
+            SigningSecret = "signing_secret",
+        };
 
         model.Validate();
     }
@@ -58,16 +64,23 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentSecret { };
+        var model = new VoiceAgentSecret
+        {
+
+        };
 
         Assert.Null(model.SigningSecret);
         Assert.False(model.RawData.ContainsKey("signing_secret"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentSecret { };
+        var model = new VoiceAgentSecret
+        {
+
+        };
 
         model.Validate();
     }
@@ -77,12 +90,15 @@ public class VoiceAgentSecretTest : TestBase
     {
         var model = new VoiceAgentSecret
         {
+
+
             // Null should be interpreted as omitted for these properties
             SigningSecret = null,
         };
 
         Assert.Null(model.SigningSecret);
         Assert.False(model.RawData.ContainsKey("signing_secret"));
+
     }
 
     [Fact]
@@ -90,6 +106,8 @@ public class VoiceAgentSecretTest : TestBase
     {
         var model = new VoiceAgentSecret
         {
+
+
             // Null should be interpreted as omitted for these properties
             SigningSecret = null,
         };
@@ -100,7 +118,10 @@ public class VoiceAgentSecretTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceAgentSecret { SigningSecret = "signing_secret" };
+        var model = new VoiceAgentSecret
+        {
+            SigningSecret = "signing_secret",
+        };
 
         VoiceAgentSecret copied = new(model);
 

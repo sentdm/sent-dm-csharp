@@ -28,11 +28,15 @@ public class MessageActivitiesTest : TestBase
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Pagination = new()
+            ],MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Pagination = new(
+
+            )
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -59,7 +63,11 @@ public class MessageActivitiesTest : TestBase
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -96,11 +104,15 @@ public class MessageActivitiesTest : TestBase
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Pagination = new()
+            ],MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Pagination = new(
+
+            )
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -110,10 +122,7 @@ public class MessageActivitiesTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageActivities>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageActivities>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -137,11 +146,15 @@ public class MessageActivitiesTest : TestBase
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Pagination = new()
+            ],MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Pagination = new(
+
+            )
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -151,10 +164,7 @@ public class MessageActivitiesTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageActivities>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageActivities>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         List<MessageActivity> expectedActivities =
@@ -175,7 +185,11 @@ public class MessageActivitiesTest : TestBase
         string expectedMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -212,11 +226,15 @@ public class MessageActivitiesTest : TestBase
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Pagination = new()
+            ],MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Pagination = new(
+
+            )
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -231,20 +249,25 @@ public class MessageActivitiesTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageActivities { };
+        var model = new MessageActivities
+        {
+
+        };
 
         Assert.Null(model.Activities);
-        Assert.False(model.RawData.ContainsKey("activities"));
-        Assert.Null(model.MessageID);
-        Assert.False(model.RawData.ContainsKey("message_id"));
-        Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("activities"));Assert.Null(model.MessageID);
+        Assert.False(model.RawData.ContainsKey("message_id"));Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageActivities { };
+        var model = new MessageActivities
+        {
+
+        };
 
         model.Validate();
     }
@@ -254,18 +277,17 @@ public class MessageActivitiesTest : TestBase
     {
         var model = new MessageActivities
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Activities = null,
-            MessageID = null,
-            Pagination = null,
+            Activities = null,MessageID = null,Pagination = null,
         };
 
         Assert.Null(model.Activities);
-        Assert.False(model.RawData.ContainsKey("activities"));
-        Assert.Null(model.MessageID);
-        Assert.False(model.RawData.ContainsKey("message_id"));
-        Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("activities"));Assert.Null(model.MessageID);
+        Assert.False(model.RawData.ContainsKey("message_id"));Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
+
     }
 
     [Fact]
@@ -273,10 +295,10 @@ public class MessageActivitiesTest : TestBase
     {
         var model = new MessageActivities
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Activities = null,
-            MessageID = null,
-            Pagination = null,
+            Activities = null,MessageID = null,Pagination = null,
         };
 
         model.Validate();
@@ -301,11 +323,15 @@ public class MessageActivitiesTest : TestBase
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Pagination = new()
+            ],MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Pagination = new(
+
+            )
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

@@ -14,26 +14,27 @@ public sealed class SenderProfileService : ISenderProfileService
     readonly Lazy<ISenderProfileServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public ISenderProfileServiceWithRawResponse WithRawResponse
-    {
+    public ISenderProfileServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public ISenderProfileService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new SenderProfileService(this._client.WithOptions(modifier));
-    }
+    public ISenderProfileService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new SenderProfileService(this._client.WithOptions(modifier)); }
 
-    public SenderProfileService(ISentClient client)
+    public SenderProfileService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() =>
-            new SenderProfileServiceWithRawResponse(client.WithRawResponse)
-        );
+        _withRawResponse =new(
+            () => new SenderProfileServiceWithRawResponse(
+                client.WithRawResponse
+            )
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -42,9 +43,7 @@ public sealed class SenderProfileService : ISenderProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -54,13 +53,9 @@ public sealed class SenderProfileService : ISenderProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Retrieve(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfSenderProfile> Retrieve(
         string id,
         SenderProfileRetrieveParams? parameters = null,
@@ -69,7 +64,9 @@ public sealed class SenderProfileService : ISenderProfileService
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with { ID = id }, cancellationToken);
+        return this.Retrieve(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -78,13 +75,9 @@ public sealed class SenderProfileService : ISenderProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Update(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfSenderProfile> Update(
         string id,
         SenderProfileUpdateParams? parameters = null,
@@ -93,7 +86,9 @@ public sealed class SenderProfileService : ISenderProfileService
     {
         parameters ??= new();
 
-        return this.Update(parameters with { ID = id }, cancellationToken);
+        return this.Update(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -102,9 +97,7 @@ public sealed class SenderProfileService : ISenderProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -115,9 +108,7 @@ public sealed class SenderProfileService : ISenderProfileService
     )
     {
         return this.WithRawResponse.Delete(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task Delete(
         string id,
         SenderProfileDeleteParams? parameters = null,
@@ -126,7 +117,9 @@ public sealed class SenderProfileService : ISenderProfileService
     {
         parameters ??= new();
 
-        await this.Delete(parameters with { ID = id }, cancellationToken).ConfigureAwait(false);
+        await this.Delete(parameters with{
+            ID = id
+        }, cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -143,10 +136,10 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
         return new SenderProfileServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public SenderProfileServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public SenderProfileServiceWithRawResponse (
+        ISentClientWithRawResponse client
+    )
+    { _client =client ; }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfSenderProfile>> Create(
@@ -162,20 +155,13 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfSenderProfile = await response
-                    .Deserialize<ApiResponseOfSenderProfile>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfSenderProfile.Validate();
-                }
-                return apiResponseOfSenderProfile;
+        return new(response, async ( token )=>{
+            var apiResponseOfSenderProfile = await response.Deserialize<ApiResponseOfSenderProfile>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfSenderProfile.Validate();
             }
-        );
+            return apiResponseOfSenderProfile;
+        });
     }
 
     /// <inheritdoc/>
@@ -186,7 +172,9 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<SenderProfileRetrieveParams> request = new()
@@ -195,23 +183,14 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfSenderProfile = await response
-                    .Deserialize<ApiResponseOfSenderProfile>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfSenderProfile.Validate();
-                }
-                return apiResponseOfSenderProfile;
+        return new(response, async ( token )=>{
+            var apiResponseOfSenderProfile = await response.Deserialize<ApiResponseOfSenderProfile>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfSenderProfile.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfSenderProfile;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfSenderProfile>> Retrieve(
         string id,
         SenderProfileRetrieveParams? parameters = null,
@@ -220,7 +199,9 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with { ID = id }, cancellationToken);
+        return this.Retrieve(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -231,7 +212,9 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<SenderProfileUpdateParams> request = new()
@@ -240,23 +223,14 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfSenderProfile = await response
-                    .Deserialize<ApiResponseOfSenderProfile>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfSenderProfile.Validate();
-                }
-                return apiResponseOfSenderProfile;
+        return new(response, async ( token )=>{
+            var apiResponseOfSenderProfile = await response.Deserialize<ApiResponseOfSenderProfile>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfSenderProfile.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfSenderProfile;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfSenderProfile>> Update(
         string id,
         SenderProfileUpdateParams? parameters = null,
@@ -265,7 +239,9 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         parameters ??= new();
 
-        return this.Update(parameters with { ID = id }, cancellationToken);
+        return this.Update(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -282,20 +258,13 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var page = await response
-                    .Deserialize<ApiResponseOfSenderProfilesList>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new SenderProfileListPage(this, parameters, page);
+        return new(response, async ( token )=>{
+            var page = await response.Deserialize<ApiResponseOfSenderProfilesList>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                page.Validate();
             }
-        );
+            return new SenderProfileListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -306,7 +275,9 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<SenderProfileDeleteParams> request = new()
@@ -315,9 +286,7 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> Delete(
         string id,
         SenderProfileDeleteParams? parameters = null,
@@ -326,6 +295,8 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     {
         parameters ??= new();
 
-        return this.Delete(parameters with { ID = id }, cancellationToken);
+        return this.Delete(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 }

@@ -11,8 +11,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -21,9 +20,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         string expectedName = "x";
@@ -51,8 +48,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -61,16 +57,11 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateVariable>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateVariable>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -80,8 +71,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -90,16 +80,11 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateVariable>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateVariable>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedName = "x";
@@ -127,8 +112,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -137,9 +121,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         model.Validate();
@@ -150,8 +132,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -160,12 +141,12 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
+            },Type = "x",
         };
 
         Assert.Null(model.ID);
         Assert.False(model.RawData.ContainsKey("id"));
+
     }
 
     [Fact]
@@ -173,8 +154,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -183,8 +163,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
+            },Type = "x",
         };
 
         model.Validate();
@@ -195,8 +174,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -205,8 +183,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
+            },Type = "x",
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -214,6 +191,7 @@ public class TemplateVariableTest : TestBase
 
         Assert.Null(model.ID);
         Assert.False(model.RawData.ContainsKey("id"));
+
     }
 
     [Fact]
@@ -221,8 +199,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -231,8 +208,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
+            },Type = "x",
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -246,8 +222,7 @@ public class TemplateVariableTest : TestBase
     {
         var model = new TemplateVariable
         {
-            Name = "x",
-            Props = new()
+            Name = "x",Props = new()
             {
                 MediaType = "x",
                 Sample = "x",
@@ -256,9 +231,7 @@ public class TemplateVariableTest : TestBase
                 Alt = "alt",
                 Regex = "regex",
                 ShortUrl = "shortUrl",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         TemplateVariable copied = new(model);

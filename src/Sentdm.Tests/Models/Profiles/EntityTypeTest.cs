@@ -7,12 +7,7 @@ namespace Sentdm.Tests.Models.Profiles;
 
 public class EntityTypeTest : TestBase
 {
-    [Theory]
-    [InlineData(EntityType.PrivateProfit)]
-    [InlineData(EntityType.PublicProfit)]
-    [InlineData(EntityType.NonProfit)]
-    [InlineData(EntityType.SoleProprietor)]
-    [InlineData(EntityType.Government)]
+    [Theory][InlineData(EntityType.PrivateProfit)][InlineData(EntityType.PublicProfit)][InlineData(EntityType.NonProfit)][InlineData(EntityType.SoleProprietor)][InlineData(EntityType.Government)]
     public void Validation_Works(EntityType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -23,31 +18,20 @@ public class EntityTypeTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory]
-    [InlineData(EntityType.PrivateProfit)]
-    [InlineData(EntityType.PublicProfit)]
-    [InlineData(EntityType.NonProfit)]
-    [InlineData(EntityType.SoleProprietor)]
-    [InlineData(EntityType.Government)]
+    [Theory][InlineData(EntityType.PrivateProfit)][InlineData(EntityType.PublicProfit)][InlineData(EntityType.NonProfit)][InlineData(EntityType.SoleProprietor)][InlineData(EntityType.Government)]
     public void SerializationRoundtrip_Works(EntityType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, EntityType> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -55,15 +39,9 @@ public class EntityTypeTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

@@ -11,29 +11,40 @@ public class MarketAddNumbersParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
+
+
         var parameters = new MarketAddNumbersParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "TEN_DLC",
-            Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
-            ],
-            IdempotencyKey = "req_abc123_retry1",
-            CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",
-            Sandbox = false,
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
+            ],IdempotencyKey = "req_abc123_retry1",CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",Sandbox = false,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "sms";
         string expectedCountry = "US";
         string expectedType = "TEN_DLC";
-        List<SmsNumberRequest?> expectedNumbers =
+        List<SmsNumberRequest> expectedNumbers =
         [
-            new() { AreaCode = "415", Quantity = 2 },
-            new() { AreaCode = "212", Quantity = 1 },
+            new()
+            {
+                AreaCode = "415",
+                Quantity = 2,
+            },
+            new()
+            {
+                AreaCode = "212",
+                Quantity = 1,
+            },
         ];
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedCampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01";
@@ -57,97 +68,116 @@ public class MarketAddNumbersParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new MarketAddNumbersParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "TEN_DLC",
-            Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
-            ],
-            IdempotencyKey = "req_abc123_retry1",
-            CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
+            ],IdempotencyKey = "req_abc123_retry1",CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
+
+
         var parameters = new MarketAddNumbersParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "TEN_DLC",
-            Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
-            ],
-            IdempotencyKey = "req_abc123_retry1",
-            CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
+            ],IdempotencyKey = "req_abc123_retry1",CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,
-            XProfileID = null,
+            Sandbox = null,XProfileID = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new MarketAddNumbersParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "TEN_DLC",
-            Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
-            ],
-            IdempotencyKey = "req_abc123_retry1",
-            Sandbox = false,
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
+            ],IdempotencyKey = "req_abc123_retry1",Sandbox = false,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.CampaignID);
         Assert.False(parameters.RawBodyData.ContainsKey("campaign_id"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
+
+
         var parameters = new MarketAddNumbersParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "TEN_DLC",
-            Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
-            ],
-            IdempotencyKey = "req_abc123_retry1",
-            Sandbox = false,
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
+            ],IdempotencyKey = "req_abc123_retry1",Sandbox = false,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             CampaignID = null,
         };
 
         Assert.Null(parameters.CampaignID);
         Assert.True(parameters.RawBodyData.ContainsKey("campaign_id"));
+
     }
 
     [Fact]
@@ -160,20 +190,28 @@ public class MarketAddNumbersParamsTest : TestBase
             Type = "TEN_DLC",
             Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
             ],
             IdempotencyKey = "req_abc123_retry1",
         };
 
-        var url = parameters.Url(new() { ApiKey = "My API Key" });
-
-        Assert.True(
-            TestBase.UrisEqual(
-                new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC/numbers"),
-                url
-            )
+        var url = parameters.Url(
+            new()
+            {
+                ApiKey = "My API Key"
+            }
         );
+
+        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC/numbers"), url));
     }
 
     [Fact]
@@ -187,20 +225,30 @@ public class MarketAddNumbersParamsTest : TestBase
             Type = "TEN_DLC",
             Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
             ],
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
-
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
-        Assert.Equal(
-            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
-            requestMessage.Headers.GetValues("x-profile-id")
+        parameters.AddHeadersToRequest(
+            requestMessage,
+            new()
+            {
+                ApiKey = "My API Key"
+            }
         );
+
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
     }
 
     [Fact]
@@ -213,8 +261,16 @@ public class MarketAddNumbersParamsTest : TestBase
             Type = "TEN_DLC",
             Numbers =
             [
-                new() { AreaCode = "415", Quantity = 2 },
-                new() { AreaCode = "212", Quantity = 1 },
+                new()
+                {
+                    AreaCode = "415",
+                    Quantity = 2,
+                },
+                new()
+                {
+                    AreaCode = "212",
+                    Quantity = 1,
+                },
             ],
             IdempotencyKey = "req_abc123_retry1",
             CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",

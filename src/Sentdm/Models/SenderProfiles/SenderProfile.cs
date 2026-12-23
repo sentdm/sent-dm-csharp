@@ -22,17 +22,15 @@ namespace Sentdm.Models.SenderProfiles;
 [JsonConverter(typeof(JsonModelConverter<SenderProfile, SenderProfileFromRaw>))]
 public sealed record class SenderProfile : JsonModel
 {
-    public string? ID
-    {
-        get
-        {
+    public string? ID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("id");
+            return this._rawData.GetNullableClass<string>(
+                "id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -45,12 +43,12 @@ public sealed record class SenderProfile : JsonModel
     /// and the agent could not be: the profile stands, and the agent can be made
     /// with POST /v3/agents and template_id.
     /// </summary>
-    public string? AgentError
-    {
-        get
-        {
+    public string? AgentError {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("agent_error");
+            return this._rawData.GetNullableClass<string>(
+                "agent_error"
+            );
         }
         init { this._rawData.Set("agent_error", value); }
     }
@@ -59,12 +57,12 @@ public sealed record class SenderProfile : JsonModel
     /// The draft agent made from agent_template_id when the profile was created.
     /// Only on that answer, and left out when none was asked for.
     /// </summary>
-    public string? AgentID
-    {
-        get
-        {
+    public string? AgentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("agent_id");
+            return this._rawData.GetNullableClass<string>(
+                "agent_id"
+            );
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -79,12 +77,12 @@ public sealed record class SenderProfile : JsonModel
     /// Doing it with a serializer condition rather than a second response type keeps
     /// create and read on one shape, which is what stops them drifting.
     /// </summary>
-    public string? ApiKey
-    {
-        get
-        {
+    public string? ApiKey {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("api_key");
+            return this._rawData.GetNullableClass<string>(
+                "api_key"
+            );
         }
         init { this._rawData.Set("api_key", value); }
     }
@@ -94,12 +92,12 @@ public sealed record class SenderProfile : JsonModel
     ///    Its own type, field for field the same as BillingRequest. Same reason
     /// as the brand: a response is not a request, whatever it carries.
     /// </summary>
-    public SenderProfileBilling? Billing
-    {
-        get
-        {
+    public SenderProfileBilling? Billing {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SenderProfileBilling>("billing");
+            return this._rawData.GetNullableClass<SenderProfileBilling>(
+                "billing"
+            );
         }
         init { this._rawData.Set("billing", value); }
     }
@@ -109,12 +107,12 @@ public sealed record class SenderProfile : JsonModel
     /// in several markets; WhatsApp and RCS are single, because a profile has one
     /// business account and one agent.
     /// </summary>
-    public ChannelsState? Channels
-    {
-        get
-        {
+    public ChannelsState? Channels {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ChannelsState>("channels");
+            return this._rawData.GetNullableClass<ChannelsState>(
+                "channels"
+            );
         }
         init { this._rawData.Set("channels", value); }
     }
@@ -135,27 +133,25 @@ public sealed record class SenderProfile : JsonModel
     /// is null only when the market registers with nobody and compliance was not
     /// computed — nothing to show at all.
     /// </summary>
-    public SuppliedCompliance? Compliance
-    {
-        get
-        {
+    public SuppliedCompliance? Compliance {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SuppliedCompliance>("compliance");
+            return this._rawData.GetNullableClass<SuppliedCompliance>(
+                "compliance"
+            );
         }
         init { this._rawData.Set("compliance", value); }
     }
 
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -163,27 +159,25 @@ public sealed record class SenderProfile : JsonModel
         }
     }
 
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawData.Set("description", value); }
     }
 
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("name");
+            return this._rawData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -196,32 +190,32 @@ public sealed record class SenderProfile : JsonModel
     /// or ORGANIZATION_AND_SENDER_PROFILE. Always present — a profile that never
     /// chose reports as ORGANIZATION, the value a create would send to get the default behaviour.
     /// </summary>
-    public string? Notifications
-    {
-        get
-        {
+    public string? Notifications {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("notifications");
+            return this._rawData.GetNullableClass<string>(
+                "notifications"
+            );
         }
         init { this._rawData.Set("notifications", value); }
     }
 
-    public string? OrganizationID
-    {
-        get
-        {
+    public string? OrganizationID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("organization_id");
+            return this._rawData.GetNullableClass<string>(
+                "organization_id"
+            );
         }
         init { this._rawData.Set("organization_id", value); }
     }
 
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("short_name");
+            return this._rawData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawData.Set("short_name", value); }
     }
@@ -244,37 +238,36 @@ public sealed record class SenderProfile : JsonModel
         _ = this.ShortName;
     }
 
-    public SenderProfile() { }
+    public SenderProfile ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfile(SenderProfile senderProfile)
-        : base(senderProfile) { }
-#pragma warning restore CS8618
+    public SenderProfile (SenderProfile senderProfile) : base(senderProfile)
+    {  }
+    #pragma warning restore CS8618
 
-    public SenderProfile(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public SenderProfile (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfile(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    SenderProfile (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileFromRaw.FromRawUnchecked"/>
-    public static SenderProfile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static SenderProfile FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class SenderProfileFromRaw : IFromRawJson<SenderProfile>
 {
     /// <inheritdoc/>
-    public SenderProfile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        SenderProfile.FromRawUnchecked(rawData);
+    public SenderProfile FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>SenderProfile.FromRawUnchecked(rawData);
 }

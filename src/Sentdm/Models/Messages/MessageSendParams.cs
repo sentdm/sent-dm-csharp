@@ -12,7 +12,8 @@ using Sentdm.Models.Templates;
 namespace Sentdm.Models.Messages;
 
 /// <summary>
-/// Sends a message to one or more recipients using a template. Supports multi-channel
+/// Sends a template or plain text to one or more recipients. A `202` confirms acceptance.
+/// A missing SMS route can cause a later delivery failure. Supports multi-channel
 /// broadcast — when multiple channels are specified (e.g. ["sms", "whatsapp"]), a
 /// separate message is created for each (recipient, channel) pair. To choose which
 /// of your own numbers a send goes out from, use 'channels': {"sms": [{"from": ["+12125550000",
@@ -37,15 +38,22 @@ namespace Sentdm.Models.Messages;
 /// and the message.blocked webhook. To send later, set scheduled_at (ISO-8601 with
 /// an explicit UTC offset; a value without one is rejected) between 1 minute and
 /// 30 days ahead: the response is a ScheduledSendMessageResponse (the same fields
-/// plus scheduled_at; status is still QUEUED), each message then moves to SCHEDULED,
-/// is held and released at that time (within a few minutes), and a message.scheduled
-/// webhook fires once it is held. Balance and template approval are evaluated at
-/// release, not at acceptance. Quiet hours are not checked when the request is accepted:
-/// if the time falls inside a legally protected quiet-hours window for a recipient,
+/// plus scheduled_at; status is still QUEUED). A message held as SCHEDULED becomes
+/// eligible for asynchronous release at that time, and a message.scheduled webhook
+/// fires once it is held. Balance and template approval are evaluated at release,
+/// not at acceptance. Quiet hours are not checked when the request is accepted: if
+/// the time falls inside a legally protected quiet-hours window for a recipient,
 /// that message is moved to the next allowed time at release and a second message.scheduled
 /// webhook reports the new scheduled_at. An account may hold at most 1,000,000 scheduled
 /// messages at once: a message scheduled past that is reported as BLOCKED (LIMIT_001)
-/// instead of being held.
+/// instead of being held. Pass an optional agent_id (UUID of one of your non-retired
+/// Sent Agents) to hand off each recipient to that agent once their message is accepted
+/// by the provider (SENT). For scheduled messages, enrollment runs after release
+/// when the message is sent; cancelled, blocked, or failed sends (including carrier
+/// failures received before enrollment runs) are not enrolled, and a carrier failure
+/// arriving after enrollment ends the newly created instance if no turn has started
+/// yet. The agent's configured mode governs routing and wakes, and the transactional
+/// send does not count against the agent's spend cap.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -53,10 +61,29 @@ namespace Sentdm.Models.Messages;
 /// </summary>
 public record class MessageSendParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
+    }
+
+    /// <summary>
+    /// Optional Sent Agent ID to hand this conversation off to. The agent must belong
+    /// to your account and must not be stopped or archived. Each recipient is enrolled
+    /// with the agent asynchronously once their message is accepted by the provider
+    /// (SENT), including when a scheduled message is released, and the agent's configured
+    /// mode governs routing and wakes. Cancelled, blocked, or failed sends (including
+    /// carrier failures received before enrollment runs) are not enrolled, and a
+    /// carrier failure arriving after enrollment ends the newly created instance
+    /// if no turn has started yet. Transactional sends with agent_id do not count
+    /// against the agent's spend cap or billing.
+    /// </summary>
+    public string? AgentID {
+        get {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>(
+                "agent_id"
+            );
+        }
+        init { this._rawBodyData.Set("agent_id", value); }
     }
 
     /// <summary>
@@ -64,15 +91,14 @@ public record class MessageSendParams : ParamsBase
     /// a separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
     /// (auto-detect) if omitted.
     /// </summary>
-    public IReadOnlyList<string>? Channel
-    {
-        get
-        {
+    public IReadOnlyList<string>? Channel {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("channel");
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
+                "channel"
+            );
         }
-        init
-        {
+        init {
             this._rawBodyData.Set<ImmutableArray<string>?>(
                 "channel",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -102,36 +128,22 @@ public record class MessageSendParams : ParamsBase
     /// is decided per message, so each affected message is recorded BLOCKED with
     /// error code BUSINESS_029 and reported on GET /v3/messages and the status webhook.
     /// </summary>
-    public IReadOnlyDictionary<string, IReadOnlyList<MessageChannelOptions>>? Channels
-    {
-        get
-        {
+    public IReadOnlyDictionary<string, IReadOnlyList<MessageChannelOptions>>? Channels {
+        get {
             this._rawBodyData.Freeze();
-            var value = this._rawBodyData.GetNullableClass<
-                FrozenDictionary<string, ImmutableArray<MessageChannelOptions>>
-            >("channels");
-            if (value == null)
-            {
+            var value = this._rawBodyData.GetNullableClass<FrozenDictionary<string, ImmutableArray<MessageChannelOptions>>>(
+                "channels"
+            );
+            if (value == null) {
                 return null;
             }
 
-            return FrozenDictionary.ToFrozenDictionary(
-                value,
-                entry => entry.Key,
-                (entry) => (IReadOnlyList<MessageChannelOptions>)entry.Value
-            );
+            return FrozenDictionary.ToFrozenDictionary(value, entry => entry.Key, ( entry )=>(IReadOnlyList<MessageChannelOptions>)entry.Value);
         }
-        init
-        {
+        init {
             this._rawBodyData.Set<FrozenDictionary<string, ImmutableArray<MessageChannelOptions>>?>(
                 "channels",
-                value == null
-                    ? null
-                    : FrozenDictionary.ToFrozenDictionary(
-                        value,
-                        entry => entry.Key,
-                        (entry) => ImmutableArray.ToImmutableArray(entry.Value)
-                    )
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value, entry => entry.Key, ( entry )=>ImmutableArray.ToImmutableArray(entry.Value))
             );
         }
     }
@@ -150,15 +162,14 @@ public record class MessageSendParams : ParamsBase
     /// stay publicly reachable — a link that expires, or one behind auth, arrives
     /// as a failed message.
     /// </summary>
-    public IReadOnlyList<string>? MediaUrls
-    {
-        get
-        {
+    public IReadOnlyList<string>? MediaUrls {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("media_urls");
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
+                "media_urls"
+            );
         }
-        init
-        {
+        init {
             this._rawBodyData.Set<ImmutableArray<string>?>(
                 "media_urls",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -167,20 +178,18 @@ public record class MessageSendParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -194,18 +203,18 @@ public record class MessageSendParams : ParamsBase
     /// offset is rejected (400) rather than read in the server's zone. The offset
     /// only fixes the instant: it is stored and echoed in UTC as scheduled_at. Omit
     /// to send now. Must be at least one minute ahead and at most 30 days ahead.
-    /// Accepted messages report SCHEDULED and are released for delivery at this time.
-    /// Quiet hours, balance and template approval are evaluated at release, not at
-    /// acceptance: a message whose time falls inside a recipient's protected quiet-hours
-    /// window is moved to the next allowed time and a second message.scheduled webhook
-    /// reports the new scheduled_at.
+    /// The initial response is QUEUED. A held message becomes SCHEDULED and eligible
+    /// for asynchronous release at that time. Quiet hours, balance and template approval
+    /// are evaluated at release, not at acceptance: a message whose time falls inside
+    /// a recipient's protected quiet-hours window is moved to the next allowed time
+    /// and a second message.scheduled webhook reports the new scheduled_at.
     /// </summary>
-    public DateTimeOffset? ScheduledAt
-    {
-        get
-        {
+    public DateTimeOffset? ScheduledAt {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<DateTimeOffset>("scheduled_at");
+            return this._rawBodyData.GetNullableStruct<DateTimeOffset>(
+                "scheduled_at"
+            );
         }
         init { this._rawBodyData.Set("scheduled_at", value); }
     }
@@ -215,12 +224,12 @@ public record class MessageSendParams : ParamsBase
     /// every other channel. Most handsets render it above the body, some ignore
     /// it entirely.
     /// </summary>
-    public string? Subject
-    {
-        get
-        {
+    public string? Subject {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("subject");
+            return this._rawBodyData.GetNullableClass<string>(
+                "subject"
+            );
         }
         init { this._rawBodyData.Set("subject", value); }
     }
@@ -229,12 +238,12 @@ public record class MessageSendParams : ParamsBase
     /// SDK-style template reference: resolve by id, by slug or by name (exactly
     /// one), with optional parameters.
     /// </summary>
-    public TemplateRef? Template
-    {
-        get
-        {
+    public TemplateRef? Template {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<TemplateRef>("template");
+            return this._rawBodyData.GetNullableClass<TemplateRef>(
+                "template"
+            );
         }
         init { this._rawBodyData.Set("template", value); }
     }
@@ -242,30 +251,29 @@ public record class MessageSendParams : ParamsBase
     /// <summary>
     /// Plain-text (free-form) message body. Provide either Template or this.
     /// </summary>
-    public string? Text
-    {
-        get
-        {
+    public string? Text {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("text");
+            return this._rawBodyData.GetNullableClass<string>(
+                "text"
+            );
         }
         init { this._rawBodyData.Set("text", value); }
     }
 
     /// <summary>
-    /// List of recipient phone numbers in E.164 format (multi-recipient fan-out)
+    /// Recipient numbers that can be normalized to E.164. Responses can echo the
+    /// input without a leading plus.
     /// </summary>
-    public IReadOnlyList<string>? To
-    {
-        get
-        {
+    public IReadOnlyList<string>? To {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("to");
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
+                "to"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -276,17 +284,15 @@ public record class MessageSendParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -294,17 +300,15 @@ public record class MessageSendParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -312,18 +316,18 @@ public record class MessageSendParams : ParamsBase
         }
     }
 
-    public MessageSendParams() { }
+    public MessageSendParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageSendParams(MessageSendParams messageSendParams)
-        : base(messageSendParams)
-    {
-        this._rawBodyData = new(messageSendParams._rawBodyData);
-    }
-#pragma warning restore CS8618
+    public MessageSendParams (MessageSendParams messageSendParams) : base(
+        messageSendParams
+    )
+    { this._rawBodyData = new(messageSendParams._rawBodyData); }
+    #pragma warning restore CS8618
 
-    public MessageSendParams(
+    public MessageSendParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -334,9 +338,9 @@ public record class MessageSendParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageSendParams(
+    MessageSendParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -346,7 +350,7 @@ public record class MessageSendParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static MessageSendParams FromRawUnchecked(
@@ -359,25 +363,18 @@ public record class MessageSendParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(MessageSendParams? other)
     {
@@ -385,17 +382,19 @@ public record class MessageSendParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/messages")
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/') + "/v3/messages"
+        )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -404,10 +403,12 @@ public record class MessageSendParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -417,7 +418,5 @@ public record class MessageSendParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

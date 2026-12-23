@@ -8,9 +8,7 @@ namespace Sentdm.Models.Profiles;
 [JsonConverter(typeof(TcrCampaignStatusConverter))]
 public enum TcrCampaignStatus
 {
-    SentCreated,
-    Active,
-    Expired,
+    SentCreated, Active, Expired
 }
 
 sealed class TcrCampaignStatusConverter : JsonConverter<TcrCampaignStatus>
@@ -23,10 +21,10 @@ sealed class TcrCampaignStatusConverter : JsonConverter<TcrCampaignStatus>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "SENT_CREATED" => TcrCampaignStatus.SentCreated,
-            "ACTIVE" => TcrCampaignStatus.Active,
-            "EXPIRED" => TcrCampaignStatus.Expired,
-            _ => (TcrCampaignStatus)(-1),
+            "SENT_CREATED"=>TcrCampaignStatus.SentCreated,
+            "ACTIVE"=>TcrCampaignStatus.Active,
+            "EXPIRED"=>TcrCampaignStatus.Expired,
+            _ =>(TcrCampaignStatus)(-1)
         };
     }
 
@@ -36,18 +34,14 @@ sealed class TcrCampaignStatusConverter : JsonConverter<TcrCampaignStatus>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                TcrCampaignStatus.SentCreated => "SENT_CREATED",
-                TcrCampaignStatus.Active => "ACTIVE",
-                TcrCampaignStatus.Expired => "EXPIRED",
-                _ => throw new SentInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value switch
+        {
+            TcrCampaignStatus.SentCreated=>"SENT_CREATED",
+            TcrCampaignStatus.Active=>"ACTIVE",
+            TcrCampaignStatus.Expired=>"EXPIRED",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }

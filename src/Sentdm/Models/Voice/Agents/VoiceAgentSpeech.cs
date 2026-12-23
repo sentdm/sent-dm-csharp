@@ -10,17 +10,15 @@ namespace Sentdm.Models.Voice.Agents;
 [JsonConverter(typeof(JsonModelConverter<VoiceAgentSpeech, VoiceAgentSpeechFromRaw>))]
 public sealed record class VoiceAgentSpeech : JsonModel
 {
-    public string? Language
-    {
-        get
-        {
+    public string? Language {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("language");
+            return this._rawData.GetNullableClass<string>(
+                "language"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -28,17 +26,15 @@ public sealed record class VoiceAgentSpeech : JsonModel
         }
     }
 
-    public string? Setting
-    {
-        get
-        {
+    public string? Setting {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("setting");
+            return this._rawData.GetNullableClass<string>(
+                "setting"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -46,17 +42,15 @@ public sealed record class VoiceAgentSpeech : JsonModel
         }
     }
 
-    public string? Voice
-    {
-        get
-        {
+    public string? Voice {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("voice");
+            return this._rawData.GetNullableClass<string>(
+                "voice"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -72,39 +66,38 @@ public sealed record class VoiceAgentSpeech : JsonModel
         _ = this.Voice;
     }
 
-    public VoiceAgentSpeech() { }
+    public VoiceAgentSpeech ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentSpeech(VoiceAgentSpeech voiceAgentSpeech)
-        : base(voiceAgentSpeech) { }
-#pragma warning restore CS8618
+    public VoiceAgentSpeech (VoiceAgentSpeech voiceAgentSpeech) : base(
+        voiceAgentSpeech
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceAgentSpeech(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceAgentSpeech (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentSpeech(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceAgentSpeech (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentSpeechFromRaw.FromRawUnchecked"/>
     public static VoiceAgentSpeech FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceAgentSpeechFromRaw : IFromRawJson<VoiceAgentSpeech>
 {
     /// <inheritdoc/>
-    public VoiceAgentSpeech FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceAgentSpeech.FromRawUnchecked(rawData);
+    public VoiceAgentSpeech FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceAgentSpeech.FromRawUnchecked(rawData);
 }

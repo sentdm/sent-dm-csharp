@@ -17,17 +17,15 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile unique identifier
     /// </summary>
-    public string? ID
-    {
-        get
-        {
+    public string? ID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("id");
+            return this._rawData.GetNullableClass<string>(
+                "id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -38,17 +36,15 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// When the profile was created
     /// </summary>
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -59,12 +55,12 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile description
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawData.Set("description", value); }
     }
@@ -72,12 +68,12 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile icon URL
     /// </summary>
-    public string? Icon
-    {
-        get
-        {
+    public string? Icon {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("icon");
+            return this._rawData.GetNullableClass<string>(
+                "icon"
+            );
         }
         init { this._rawData.Set("icon", value); }
     }
@@ -85,17 +81,15 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile name
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("name");
+            return this._rawData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -104,15 +98,14 @@ public sealed record class AccountProfile : JsonModel
     }
 
     /// <summary>
-    /// User's role in this profile: admin, billing, developer (inherited from organization
-    /// if not explicitly set)
+    /// Reserved. The account summary leaves the role null.
     /// </summary>
-    public string? Role
-    {
-        get
-        {
+    public string? Role {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("role");
+            return this._rawData.GetNullableClass<string>(
+                "role"
+            );
         }
         init { this._rawData.Set("role", value); }
     }
@@ -120,17 +113,15 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile configuration settings
     /// </summary>
-    public ProfileSettings? Settings
-    {
-        get
-        {
+    public ProfileSettings? Settings {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProfileSettings>("settings");
+            return this._rawData.GetNullableClass<ProfileSettings>(
+                "settings"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -141,25 +132,25 @@ public sealed record class AccountProfile : JsonModel
     /// <summary>
     /// Profile short name (abbreviation)
     /// </summary>
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("short_name");
+            return this._rawData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawData.Set("short_name", value); }
     }
 
     /// <summary>
-    /// Profile setup status: incomplete, pending_review, approved, rejected
+    /// Profile setup status: incomplete, processing, pending_review or approved.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
@@ -178,37 +169,36 @@ public sealed record class AccountProfile : JsonModel
         _ = this.Status;
     }
 
-    public AccountProfile() { }
+    public AccountProfile ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AccountProfile(AccountProfile accountProfile)
-        : base(accountProfile) { }
-#pragma warning restore CS8618
+    public AccountProfile (AccountProfile accountProfile) : base(accountProfile)
+    {  }
+    #pragma warning restore CS8618
 
-    public AccountProfile(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public AccountProfile (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    AccountProfile(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    AccountProfile (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="AccountProfileFromRaw.FromRawUnchecked"/>
-    public static AccountProfile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static AccountProfile FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class AccountProfileFromRaw : IFromRawJson<AccountProfile>
 {
     /// <inheritdoc/>
-    public AccountProfile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        AccountProfile.FromRawUnchecked(rawData);
+    public AccountProfile FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>AccountProfile.FromRawUnchecked(rawData);
 }

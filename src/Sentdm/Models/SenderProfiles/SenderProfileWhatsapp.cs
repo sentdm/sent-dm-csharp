@@ -38,12 +38,12 @@ public sealed record class SenderProfileWhatsapp : JsonModel
     /// and the profile's WhatsApp messages fail until a number is named. They do
     /// not fall back to the organization's account. Nothing picks one on your behalf.
     /// </summary>
-    public string? PhoneNumberID
-    {
-        get
-        {
+    public string? PhoneNumberID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("phone_number_id");
+            return this._rawData.GetNullableClass<string>(
+                "phone_number_id"
+            );
         }
         init { this._rawData.Set("phone_number_id", value); }
     }
@@ -53,12 +53,12 @@ public sealed record class SenderProfileWhatsapp : JsonModel
     /// Required: the organization holds one per client, and nothing but the caller
     /// says which belongs to this profile.
     /// </summary>
-    public string? WabaID
-    {
-        get
-        {
+    public string? WabaID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("waba_id");
+            return this._rawData.GetNullableClass<string>(
+                "waba_id"
+            );
         }
         init { this._rawData.Set("waba_id", value); }
     }
@@ -70,34 +70,33 @@ public sealed record class SenderProfileWhatsapp : JsonModel
         _ = this.WabaID;
     }
 
-    public SenderProfileWhatsapp() { }
+    public SenderProfileWhatsapp ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileWhatsapp(SenderProfileWhatsapp senderProfileWhatsapp)
-        : base(senderProfileWhatsapp) { }
-#pragma warning restore CS8618
+    public SenderProfileWhatsapp (
+        SenderProfileWhatsapp senderProfileWhatsapp
+    ) : base(senderProfileWhatsapp)
+    {  }
+    #pragma warning restore CS8618
 
-    public SenderProfileWhatsapp(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public SenderProfileWhatsapp (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileWhatsapp(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    SenderProfileWhatsapp (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileWhatsappFromRaw.FromRawUnchecked"/>
     public static SenderProfileWhatsapp FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class SenderProfileWhatsappFromRaw : IFromRawJson<SenderProfileWhatsapp>
@@ -105,5 +104,6 @@ class SenderProfileWhatsappFromRaw : IFromRawJson<SenderProfileWhatsapp>
     /// <inheritdoc/>
     public SenderProfileWhatsapp FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => SenderProfileWhatsapp.FromRawUnchecked(rawData);
+    )
+    =>SenderProfileWhatsapp.FromRawUnchecked(rawData);
 }

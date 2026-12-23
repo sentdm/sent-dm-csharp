@@ -12,15 +12,20 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>() { { "foo", "string" } },
-            Slug = "slug",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Name = "name",Parameters = new Dictionary<string, string>(
+
+            )
+            {
+                { "foo", "string" }
+            },Slug = "slug",
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedName = "name";
-        Dictionary<string, string> expectedParameters = new() { { "foo", "string" } };
+        Dictionary<string, string> expectedParameters = new()
+        {
+            { "foo", "string" }
+        };
         string expectedSlug = "slug";
 
         Assert.Equal(expectedID, model.ID);
@@ -41,17 +46,16 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>() { { "foo", "string" } },
-            Slug = "slug",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Name = "name",Parameters = new Dictionary<string, string>(
+
+            )
+            {
+                { "foo", "string" }
+            },Slug = "slug",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateRef>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateRef>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -61,22 +65,24 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>() { { "foo", "string" } },
-            Slug = "slug",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Name = "name",Parameters = new Dictionary<string, string>(
+
+            )
+            {
+                { "foo", "string" }
+            },Slug = "slug",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateRef>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateRef>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedName = "name";
-        Dictionary<string, string> expectedParameters = new() { { "foo", "string" } };
+        Dictionary<string, string> expectedParameters = new()
+        {
+            { "foo", "string" }
+        };
         string expectedSlug = "slug";
 
         Assert.Equal(expectedID, deserialized.ID);
@@ -97,10 +103,12 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>() { { "foo", "string" } },
-            Slug = "slug",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Name = "name",Parameters = new Dictionary<string, string>(
+
+            )
+            {
+                { "foo", "string" }
+            },Slug = "slug",
         };
 
         model.Validate();
@@ -109,22 +117,26 @@ public class TemplateRefTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateRef { };
+        var model = new TemplateRef
+        {
+
+        };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));
-        Assert.Null(model.Parameters);
-        Assert.False(model.RawData.ContainsKey("parameters"));
-        Assert.Null(model.Slug);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Parameters);
+        Assert.False(model.RawData.ContainsKey("parameters"));Assert.Null(model.Slug);
         Assert.False(model.RawData.ContainsKey("slug"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateRef { };
+        var model = new TemplateRef
+        {
+
+        };
 
         model.Validate();
     }
@@ -134,20 +146,17 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = null,
-            Name = null,
-            Parameters = null,
-            Slug = null,
+
+
+            ID = null,Name = null,Parameters = null,Slug = null,
         };
 
         Assert.Null(model.ID);
-        Assert.True(model.RawData.ContainsKey("id"));
-        Assert.Null(model.Name);
-        Assert.True(model.RawData.ContainsKey("name"));
-        Assert.Null(model.Parameters);
-        Assert.True(model.RawData.ContainsKey("parameters"));
-        Assert.Null(model.Slug);
+        Assert.True(model.RawData.ContainsKey("id"));Assert.Null(model.Name);
+        Assert.True(model.RawData.ContainsKey("name"));Assert.Null(model.Parameters);
+        Assert.True(model.RawData.ContainsKey("parameters"));Assert.Null(model.Slug);
         Assert.True(model.RawData.ContainsKey("slug"));
+
     }
 
     [Fact]
@@ -155,10 +164,9 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = null,
-            Name = null,
-            Parameters = null,
-            Slug = null,
+
+
+            ID = null,Name = null,Parameters = null,Slug = null,
         };
 
         model.Validate();
@@ -169,10 +177,12 @@ public class TemplateRefTest : TestBase
     {
         var model = new TemplateRef
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>() { { "foo", "string" } },
-            Slug = "slug",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Name = "name",Parameters = new Dictionary<string, string>(
+
+            )
+            {
+                { "foo", "string" }
+            },Slug = "slug",
         };
 
         TemplateRef copied = new(model);

@@ -27,12 +27,12 @@ public sealed record class MessageMedia : JsonModel
     /// One of MmsMediaTypes when the content type is known. Advisory — a reader should
     ///             trust the fetched object's own Content-Type.
     /// </summary>
-    public string? MediaType
-    {
-        get
-        {
+    public string? MediaType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("mediaType");
+            return this._rawData.GetNullableClass<string>(
+                "mediaType"
+            );
         }
         init { this._rawData.Set("mediaType", value); }
     }
@@ -40,12 +40,12 @@ public sealed record class MessageMedia : JsonModel
     /// <summary>
     /// Content type as the provider declared it. Null when it declared none.
     /// </summary>
-    public string? MimeType
-    {
-        get
-        {
+    public string? MimeType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("mimeType");
+            return this._rawData.GetNullableClass<string>(
+                "mimeType"
+            );
         }
         init { this._rawData.Set("mimeType", value); }
     }
@@ -54,12 +54,12 @@ public sealed record class MessageMedia : JsonModel
     /// Size as the provider declared it. Never measured here — nothing downloads
     /// the file.
     /// </summary>
-    public long? SizeBytes
-    {
-        get
-        {
+    public long? SizeBytes {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>("sizeBytes");
+            return this._rawData.GetNullableStruct<long>(
+                "sizeBytes"
+            );
         }
         init { this._rawData.Set("sizeBytes", value); }
     }
@@ -70,26 +70,40 @@ public sealed record class MessageMedia : JsonModel
     /// fetch matches what the carrier said it sent. It is the only integrity signal
     /// available on an attachment nobody here has read.
     /// </summary>
-    public string? SourceHashSha256
-    {
-        get
-        {
+    public string? SourceHashSha256 {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sourceHashSha256");
+            return this._rawData.GetNullableClass<string>(
+                "sourceHashSha256"
+            );
         }
         init { this._rawData.Set("sourceHashSha256", value); }
+    }
+
+    /// <summary>
+    /// Outbound RCS only: the picture the phone shows while the file loads. Null
+    /// when none was given.
+    /// </summary>
+    public string? ThumbnailUrl {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "thumbnailUrl"
+            );
+        }
+        init { this._rawData.Set("thumbnailUrl", value); }
     }
 
     /// <summary>
     /// Where the file lives. Outbound: the URL the customer gave us and the carrier
     /// fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
     /// </summary>
-    public string? Url
-    {
-        get
-        {
+    public string? Url {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("url");
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
         }
         init { this._rawData.Set("url", value); }
     }
@@ -101,40 +115,40 @@ public sealed record class MessageMedia : JsonModel
         _ = this.MimeType;
         _ = this.SizeBytes;
         _ = this.SourceHashSha256;
+        _ = this.ThumbnailUrl;
         _ = this.Url;
     }
 
-    public MessageMedia() { }
+    public MessageMedia ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageMedia(MessageMedia messageMedia)
-        : base(messageMedia) { }
-#pragma warning restore CS8618
+    public MessageMedia (MessageMedia messageMedia) : base(messageMedia)
+    {  }
+    #pragma warning restore CS8618
 
-    public MessageMedia(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public MessageMedia (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageMedia(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    MessageMedia (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageMediaFromRaw.FromRawUnchecked"/>
-    public static MessageMedia FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static MessageMedia FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class MessageMediaFromRaw : IFromRawJson<MessageMedia>
 {
     /// <inheritdoc/>
-    public MessageMedia FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MessageMedia.FromRawUnchecked(rawData);
+    public MessageMedia FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>MessageMedia.FromRawUnchecked(rawData);
 }

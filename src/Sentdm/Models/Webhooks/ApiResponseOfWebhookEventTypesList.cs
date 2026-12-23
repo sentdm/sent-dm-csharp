@@ -10,23 +10,18 @@ namespace Sentdm.Models.Webhooks;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        ApiResponseOfWebhookEventTypesList,
-        ApiResponseOfWebhookEventTypesListFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfWebhookEventTypesList, ApiResponseOfWebhookEventTypesListFromRaw>))]
 public sealed record class ApiResponseOfWebhookEventTypesList : JsonModel
 {
     /// <summary>
     /// The webhook event types a customer can subscribe to.
     /// </summary>
-    public WebhookEventTypesList? Data
-    {
-        get
-        {
+    public WebhookEventTypesList? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<WebhookEventTypesList>("data");
+            return this._rawData.GetNullableClass<WebhookEventTypesList>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -34,12 +29,12 @@ public sealed record class ApiResponseOfWebhookEventTypesList : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -47,17 +42,15 @@ public sealed record class ApiResponseOfWebhookEventTypesList : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -68,17 +61,15 @@ public sealed record class ApiResponseOfWebhookEventTypesList : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -95,36 +86,35 @@ public sealed record class ApiResponseOfWebhookEventTypesList : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfWebhookEventTypesList() { }
+    public ApiResponseOfWebhookEventTypesList ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfWebhookEventTypesList(
+    public ApiResponseOfWebhookEventTypesList (
         ApiResponseOfWebhookEventTypesList apiResponseOfWebhookEventTypesList
+    ) : base(apiResponseOfWebhookEventTypesList)
+    {  }
+    #pragma warning restore CS8618
+
+    public ApiResponseOfWebhookEventTypesList (
+        IReadOnlyDictionary<string, JsonElement> rawData
     )
-        : base(apiResponseOfWebhookEventTypesList) { }
-#pragma warning restore CS8618
+    { this._rawData = new(rawData); }
 
-    public ApiResponseOfWebhookEventTypesList(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfWebhookEventTypesList(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfWebhookEventTypesList (
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfWebhookEventTypesListFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfWebhookEventTypesList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfWebhookEventTypesListFromRaw : IFromRawJson<ApiResponseOfWebhookEventTypesList>
@@ -132,5 +122,6 @@ class ApiResponseOfWebhookEventTypesListFromRaw : IFromRawJson<ApiResponseOfWebh
     /// <inheritdoc/>
     public ApiResponseOfWebhookEventTypesList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfWebhookEventTypesList.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfWebhookEventTypesList.FromRawUnchecked(rawData);
 }

@@ -11,19 +11,18 @@ namespace Sentdm.Models.Webhooks;
 /// <summary>
 /// Cursor-based pagination. Never populated — see Cursors.
 /// </summary>
-[Obsolete("deprecated")]
-[JsonConverter(typeof(JsonModelConverter<PaginationCursors, PaginationCursorsFromRaw>))]
+[Obsolete("deprecated")][JsonConverter(typeof(JsonModelConverter<PaginationCursors, PaginationCursorsFromRaw>))]
 public sealed record class PaginationCursors : JsonModel
 {
     /// <summary>
     /// Cursor to fetch the next page.
     /// </summary>
-    public string? After
-    {
-        get
-        {
+    public string? After {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("after");
+            return this._rawData.GetNullableClass<string>(
+                "after"
+            );
         }
         init { this._rawData.Set("after", value); }
     }
@@ -31,12 +30,12 @@ public sealed record class PaginationCursors : JsonModel
     /// <summary>
     /// Cursor to fetch the previous page.
     /// </summary>
-    public string? Before
-    {
-        get
-        {
+    public string? Before {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("before");
+            return this._rawData.GetNullableClass<string>(
+                "before"
+            );
         }
         init { this._rawData.Set("before", value); }
     }
@@ -48,39 +47,38 @@ public sealed record class PaginationCursors : JsonModel
         _ = this.Before;
     }
 
-    public PaginationCursors() { }
+    public PaginationCursors ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public PaginationCursors(PaginationCursors paginationCursors)
-        : base(paginationCursors) { }
-#pragma warning restore CS8618
+    public PaginationCursors (PaginationCursors paginationCursors) : base(
+        paginationCursors
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public PaginationCursors(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public PaginationCursors (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    PaginationCursors(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    PaginationCursors (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="PaginationCursorsFromRaw.FromRawUnchecked"/>
     public static PaginationCursors FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class PaginationCursorsFromRaw : IFromRawJson<PaginationCursors>
 {
     /// <inheritdoc/>
-    public PaginationCursors FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        PaginationCursors.FromRawUnchecked(rawData);
+    public PaginationCursors FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>PaginationCursors.FromRawUnchecked(rawData);
 }

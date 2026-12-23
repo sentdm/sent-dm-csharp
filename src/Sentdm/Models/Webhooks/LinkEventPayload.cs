@@ -34,12 +34,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// for example A78B2BU0. Unique across both kinds, and never reused, so it is
     /// the stable key to group one link's events by.
     /// </summary>
-    public required string RecordID
-    {
-        get
-        {
+    public required string RecordID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("record_id");
+            return this._rawData.GetNotNullClass<string>(
+                "record_id"
+            );
         }
         init { this._rawData.Set("record_id", value); }
     }
@@ -50,12 +50,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// the customer registered for — this one is a property of a single visitor and
     /// is absent when the edge could not resolve it.
     /// </summary>
-    public string? AccessCountry
-    {
-        get
-        {
+    public string? AccessCountry {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("access_country");
+            return this._rawData.GetNullableClass<string>(
+                "access_country"
+            );
         }
         init { this._rawData.Set("access_country", value); }
     }
@@ -64,12 +64,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// How the request was served, when the edge recorded it. Free text describing
     /// the outcome — show it to a human rather than branching on it.
     /// </summary>
-    public string? AccessOutcome
-    {
-        get
-        {
+    public string? AccessOutcome {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("access_outcome");
+            return this._rawData.GetNullableClass<string>(
+                "access_outcome"
+            );
         }
         init { this._rawData.Set("access_outcome", value); }
     }
@@ -78,12 +78,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// The requesting browser family, for example chrome or safari, or unknown. Derived
     /// from the user agent.
     /// </summary>
-    public string? Browser
-    {
-        get
-        {
+    public string? Browser {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("browser");
+            return this._rawData.GetNullableClass<string>(
+                "browser"
+            );
         }
         init { this._rawData.Set("browser", value); }
     }
@@ -93,12 +93,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// bytes in that range, not the size of the file, so several accesses of one
     /// file can each report a part.
     /// </summary>
-    public long? BytesServed
-    {
-        get
-        {
+    public long? BytesServed {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>("bytes_served");
+            return this._rawData.GetNullableStruct<long>(
+                "bytes_served"
+            );
         }
         init { this._rawData.Set("bytes_served", value); }
     }
@@ -106,12 +106,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// <summary>
     /// The channel the message carrying this link went out on: sms, whatsapp, or rcs.
     /// </summary>
-    public string? Channel
-    {
-        get
-        {
+    public string? Channel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("channel");
+            return this._rawData.GetNullableClass<string>(
+                "channel"
+            );
         }
         init { this._rawData.Set("channel", value); }
     }
@@ -124,17 +124,15 @@ public sealed record class LinkEventPayload : JsonModel
     /// the subscriber deriving either, which is the trade: one more key against
     /// not having to know that account_id silently becomes the profile when one exists.
     /// </summary>
-    public string? CustomerID
-    {
-        get
-        {
+    public string? CustomerID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("customer_id");
+            return this._rawData.GetNullableClass<string>(
+                "customer_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -146,12 +144,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// The requesting device class: mobile, tablet, desktop or unknown. Derived
     /// from the user agent.
     /// </summary>
-    public string? Device
-    {
-        get
-        {
+    public string? Device {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("device");
+            return this._rawData.GetNullableClass<string>(
+                "device"
+            );
         }
         init { this._rawData.Set("device", value); }
     }
@@ -163,17 +161,15 @@ public sealed record class LinkEventPayload : JsonModel
     /// so a subscriber can branch on the kind without parsing the event name, the
     /// same separation the channel family keeps between its event and its status.
     /// </summary>
-    public string? LinkKind
-    {
-        get
-        {
+    public string? LinkKind {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("link_kind");
+            return this._rawData.GetNullableClass<string>(
+                "link_kind"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -187,12 +183,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// link within milliseconds of the send, and nothing here waits for the message
     /// row. Retry the read rather than treating an unknown id as an error.
     /// </summary>
-    public string? MessageID
-    {
-        get
-        {
+    public string? MessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNullableClass<string>(
+                "message_id"
+            );
         }
         init { this._rawData.Set("message_id", value); }
     }
@@ -202,17 +198,15 @@ public sealed record class LinkEventPayload : JsonModel
     /// The envelope's timestamp is when Sent emitted the event; this is when the
     /// thing occurred, and the two differ by the ingest delay.
     /// </summary>
-    public string? OccurredAt
-    {
-        get
-        {
+    public string? OccurredAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("occurred_at");
+            return this._rawData.GetNullableClass<string>(
+                "occurred_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -225,12 +219,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// for example body:0 for the first link in the body. Present when the link was
     /// created with one.
     /// </summary>
-    public string? ReferenceKey
-    {
-        get
-        {
+    public string? ReferenceKey {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reference_key");
+            return this._rawData.GetNullableClass<string>(
+                "reference_key"
+            );
         }
         init { this._rawData.Set("reference_key", value); }
     }
@@ -239,12 +233,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// The host of the page that linked here, when the request supplied one. The
     /// host only — never a full referring URL.
     /// </summary>
-    public string? ReferrerHost
-    {
-        get
-        {
+    public string? ReferrerHost {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("referrer_host");
+            return this._rawData.GetNullableClass<string>(
+                "referrer_host"
+            );
         }
         init { this._rawData.Set("referrer_host", value); }
     }
@@ -253,12 +247,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// The HTTP method of the request that was served, for an access event. Omitted
     /// on link.expired and link.revoked, which describe no request.
     /// </summary>
-    public string? RequestMethod
-    {
-        get
-        {
+    public string? RequestMethod {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("request_method");
+            return this._rawData.GetNullableClass<string>(
+                "request_method"
+            );
         }
         init { this._rawData.Set("request_method", value); }
     }
@@ -271,12 +265,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// for provider-side profiles, which are a different thing entirely. The unqualified
     /// name would read as one of those.
     /// </summary>
-    public string? SenderProfileID
-    {
-        get
-        {
+    public string? SenderProfileID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sender_profile_id");
+            return this._rawData.GetNullableClass<string>(
+                "sender_profile_id"
+            );
         }
         init { this._rawData.Set("sender_profile_id", value); }
     }
@@ -285,12 +279,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// The HTTP status Sent answered the request with: 302 for a link, 200 or 206
     /// for a file. Omitted on lifecycle events.
     /// </summary>
-    public int? StatusCode
-    {
-        get
-        {
+    public int? StatusCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("status_code");
+            return this._rawData.GetNullableStruct<int>(
+                "status_code"
+            );
         }
         init { this._rawData.Set("status_code", value); }
     }
@@ -300,12 +294,12 @@ public sealed record class LinkEventPayload : JsonModel
     /// platform prefetching the link), bot, or unknown. Derived from the user agent,
     /// so it is a hint for filtering noise rather than a fact to bill or report on.
     /// </summary>
-    public string? TrafficClass
-    {
-        get
-        {
+    public string? TrafficClass {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("traffic_class");
+            return this._rawData.GetNullableClass<string>(
+                "traffic_class"
+            );
         }
         init { this._rawData.Set("traffic_class", value); }
     }
@@ -332,46 +326,42 @@ public sealed record class LinkEventPayload : JsonModel
         _ = this.TrafficClass;
     }
 
-    public LinkEventPayload() { }
+    public LinkEventPayload ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public LinkEventPayload(LinkEventPayload linkEventPayload)
-        : base(linkEventPayload) { }
-#pragma warning restore CS8618
+    public LinkEventPayload (LinkEventPayload linkEventPayload) : base(
+        linkEventPayload
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public LinkEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public LinkEventPayload (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    LinkEventPayload(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    LinkEventPayload (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="LinkEventPayloadFromRaw.FromRawUnchecked"/>
     public static LinkEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 
     [SetsRequiredMembers]
-    public LinkEventPayload(string recordID)
-        : this()
-    {
-        this.RecordID = recordID;
-    }
+    public LinkEventPayload (string recordID) : this()
+    { this.RecordID = recordID; }
 }
 
 class LinkEventPayloadFromRaw : IFromRawJson<LinkEventPayload>
 {
     /// <inheritdoc/>
-    public LinkEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        LinkEventPayload.FromRawUnchecked(rawData);
+    public LinkEventPayload FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>LinkEventPayload.FromRawUnchecked(rawData);
 }

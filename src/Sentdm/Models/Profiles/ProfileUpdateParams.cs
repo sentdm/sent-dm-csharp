@@ -11,12 +11,17 @@ namespace Sentdm.Models.Profiles;
 
 /// <summary>
 /// **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-/// removed in a future release. It still behaves exactly as before, so nothing needs
-/// to change today — but new integrations should use `/v3/sender-profiles`, which
-/// models a profile's markets, compliance, brand, campaigns and billing explicitly.
+/// removed in a future release. New integrations should use `/v3/sender-profiles`,
+/// which models a profile's markets, compliance, brand, campaigns and billing explicitly.
 ///
 /// <para>Updates a profile's configuration and settings. Requires admin role in
-/// the organization. Only provided fields will be updated (partial update).</para>
+/// the organization: a signed-in admin, or an API key issued with the admin role.
+/// Supply at least one supported change. An SMS number can be changed on its own.
+/// Number transfers involve separate operations. If release or association fails,
+/// other profile edits may already be saved and the old number may have been released.
+/// Check assignments before retrying. Replace an existing US SMS sender with a US
+/// number. Blank SMS input is ignored. Set `short_name` to `""` to clear it. Omission,
+/// null and whitespace-only input leave it unchanged.</para>
 ///
 /// <para>## Brand Management</para>
 ///
@@ -28,11 +33,11 @@ namespace Sentdm.Models.Profiles;
 ///
 /// <para>## Payment Details</para>
 ///
-/// <para>When `billing_model` is `"profile"` or `"profile_and_organization"` you
-/// may include a `payment_details` object containing the card number, expiry (MM/YY),
-/// CVC, and billing ZIP code. Payment details are **never stored** on our servers
-/// and are forwarded directly to the payment processor. Providing `payment_details`
-/// when `billing_model` is `"organization"` is not allowed.</para>
+/// <para>Only `billing_model` changes billing. Switching to `profile` or `profile_and_organization`
+/// requires `billing_contact`. It is validated for compatibility but does not change
+/// the invoice recipient. A request with only `billing_contact` returns `400`. Do
+/// not send `payment_details`: this route does not register a card. Manage payment
+/// methods in the dashboard.</para>
 ///
 /// <para>## Deprecated fields</para>
 ///
@@ -41,9 +46,8 @@ namespace Sentdm.Models.Profiles;
 /// from another profile's number, because two profiles behind one sender makes an
 /// inbound reply and a delivery receipt ambiguous about whose they are.</para>
 ///
-/// <para>Sending either **changes nothing and still returns `200`** — they are kept
-/// on the contract so an existing integration keeps working. Reads carry both keys
-/// too and always answer `null`, which is how you can confirm the value did not take.</para>
+/// <para>Neither field counts as a change. Sending only retired fields returns `400`.
+/// Both read back as `null`.</para>
 ///
 /// <para>Give the profile a sender of its own instead — `POST /v3/channels/sms`
 /// or `POST /v3/channels/whatsapp`, sent with the `x-profile-id` header naming it.</para>
@@ -55,9 +59,7 @@ namespace Sentdm.Models.Profiles;
 [Obsolete("deprecated")]
 public record class ProfileUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -75,12 +77,12 @@ public record class ProfileUpdateParams : ParamsBase
     /// its own write can see it did not take.
     /// </summary>
     [Obsolete("deprecated")]
-    public bool? AllowContactSharing
-    {
-        get
-        {
+    public bool? AllowContactSharing {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("allow_contact_sharing");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "allow_contact_sharing"
+            );
         }
         init { this._rawBodyData.Set("allow_contact_sharing", value); }
     }
@@ -88,56 +90,56 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Whether number changes are allowed during onboarding (optional)
     /// </summary>
-    public bool? AllowNumberChangeDuringOnboarding
-    {
-        get
-        {
+    public bool? AllowNumberChangeDuringOnboarding {
+        get {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNullableStruct<bool>(
                 "allow_number_change_during_onboarding"
             );
         }
-        init { this._rawBodyData.Set("allow_number_change_during_onboarding", value); }
+        init {
+            this._rawBodyData.Set("allow_number_change_during_onboarding", value);
+        }
     }
 
     [Obsolete("deprecated")]
-    public bool? AllowTemplateSharing
-    {
-        get
-        {
+    public bool? AllowTemplateSharing {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("allow_template_sharing");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "allow_template_sharing"
+            );
         }
         init { this._rawBodyData.Set("allow_template_sharing", value); }
     }
 
     /// <summary>
-    /// Billing contact information for a profile. Required when billing_model is
-    /// "profile" or "profile_and_organization".
+    /// Legacy contact validated on explicit profile billing selections at creation
+    /// and on switches to profile billing. Supplying a contact does not update invoice delivery.
     /// </summary>
-    public BillingContactInfo? BillingContact
-    {
-        get
-        {
+    public BillingContactInfo? BillingContact {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<BillingContactInfo>("billing_contact");
+            return this._rawBodyData.GetNullableClass<BillingContactInfo>(
+                "billing_contact"
+            );
         }
         init { this._rawBodyData.Set("billing_contact", value); }
     }
 
     /// <summary>
     /// Billing model: profile, organization, or profile_and_organization (optional).
-    /// - "organization": the organization's billing details are used; no profile-level
-    /// billing info needed. - "profile": the profile is billed independently; billing_contact
-    /// is required. - "profile_and_organization": the profile is billed first with
-    /// the organization as fallback; billing_contact is required.
+    /// Switching to either profile billing model requires billing_contact. - "organization":
+    /// the organization's billing details are used; no profile-level billing info
+    /// needed. - "profile": the profile is billed independently. - "profile_and_organization":
+    /// the profile is billed first with the organization as fallback.
     /// </summary>
-    public string? BillingModel
-    {
-        get
-        {
+    public string? BillingModel {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("billing_model");
+            return this._rawBodyData.GetNullableClass<string>(
+                "billing_model"
+            );
         }
         init { this._rawBodyData.Set("billing_model", value); }
     }
@@ -145,12 +147,12 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Brand and KYC data grouped into contact, business, and compliance sections
     /// </summary>
-    public BrandsBrandData? Brand
-    {
-        get
-        {
+    public BrandsBrandData? Brand {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<BrandsBrandData>("brand");
+            return this._rawBodyData.GetNullableClass<BrandsBrandData>(
+                "brand"
+            );
         }
         init { this._rawBodyData.Set("brand", value); }
     }
@@ -158,12 +160,12 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Profile description (optional)
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("description");
+            return this._rawBodyData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawBodyData.Set("description", value); }
     }
@@ -171,23 +173,23 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Profile icon URL (optional)
     /// </summary>
-    public string? Icon
-    {
-        get
-        {
+    public string? Icon {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("icon");
+            return this._rawBodyData.GetNullableClass<string>(
+                "icon"
+            );
         }
         init { this._rawBodyData.Set("icon", value); }
     }
 
     [Obsolete("deprecated")]
-    public bool? InheritContacts
-    {
-        get
-        {
+    public bool? InheritContacts {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("inherit_contacts");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "inherit_contacts"
+            );
         }
         init { this._rawBodyData.Set("inherit_contacts", value); }
     }
@@ -195,12 +197,12 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Whether this profile inherits TCR brand from organization (optional)
     /// </summary>
-    public bool? InheritTcrBrand
-    {
-        get
-        {
+    public bool? InheritTcrBrand {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("inherit_tcr_brand");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "inherit_tcr_brand"
+            );
         }
         init { this._rawBodyData.Set("inherit_tcr_brand", value); }
     }
@@ -208,23 +210,23 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Whether this profile inherits TCR campaign from organization (optional)
     /// </summary>
-    public bool? InheritTcrCampaign
-    {
-        get
-        {
+    public bool? InheritTcrCampaign {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("inherit_tcr_campaign");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "inherit_tcr_campaign"
+            );
         }
         init { this._rawBodyData.Set("inherit_tcr_campaign", value); }
     }
 
     [Obsolete("deprecated")]
-    public bool? InheritTemplates
-    {
-        get
-        {
+    public bool? InheritTemplates {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("inherit_templates");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "inherit_templates"
+            );
         }
         init { this._rawBodyData.Set("inherit_templates", value); }
     }
@@ -232,46 +234,43 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Profile name (optional)
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "name"
+            );
         }
         init { this._rawBodyData.Set("name", value); }
     }
 
     /// <summary>
-    /// Payment card details for this profile (optional). Accepted when billing_model
-    /// is "profile" or "profile_and_organization". Not persisted on our servers —
-    /// forwarded to the payment processor.
+    /// Deprecated. Omit this field. No card is registered or forwarded to a payment processor.
     /// </summary>
-    public PaymentDetails? PaymentDetails
-    {
-        get
-        {
+    [Obsolete("deprecated")]
+    public PaymentDetails? PaymentDetails {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<PaymentDetails>("payment_details");
+            return this._rawBodyData.GetNullableClass<PaymentDetails>(
+                "payment_details"
+            );
         }
         init { this._rawBodyData.Set("payment_details", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -280,67 +279,64 @@ public record class ProfileUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Direct phone number for SMS sending (optional)
+    /// Direct phone number for SMS sending (optional). Replace a US sender with
+    /// another US number. Blank input leaves the current number in place and does
+    /// not count as a change.
     /// </summary>
-    public string? SendingPhoneNumber
-    {
-        get
-        {
+    public string? SendingPhoneNumber {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("sending_phone_number");
+            return this._rawBodyData.GetNullableClass<string>(
+                "sending_phone_number"
+            );
         }
         init { this._rawBodyData.Set("sending_phone_number", value); }
     }
 
     /// <summary>
     /// Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
-    /// send from another profile's SMS number. Supplying this changes nothing and
-    /// the request still succeeds.              Bound rather than dropped so the
-    /// property survives on the wire and in a generated client — an SDK that assigns
-    /// it keeps compiling, which is the compatibility this exists for. It is deliberately
-    /// not refused: a 400 here would break an integration that is otherwise working,
-    /// and the capability it asks for is gone either way.              The trade-off,
-    /// stated plainly. A caller asking for borrowing is told it succeeded when nothing
-    /// happened. What makes that survivable is the read: sending_phone_number_profile_id
-    /// comes back null on every profile, so a caller that checks its own write can
-    /// see it did not take. Every request that carries one is logged, so we can tell
-    /// when nobody is sending it any more and the field can go for real.
-    ///       Give the profile a sender of its own instead: POST /v3/channels/sms
-    /// with the x-profile-id header naming it.
+    /// send from another profile's SMS number. This field reads back as null. A
+    /// request with only retired fields returns 400.              Give the profile
+    /// a sender of its own instead: POST /v3/channels/sms with the x-profile-id header
+    /// naming it.
     /// </summary>
     [Obsolete("deprecated")]
-    public string? SendingPhoneNumberProfileID
-    {
-        get
-        {
+    public string? SendingPhoneNumberProfileID {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("sending_phone_number_profile_id");
+            return this._rawBodyData.GetNullableClass<string>(
+                "sending_phone_number_profile_id"
+            );
         }
-        init { this._rawBodyData.Set("sending_phone_number_profile_id", value); }
+        init {
+            this._rawBodyData.Set("sending_phone_number_profile_id", value);
+        }
     }
 
     [Obsolete("deprecated")]
-    public string? SendingWhatsappNumberProfileID
-    {
-        get
-        {
+    public string? SendingWhatsappNumberProfileID {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("sending_whatsapp_number_profile_id");
+            return this._rawBodyData.GetNullableClass<string>(
+                "sending_whatsapp_number_profile_id"
+            );
         }
-        init { this._rawBodyData.Set("sending_whatsapp_number_profile_id", value); }
+        init {
+            this._rawBodyData.Set("sending_whatsapp_number_profile_id", value);
+        }
     }
 
     /// <summary>
-    /// Profile short name/abbreviation (optional). Must be 3–11 characters, contain
-    /// only letters, numbers, and spaces, and include at least one letter. Example:
-    /// "SALES", "Mkt 2", "Support1".
+    /// Set to an empty string to clear. Omit or send null to leave unchanged. A new
+    /// name must be 3–11 ASCII letters, digits and spaces, including at least one
+    /// letter. Whitespace alone is ignored.
     /// </summary>
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("short_name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawBodyData.Set("short_name", value); }
     }
@@ -348,27 +344,25 @@ public record class ProfileUpdateParams : ParamsBase
     /// <summary>
     /// Direct phone number for WhatsApp sending (optional)
     /// </summary>
-    public string? WhatsappPhoneNumber
-    {
-        get
-        {
+    public string? WhatsappPhoneNumber {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("whatsapp_phone_number");
+            return this._rawBodyData.GetNullableClass<string>(
+                "whatsapp_phone_number"
+            );
         }
         init { this._rawBodyData.Set("whatsapp_phone_number", value); }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -376,17 +370,15 @@ public record class ProfileUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -394,20 +386,22 @@ public record class ProfileUpdateParams : ParamsBase
         }
     }
 
-    public ProfileUpdateParams() { }
+    public ProfileUpdateParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ProfileUpdateParams(ProfileUpdateParams profileUpdateParams)
-        : base(profileUpdateParams)
+    public ProfileUpdateParams (ProfileUpdateParams profileUpdateParams) : base(
+        profileUpdateParams
+    )
     {
         this.ProfileID = profileUpdateParams.ProfileID;
 
         this._rawBodyData = new(profileUpdateParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public ProfileUpdateParams(
+    public ProfileUpdateParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -418,9 +412,9 @@ public record class ProfileUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ProfileUpdateParams(
+    ProfileUpdateParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -432,7 +426,7 @@ public record class ProfileUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ProfileID = profileID;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static ProfileUpdateParams FromRawUnchecked(
@@ -447,26 +441,19 @@ public record class ProfileUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             profileID
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ProfileID"] = JsonSerializer.SerializeToElement(this.ProfileID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ProfileID"] = JsonSerializer.SerializeToElement(this.ProfileID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(ProfileUpdateParams? other)
     {
@@ -474,21 +461,20 @@ public record class ProfileUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.ProfileID?.Equals(other.ProfileID) ?? other.ProfileID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.ProfileID?.Equals(other.ProfileID) ?? other.ProfileID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/profiles/{0}", this.ProfileID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/profiles/{0}",
+            this.ProfileID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -497,10 +483,12 @@ public record class ProfileUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -510,7 +498,5 @@ public record class ProfileUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

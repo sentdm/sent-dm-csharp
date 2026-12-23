@@ -11,12 +11,11 @@ public class MarketUpdateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
+
+
         var parameters = new MarketUpdateParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "ten_dlc",
-            Compliance = new()
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Compliance = new()
             {
                 Brand = new()
                 {
@@ -54,21 +53,21 @@ public class MarketUpdateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },
-            Sandbox = false,
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "sms";
         string expectedCountry = "US";
-        string expectedType = "ten_dlc";
+        string expectedType = "TEN_DLC";
         MarketCompliance expectedCompliance = new()
         {
             Brand = new()
@@ -107,7 +106,10 @@ public class MarketUpdateParamsTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            JsonSerializer.Deserialize<JsonElement>("{}")
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -130,47 +132,40 @@ public class MarketUpdateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new MarketUpdateParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "ten_dlc",
+            Channel = "sms",Country = "US",Type = "TEN_DLC",
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
+
+
         var parameters = new MarketUpdateParams
         {
-            Channel = "sms",
-            Country = "US",
-            Type = "ten_dlc",
+            Channel = "sms",Country = "US",Type = "TEN_DLC",
 
             // Null should be interpreted as omitted for these properties
-            Compliance = null,
-            Sandbox = null,
-            IdempotencyKey = null,
-            XProfileID = null,
+            Compliance = null,Sandbox = null,IdempotencyKey = null,XProfileID = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
@@ -180,14 +175,17 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
         };
 
-        var url = parameters.Url(new() { ApiKey = "My API Key" });
-
-        Assert.True(
-            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/ten_dlc"), url)
+        var url = parameters.Url(
+            new()
+            {
+                ApiKey = "My API Key"
+            }
         );
+
+        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC"), url));
     }
 
     [Fact]
@@ -198,18 +196,20 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
-
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
-        Assert.Equal(
-            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
-            requestMessage.Headers.GetValues("x-profile-id")
+        parameters.AddHeadersToRequest(
+            requestMessage,
+            new()
+            {
+                ApiKey = "My API Key"
+            }
         );
+
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
     }
 
     [Fact]
@@ -219,7 +219,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             Compliance = new()
             {
                 Brand = new()
@@ -258,7 +258,10 @@ public class MarketUpdateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],

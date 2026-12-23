@@ -23,11 +23,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -40,37 +47,58 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         VoiceAgentsList expectedData = new()
@@ -82,11 +110,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -99,16 +134,34 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -119,7 +172,13 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -151,11 +210,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -168,44 +234,62 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsList>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsList>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -224,11 +308,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -241,44 +332,62 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsList>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         VoiceAgentsList expectedData = new()
@@ -290,11 +399,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -307,16 +423,34 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -327,7 +461,13 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -359,11 +499,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -376,37 +523,58 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -426,11 +594,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -443,36 +618,59 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -489,11 +687,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -506,27 +711,50 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -549,11 +777,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -566,40 +801,62 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -616,11 +873,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -633,34 +897,56 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -676,14 +962,13 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -696,8 +981,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -713,17 +997,15 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -736,11 +1018,9 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -760,11 +1040,18 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         ID = "id",
                         Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new() { Kind = "kind", Value = "value" },
+                        Fallback = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Greeting = "greeting",
                         Limits = new()
                         {
-                            AllowedCountries = ["string"],
+                            AllowedCountries =
+                            [
+                                "string"
+                            ],
                             MaxCallSeconds = 0,
                             MaxConcurrentCalls = 0,
                         },
@@ -777,37 +1064,58 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                             Setting = "setting",
                             Voice = "voice",
                         },
-                        Tools = ["string"],
-                        Transcripts = new() { RetentionDays = 0, Store = true },
-                        TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                        Tools =
+                        [
+                            "string"
+                        ],
+                        Transcripts = new()
+                        {
+                            RetentionDays = 0,
+                            Store = true,
+                        },
+                        TransferTargets =
+                        [
+                            new()
+                            {
+                                Kind = "kind",
+                                Value = "value",
+                            },
+                        ],
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         WebsocketUrl = "websocket_url",
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfVoiceAgentsList copied = new(model);

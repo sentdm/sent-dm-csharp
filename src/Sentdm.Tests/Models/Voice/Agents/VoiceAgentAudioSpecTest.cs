@@ -9,7 +9,10 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = 0 };
+        var model = new VoiceAgentAudioSpec
+        {
+            SampleRate = 0,
+        };
 
         int expectedSampleRate = 0;
 
@@ -19,13 +22,13 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = 0 };
+        var model = new VoiceAgentAudioSpec
+        {
+            SampleRate = 0,
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudioSpec>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudioSpec>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -33,13 +36,13 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = 0 };
+        var model = new VoiceAgentAudioSpec
+        {
+            SampleRate = 0,
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudioSpec>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudioSpec>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         int expectedSampleRate = 0;
@@ -50,7 +53,10 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = 0 };
+        var model = new VoiceAgentAudioSpec
+        {
+            SampleRate = 0,
+        };
 
         model.Validate();
     }
@@ -58,16 +64,23 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentAudioSpec { };
+        var model = new VoiceAgentAudioSpec
+        {
+
+        };
 
         Assert.Null(model.SampleRate);
         Assert.False(model.RawData.ContainsKey("sample_rate"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentAudioSpec { };
+        var model = new VoiceAgentAudioSpec
+        {
+
+        };
 
         model.Validate();
     }
@@ -75,16 +88,27 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = null };
+        var model = new VoiceAgentAudioSpec
+        {
+
+
+            SampleRate = null,
+        };
 
         Assert.Null(model.SampleRate);
         Assert.True(model.RawData.ContainsKey("sample_rate"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = null };
+        var model = new VoiceAgentAudioSpec
+        {
+
+
+            SampleRate = null,
+        };
 
         model.Validate();
     }
@@ -92,7 +116,10 @@ public class VoiceAgentAudioSpecTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceAgentAudioSpec { SampleRate = 0 };
+        var model = new VoiceAgentAudioSpec
+        {
+            SampleRate = 0,
+        };
 
         VoiceAgentAudioSpec copied = new(model);
 

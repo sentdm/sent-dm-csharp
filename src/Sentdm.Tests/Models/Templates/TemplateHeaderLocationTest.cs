@@ -11,10 +11,7 @@ public class TemplateHeaderLocationTest : TestBase
     {
         var model = new TemplateHeaderLocation
         {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
+            Address = "x",Latitude = "x",Longitude = "x",Name = "x",
         };
 
         string expectedAddress = "x";
@@ -33,17 +30,11 @@ public class TemplateHeaderLocationTest : TestBase
     {
         var model = new TemplateHeaderLocation
         {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
+            Address = "x",Latitude = "x",Longitude = "x",Name = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeaderLocation>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateHeaderLocation>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -53,17 +44,11 @@ public class TemplateHeaderLocationTest : TestBase
     {
         var model = new TemplateHeaderLocation
         {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
+            Address = "x",Latitude = "x",Longitude = "x",Name = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeaderLocation>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateHeaderLocation>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedAddress = "x";
@@ -82,10 +67,7 @@ public class TemplateHeaderLocationTest : TestBase
     {
         var model = new TemplateHeaderLocation
         {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
+            Address = "x",Latitude = "x",Longitude = "x",Name = "x",
         };
 
         model.Validate();
@@ -96,10 +78,7 @@ public class TemplateHeaderLocationTest : TestBase
     {
         var model = new TemplateHeaderLocation
         {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
+            Address = "x",Latitude = "x",Longitude = "x",Name = "x",
         };
 
         TemplateHeaderLocation copied = new(model);

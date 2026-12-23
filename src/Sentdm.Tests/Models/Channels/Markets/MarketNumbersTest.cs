@@ -12,14 +12,13 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
+            Channel = "channel",Country = "country",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -35,6 +34,7 @@ public class MarketNumbersTest : TestBase
             {
                 AreaCode = "area_code",
                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SenderValue = "sender_value",
                 Status = "status",
                 Type = "type",
@@ -56,14 +56,13 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
+            Channel = "channel",Country = "country",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -72,10 +71,7 @@ public class MarketNumbersTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MarketNumbers>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MarketNumbers>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -85,14 +81,13 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
+            Channel = "channel",Country = "country",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -101,10 +96,7 @@ public class MarketNumbersTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MarketNumbers>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MarketNumbers>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedChannel = "channel";
@@ -115,6 +107,7 @@ public class MarketNumbersTest : TestBase
             {
                 AreaCode = "area_code",
                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SenderValue = "sender_value",
                 Status = "status",
                 Type = "type",
@@ -136,14 +129,13 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
+            Channel = "channel",Country = "country",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -157,20 +149,25 @@ public class MarketNumbersTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MarketNumbers { };
+        var model = new MarketNumbers
+        {
+
+        };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.Numbers);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.Numbers);
         Assert.False(model.RawData.ContainsKey("numbers"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MarketNumbers { };
+        var model = new MarketNumbers
+        {
+
+        };
 
         model.Validate();
     }
@@ -180,18 +177,17 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Channel = null,
-            Country = null,
-            Numbers = null,
+            Channel = null,Country = null,Numbers = null,
         };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.Numbers);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.Numbers);
         Assert.False(model.RawData.ContainsKey("numbers"));
+
     }
 
     [Fact]
@@ -199,10 +195,10 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Channel = null,
-            Country = null,
-            Numbers = null,
+            Channel = null,Country = null,Numbers = null,
         };
 
         model.Validate();
@@ -213,14 +209,13 @@ public class MarketNumbersTest : TestBase
     {
         var model = new MarketNumbers
         {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
+            Channel = "channel",Country = "country",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",

@@ -50,17 +50,19 @@ public interface ICatalogueService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    ICatalogueService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    ICatalogueService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    ;
 
     /// <summary>
-    /// The names a voice agent's `speech.voice` and `speech.language` accept, with the
-    /// default marked. The list grows as voices are added; a name is never removed
-    /// without notice.
-    /// </summary>
+/// The names a voice agent's `speech.voice` and `speech.language` accept, with the
+/// default marked. The list grows as voices are added; a name is never removed
+/// without notice.
+/// </summary>
     Task<ApiResponseOfVoiceCatalogue> List(
         CatalogueListParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }
 
 /// <summary>
@@ -74,14 +76,18 @@ public interface ICatalogueServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    ICatalogueServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    ICatalogueServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v3/voice/voices</c>, but is otherwise the
-    /// same as <see cref="ICatalogueService.List(CatalogueListParams?, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>get /v3/voice/voices</c>, but is otherwise the
+/// same as <see cref="ICatalogueService.List(CatalogueListParams?, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseOfVoiceCatalogue>> List(
         CatalogueListParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }

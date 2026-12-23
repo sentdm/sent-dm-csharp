@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels;
+using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
 using Sentdm.Models.Channels.Sms;
-using Sentdm.Models.SenderProfiles;
-using Markets = Sentdm.Models.Channels.Markets;
 using Whatsapp = Sentdm.Models.Channels.Whatsapp;
+using Sentdm.Models.SenderProfiles;
 
 namespace Sentdm.Tests.Models.SenderProfiles;
 
@@ -18,12 +18,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -67,7 +67,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -113,6 +116,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -132,6 +136,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -146,22 +151,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -173,13 +177,7 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Name = "name",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Name = "name",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -231,7 +229,10 @@ public class SenderProfileTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages = ["string"],
+                SampleMessages =
+                [
+                    "string"
+                ],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
@@ -246,11 +247,11 @@ public class SenderProfileTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -277,6 +278,7 @@ public class SenderProfileTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -296,6 +298,7 @@ public class SenderProfileTest : TestBase
                     DefaultForAppCalls = true,
                     Number = "number",
                     RoutesTo = "routes_to",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -315,17 +318,17 @@ public class SenderProfileTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -365,12 +368,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -414,7 +417,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -460,6 +466,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -479,6 +486,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -493,22 +501,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -520,20 +527,11 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Name = "name",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Name = "name",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfile>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfile>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -543,12 +541,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -592,7 +590,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -638,6 +639,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -657,6 +659,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -671,22 +674,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -698,20 +700,11 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Name = "name",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Name = "name",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfile>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfile>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -763,7 +756,10 @@ public class SenderProfileTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages = ["string"],
+                SampleMessages =
+                [
+                    "string"
+                ],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
@@ -778,11 +774,11 @@ public class SenderProfileTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -809,6 +805,7 @@ public class SenderProfileTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -828,6 +825,7 @@ public class SenderProfileTest : TestBase
                     DefaultForAppCalls = true,
                     Number = "number",
                     RoutesTo = "routes_to",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -847,17 +845,17 @@ public class SenderProfileTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -897,12 +895,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -946,7 +944,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -992,6 +993,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1011,6 +1013,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -1025,22 +1028,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -1052,13 +1054,7 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Name = "name",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Name = "name",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         model.Validate();
@@ -1069,11 +1065,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1117,7 +1114,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -1163,6 +1163,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1182,6 +1183,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -1196,22 +1198,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -1223,19 +1224,14 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Description = "description",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },Description = "description",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -1243,11 +1239,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1291,7 +1288,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -1337,6 +1337,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1356,6 +1357,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -1370,22 +1372,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -1397,11 +1398,7 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Description = "description",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },Description = "description",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         model.Validate();
@@ -1412,11 +1409,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1460,7 +1458,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -1506,6 +1507,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1525,6 +1527,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -1539,22 +1542,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -1566,24 +1568,17 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Description = "description",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },Description = "description",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            Name = null,
+            ID = null,CreatedAt = null,Name = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -1591,11 +1586,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1639,7 +1635,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -1685,6 +1684,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1704,6 +1704,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -1718,22 +1719,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -1745,16 +1745,10 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Description = "description",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },Description = "description",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            Name = null,
+            ID = null,CreatedAt = null,Name = null,
         };
 
         model.Validate();
@@ -1765,31 +1759,21 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",
         };
 
         Assert.Null(model.AgentError);
-        Assert.False(model.RawData.ContainsKey("agent_error"));
-        Assert.Null(model.AgentID);
-        Assert.False(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.ApiKey);
-        Assert.False(model.RawData.ContainsKey("api_key"));
-        Assert.Null(model.Billing);
-        Assert.False(model.RawData.ContainsKey("billing"));
-        Assert.Null(model.Channels);
-        Assert.False(model.RawData.ContainsKey("channels"));
-        Assert.Null(model.Compliance);
-        Assert.False(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Notifications);
-        Assert.False(model.RawData.ContainsKey("notifications"));
-        Assert.Null(model.OrganizationID);
-        Assert.False(model.RawData.ContainsKey("organization_id"));
-        Assert.Null(model.ShortName);
+        Assert.False(model.RawData.ContainsKey("agent_error"));Assert.Null(model.AgentID);
+        Assert.False(model.RawData.ContainsKey("agent_id"));Assert.Null(model.ApiKey);
+        Assert.False(model.RawData.ContainsKey("api_key"));Assert.Null(model.Billing);
+        Assert.False(model.RawData.ContainsKey("billing"));Assert.Null(model.Channels);
+        Assert.False(model.RawData.ContainsKey("channels"));Assert.Null(model.Compliance);
+        Assert.False(model.RawData.ContainsKey("compliance"));Assert.Null(model.Description);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Notifications);
+        Assert.False(model.RawData.ContainsKey("notifications"));Assert.Null(model.OrganizationID);
+        Assert.False(model.RawData.ContainsKey("organization_id"));Assert.Null(model.ShortName);
         Assert.False(model.RawData.ContainsKey("short_name"));
+
     }
 
     [Fact]
@@ -1797,9 +1781,7 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",
         };
 
         model.Validate();
@@ -1810,42 +1792,23 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",
 
-            AgentError = null,
-            AgentID = null,
-            ApiKey = null,
-            Billing = null,
-            Channels = null,
-            Compliance = null,
-            Description = null,
-            Notifications = null,
-            OrganizationID = null,
-            ShortName = null,
+            AgentError = null,AgentID = null,ApiKey = null,Billing = null,Channels = null,Compliance = null,Description = null,Notifications = null,OrganizationID = null,ShortName = null,
         };
 
         Assert.Null(model.AgentError);
-        Assert.True(model.RawData.ContainsKey("agent_error"));
-        Assert.Null(model.AgentID);
-        Assert.True(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.ApiKey);
-        Assert.True(model.RawData.ContainsKey("api_key"));
-        Assert.Null(model.Billing);
-        Assert.True(model.RawData.ContainsKey("billing"));
-        Assert.Null(model.Channels);
-        Assert.True(model.RawData.ContainsKey("channels"));
-        Assert.Null(model.Compliance);
-        Assert.True(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.Description);
-        Assert.True(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Notifications);
-        Assert.True(model.RawData.ContainsKey("notifications"));
-        Assert.Null(model.OrganizationID);
-        Assert.True(model.RawData.ContainsKey("organization_id"));
-        Assert.Null(model.ShortName);
+        Assert.True(model.RawData.ContainsKey("agent_error"));Assert.Null(model.AgentID);
+        Assert.True(model.RawData.ContainsKey("agent_id"));Assert.Null(model.ApiKey);
+        Assert.True(model.RawData.ContainsKey("api_key"));Assert.Null(model.Billing);
+        Assert.True(model.RawData.ContainsKey("billing"));Assert.Null(model.Channels);
+        Assert.True(model.RawData.ContainsKey("channels"));Assert.Null(model.Compliance);
+        Assert.True(model.RawData.ContainsKey("compliance"));Assert.Null(model.Description);
+        Assert.True(model.RawData.ContainsKey("description"));Assert.Null(model.Notifications);
+        Assert.True(model.RawData.ContainsKey("notifications"));Assert.Null(model.OrganizationID);
+        Assert.True(model.RawData.ContainsKey("organization_id"));Assert.Null(model.ShortName);
         Assert.True(model.RawData.ContainsKey("short_name"));
+
     }
 
     [Fact]
@@ -1853,20 +1816,9 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",
 
-            AgentError = null,
-            AgentID = null,
-            ApiKey = null,
-            Billing = null,
-            Channels = null,
-            Compliance = null,
-            Description = null,
-            Notifications = null,
-            OrganizationID = null,
-            ShortName = null,
+            AgentError = null,AgentID = null,ApiKey = null,Billing = null,Channels = null,Compliance = null,Description = null,Notifications = null,OrganizationID = null,ShortName = null,
         };
 
         model.Validate();
@@ -1877,12 +1829,12 @@ public class SenderProfileTest : TestBase
     {
         var model = new SenderProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentError = "agent_error",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ApiKey = "api_key",
-            Billing = new() { Inherit = true },
-            Channels = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentError = "agent_error",AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ApiKey = "api_key",Billing = new(
+
+            )
+            {
+                Inherit = true
+            },Channels = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1926,7 +1878,10 @@ public class SenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -1972,6 +1927,7 @@ public class SenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -1991,6 +1947,7 @@ public class SenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -2005,22 +1962,21 @@ public class SenderProfileTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },
-            Compliance = new()
+            },Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -2032,13 +1988,7 @@ public class SenderProfileTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Name = "name",
-            Notifications = "notifications",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Name = "name",Notifications = "notifications",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ShortName = "short_name",
         };
 
         SenderProfile copied = new(model);

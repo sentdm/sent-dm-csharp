@@ -17,17 +17,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile unique identifier
     /// </summary>
-    public string? ID
-    {
-        get
-        {
+    public string? ID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("id");
+            return this._rawData.GetNullableClass<string>(
+                "id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -41,27 +39,29 @@ public sealed record class ProfileDetail : JsonModel
     /// keep deserializing; it carries no information.
     /// </summary>
     [Obsolete("deprecated")]
-    public bool? AllowContactSharing
-    {
-        get
-        {
+    public bool? AllowContactSharing {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("allow_contact_sharing");
+            return this._rawData.GetNullableStruct<bool>(
+                "allow_contact_sharing"
+            );
         }
         init { this._rawData.Set("allow_contact_sharing", value); }
     }
 
     /// <summary>
-    /// Whether number changes are allowed during onboarding
+    /// Whether number changes are allowed during onboarding. Populated on writes only.
     /// </summary>
-    public bool? AllowNumberChangeDuringOnboarding
-    {
-        get
-        {
+    public bool? AllowNumberChangeDuringOnboarding {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("allow_number_change_during_onboarding");
+            return this._rawData.GetNullableStruct<bool>(
+                "allow_number_change_during_onboarding"
+            );
         }
-        init { this._rawData.Set("allow_number_change_during_onboarding", value); }
+        init {
+            this._rawData.Set("allow_number_change_during_onboarding", value);
+        }
     }
 
     /// <summary>
@@ -70,12 +70,12 @@ public sealed record class ProfileDetail : JsonModel
     /// it carries no information.
     /// </summary>
     [Obsolete("deprecated")]
-    public bool? AllowTemplateSharing
-    {
-        get
-        {
+    public bool? AllowTemplateSharing {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("allow_template_sharing");
+            return this._rawData.GetNullableStruct<bool>(
+                "allow_template_sharing"
+            );
         }
         init { this._rawData.Set("allow_template_sharing", value); }
     }
@@ -83,12 +83,12 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Billing contact info returned in profile responses
     /// </summary>
-    public BillingContact? BillingContact
-    {
-        get
-        {
+    public BillingContact? BillingContact {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BillingContact>("billing_contact");
+            return this._rawData.GetNullableClass<BillingContact>(
+                "billing_contact"
+            );
         }
         init { this._rawData.Set("billing_contact", value); }
     }
@@ -96,17 +96,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Billing model: profile, organization, or profile_and_organization
     /// </summary>
-    public string? BillingModel
-    {
-        get
-        {
+    public string? BillingModel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("billing_model");
+            return this._rawData.GetNullableClass<string>(
+                "billing_model"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -118,12 +116,12 @@ public sealed record class ProfileDetail : JsonModel
     /// Brand response with nested contact, business, and compliance sections — mirrors
     /// the request structure.
     /// </summary>
-    public BrandWithKyc? Brand
-    {
-        get
-        {
+    public BrandWithKyc? Brand {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BrandWithKyc>("brand");
+            return this._rawData.GetNullableClass<BrandWithKyc>(
+                "brand"
+            );
         }
         init { this._rawData.Set("brand", value); }
     }
@@ -131,17 +129,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// When the profile was created
     /// </summary>
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -152,12 +148,12 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile description
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawData.Set("description", value); }
     }
@@ -165,12 +161,12 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile email (inherited from organization)
     /// </summary>
-    public string? Email
-    {
-        get
-        {
+    public string? Email {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("email");
+            return this._rawData.GetNullableClass<string>(
+                "email"
+            );
         }
         init { this._rawData.Set("email", value); }
     }
@@ -178,12 +174,12 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile icon URL
     /// </summary>
-    public string? Icon
-    {
-        get
-        {
+    public string? Icon {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("icon");
+            return this._rawData.GetNullableClass<string>(
+                "icon"
+            );
         }
         init { this._rawData.Set("icon", value); }
     }
@@ -194,12 +190,12 @@ public sealed record class ProfileDetail : JsonModel
     /// no information.
     /// </summary>
     [Obsolete("deprecated")]
-    public bool? InheritContacts
-    {
-        get
-        {
+    public bool? InheritContacts {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit_contacts");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit_contacts"
+            );
         }
         init { this._rawData.Set("inherit_contacts", value); }
     }
@@ -207,17 +203,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Whether this profile inherits TCR brand from the organization
     /// </summary>
-    public bool? InheritTcrBrand
-    {
-        get
-        {
+    public bool? InheritTcrBrand {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit_tcr_brand");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit_tcr_brand"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -228,17 +222,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Whether this profile inherits TCR campaign from the organization
     /// </summary>
-    public bool? InheritTcrCampaign
-    {
-        get
-        {
+    public bool? InheritTcrCampaign {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit_tcr_campaign");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit_tcr_campaign"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -252,12 +244,12 @@ public sealed record class ProfileDetail : JsonModel
     /// it carries no information.
     /// </summary>
     [Obsolete("deprecated")]
-    public bool? InheritTemplates
-    {
-        get
-        {
+    public bool? InheritTemplates {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit_templates");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit_templates"
+            );
         }
         init { this._rawData.Set("inherit_templates", value); }
     }
@@ -265,17 +257,15 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile name
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("name");
+            return this._rawData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -286,25 +276,25 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Parent organization ID
     /// </summary>
-    public string? OrganizationID
-    {
-        get
-        {
+    public string? OrganizationID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("organization_id");
+            return this._rawData.GetNullableClass<string>(
+                "organization_id"
+            );
         }
         init { this._rawData.Set("organization_id", value); }
     }
 
     /// <summary>
-    /// Direct SMS phone number
+    /// SMS number when available on create or update. Unset on list and detail reads.
     /// </summary>
-    public string? SendingPhoneNumber
-    {
-        get
-        {
+    public string? SendingPhoneNumber {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sending_phone_number");
+            return this._rawData.GetNullableClass<string>(
+                "sending_phone_number"
+            );
         }
         init { this._rawData.Set("sending_phone_number", value); }
     }
@@ -324,23 +314,23 @@ public sealed record class ProfileDetail : JsonModel
     /// the copied row.
     /// </summary>
     [Obsolete("deprecated")]
-    public string? SendingPhoneNumberProfileID
-    {
-        get
-        {
+    public string? SendingPhoneNumberProfileID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sending_phone_number_profile_id");
+            return this._rawData.GetNullableClass<string>(
+                "sending_phone_number_profile_id"
+            );
         }
         init { this._rawData.Set("sending_phone_number_profile_id", value); }
     }
 
     [Obsolete("deprecated")]
-    public string? SendingWhatsappNumberProfileID
-    {
-        get
-        {
+    public string? SendingWhatsappNumberProfileID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sending_whatsapp_number_profile_id");
+            return this._rawData.GetNullableClass<string>(
+                "sending_whatsapp_number_profile_id"
+            );
         }
         init { this._rawData.Set("sending_whatsapp_number_profile_id", value); }
     }
@@ -349,30 +339,28 @@ public sealed record class ProfileDetail : JsonModel
     /// Profile short name/abbreviation. 3–11 characters: letters, numbers, and spaces
     /// only, with at least one letter.
     /// </summary>
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("short_name");
+            return this._rawData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawData.Set("short_name", value); }
     }
 
     /// <summary>
-    /// Profile setup status: incomplete, pending_review, approved, rejected
+    /// Profile setup status: incomplete, processing, pending_review or approved.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -383,39 +371,39 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// When the profile was last updated
     /// </summary>
-    public DateTimeOffset? UpdatedAt
-    {
-        get
-        {
+    public DateTimeOffset? UpdatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "updated_at"
+            );
         }
         init { this._rawData.Set("updated_at", value); }
     }
 
     /// <summary>
-    /// WhatsApp Business Account ID associated with this profile. Present whether
-    /// the WABA is inherited from the organization or configured directly.
+    /// WhatsApp Business Account ID on live creation with supplied credentials.
+    /// Unset on reads and updates.
     /// </summary>
-    public string? WabaID
-    {
-        get
-        {
+    public string? WabaID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("waba_id");
+            return this._rawData.GetNullableClass<string>(
+                "waba_id"
+            );
         }
         init { this._rawData.Set("waba_id", value); }
     }
 
     /// <summary>
-    /// Direct WhatsApp phone number
+    /// WhatsApp number when available on create or update. Unset on list and detail reads.
     /// </summary>
-    public string? WhatsappPhoneNumber
-    {
-        get
-        {
+    public string? WhatsappPhoneNumber {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("whatsapp_phone_number");
+            return this._rawData.GetNullableClass<string>(
+                "whatsapp_phone_number"
+            );
         }
         init { this._rawData.Set("whatsapp_phone_number", value); }
     }
@@ -450,37 +438,36 @@ public sealed record class ProfileDetail : JsonModel
         _ = this.WhatsappPhoneNumber;
     }
 
-    public ProfileDetail() { }
+    public ProfileDetail ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ProfileDetail(ProfileDetail profileDetail)
-        : base(profileDetail) { }
-#pragma warning restore CS8618
+    public ProfileDetail (ProfileDetail profileDetail) : base(profileDetail)
+    {  }
+    #pragma warning restore CS8618
 
-    public ProfileDetail(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ProfileDetail (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ProfileDetail(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ProfileDetail (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ProfileDetailFromRaw.FromRawUnchecked"/>
-    public static ProfileDetail FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static ProfileDetail FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ProfileDetailFromRaw : IFromRawJson<ProfileDetail>
 {
     /// <inheritdoc/>
-    public ProfileDetail FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ProfileDetail.FromRawUnchecked(rawData);
+    public ProfileDetail FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>ProfileDetail.FromRawUnchecked(rawData);
 }
