@@ -1,6 +1,4 @@
-using System.Text.Json;
 using System.Threading.Tasks;
-using Sentdm.Models.Channels.Sms;
 
 namespace Sentdm.Tests.Services.Channels;
 
@@ -22,63 +20,7 @@ public class MarketServiceTest : TestBase
     {
         var apiResponseOfChannelMarket = await this.client.Channels.Markets.Update(
             "TEN_DLC",
-            new()
-            {
-                Channel = "sms",
-                Country = "US",
-                Body = new()
-                {
-                    Compliance = new()
-                    {
-                        Brand = new()
-                        {
-                            BusinessName = "xxx",
-                            City = "city",
-                            ContactEmail = "dev@stainless.com",
-                            ContactName = "contact_name",
-                            ContactPhone = "contact_phone",
-                            Country = "country",
-                            EinIssuingCountry = "ein_issuing_country",
-                            EntityType = EntityType.PrivateProfit,
-                            Inherit = true,
-                            LegalName = "legal_name",
-                            PostalCode = "postal_code",
-                            State = "state",
-                            Street = "street",
-                            TaxID = "xx",
-                            TaxIDType = "tax_id_type",
-                            Website = "website",
-                        },
-                        Campaign = new()
-                        {
-                            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                            HelpKeywords = "help_keywords",
-                            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-                            Inherit = true,
-                            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                            OptInKeywords = "opt_in_keywords",
-                            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-                            OptOutKeywords = "opt_out_keywords",
-                            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-                            PrivacyPolicyLink = "privacy_policy_link",
-                            TermsAndConditionsLink = "terms_and_conditions_link",
-                            UseCases =
-                            [
-                                new()
-                                {
-                                    SampleMessages =
-                                    [
-                                        JsonSerializer.Deserialize<JsonElement>("{}"),
-                                    ],
-                                    UseCaseValue = UseCaseUseCase.Marketing,
-                                },
-                            ],
-                            Volume = "volume",
-                        },
-                    },
-                    Sandbox = false,
-                },
-            },
+            new() { Channel = "sms", Country = "US" },
             TestContext.Current.CancellationToken
         );
         apiResponseOfChannelMarket.Validate();

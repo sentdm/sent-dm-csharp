@@ -74,10 +74,12 @@ public sealed class TenDlcService : ITenDlcService
     /// <inheritdoc/>
     public Task<ApiResponseOfChannelMarket> UpdateCampaign(
         string campaignID,
-        TenDlcUpdateCampaignParams parameters,
+        TenDlcUpdateCampaignParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.UpdateCampaign(parameters with { CampaignID = campaignID }, cancellationToken);
     }
 }
@@ -192,10 +194,12 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
     /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfChannelMarket>> UpdateCampaign(
         string campaignID,
-        TenDlcUpdateCampaignParams parameters,
+        TenDlcUpdateCampaignParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.UpdateCampaign(parameters with { CampaignID = campaignID }, cancellationToken);
     }
 }
