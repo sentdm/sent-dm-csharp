@@ -43,13 +43,47 @@ public class ConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new()
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new()
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new()
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
                         HeaderMedia = new() { Type = "type", Url = "url" },
@@ -61,6 +95,7 @@ public class ConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -73,6 +108,7 @@ public class ConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -118,13 +154,47 @@ public class ConversationMessagesListTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
                     HeaderMedia = new() { Type = "type", Url = "url" },
@@ -136,6 +206,7 @@ public class ConversationMessagesListTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -148,6 +219,7 @@ public class ConversationMessagesListTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -206,13 +278,47 @@ public class ConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new()
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new()
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new()
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
                         HeaderMedia = new() { Type = "type", Url = "url" },
@@ -224,6 +330,7 @@ public class ConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -236,6 +343,7 @@ public class ConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -295,13 +403,47 @@ public class ConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new()
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new()
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new()
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
                         HeaderMedia = new() { Type = "type", Url = "url" },
@@ -313,6 +455,7 @@ public class ConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -325,6 +468,7 @@ public class ConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -377,13 +521,47 @@ public class ConversationMessagesListTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
                     HeaderMedia = new() { Type = "type", Url = "url" },
@@ -395,6 +573,7 @@ public class ConversationMessagesListTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -407,6 +586,7 @@ public class ConversationMessagesListTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -465,13 +645,47 @@ public class ConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new()
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new()
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new()
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
                         HeaderMedia = new() { Type = "type", Url = "url" },
@@ -483,6 +697,7 @@ public class ConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -495,6 +710,7 @@ public class ConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -596,13 +812,47 @@ public class ConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new()
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new()
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new()
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
                         HeaderMedia = new() { Type = "type", Url = "url" },
@@ -614,6 +864,7 @@ public class ConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -626,6 +877,7 @@ public class ConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

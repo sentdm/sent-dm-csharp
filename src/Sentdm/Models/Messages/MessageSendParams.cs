@@ -12,7 +12,8 @@ using Sentdm.Models.Templates;
 namespace Sentdm.Models.Messages;
 
 /// <summary>
-/// Sends a message to one or more recipients using a template. Supports multi-channel
+/// Sends a template or plain text to one or more recipients. A `202` confirms acceptance.
+/// A missing SMS route can cause a later delivery failure. Supports multi-channel
 /// broadcast — when multiple channels are specified (e.g. ["sms", "whatsapp"]), a
 /// separate message is created for each (recipient, channel) pair. To choose which
 /// of your own numbers a send goes out from, use 'channels': {"sms": [{"from": ["+12125550000",
@@ -37,15 +38,22 @@ namespace Sentdm.Models.Messages;
 /// and the message.blocked webhook. To send later, set scheduled_at (ISO-8601 with
 /// an explicit UTC offset; a value without one is rejected) between 1 minute and
 /// 30 days ahead: the response is a ScheduledSendMessageResponse (the same fields
-/// plus scheduled_at; status is still QUEUED), each message then moves to SCHEDULED,
-/// is held and released at that time (within a few minutes), and a message.scheduled
-/// webhook fires once it is held. Balance and template approval are evaluated at
-/// release, not at acceptance. Quiet hours are not checked when the request is accepted:
-/// if the time falls inside a legally protected quiet-hours window for a recipient,
+/// plus scheduled_at; status is still QUEUED). A message held as SCHEDULED becomes
+/// eligible for asynchronous release at that time, and a message.scheduled webhook
+/// fires once it is held. Balance and template approval are evaluated at release,
+/// not at acceptance. Quiet hours are not checked when the request is accepted: if
+/// the time falls inside a legally protected quiet-hours window for a recipient,
 /// that message is moved to the next allowed time at release and a second message.scheduled
 /// webhook reports the new scheduled_at. An account may hold at most 1,000,000 scheduled
 /// messages at once: a message scheduled past that is reported as BLOCKED (LIMIT_001)
-/// instead of being held.
+/// instead of being held. Pass an optional agent_id (UUID of one of your non-retired
+/// Sent Agents) to hand off each recipient to that agent once their message is accepted
+/// by the provider (SENT). For scheduled messages, enrollment runs after release
+/// when the message is sent; cancelled, blocked, or failed sends (including carrier
+/// failures received before enrollment runs) are not enrolled, and a carrier failure
+/// arriving after enrollment ends the newly created instance if no turn has started
+/// yet. The agent's configured mode governs routing and wakes, and the transactional
+/// send does not count against the agent's spend cap.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -57,6 +65,27 @@ public record class MessageSendParams : ParamsBase
     public IReadOnlyDictionary<string, JsonElement> RawBodyData
     {
         get { return this._rawBodyData.Freeze(); }
+    }
+
+    /// <summary>
+    /// Optional Sent Agent ID to hand this conversation off to. The agent must belong
+    /// to your account and must not be stopped or archived. Each recipient is enrolled
+    /// with the agent asynchronously once their message is accepted by the provider
+    /// (SENT), including when a scheduled message is released, and the agent's configured
+    /// mode governs routing and wakes. Cancelled, blocked, or failed sends (including
+    /// carrier failures received before enrollment runs) are not enrolled, and a
+    /// carrier failure arriving after enrollment ends the newly created instance
+    /// if no turn has started yet. Transactional sends with agent_id do not count
+    /// against the agent's spend cap or billing.
+    /// </summary>
+    public string? AgentID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("agent_id");
+        }
+        init { this._rawBodyData.Set("agent_id", value); }
     }
 
     /// <summary>
@@ -167,8 +196,8 @@ public record class MessageSendParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
@@ -194,11 +223,11 @@ public record class MessageSendParams : ParamsBase
     /// offset is rejected (400) rather than read in the server's zone. The offset
     /// only fixes the instant: it is stored and echoed in UTC as scheduled_at. Omit
     /// to send now. Must be at least one minute ahead and at most 30 days ahead.
-    /// Accepted messages report SCHEDULED and are released for delivery at this time.
-    /// Quiet hours, balance and template approval are evaluated at release, not at
-    /// acceptance: a message whose time falls inside a recipient's protected quiet-hours
-    /// window is moved to the next allowed time and a second message.scheduled webhook
-    /// reports the new scheduled_at.
+    /// The initial response is QUEUED. A held message becomes SCHEDULED and eligible
+    /// for asynchronous release at that time. Quiet hours, balance and template approval
+    /// are evaluated at release, not at acceptance: a message whose time falls inside
+    /// a recipient's protected quiet-hours window is moved to the next allowed time
+    /// and a second message.scheduled webhook reports the new scheduled_at.
     /// </summary>
     public DateTimeOffset? ScheduledAt
     {
@@ -253,7 +282,9 @@ public record class MessageSendParams : ParamsBase
     }
 
     /// <summary>
-    /// List of recipient phone numbers in E.164 format (multi-recipient fan-out)
+    /// Recipient numbers that can be normalized to E.164. Responses can echo the
+    /// input without a leading plus. The deployment's recipient limit applies (default
+    /// 1,000 per request).
     /// </summary>
     public IReadOnlyList<string>? To
     {

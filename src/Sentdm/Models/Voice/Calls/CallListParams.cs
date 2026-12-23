@@ -36,8 +36,7 @@ public record class CallListParams : ParamsBase
     }
 
     /// <summary>
-    /// Optional direction filter: outbound for calls placed from your app, inbound
-    /// for calls to one of your numbers
+    /// Filter by direction: outbound, inbound. Trimmed and matched ignoring case.
     /// </summary>
     public string? Direction
     {
@@ -63,8 +62,7 @@ public record class CallListParams : ParamsBase
     }
 
     /// <summary>
-    /// Optional mode filter: inapp for calls routed by your number's callback URL,
-    /// agent for calls one of your voice agents answered
+    /// Filter by mode: inapp, agent. Trimmed and matched ignoring case.
     /// </summary>
     public string? Mode
     {
@@ -133,8 +131,8 @@ public record class CallListParams : ParamsBase
     }
 
     /// <summary>
-    /// Optional status filter: initiated, ringing, answered, completed, failed,
-    /// no_answer or rejected
+    /// Filter by status: INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER,
+    /// REJECTED. Trimmed and matched ignoring case.
     /// </summary>
     public string? Status
     {
