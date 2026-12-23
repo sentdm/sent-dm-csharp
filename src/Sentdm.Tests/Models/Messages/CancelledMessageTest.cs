@@ -630,7 +630,7 @@ public class CancelledMessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
         };
 
         Assert.Null(model.ID);
@@ -643,7 +643,8 @@ public class CancelledMessageTest : TestBase
         Assert.False(model.RawData.ContainsKey("message_body"));Assert.Null(model.Phone);
         Assert.False(model.RawData.ContainsKey("phone"));Assert.Null(model.PhoneInternational);
         Assert.False(model.RawData.ContainsKey("phone_international"));Assert.Null(model.RegionCode);
-        Assert.False(model.RawData.ContainsKey("region_code"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("region_code"));Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
 
     }
@@ -663,7 +664,7 @@ public class CancelledMessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
         };
 
         model.Validate();
@@ -684,10 +685,10 @@ public class CancelledMessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Channel = null,ContactID = null,CreatedAt = null,CustomerID = null,Direction = null,MessageBody = null,Phone = null,PhoneInternational = null,RegionCode = null,Status = null,
+            ID = null,Channel = null,ContactID = null,CreatedAt = null,CustomerID = null,Direction = null,MessageBody = null,Phone = null,PhoneInternational = null,RegionCode = null,ScheduledAt = null,Status = null,
         };
 
         Assert.Null(model.ID);
@@ -700,7 +701,8 @@ public class CancelledMessageTest : TestBase
         Assert.False(model.RawData.ContainsKey("message_body"));Assert.Null(model.Phone);
         Assert.False(model.RawData.ContainsKey("phone"));Assert.Null(model.PhoneInternational);
         Assert.False(model.RawData.ContainsKey("phone_international"));Assert.Null(model.RegionCode);
-        Assert.False(model.RawData.ContainsKey("region_code"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("region_code"));Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
 
     }
@@ -720,10 +722,10 @@ public class CancelledMessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Price = 0,Reason = "reason",ReasonCode = "reason_code",TemplateCategory = "template_category",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Channel = null,ContactID = null,CreatedAt = null,CustomerID = null,Direction = null,MessageBody = null,Phone = null,PhoneInternational = null,RegionCode = null,Status = null,
+            ID = null,Channel = null,ContactID = null,CreatedAt = null,CustomerID = null,Direction = null,MessageBody = null,Phone = null,PhoneInternational = null,RegionCode = null,ScheduledAt = null,Status = null,
         };
 
         model.Validate();
@@ -803,7 +805,7 @@ public class CancelledMessageTest : TestBase
                     },
                 ],
                 Subject = "subject",
-            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",Status = "status",
+            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",
         };
 
         Assert.Null(model.ActiveContactPrice);
@@ -812,8 +814,7 @@ public class CancelledMessageTest : TestBase
         Assert.False(model.RawData.ContainsKey("parent_message_id"));Assert.Null(model.Price);
         Assert.False(model.RawData.ContainsKey("price"));Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
-        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.ScheduledAt);
-        Assert.False(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.TemplateCategory);
+        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.TemplateCategory);
         Assert.False(model.RawData.ContainsKey("template_category"));Assert.Null(model.TemplateID);
         Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
@@ -894,7 +895,7 @@ public class CancelledMessageTest : TestBase
                     },
                 ],
                 Subject = "subject",
-            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",Status = "status",
+            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",
         };
 
         model.Validate();
@@ -974,9 +975,9 @@ public class CancelledMessageTest : TestBase
                     },
                 ],
                 Subject = "subject",
-            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",Status = "status",
+            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",
 
-            ActiveContactPrice = null,Events = null,ParentMessageID = null,Price = null,Reason = null,ReasonCode = null,ScheduledAt = null,TemplateCategory = null,TemplateID = null,TemplateName = null,
+            ActiveContactPrice = null,Events = null,ParentMessageID = null,Price = null,Reason = null,ReasonCode = null,TemplateCategory = null,TemplateID = null,TemplateName = null,
         };
 
         Assert.Null(model.ActiveContactPrice);
@@ -985,8 +986,7 @@ public class CancelledMessageTest : TestBase
         Assert.True(model.RawData.ContainsKey("parent_message_id"));Assert.Null(model.Price);
         Assert.True(model.RawData.ContainsKey("price"));Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
-        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.ScheduledAt);
-        Assert.True(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.TemplateCategory);
+        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.TemplateCategory);
         Assert.True(model.RawData.ContainsKey("template_category"));Assert.Null(model.TemplateID);
         Assert.True(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
         Assert.True(model.RawData.ContainsKey("template_name"));
@@ -1067,9 +1067,9 @@ public class CancelledMessageTest : TestBase
                     },
                 ],
                 Subject = "subject",
-            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",Status = "status",
+            },Phone = "phone",PhoneInternational = "phone_international",RegionCode = "region_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",
 
-            ActiveContactPrice = null,Events = null,ParentMessageID = null,Price = null,Reason = null,ReasonCode = null,ScheduledAt = null,TemplateCategory = null,TemplateID = null,TemplateName = null,
+            ActiveContactPrice = null,Events = null,ParentMessageID = null,Price = null,Reason = null,ReasonCode = null,TemplateCategory = null,TemplateID = null,TemplateName = null,
         };
 
         model.Validate();

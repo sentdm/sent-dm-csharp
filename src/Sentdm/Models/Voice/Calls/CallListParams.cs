@@ -46,13 +46,7 @@ public record class CallListParams : ParamsBase
                 "direction"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawQueryData.Set("direction", value);
-        }
+        init { this._rawQueryData.Set("direction", value); }
     }
 
     /// <summary>
@@ -79,13 +73,7 @@ public record class CallListParams : ParamsBase
                 "mode"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawQueryData.Set("mode", value);
-        }
+        init { this._rawQueryData.Set("mode", value); }
     }
 
     /// <summary>
@@ -151,13 +139,7 @@ public record class CallListParams : ParamsBase
                 "status"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawQueryData.Set("status", value);
-        }
+        init { this._rawQueryData.Set("status", value); }
     }
 
     /// <summary>

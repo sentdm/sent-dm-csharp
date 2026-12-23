@@ -281,7 +281,13 @@ public sealed record class CancelledMessage : JsonModel
                 "scheduled_at"
             );
         }
-        init { this._rawData.Set("scheduled_at", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("scheduled_at", value);
+        }
     }
 
     public string? Status {

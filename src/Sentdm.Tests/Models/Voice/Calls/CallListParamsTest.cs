@@ -46,15 +46,12 @@ public class CallListParamsTest : TestBase
 
         var parameters = new CallListParams
         {
-            AgentID = "agent_id",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Number = "number",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            AgentID = "agent_id",Direction = "direction",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Mode = "mode",Number = "number",Status = "status",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
-        Assert.Null(parameters.Direction);
-        Assert.False(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.Mode);
-        Assert.False(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Page);
+        Assert.Null(parameters.Page);
         Assert.False(parameters.RawQueryData.ContainsKey("page"));Assert.Null(parameters.PageSize);
-        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.Status);
-        Assert.False(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
 
     }
@@ -66,18 +63,15 @@ public class CallListParamsTest : TestBase
 
         var parameters = new CallListParams
         {
-            AgentID = "agent_id",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Number = "number",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            AgentID = "agent_id",Direction = "direction",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Mode = "mode",Number = "number",Status = "status",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
-            Direction = null,Mode = null,Page = null,PageSize = null,Status = null,XProfileID = null,
+            Page = null,PageSize = null,XProfileID = null,
         };
 
-        Assert.Null(parameters.Direction);
-        Assert.False(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.Mode);
-        Assert.False(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Page);
+        Assert.Null(parameters.Page);
         Assert.False(parameters.RawQueryData.ContainsKey("page"));Assert.Null(parameters.PageSize);
-        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.Status);
-        Assert.False(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
 
     }
@@ -89,13 +83,16 @@ public class CallListParamsTest : TestBase
 
         var parameters = new CallListParams
         {
-            Direction = "direction",Mode = "mode",Page = 1,PageSize = 1,Status = "status",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Page = 1,PageSize = 1,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.False(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.From);
-        Assert.False(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Number);
-        Assert.False(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.To);
+        Assert.False(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.Direction);
+        Assert.False(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.From);
+        Assert.False(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Mode);
+        Assert.False(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Number);
+        Assert.False(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.Status);
+        Assert.False(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.To);
         Assert.False(parameters.RawQueryData.ContainsKey("to"));
 
     }
@@ -107,15 +104,18 @@ public class CallListParamsTest : TestBase
 
         var parameters = new CallListParams
         {
-            Direction = "direction",Mode = "mode",Page = 1,PageSize = 1,Status = "status",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Page = 1,PageSize = 1,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            AgentID = null,From = null,Number = null,To = null,
+            AgentID = null,Direction = null,From = null,Mode = null,Number = null,Status = null,To = null,
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.True(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.From);
-        Assert.True(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Number);
-        Assert.True(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.To);
+        Assert.True(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.Direction);
+        Assert.True(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.From);
+        Assert.True(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Mode);
+        Assert.True(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Number);
+        Assert.True(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.Status);
+        Assert.True(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.To);
         Assert.True(parameters.RawQueryData.ContainsKey("to"));
 
     }
