@@ -9,10 +9,10 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "url" };
+        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "https://example.com" };
 
         string expectedMediaType = "mediaType";
-        string expectedUrl = "url";
+        string expectedUrl = "https://example.com";
 
         Assert.Equal(expectedMediaType, model.MediaType);
         Assert.Equal(expectedUrl, model.Url);
@@ -21,7 +21,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "url" };
+        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "https://example.com" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TemplateMediaItem>(
@@ -35,7 +35,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "url" };
+        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "https://example.com" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TemplateMediaItem>(
@@ -45,7 +45,7 @@ public class TemplateMediaItemTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedMediaType = "mediaType";
-        string expectedUrl = "url";
+        string expectedUrl = "https://example.com";
 
         Assert.Equal(expectedMediaType, deserialized.MediaType);
         Assert.Equal(expectedUrl, deserialized.Url);
@@ -54,7 +54,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "url" };
+        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "https://example.com" };
 
         model.Validate();
     }
@@ -108,7 +108,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateMediaItem { Url = "url" };
+        var model = new TemplateMediaItem { Url = "https://example.com" };
 
         Assert.Null(model.MediaType);
         Assert.False(model.RawData.ContainsKey("mediaType"));
@@ -117,7 +117,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateMediaItem { Url = "url" };
+        var model = new TemplateMediaItem { Url = "https://example.com" };
 
         model.Validate();
     }
@@ -127,7 +127,7 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "url",
+            Url = "https://example.com",
 
             MediaType = null,
         };
@@ -141,7 +141,7 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "url",
+            Url = "https://example.com",
 
             MediaType = null,
         };
@@ -152,7 +152,7 @@ public class TemplateMediaItemTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "url" };
+        var model = new TemplateMediaItem { MediaType = "mediaType", Url = "https://example.com" };
 
         TemplateMediaItem copied = new(model);
 

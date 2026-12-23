@@ -11,8 +11,11 @@ namespace Sentdm.Models.Users;
 
 /// <summary>
 /// Sends an invitation to a user to join the organization or profile with a specific
-/// role. Requires admin role. The user will receive an invitation email with a token
-/// to accept. Invitation tokens expire after 7 days.
+/// role. Requires an owner, an admin or an admin API key. A successful response records
+/// the invitation; email delivery is asynchronous. Tokens expire after 7 days. Reinviting
+/// a pending member replaces the token and updates the role, keeping the original
+/// ID and creation time. An email that is already an active member is refused with
+/// 409, and their role is changed with PATCH /v3/users/{userId}.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -90,8 +93,8 @@ public record class UserInviteParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

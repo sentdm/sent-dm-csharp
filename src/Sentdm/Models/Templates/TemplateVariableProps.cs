@@ -10,6 +10,9 @@ namespace Sentdm.Models.Templates;
 [JsonConverter(typeof(JsonModelConverter<TemplateVariableProps, TemplateVariablePropsFromRaw>))]
 public sealed record class TemplateVariableProps : JsonModel
 {
+    /// <summary>
+    /// Media format. A header media slot can supply a sample without a static URL.
+    /// </summary>
     public required string MediaType
     {
         get

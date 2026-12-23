@@ -9,11 +9,7 @@ using Sentdm.Core;
 namespace Sentdm.Models.Compliance;
 
 /// <summary>
-/// One call to make, with a body that can be sent as it stands.              The
-/// steps are ordered and the order is load-bearing: a channel that registers with
-/// a regime is filed against a brand, so the brand call comes first and the channel
-/// call refuses until it has been made. Doing them in order is the whole of setting
-/// a market up.
+/// A channel setup request with blanks for the caller's answers.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<ComplianceSetupStep, ComplianceSetupStepFromRaw>))]
 public sealed record class ComplianceSetupStep : JsonModel
@@ -104,7 +100,7 @@ public sealed record class ComplianceSetupStep : JsonModel
     }
 
     /// <summary>
-    /// What this call sets up: brand or channel.
+    /// Always channel. Supply any required brand in compliance.brand on the same request.
     /// </summary>
     public string? Resource
     {

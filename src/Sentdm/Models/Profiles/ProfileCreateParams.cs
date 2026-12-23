@@ -12,24 +12,24 @@ namespace Sentdm.Models.Profiles;
 
 /// <summary>
 /// **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-/// removed in a future release. It still behaves exactly as before, so nothing needs
-/// to change today — but new integrations should use `/v3/sender-profiles`, which
-/// models a profile's markets, compliance, brand, campaigns and billing explicitly.
+/// removed in a future release. New integrations should use `/v3/sender-profiles`,
+/// which models a profile's markets, compliance, brand, campaigns and billing explicitly.
 ///
 /// <para>Creates a new sender profile within an organization. Profiles represent
 /// different brands, departments, or use cases, each with their own messaging configuration
-/// and settings. Requires admin role in the organization.</para>
+/// and settings. Requires admin role in the organization: a signed-in admin, or
+/// an API key issued with the admin role.</para>
 ///
 /// <para>## WhatsApp Business Account</para>
 ///
-/// <para>Every profile owns its own WhatsApp Business Account — accounts are never
-/// shared between profiles or inherited from the organization. Provide a `whatsapp_business_account`
-/// object with `waba_id`, `phone_number_id`, and `access_token`. Obtain these from
-/// Meta Business Manager by creating a System User with `whatsapp_business_messaging`
+/// <para>To connect WhatsApp, provide `whatsapp_business_account` with `waba_id`
+/// and `access_token`. You can also supply `phone_number_id` for an existing number.
+/// Obtain these from Meta Business Manager by creating a System User with `whatsapp_business_messaging`
 /// and `whatsapp_business_management` permissions.</para>
 ///
-/// <para>Omit the field and the profile is created without WhatsApp, staying incomplete
-/// until it has an account of its own.</para>
+/// <para>Omit the object to create a profile without WhatsApp. The organization’s
+/// account is never inherited. Only creation with credentials returns a live `waba_id`.
+/// Profile reads and updates omit it. Sandbox creation can return a placeholder ID.</para>
 ///
 /// <para>## Brand</para>
 ///
@@ -38,11 +38,10 @@ namespace Sentdm.Models.Profiles;
 ///
 /// <para>## Payment Details</para>
 ///
-/// <para>When `billing_model` is `"profile"` or `"profile_and_organization"` you
-/// may include a `payment_details` object containing the card number, expiry (MM/YY),
-/// CVC, and billing ZIP code. Payment details are **never stored** on our servers
-/// and are forwarded directly to the payment processor. Providing `payment_details`
-/// when `billing_model` is `"organization"` is not allowed.</para>
+/// <para>`billing_model` defaults to `profile`. Explicit `profile` and `profile_and_organization`
+/// require `billing_contact` for validation. This legacy route does not save an invoice
+/// recipient or register a card. Omit `payment_details` and manage payment methods
+/// in the dashboard.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -95,8 +94,8 @@ public record class ProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Billing contact information for a profile. Required when billing_model is
-    /// "profile" or "profile_and_organization".
+    /// Legacy contact validated on explicit profile billing selections at creation
+    /// and on switches to profile billing. Supplying a contact does not update invoice delivery.
     /// </summary>
     public BillingContactInfo? BillingContact
     {
@@ -110,10 +109,11 @@ public record class ProfileCreateParams : ParamsBase
 
     /// <summary>
     /// Billing model: profile, organization, or profile_and_organization (default:
-    /// profile). - "organization": the organization's billing details are used;
-    /// no profile-level billing info needed. - "profile": the profile is billed independently;
-    /// billing_contact is required. - "profile_and_organization": the profile is
-    /// billed first with the organization as fallback; billing_contact is required.
+    /// profile). Explicitly selecting either profile billing model requires billing_contact.
+    /// Omitting the model does not. - "organization": the organization's billing
+    /// details are used; no profile-level billing info needed. - "profile": the profile
+    /// is billed independently. - "profile_and_organization": the profile is billed
+    /// first with the organization as fallback.
     /// </summary>
     public string? BillingModel
     {
@@ -234,10 +234,9 @@ public record class ProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Payment card details for this profile (optional). Accepted when billing_model
-    /// is "profile" or "profile_and_organization". Not persisted on our servers —
-    /// forwarded to the payment processor.
+    /// Deprecated. Omit this field. No card is registered or forwarded to a payment processor.
     /// </summary>
+    [Obsolete("deprecated")]
     public PaymentDetails? PaymentDetails
     {
         get
@@ -249,8 +248,8 @@ public record class ProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
@@ -286,10 +285,10 @@ public record class ProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Direct WhatsApp Business Account credentials for a profile. Use this when
-    /// the profile should have its own WhatsApp Business Account instead of inheriting
-    /// from the organization. Credentials must be obtained from Meta Business Manager
-    /// by creating a System User with whatsapp_business_messaging and whatsapp_business_management scopes.
+    /// Direct WhatsApp Business Account credentials for a profile. An omitted account
+    /// leaves WhatsApp unconfigured; it is never inherited. Credentials must be obtained
+    /// from Meta Business Manager by creating a System User with whatsapp_business_messaging
+    /// and whatsapp_business_management scopes.
     /// </summary>
     public WhatsappBusinessAccount? WhatsappBusinessAccount
     {
@@ -450,10 +449,10 @@ public record class ProfileCreateParams : ParamsBase
 }
 
 /// <summary>
-/// Direct WhatsApp Business Account credentials for a profile. Use this when the
-/// profile should have its own WhatsApp Business Account instead of inheriting from
-/// the organization. Credentials must be obtained from Meta Business Manager by creating
-/// a System User with whatsapp_business_messaging and whatsapp_business_management scopes.
+/// Direct WhatsApp Business Account credentials for a profile. An omitted account
+/// leaves WhatsApp unconfigured; it is never inherited. Credentials must be obtained
+/// from Meta Business Manager by creating a System User with whatsapp_business_messaging
+/// and whatsapp_business_management scopes.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<WhatsappBusinessAccount, WhatsappBusinessAccountFromRaw>))]
 public sealed record class WhatsappBusinessAccount : JsonModel

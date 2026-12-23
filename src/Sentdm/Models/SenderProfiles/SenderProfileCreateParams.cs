@@ -284,8 +284,8 @@ public record class SenderProfileCreateParams : ParamsBase
 
     /// <summary>
     /// The compliance values a market registers with. `brand` and `campaign` apply
-    /// to US `TEN_DLC`; other markets fill this map with the document keys their
-    /// own requirements name.
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
     /// </summary>
     public MarketCompliance? Compliance
     {
@@ -352,8 +352,8 @@ public record class SenderProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

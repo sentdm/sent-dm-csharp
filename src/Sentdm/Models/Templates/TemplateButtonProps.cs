@@ -81,6 +81,9 @@ public sealed record class TemplateButtonProps : JsonModel
         init { this._rawData.Set("text", value); }
     }
 
+    /// <summary>
+    /// Static URLs have no variables. A dynamic URL ends in its single variable placeholder.
+    /// </summary>
     public required string Url
     {
         get

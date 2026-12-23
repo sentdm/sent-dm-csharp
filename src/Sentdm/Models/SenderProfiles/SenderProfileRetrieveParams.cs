@@ -30,10 +30,9 @@ namespace Sentdm.Models.SenderProfiles;
 /// `null` while no vetting record is held for the brand, and `score` is `null` for
 /// a vet that has none yet. A profile on your organization's brand reads your organization's vetting.</para>
 ///
-/// <para>**There is no `campaigns` array.** Brand, campaign, and compliance documents
-/// are reported at the profile root in `compliance`. A profile running on your organization's
-/// campaign is asked for none of the campaign fields, so `compliance.campaign` carries
-/// `{ "inherit": true }` with no campaign data.</para>
+/// <para>Read the brand, documents and `campaigns` array under the profile's `compliance`
+/// object. Inherited campaigns can include a description, message flow and use cases
+/// from the organization.</para>
 ///
 /// <para>`api_key` is **never** returned here. It is shown once, by create.</para>
 ///

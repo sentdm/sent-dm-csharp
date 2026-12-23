@@ -65,7 +65,8 @@ public record class TemplateCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Source of template creation (default: from-api)
+    /// Reserved after trimming, ignoring case: from-org-template, from-inherited-template,
+    /// from-agent and from-mcp.
     /// </summary>
     public string? CreationSource
     {
@@ -127,8 +128,8 @@ public record class TemplateCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

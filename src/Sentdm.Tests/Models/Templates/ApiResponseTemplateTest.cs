@@ -24,6 +24,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -52,7 +53,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -169,7 +173,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -202,7 +206,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -227,7 +231,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -261,6 +265,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -292,6 +302,7 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -320,7 +331,7 @@ public class ApiResponseTemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -437,7 +448,7 @@ public class ApiResponseTemplateTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -470,7 +481,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -495,7 +506,7 @@ public class ApiResponseTemplateTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -529,6 +540,12 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -570,6 +587,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -598,7 +616,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -715,7 +736,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -748,7 +769,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -773,7 +794,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -807,6 +828,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -852,6 +879,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -880,7 +908,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -997,7 +1028,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1030,7 +1061,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1055,7 +1086,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1089,6 +1120,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1127,6 +1164,7 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -1155,7 +1193,7 @@ public class ApiResponseTemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1272,7 +1310,7 @@ public class ApiResponseTemplateTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1305,7 +1343,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1330,7 +1368,7 @@ public class ApiResponseTemplateTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -1364,6 +1402,12 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1405,6 +1449,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1433,7 +1478,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -1550,7 +1598,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1583,7 +1631,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1608,7 +1656,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1642,6 +1690,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1681,6 +1735,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1709,7 +1764,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -1826,7 +1884,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1859,7 +1917,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1884,7 +1942,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1918,6 +1976,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1953,6 +2017,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1981,7 +2046,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -2098,7 +2166,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2131,7 +2199,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2156,7 +2224,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2190,6 +2258,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2222,6 +2296,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2250,7 +2325,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -2367,7 +2445,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2400,7 +2478,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2425,7 +2503,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2459,6 +2537,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2498,6 +2582,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2526,7 +2611,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -2643,7 +2731,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2676,7 +2764,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2701,7 +2789,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2735,6 +2823,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2851,6 +2945,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2879,7 +2974,10 @@ public class ApiResponseTemplateTest : TestBase
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new() { MediaType = "mediaType", Url = "https://example.com" },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
@@ -2996,7 +3094,7 @@ public class ApiResponseTemplateTest : TestBase
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -3029,7 +3127,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -3054,7 +3152,7 @@ public class ApiResponseTemplateTest : TestBase
                     Header = new()
                     {
                         Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -3088,6 +3186,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

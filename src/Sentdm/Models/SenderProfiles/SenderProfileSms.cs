@@ -24,7 +24,7 @@ namespace Sentdm.Models.SenderProfiles;
 public sealed record class SenderProfileSms : JsonModel
 {
     /// <summary>
-    /// ISO 3166-1 alpha-2 country the sender operates in, e.g. US.
+    /// Two-letter country code after trimming.
     /// </summary>
     public required string Country
     {
@@ -38,18 +38,18 @@ public sealed record class SenderProfileSms : JsonModel
 
     /// <summary>
     /// The area codes to put this sender in, in your own order of preference, e.g.
-    /// ["415", "628"] for the US or ["20"] for London. Omit it and a number is claimed
-    /// anywhere in the country.              Ordered, and the order is the request.
-    /// The claim tries each code in turn and stops at the first that yields a number.
-    /// Nothing sorts the list and a code listed twice is refused.              One
-    /// to fifty entries, each the area code as digits: 415, with the trunk prefix
-    /// as 020, or with the country's dialing prefix as +1415 (all are stored as
-    /// the bare code). A dialing prefix from a different country than country is
-    /// refused. Each code is checked against the country's numbering plan: it must
-    /// start real local or mobile numbers there, so toll-free and premium ranges,
-    /// service codes and another country's codes are refused with a reason.
-    ///          LOCAL senders in any country, and US TEN_DLC senders. No other sender
-    /// type has a geographic area code, and the list is refused with one rather
+    /// ["415", "628"] for the US or ["20"] for London. An empty list is treated as
+    /// absent. Blank entries are dropped.              Ordered, and the order is
+    /// the request. The claim tries each code in turn and stops at the first that
+    /// yields a number. Nothing sorts the list and a code listed twice is refused.
+    ///              One to fifty entries, each the area code as digits: 415, with
+    /// the trunk prefix as 020, or with the country's dialing prefix as +1415 (all
+    /// are stored as the bare code). A dialing prefix from a different country than
+    /// country is refused. Each code is checked against the country's numbering
+    /// plan: it must start real local or mobile numbers there, so toll-free and premium
+    /// ranges, service codes and another country's codes are refused with a reason.
+    ///              LOCAL senders in any country, and US TEN_DLC senders. No other
+    /// sender type has a geographic area code, and the list is refused with one rather
     /// than accepted and dropped.              Honoured exactly or not at all. Ask
     /// for 415 and you get a 415 number or you get none, never a neighbouring code
     /// you did not name. A miss leaves the market with no sender yet and the codes
@@ -75,8 +75,8 @@ public sealed record class SenderProfileSms : JsonModel
     }
 
     /// <summary>
-    /// Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE or ALPHANUMERIC.
-    /// 10DLC is accepted as a synonym of TEN_DLC. Availability varies by country.
+    /// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject
+    /// to country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
     /// </summary>
     public string? NumberType
     {
@@ -97,7 +97,8 @@ public sealed record class SenderProfileSms : JsonModel
     /// area code is validated against country the same way area_codes is and may
     /// appear once, and at most one entry may leave area_code out. US TEN_DLC numbers
     /// are assigned when the campaign is approved, not at request time. Not available
-    /// when the profile inherits the organization's campaign.
+    /// when the profile inherits the organization's campaign. The sum of all quantities
+    /// must not exceed 49.
     /// </summary>
     public IReadOnlyList<SmsNumberRequest>? Numbers
     {

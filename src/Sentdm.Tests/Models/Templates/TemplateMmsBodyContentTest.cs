@@ -33,7 +33,7 @@ public class TemplateMmsBodyContentTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -58,7 +58,10 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "https://example.com" },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, model.Template);
@@ -104,7 +107,7 @@ public class TemplateMmsBodyContentTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -143,7 +146,7 @@ public class TemplateMmsBodyContentTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -175,7 +178,10 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "https://example.com" },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, deserialized.Template);
@@ -221,7 +227,7 @@ public class TemplateMmsBodyContentTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -316,7 +322,7 @@ public class TemplateMmsBodyContentTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -333,11 +339,14 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     {
         var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "https://example.com" },
+        ];
         string expectedSubject = "subject";
 
         Assert.NotNull(model.Media);
@@ -354,7 +363,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     {
         var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -373,7 +382,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     {
         var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -385,7 +394,10 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
             );
         Assert.NotNull(deserialized);
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "https://example.com" },
+        ];
         string expectedSubject = "subject";
 
         Assert.NotNull(deserialized.Media);
@@ -402,7 +414,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     {
         var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 
@@ -460,7 +472,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     {
         var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
+            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
             Subject = "subject",
         };
 

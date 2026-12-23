@@ -41,7 +41,7 @@ public class TemplateCreateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -175,7 +175,7 @@ public class TemplateCreateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -208,7 +208,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -233,7 +233,7 @@ public class TemplateCreateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -301,7 +301,7 @@ public class TemplateCreateParamsTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -435,7 +435,7 @@ public class TemplateCreateParamsTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -468,7 +468,7 @@ public class TemplateCreateParamsTest : TestBase
             DefinitionVersion = "1.0",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -493,7 +493,7 @@ public class TemplateCreateParamsTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -634,7 +634,7 @@ public class TemplateCreateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -768,7 +768,7 @@ public class TemplateCreateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -801,7 +801,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -826,7 +826,7 @@ public class TemplateCreateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -906,7 +906,7 @@ public class TemplateCreateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1040,7 +1040,7 @@ public class TemplateCreateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1073,7 +1073,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1098,7 +1098,7 @@ public class TemplateCreateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -1214,7 +1214,7 @@ public class TemplateCreateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1348,7 +1348,7 @@ public class TemplateCreateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1381,7 +1381,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1406,7 +1406,7 @@ public class TemplateCreateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",

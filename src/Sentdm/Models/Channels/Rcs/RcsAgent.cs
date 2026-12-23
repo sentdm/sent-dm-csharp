@@ -450,10 +450,7 @@ public enum Status
     Active,
 
     /// <summary>
-    /// **It had a working sender and no longer does** — the number was released,
-    /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
-    /// it has never sent yet: the same absence of a sender, opposite news. Sends
-    /// will fail until it returns to `ACTIVE`.
+    /// Legacy value retained for compatibility.
     /// </summary>
     Inactive,
 }

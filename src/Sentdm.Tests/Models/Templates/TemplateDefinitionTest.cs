@@ -37,7 +37,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -154,7 +154,7 @@ public class TemplateDefinitionTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -187,7 +187,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -212,7 +212,7 @@ public class TemplateDefinitionTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -269,7 +269,7 @@ public class TemplateDefinitionTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "url" }],
+                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -386,7 +386,7 @@ public class TemplateDefinitionTest : TestBase
                     PhoneNumber = "x",
                     QuickReplyType = "x",
                     Text = "text",
-                    Url = "url",
+                    Url = "https://",
                     UrlType = "x",
                     Variables =
                     [
@@ -419,7 +419,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -444,7 +444,7 @@ public class TemplateDefinitionTest : TestBase
         TemplateHeader expectedHeader = new()
         {
             Template = "template",
-            ExampleUrl = "example_url",
+            ExampleUrl = "https://example.com",
             Location = new()
             {
                 Address = "x",
@@ -518,7 +518,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -635,7 +635,7 @@ public class TemplateDefinitionTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -668,7 +668,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -693,7 +693,7 @@ public class TemplateDefinitionTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -764,7 +764,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -881,7 +881,7 @@ public class TemplateDefinitionTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -914,7 +914,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -939,7 +939,7 @@ public class TemplateDefinitionTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -1003,7 +1003,7 @@ public class TemplateDefinitionTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "url" }],
+                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -1120,7 +1120,7 @@ public class TemplateDefinitionTest : TestBase
                     PhoneNumber = "x",
                     QuickReplyType = "x",
                     Text = "text",
-                    Url = "url",
+                    Url = "https://",
                     UrlType = "x",
                     Variables =
                     [
@@ -1153,7 +1153,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -1178,7 +1178,7 @@ public class TemplateDefinitionTest : TestBase
         TemplateHeader expectedHeader = new()
         {
             Template = "template",
-            ExampleUrl = "example_url",
+            ExampleUrl = "https://example.com",
             Location = new()
             {
                 Address = "x",
@@ -1252,7 +1252,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1369,7 +1369,7 @@ public class TemplateDefinitionTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -1402,7 +1402,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -1427,7 +1427,7 @@ public class TemplateDefinitionTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -1492,7 +1492,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1636,7 +1636,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1771,7 +1771,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1921,7 +1921,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -2062,7 +2062,7 @@ public class TemplateDefinitionTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -2179,7 +2179,7 @@ public class TemplateDefinitionTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -2212,7 +2212,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -2237,7 +2237,7 @@ public class TemplateDefinitionTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",

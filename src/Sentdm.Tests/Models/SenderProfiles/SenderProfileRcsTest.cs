@@ -13,24 +13,24 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
-            AgentUseCase = "agent_use_case",
-            BannerUrl = "banner_url",
+            Description = "P",
+            AgentUseCase = "P",
+            BannerUrl = "https://",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
+            BrandName = "P",
+            BrandPhoneNumber = "P",
+            BriefCompanyDescription = "P",
+            CompanyEin = "P",
+            ContactNameAndTitle = "P",
+            CustomerSupportEmail = "P",
+            CustomerSupportPhoneNumber = "P",
+            DisplayName = "P",
+            EntityType = "P",
+            HelpMessage = "P",
             HostingRegion = "hosting_region",
-            LogoUrl = "logo_url",
+            LogoUrl = "https://",
             OfficialAddress = new()
             {
                 City = "city",
@@ -39,34 +39,34 @@ public class SenderProfileRcsTest : TestBase
                 State = "state",
                 Street = "street",
             },
-            OptInProcessDescription = "opt_in_process_description",
+            OptInProcessDescription = "P",
             OptInScreenshotUrl = "opt_in_screenshot_url",
-            PrivacyPolicyUrl = "privacy_policy_url",
+            PrivacyPolicyUrl = "https://",
             SampleMessages = ["string"],
-            StartMessage = "start_message",
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            StartMessage = "P",
+            StopMessage = "P",
+            TermsAndConditionsUrl = "https://",
+            WebsiteUrl = "https://",
         };
 
-        string expectedDescription = "description";
-        string expectedAgentUseCase = "agent_use_case";
-        string expectedBannerUrl = "banner_url";
+        string expectedDescription = "P";
+        string expectedAgentUseCase = "P";
+        string expectedBannerUrl = "https://";
         string expectedBillingCategory = "billing_category";
-        string expectedBrandColor = "brand_color";
-        string expectedBrandEmail = "brand_email";
-        string expectedBrandName = "brand_name";
-        string expectedBrandPhoneNumber = "brand_phone_number";
-        string expectedBriefCompanyDescription = "brief_company_description";
-        string expectedCompanyEin = "company_ein";
-        string expectedContactNameAndTitle = "contact_name_and_title";
-        string expectedCustomerSupportEmail = "customer_support_email";
-        string expectedCustomerSupportPhoneNumber = "customer_support_phone_number";
-        string expectedDisplayName = "display_name";
-        string expectedEntityType = "entity_type";
-        string expectedHelpMessage = "help_message";
+        string expectedBrandColor = "#e1cb97";
+        string expectedBrandEmail = "P";
+        string expectedBrandName = "P";
+        string expectedBrandPhoneNumber = "P";
+        string expectedBriefCompanyDescription = "P";
+        string expectedCompanyEin = "P";
+        string expectedContactNameAndTitle = "P";
+        string expectedCustomerSupportEmail = "P";
+        string expectedCustomerSupportPhoneNumber = "P";
+        string expectedDisplayName = "P";
+        string expectedEntityType = "P";
+        string expectedHelpMessage = "P";
         string expectedHostingRegion = "hosting_region";
-        string expectedLogoUrl = "logo_url";
+        string expectedLogoUrl = "https://";
         RcsAddress expectedOfficialAddress = new()
         {
             City = "city",
@@ -75,14 +75,14 @@ public class SenderProfileRcsTest : TestBase
             State = "state",
             Street = "street",
         };
-        string expectedOptInProcessDescription = "opt_in_process_description";
+        string expectedOptInProcessDescription = "P";
         string expectedOptInScreenshotUrl = "opt_in_screenshot_url";
-        string expectedPrivacyPolicyUrl = "privacy_policy_url";
+        string expectedPrivacyPolicyUrl = "https://";
         List<string> expectedSampleMessages = ["string"];
-        string expectedStartMessage = "start_message";
-        string expectedStopMessage = "stop_message";
-        string expectedTermsAndConditionsUrl = "terms_and_conditions_url";
-        string expectedWebsiteUrl = "website_url";
+        string expectedStartMessage = "P";
+        string expectedStopMessage = "P";
+        string expectedTermsAndConditionsUrl = "https://";
+        string expectedWebsiteUrl = "https://";
 
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedAgentUseCase, model.AgentUseCase);
@@ -123,24 +123,24 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
-            AgentUseCase = "agent_use_case",
-            BannerUrl = "banner_url",
+            Description = "P",
+            AgentUseCase = "P",
+            BannerUrl = "https://",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
+            BrandName = "P",
+            BrandPhoneNumber = "P",
+            BriefCompanyDescription = "P",
+            CompanyEin = "P",
+            ContactNameAndTitle = "P",
+            CustomerSupportEmail = "P",
+            CustomerSupportPhoneNumber = "P",
+            DisplayName = "P",
+            EntityType = "P",
+            HelpMessage = "P",
             HostingRegion = "hosting_region",
-            LogoUrl = "logo_url",
+            LogoUrl = "https://",
             OfficialAddress = new()
             {
                 City = "city",
@@ -149,14 +149,14 @@ public class SenderProfileRcsTest : TestBase
                 State = "state",
                 Street = "street",
             },
-            OptInProcessDescription = "opt_in_process_description",
+            OptInProcessDescription = "P",
             OptInScreenshotUrl = "opt_in_screenshot_url",
-            PrivacyPolicyUrl = "privacy_policy_url",
+            PrivacyPolicyUrl = "https://",
             SampleMessages = ["string"],
-            StartMessage = "start_message",
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            StartMessage = "P",
+            StopMessage = "P",
+            TermsAndConditionsUrl = "https://",
+            WebsiteUrl = "https://",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -173,24 +173,24 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
-            AgentUseCase = "agent_use_case",
-            BannerUrl = "banner_url",
+            Description = "P",
+            AgentUseCase = "P",
+            BannerUrl = "https://",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
+            BrandName = "P",
+            BrandPhoneNumber = "P",
+            BriefCompanyDescription = "P",
+            CompanyEin = "P",
+            ContactNameAndTitle = "P",
+            CustomerSupportEmail = "P",
+            CustomerSupportPhoneNumber = "P",
+            DisplayName = "P",
+            EntityType = "P",
+            HelpMessage = "P",
             HostingRegion = "hosting_region",
-            LogoUrl = "logo_url",
+            LogoUrl = "https://",
             OfficialAddress = new()
             {
                 City = "city",
@@ -199,14 +199,14 @@ public class SenderProfileRcsTest : TestBase
                 State = "state",
                 Street = "street",
             },
-            OptInProcessDescription = "opt_in_process_description",
+            OptInProcessDescription = "P",
             OptInScreenshotUrl = "opt_in_screenshot_url",
-            PrivacyPolicyUrl = "privacy_policy_url",
+            PrivacyPolicyUrl = "https://",
             SampleMessages = ["string"],
-            StartMessage = "start_message",
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            StartMessage = "P",
+            StopMessage = "P",
+            TermsAndConditionsUrl = "https://",
+            WebsiteUrl = "https://",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -216,24 +216,24 @@ public class SenderProfileRcsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedDescription = "description";
-        string expectedAgentUseCase = "agent_use_case";
-        string expectedBannerUrl = "banner_url";
+        string expectedDescription = "P";
+        string expectedAgentUseCase = "P";
+        string expectedBannerUrl = "https://";
         string expectedBillingCategory = "billing_category";
-        string expectedBrandColor = "brand_color";
-        string expectedBrandEmail = "brand_email";
-        string expectedBrandName = "brand_name";
-        string expectedBrandPhoneNumber = "brand_phone_number";
-        string expectedBriefCompanyDescription = "brief_company_description";
-        string expectedCompanyEin = "company_ein";
-        string expectedContactNameAndTitle = "contact_name_and_title";
-        string expectedCustomerSupportEmail = "customer_support_email";
-        string expectedCustomerSupportPhoneNumber = "customer_support_phone_number";
-        string expectedDisplayName = "display_name";
-        string expectedEntityType = "entity_type";
-        string expectedHelpMessage = "help_message";
+        string expectedBrandColor = "#e1cb97";
+        string expectedBrandEmail = "P";
+        string expectedBrandName = "P";
+        string expectedBrandPhoneNumber = "P";
+        string expectedBriefCompanyDescription = "P";
+        string expectedCompanyEin = "P";
+        string expectedContactNameAndTitle = "P";
+        string expectedCustomerSupportEmail = "P";
+        string expectedCustomerSupportPhoneNumber = "P";
+        string expectedDisplayName = "P";
+        string expectedEntityType = "P";
+        string expectedHelpMessage = "P";
         string expectedHostingRegion = "hosting_region";
-        string expectedLogoUrl = "logo_url";
+        string expectedLogoUrl = "https://";
         RcsAddress expectedOfficialAddress = new()
         {
             City = "city",
@@ -242,14 +242,14 @@ public class SenderProfileRcsTest : TestBase
             State = "state",
             Street = "street",
         };
-        string expectedOptInProcessDescription = "opt_in_process_description";
+        string expectedOptInProcessDescription = "P";
         string expectedOptInScreenshotUrl = "opt_in_screenshot_url";
-        string expectedPrivacyPolicyUrl = "privacy_policy_url";
+        string expectedPrivacyPolicyUrl = "https://";
         List<string> expectedSampleMessages = ["string"];
-        string expectedStartMessage = "start_message";
-        string expectedStopMessage = "stop_message";
-        string expectedTermsAndConditionsUrl = "terms_and_conditions_url";
-        string expectedWebsiteUrl = "website_url";
+        string expectedStartMessage = "P";
+        string expectedStopMessage = "P";
+        string expectedTermsAndConditionsUrl = "https://";
+        string expectedWebsiteUrl = "https://";
 
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedAgentUseCase, deserialized.AgentUseCase);
@@ -290,24 +290,24 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
-            AgentUseCase = "agent_use_case",
-            BannerUrl = "banner_url",
+            Description = "P",
+            AgentUseCase = "P",
+            BannerUrl = "https://",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
+            BrandName = "P",
+            BrandPhoneNumber = "P",
+            BriefCompanyDescription = "P",
+            CompanyEin = "P",
+            ContactNameAndTitle = "P",
+            CustomerSupportEmail = "P",
+            CustomerSupportPhoneNumber = "P",
+            DisplayName = "P",
+            EntityType = "P",
+            HelpMessage = "P",
             HostingRegion = "hosting_region",
-            LogoUrl = "logo_url",
+            LogoUrl = "https://",
             OfficialAddress = new()
             {
                 City = "city",
@@ -316,14 +316,14 @@ public class SenderProfileRcsTest : TestBase
                 State = "state",
                 Street = "street",
             },
-            OptInProcessDescription = "opt_in_process_description",
+            OptInProcessDescription = "P",
             OptInScreenshotUrl = "opt_in_screenshot_url",
-            PrivacyPolicyUrl = "privacy_policy_url",
+            PrivacyPolicyUrl = "https://",
             SampleMessages = ["string"],
-            StartMessage = "start_message",
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            StartMessage = "P",
+            StopMessage = "P",
+            TermsAndConditionsUrl = "https://",
+            WebsiteUrl = "https://",
         };
 
         model.Validate();
@@ -332,7 +332,7 @@ public class SenderProfileRcsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfileRcs { Description = "description" };
+        var model = new SenderProfileRcs { Description = "P" };
 
         Assert.Null(model.AgentUseCase);
         Assert.False(model.RawData.ContainsKey("agent_use_case"));
@@ -391,7 +391,7 @@ public class SenderProfileRcsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfileRcs { Description = "description" };
+        var model = new SenderProfileRcs { Description = "P" };
 
         model.Validate();
     }
@@ -401,7 +401,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
 
             AgentUseCase = null,
             BannerUrl = null,
@@ -490,7 +490,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
 
             AgentUseCase = null,
             BannerUrl = null,
@@ -528,24 +528,24 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
-            AgentUseCase = "agent_use_case",
-            BannerUrl = "banner_url",
+            Description = "P",
+            AgentUseCase = "P",
+            BannerUrl = "https://",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
+            BrandName = "P",
+            BrandPhoneNumber = "P",
+            BriefCompanyDescription = "P",
+            CompanyEin = "P",
+            ContactNameAndTitle = "P",
+            CustomerSupportEmail = "P",
+            CustomerSupportPhoneNumber = "P",
+            DisplayName = "P",
+            EntityType = "P",
+            HelpMessage = "P",
             HostingRegion = "hosting_region",
-            LogoUrl = "logo_url",
+            LogoUrl = "https://",
             OfficialAddress = new()
             {
                 City = "city",
@@ -554,14 +554,14 @@ public class SenderProfileRcsTest : TestBase
                 State = "state",
                 Street = "street",
             },
-            OptInProcessDescription = "opt_in_process_description",
+            OptInProcessDescription = "P",
             OptInScreenshotUrl = "opt_in_screenshot_url",
-            PrivacyPolicyUrl = "privacy_policy_url",
+            PrivacyPolicyUrl = "https://",
             SampleMessages = ["string"],
-            StartMessage = "start_message",
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            StartMessage = "P",
+            StopMessage = "P",
+            TermsAndConditionsUrl = "https://",
+            WebsiteUrl = "https://",
         };
 
         SenderProfileRcs copied = new(model);

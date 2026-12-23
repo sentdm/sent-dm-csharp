@@ -8,14 +8,14 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Body of a template status event. Delivered when a template's review outcome changes,
-/// so you can react without polling.
+/// Template review, category change, quality change or deletion.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateEventPayload, TemplateEventPayloadFromRaw>))]
 public sealed record class TemplateEventPayload : JsonModel
 {
     /// <summary>
-    /// The review status the template just reached, for example APPROVED or REJECTED.
+    /// Review outcome such as APPROVED or REJECTED, or CATEGORY_UPDATED, QUALITY_UPDATED
+    /// or DELETED.
     /// </summary>
     public required string Status
     {
@@ -66,7 +66,7 @@ public sealed record class TemplateEventPayload : JsonModel
     /// Which consent keyword this template answers, when it is one of Sent's auto-replies:
     /// OPT_IN, OPT_OUT, HELP, or OTHER for a customer-defined keyword.
     ///     Omitted for an ordinary template, so its presence is the answer to "is
-    /// this an auto-reply". Sent creates the three compliance auto-replies at signup
+    /// this an auto-reply". Sent creates the three compliance auto-replies at onboarding
     /// and they go through review like any other template, so their events arrive
     /// mixed in with the customer's own with nothing else to tell them apart.
     ///            Named for the reader rather than after Template.OptAction, which
@@ -147,7 +147,7 @@ public sealed record class TemplateEventPayload : JsonModel
     }
 
     /// <summary>
-    /// Why the template reached Status, when a reason was given. Populated on a rejection.
+    /// Explanation when available, including rejection reasons and category or quality changes.
     /// </summary>
     public string? Reason
     {
@@ -201,6 +201,21 @@ public sealed record class TemplateEventPayload : JsonModel
         }
     }
 
+    /// <summary>
+    /// The template version the event is about: the edit a review decided, while
+    /// an approved version keeps sending until each channel approves the edit. Omitted
+    /// when the event is not about a version.
+    /// </summary>
+    public int? Version
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("version");
+        }
+        init { this._rawData.Set("version", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -214,6 +229,7 @@ public sealed record class TemplateEventPayload : JsonModel
         _ = this.Reason;
         _ = this.TemplateID;
         _ = this.TemplateName;
+        _ = this.Version;
     }
 
     public TemplateEventPayload() { }

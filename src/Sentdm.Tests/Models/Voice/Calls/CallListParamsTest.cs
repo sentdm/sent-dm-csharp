@@ -16,8 +16,8 @@ public class CallListParamsTest : TestBase
             From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Mode = "mode",
             Number = "number",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Status = "status",
             To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -28,8 +28,8 @@ public class CallListParamsTest : TestBase
         DateTimeOffset expectedFrom = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedMode = "mode";
         string expectedNumber = "number";
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedStatus = "status";
         DateTimeOffset expectedTo = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -100,8 +100,8 @@ public class CallListParamsTest : TestBase
     {
         var parameters = new CallListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -126,8 +126,8 @@ public class CallListParamsTest : TestBase
     {
         var parameters = new CallListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             AgentID = null,
@@ -165,8 +165,8 @@ public class CallListParamsTest : TestBase
             From = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             Mode = "mode",
             Number = "number",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Status = "status",
             To = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
         };
@@ -176,7 +176,7 @@ public class CallListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/voice/calls?agent_id=agent_id&direction=direction&from=2019-12-27T18%3a11%3a19.117%2b00%3a00&mode=mode&number=number&page=0&page_size=0&status=status&to=2019-12-27T18%3a11%3a19.117%2b00%3a00"
+                    "https://api.sent.dm/v3/voice/calls?agent_id=agent_id&direction=direction&from=2019-12-27T18%3a11%3a19.117%2b00%3a00&mode=mode&number=number&page=1&page_size=1&status=status&to=2019-12-27T18%3a11%3a19.117%2b00%3a00"
                 ),
                 url
             )
@@ -207,8 +207,8 @@ public class CallListParamsTest : TestBase
             From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Mode = "mode",
             Number = "number",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Status = "status",
             To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

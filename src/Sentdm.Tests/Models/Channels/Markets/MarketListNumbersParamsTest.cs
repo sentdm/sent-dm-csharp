@@ -12,14 +12,14 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "channel";
-        string expectedCountry = "country";
+        string expectedCountry = "se";
         string expectedType = "type";
         string expectedCampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -37,7 +37,7 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -52,7 +52,7 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -70,7 +70,7 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -85,7 +85,7 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -102,7 +102,7 @@ public class MarketListNumbersParamsTest : TestBase
         MarketListNumbersParams parameters = new()
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -112,7 +112,7 @@ public class MarketListNumbersParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/channels/channel/country/type/numbers?campaign_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                    "https://api.sent.dm/v3/channels/channel/se/type/numbers?campaign_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                 ),
                 url
             )
@@ -126,7 +126,7 @@ public class MarketListNumbersParamsTest : TestBase
         MarketListNumbersParams parameters = new()
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -145,7 +145,7 @@ public class MarketListNumbersParamsTest : TestBase
         var parameters = new MarketListNumbersParams
         {
             Channel = "channel",
-            Country = "country",
+            Country = "se",
             Type = "type",
             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

@@ -18,7 +18,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -51,7 +51,7 @@ public class TemplateButtonPropsTest : TestBase
         string expectedPhoneNumber = "x";
         string expectedQuickReplyType = "x";
         string expectedText = "text";
-        string expectedUrl = "url";
+        string expectedUrl = "https://";
         string expectedUrlType = "x";
         List<TemplateVariable> expectedVariables =
         [
@@ -107,7 +107,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -154,7 +154,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -194,7 +194,7 @@ public class TemplateButtonPropsTest : TestBase
         string expectedPhoneNumber = "x";
         string expectedQuickReplyType = "x";
         string expectedText = "text";
-        string expectedUrl = "url";
+        string expectedUrl = "https://";
         string expectedUrlType = "x";
         List<TemplateVariable> expectedVariables =
         [
@@ -250,7 +250,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -291,7 +291,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -335,7 +335,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -372,7 +372,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -421,7 +421,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -463,7 +463,7 @@ public class TemplateButtonPropsTest : TestBase
             PhoneNumber = "x",
             QuickReplyType = "x",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
