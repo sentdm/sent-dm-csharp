@@ -17,17 +17,15 @@ public sealed record class ProfileCompletionResult : JsonModel
     /// <summary>
     /// Human-readable message describing the result.
     /// </summary>
-    public string? Message
-    {
-        get
-        {
+    public string? Message {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message");
+            return this._rawData.GetNullableClass<string>(
+                "message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -36,19 +34,18 @@ public sealed record class ProfileCompletionResult : JsonModel
     }
 
     /// <summary>
-    /// Current process status of the profile (e.g., "completed", "submitted", "in_progress").
+    /// An already onboarded profile returns 200 with status approved. New background
+    /// work returns a separate 202 response.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -63,34 +60,33 @@ public sealed record class ProfileCompletionResult : JsonModel
         _ = this.Status;
     }
 
-    public ProfileCompletionResult() { }
+    public ProfileCompletionResult ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ProfileCompletionResult(ProfileCompletionResult profileCompletionResult)
-        : base(profileCompletionResult) { }
-#pragma warning restore CS8618
+    public ProfileCompletionResult (
+        ProfileCompletionResult profileCompletionResult
+    ) : base(profileCompletionResult)
+    {  }
+    #pragma warning restore CS8618
 
-    public ProfileCompletionResult(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ProfileCompletionResult (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ProfileCompletionResult(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ProfileCompletionResult (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ProfileCompletionResultFromRaw.FromRawUnchecked"/>
     public static ProfileCompletionResult FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ProfileCompletionResultFromRaw : IFromRawJson<ProfileCompletionResult>
@@ -98,5 +94,6 @@ class ProfileCompletionResultFromRaw : IFromRawJson<ProfileCompletionResult>
     /// <inheritdoc/>
     public ProfileCompletionResult FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ProfileCompletionResult.FromRawUnchecked(rawData);
+    )
+    =>ProfileCompletionResult.FromRawUnchecked(rawData);
 }

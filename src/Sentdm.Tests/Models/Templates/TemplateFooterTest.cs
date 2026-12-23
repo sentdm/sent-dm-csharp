@@ -12,48 +12,28 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "P",Type = "type",Variables =
             [
-                new()
+                new TemplateVariableUnionMember0()
                 {
-                    Name = "x",
-                    Props = new()
-                    {
-                        MediaType = "x",
-                        Sample = "x",
-                        Url = "x",
-                        VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
-                    },
-                    Type = "x",
+                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Type = TemplateVariableUnionMember0Type.Variable,
                     ID = 0,
+                    Name = "x",
                 },
             ],
         };
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new()
+            new TemplateVariableUnionMember0()
             {
-                Name = "x",
-                Props = new()
-                {
-                    MediaType = "x",
-                    Sample = "x",
-                    Url = "x",
-                    VariableType = "x",
-                    Alt = "alt",
-                    Regex = "regex",
-                    ShortUrl = "shortUrl",
-                },
-                Type = "x",
+                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Type = TemplateVariableUnionMember0Type.Variable,
                 ID = 0,
+                Name = "x",
             },
         ];
 
@@ -72,34 +52,20 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "P",Type = "type",Variables =
             [
-                new()
+                new TemplateVariableUnionMember0()
                 {
-                    Name = "x",
-                    Props = new()
-                    {
-                        MediaType = "x",
-                        Sample = "x",
-                        Url = "x",
-                        VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
-                    },
-                    Type = "x",
+                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Type = TemplateVariableUnionMember0Type.Variable,
                     ID = 0,
+                    Name = "x",
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -109,55 +75,32 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "P",Type = "type",Variables =
             [
-                new()
+                new TemplateVariableUnionMember0()
                 {
-                    Name = "x",
-                    Props = new()
-                    {
-                        MediaType = "x",
-                        Sample = "x",
-                        Url = "x",
-                        VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
-                    },
-                    Type = "x",
+                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Type = TemplateVariableUnionMember0Type.Variable,
                     ID = 0,
+                    Name = "x",
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new()
+            new TemplateVariableUnionMember0()
             {
-                Name = "x",
-                Props = new()
-                {
-                    MediaType = "x",
-                    Sample = "x",
-                    Url = "x",
-                    VariableType = "x",
-                    Alt = "alt",
-                    Regex = "regex",
-                    ShortUrl = "shortUrl",
-                },
-                Type = "x",
+                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                Type = TemplateVariableUnionMember0Type.Variable,
                 ID = 0,
+                Name = "x",
             },
         ];
 
@@ -176,25 +119,14 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "P",Type = "type",Variables =
             [
-                new()
+                new TemplateVariableUnionMember0()
                 {
-                    Name = "x",
-                    Props = new()
-                    {
-                        MediaType = "x",
-                        Sample = "x",
-                        Url = "x",
-                        VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
-                    },
-                    Type = "x",
+                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Type = TemplateVariableUnionMember0Type.Variable,
                     ID = 0,
+                    Name = "x",
                 },
             ],
         };
@@ -205,18 +137,24 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new TemplateFooter
+        {
+            Template = "P",
+        };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
+        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
         Assert.False(model.RawData.ContainsKey("variables"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new TemplateFooter
+        {
+            Template = "P",
+        };
 
         model.Validate();
     }
@@ -226,16 +164,15 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
-            Type = null,
-            Variables = null,
+            Type = null,Variables = null,
         };
 
         Assert.Null(model.Type);
-        Assert.True(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
+        Assert.True(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
         Assert.True(model.RawData.ContainsKey("variables"));
+
     }
 
     [Fact]
@@ -243,10 +180,9 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
-            Type = null,
-            Variables = null,
+            Type = null,Variables = null,
         };
 
         model.Validate();
@@ -257,25 +193,14 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "P",Type = "type",Variables =
             [
-                new()
+                new TemplateVariableUnionMember0()
                 {
-                    Name = "x",
-                    Props = new()
-                    {
-                        MediaType = "x",
-                        Sample = "x",
-                        Url = "x",
-                        VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
-                    },
-                    Type = "x",
+                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Type = TemplateVariableUnionMember0Type.Variable,
                     ID = 0,
+                    Name = "x",
                 },
             ],
         };

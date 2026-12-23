@@ -40,9 +40,7 @@ namespace Sentdm.Models.Channels.Sms.TenDlc;
 /// </summary>
 public record class TenDlcUpdateCampaignParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -52,19 +50,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     /// What this programme sends. TCR description: what recipients will get and why,
     /// in a sentence. The only one of these TCR takes verbatim as a description
     /// of the programme, which is why it is asked for rather than derived from the
-    /// customer's name. Required when `compliance.campaign.inherit != true`.
+    /// customer's name.
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("description");
+            return this._rawBodyData.GetNullableClass<string>(
+                "description"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -73,20 +69,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
     /// </summary>
-    public string? HelpKeywords
-    {
-        get
-        {
+    public string? HelpKeywords {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("help_keywords");
+            return this._rawBodyData.GetNullableClass<string>(
+                "help_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -95,20 +88,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
     /// </summary>
-    public string? HelpMessage
-    {
-        get
-        {
+    public string? HelpMessage {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("help_message");
+            return this._rawBodyData.GetNullableClass<string>(
+                "help_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -120,19 +110,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
     /// 40 characters is refused, and carriers reject vague descriptions — say where
     /// opt-in happens, that the box is unchecked by default, and that consent is
-    /// not a condition of purchase. Required when `compliance.campaign.inherit != true`.
+    /// not a condition of purchase.
     /// </summary>
-    public string? MessageFlow
-    {
-        get
-        {
+    public string? MessageFlow {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("message_flow");
+            return this._rawBodyData.GetNullableClass<string>(
+                "message_flow"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -141,20 +129,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
     /// </summary>
-    public string? OptInKeywords
-    {
-        get
-        {
+    public string? OptInKeywords {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("opt_in_keywords");
+            return this._rawBodyData.GetNullableClass<string>(
+                "opt_in_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -164,20 +149,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
-    /// that rates may apply. Its presence is what sets subscriberOptin. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// that rates may apply. Its presence is what sets subscriberOptin.
     /// </summary>
-    public string? OptInMessage
-    {
-        get
-        {
+    public string? OptInMessage {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("opt_in_message");
+            return this._rawBodyData.GetNullableClass<string>(
+                "opt_in_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -187,20 +169,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
     /// </summary>
-    public string? OptOutKeywords
-    {
-        get
-        {
+    public string? OptOutKeywords {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("opt_out_keywords");
+            return this._rawBodyData.GetNullableClass<string>(
+                "opt_out_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -210,19 +189,16 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
-    /// Required when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? OptOutMessage
-    {
-        get
-        {
+    public string? OptOutMessage {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("opt_out_message");
+            return this._rawBodyData.GetNullableClass<string>(
+                "opt_out_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -231,20 +207,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Privacy policy URL. TCR privacyPolicyLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Privacy policy URL. TCR privacyPolicyLink.
     /// </summary>
-    public string? PrivacyPolicyLink
-    {
-        get
-        {
+    public string? PrivacyPolicyLink {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("privacy_policy_link");
+            return this._rawBodyData.GetNullableClass<string>(
+                "privacy_policy_link"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -253,20 +226,18 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -275,20 +246,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Terms and conditions URL. TCR termsAndConditionsLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Terms and conditions URL. TCR termsAndConditionsLink.
     /// </summary>
-    public string? TermsAndConditionsLink
-    {
-        get
-        {
+    public string? TermsAndConditionsLink {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("terms_and_conditions_link");
+            return this._rawBodyData.GetNullableClass<string>(
+                "terms_and_conditions_link"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -298,22 +266,17 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Use cases. What the campaign sends, and an example of each. One to five entries;
-    /// how they register is decided by volume, never declared. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// how they register is decided by volume, never declared.
     /// </summary>
-    public IReadOnlyList<TenDlcCampaignUseCase>? UseCases
-    {
-        get
-        {
+    public IReadOnlyList<TenDlcCampaignUseCase>? UseCases {
+        get {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNullableStruct<ImmutableArray<TenDlcCampaignUseCase>>(
                 "use_cases"
             );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -325,24 +288,21 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Expected monthly volume. Required whenever the campaign's fields are written.
-    /// A whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-    /// and which fee tier applies: below the low-volume threshold it registers as
-    /// LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-    /// it registers the campaign at the higher-fee standard tier. Required when
-    /// `compliance.campaign.inherit != true`, whenever its block is written.
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED.
     /// </summary>
-    public string? Volume
-    {
-        get
-        {
+    public string? Volume {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("volume");
+            return this._rawBodyData.GetNullableClass<string>(
+                "volume"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -350,17 +310,15 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -368,17 +326,15 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -386,20 +342,22 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         }
     }
 
-    public TenDlcUpdateCampaignParams() { }
+    public TenDlcUpdateCampaignParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TenDlcUpdateCampaignParams(TenDlcUpdateCampaignParams tenDlcUpdateCampaignParams)
-        : base(tenDlcUpdateCampaignParams)
+    public TenDlcUpdateCampaignParams (
+        TenDlcUpdateCampaignParams tenDlcUpdateCampaignParams
+    ) : base(tenDlcUpdateCampaignParams)
     {
         this.CampaignID = tenDlcUpdateCampaignParams.CampaignID;
 
         this._rawBodyData = new(tenDlcUpdateCampaignParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public TenDlcUpdateCampaignParams(
+    public TenDlcUpdateCampaignParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -410,9 +368,9 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TenDlcUpdateCampaignParams(
+    TenDlcUpdateCampaignParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -424,7 +382,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.CampaignID = campaignID;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static TenDlcUpdateCampaignParams FromRawUnchecked(
@@ -439,26 +397,19 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             campaignID
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["CampaignID"] = JsonSerializer.SerializeToElement(this.CampaignID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["CampaignID"] = JsonSerializer.SerializeToElement(this.CampaignID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(TenDlcUpdateCampaignParams? other)
     {
@@ -466,21 +417,20 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
         {
             return false;
         }
-        return (this.CampaignID?.Equals(other.CampaignID) ?? other.CampaignID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.CampaignID?.Equals(other.CampaignID) ?? other.CampaignID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/channels/sms/US/TEN_DLC/campaigns/{0}", this.CampaignID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/sms/US/TEN_DLC/campaigns/{0}",
+            this.CampaignID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -489,10 +439,12 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -502,7 +454,5 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

@@ -14,41 +14,19 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+
+            )
             {
                 City = "city",
                 Country = "country",
                 PostalCode = "postal_code",
                 State = "state",
                 Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages = ["string"],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            },OptInProcessDescription = "opt_in_process_description",PhoneNumber = "phone_number",PrivacyPolicyUrl = "privacy_policy_url",Reason = "reason",ReasonCode = "reason_code",SampleMessages =
+            [
+                "string"
+            ],StartMessage = "start_message",Status = Status.Provisioning,StopMessage = "stop_message",TermsAndConditionsUrl = "terms_and_conditions_url",WebsiteUrl = "website_url",
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -67,7 +45,7 @@ public class RcsAgentTest : TestBase
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
         string expectedHelpMessage = "help_message";
-        RcsAddress expectedOfficialAddress = new()
+        OfficialAddress expectedOfficialAddress = new RcsAddress()
         {
             City = "city",
             Country = "country",
@@ -80,7 +58,10 @@ public class RcsAgentTest : TestBase
         string expectedPrivacyPolicyUrl = "privacy_policy_url";
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
-        List<string> expectedSampleMessages = ["string"];
+        List<string> expectedSampleMessages =
+        [
+            "string"
+        ];
         string expectedStartMessage = "start_message";
         ApiEnum<string, Status> expectedStatus = Status.Provisioning;
         string expectedStopMessage = "stop_message";
@@ -127,41 +108,19 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+
+            )
             {
                 City = "city",
                 Country = "country",
                 PostalCode = "postal_code",
                 State = "state",
                 Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages = ["string"],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            },OptInProcessDescription = "opt_in_process_description",PhoneNumber = "phone_number",PrivacyPolicyUrl = "privacy_policy_url",Reason = "reason",ReasonCode = "reason_code",SampleMessages =
+            [
+                "string"
+            ],StartMessage = "start_message",Status = Status.Provisioning,StopMessage = "stop_message",TermsAndConditionsUrl = "terms_and_conditions_url",WebsiteUrl = "website_url",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -175,48 +134,23 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+
+            )
             {
                 City = "city",
                 Country = "country",
                 PostalCode = "postal_code",
                 State = "state",
                 Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages = ["string"],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            },OptInProcessDescription = "opt_in_process_description",PhoneNumber = "phone_number",PrivacyPolicyUrl = "privacy_policy_url",Reason = "reason",ReasonCode = "reason_code",SampleMessages =
+            [
+                "string"
+            ],StartMessage = "start_message",Status = Status.Provisioning,StopMessage = "stop_message",TermsAndConditionsUrl = "terms_and_conditions_url",WebsiteUrl = "website_url",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsAgent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<RcsAgent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -235,7 +169,7 @@ public class RcsAgentTest : TestBase
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
         string expectedHelpMessage = "help_message";
-        RcsAddress expectedOfficialAddress = new()
+        OfficialAddress expectedOfficialAddress = new RcsAddress()
         {
             City = "city",
             Country = "country",
@@ -248,7 +182,10 @@ public class RcsAgentTest : TestBase
         string expectedPrivacyPolicyUrl = "privacy_policy_url";
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
-        List<string> expectedSampleMessages = ["string"];
+        List<string> expectedSampleMessages =
+        [
+            "string"
+        ];
         string expectedStartMessage = "start_message";
         ApiEnum<string, Status> expectedStatus = Status.Provisioning;
         string expectedStopMessage = "stop_message";
@@ -295,41 +232,19 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+
+            )
             {
                 City = "city",
                 Country = "country",
                 PostalCode = "postal_code",
                 State = "state",
                 Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages = ["string"],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            },OptInProcessDescription = "opt_in_process_description",PhoneNumber = "phone_number",PrivacyPolicyUrl = "privacy_policy_url",Reason = "reason",ReasonCode = "reason_code",SampleMessages =
+            [
+                "string"
+            ],StartMessage = "start_message",Status = Status.Provisioning,StopMessage = "stop_message",TermsAndConditionsUrl = "terms_and_conditions_url",WebsiteUrl = "website_url",
         };
 
         model.Validate();
@@ -338,70 +253,50 @@ public class RcsAgentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new RcsAgent { };
+        var model = new RcsAgent
+        {
+
+        };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.AgentUseCase);
-        Assert.False(model.RawData.ContainsKey("agent_use_case"));
-        Assert.Null(model.BrandColor);
-        Assert.False(model.RawData.ContainsKey("brand_color"));
-        Assert.Null(model.BrandEmail);
-        Assert.False(model.RawData.ContainsKey("brand_email"));
-        Assert.Null(model.BrandName);
-        Assert.False(model.RawData.ContainsKey("brand_name"));
-        Assert.Null(model.BrandPhoneNumber);
-        Assert.False(model.RawData.ContainsKey("brand_phone_number"));
-        Assert.Null(model.BriefCompanyDescription);
-        Assert.False(model.RawData.ContainsKey("brief_company_description"));
-        Assert.Null(model.CompanyEin);
-        Assert.False(model.RawData.ContainsKey("company_ein"));
-        Assert.Null(model.ContactNameAndTitle);
-        Assert.False(model.RawData.ContainsKey("contact_name_and_title"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.CustomerSupportEmail);
-        Assert.False(model.RawData.ContainsKey("customer_support_email"));
-        Assert.Null(model.CustomerSupportPhoneNumber);
-        Assert.False(model.RawData.ContainsKey("customer_support_phone_number"));
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.DisplayName);
-        Assert.False(model.RawData.ContainsKey("display_name"));
-        Assert.Null(model.EntityType);
-        Assert.False(model.RawData.ContainsKey("entity_type"));
-        Assert.Null(model.HelpMessage);
-        Assert.False(model.RawData.ContainsKey("help_message"));
-        Assert.Null(model.OfficialAddress);
-        Assert.False(model.RawData.ContainsKey("official_address"));
-        Assert.Null(model.OptInProcessDescription);
-        Assert.False(model.RawData.ContainsKey("opt_in_process_description"));
-        Assert.Null(model.PhoneNumber);
-        Assert.False(model.RawData.ContainsKey("phone_number"));
-        Assert.Null(model.PrivacyPolicyUrl);
-        Assert.False(model.RawData.ContainsKey("privacy_policy_url"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.False(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.SampleMessages);
-        Assert.False(model.RawData.ContainsKey("sample_messages"));
-        Assert.Null(model.StartMessage);
-        Assert.False(model.RawData.ContainsKey("start_message"));
-        Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));
-        Assert.Null(model.StopMessage);
-        Assert.False(model.RawData.ContainsKey("stop_message"));
-        Assert.Null(model.TermsAndConditionsUrl);
-        Assert.False(model.RawData.ContainsKey("terms_and_conditions_url"));
-        Assert.Null(model.WebsiteUrl);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.AgentUseCase);
+        Assert.False(model.RawData.ContainsKey("agent_use_case"));Assert.Null(model.BrandColor);
+        Assert.False(model.RawData.ContainsKey("brand_color"));Assert.Null(model.BrandEmail);
+        Assert.False(model.RawData.ContainsKey("brand_email"));Assert.Null(model.BrandName);
+        Assert.False(model.RawData.ContainsKey("brand_name"));Assert.Null(model.BrandPhoneNumber);
+        Assert.False(model.RawData.ContainsKey("brand_phone_number"));Assert.Null(model.BriefCompanyDescription);
+        Assert.False(model.RawData.ContainsKey("brief_company_description"));Assert.Null(model.CompanyEin);
+        Assert.False(model.RawData.ContainsKey("company_ein"));Assert.Null(model.ContactNameAndTitle);
+        Assert.False(model.RawData.ContainsKey("contact_name_and_title"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.CustomerSupportEmail);
+        Assert.False(model.RawData.ContainsKey("customer_support_email"));Assert.Null(model.CustomerSupportPhoneNumber);
+        Assert.False(model.RawData.ContainsKey("customer_support_phone_number"));Assert.Null(model.Description);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("display_name"));Assert.Null(model.EntityType);
+        Assert.False(model.RawData.ContainsKey("entity_type"));Assert.Null(model.HelpMessage);
+        Assert.False(model.RawData.ContainsKey("help_message"));Assert.Null(model.OfficialAddress);
+        Assert.False(model.RawData.ContainsKey("official_address"));Assert.Null(model.OptInProcessDescription);
+        Assert.False(model.RawData.ContainsKey("opt_in_process_description"));Assert.Null(model.PhoneNumber);
+        Assert.False(model.RawData.ContainsKey("phone_number"));Assert.Null(model.PrivacyPolicyUrl);
+        Assert.False(model.RawData.ContainsKey("privacy_policy_url"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.SampleMessages);
+        Assert.False(model.RawData.ContainsKey("sample_messages"));Assert.Null(model.StartMessage);
+        Assert.False(model.RawData.ContainsKey("start_message"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.StopMessage);
+        Assert.False(model.RawData.ContainsKey("stop_message"));Assert.Null(model.TermsAndConditionsUrl);
+        Assert.False(model.RawData.ContainsKey("terms_and_conditions_url"));Assert.Null(model.WebsiteUrl);
         Assert.False(model.RawData.ContainsKey("website_url"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new RcsAgent { };
+        var model = new RcsAgent
+        {
+
+        };
 
         model.Validate();
     }
@@ -411,92 +306,41 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = null,
-            AgentUseCase = null,
-            BrandColor = null,
-            BrandEmail = null,
-            BrandName = null,
-            BrandPhoneNumber = null,
-            BriefCompanyDescription = null,
-            CompanyEin = null,
-            ContactNameAndTitle = null,
-            CreatedAt = null,
-            CustomerSupportEmail = null,
-            CustomerSupportPhoneNumber = null,
-            Description = null,
-            DisplayName = null,
-            EntityType = null,
-            HelpMessage = null,
-            OfficialAddress = null,
-            OptInProcessDescription = null,
-            PhoneNumber = null,
-            PrivacyPolicyUrl = null,
-            Reason = null,
-            ReasonCode = null,
-            SampleMessages = null,
-            StartMessage = null,
-            Status = null,
-            StopMessage = null,
-            TermsAndConditionsUrl = null,
-            WebsiteUrl = null,
+
+
+            ID = null,AgentUseCase = null,BrandColor = null,BrandEmail = null,BrandName = null,BrandPhoneNumber = null,BriefCompanyDescription = null,CompanyEin = null,ContactNameAndTitle = null,CreatedAt = null,CustomerSupportEmail = null,CustomerSupportPhoneNumber = null,Description = null,DisplayName = null,EntityType = null,HelpMessage = null,OfficialAddress = null,OptInProcessDescription = null,PhoneNumber = null,PrivacyPolicyUrl = null,Reason = null,ReasonCode = null,SampleMessages = null,StartMessage = null,Status = null,StopMessage = null,TermsAndConditionsUrl = null,WebsiteUrl = null,
         };
 
         Assert.Null(model.ID);
-        Assert.True(model.RawData.ContainsKey("id"));
-        Assert.Null(model.AgentUseCase);
-        Assert.True(model.RawData.ContainsKey("agent_use_case"));
-        Assert.Null(model.BrandColor);
-        Assert.True(model.RawData.ContainsKey("brand_color"));
-        Assert.Null(model.BrandEmail);
-        Assert.True(model.RawData.ContainsKey("brand_email"));
-        Assert.Null(model.BrandName);
-        Assert.True(model.RawData.ContainsKey("brand_name"));
-        Assert.Null(model.BrandPhoneNumber);
-        Assert.True(model.RawData.ContainsKey("brand_phone_number"));
-        Assert.Null(model.BriefCompanyDescription);
-        Assert.True(model.RawData.ContainsKey("brief_company_description"));
-        Assert.Null(model.CompanyEin);
-        Assert.True(model.RawData.ContainsKey("company_ein"));
-        Assert.Null(model.ContactNameAndTitle);
-        Assert.True(model.RawData.ContainsKey("contact_name_and_title"));
-        Assert.Null(model.CreatedAt);
-        Assert.True(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.CustomerSupportEmail);
-        Assert.True(model.RawData.ContainsKey("customer_support_email"));
-        Assert.Null(model.CustomerSupportPhoneNumber);
-        Assert.True(model.RawData.ContainsKey("customer_support_phone_number"));
-        Assert.Null(model.Description);
-        Assert.True(model.RawData.ContainsKey("description"));
-        Assert.Null(model.DisplayName);
-        Assert.True(model.RawData.ContainsKey("display_name"));
-        Assert.Null(model.EntityType);
-        Assert.True(model.RawData.ContainsKey("entity_type"));
-        Assert.Null(model.HelpMessage);
-        Assert.True(model.RawData.ContainsKey("help_message"));
-        Assert.Null(model.OfficialAddress);
-        Assert.True(model.RawData.ContainsKey("official_address"));
-        Assert.Null(model.OptInProcessDescription);
-        Assert.True(model.RawData.ContainsKey("opt_in_process_description"));
-        Assert.Null(model.PhoneNumber);
-        Assert.True(model.RawData.ContainsKey("phone_number"));
-        Assert.Null(model.PrivacyPolicyUrl);
-        Assert.True(model.RawData.ContainsKey("privacy_policy_url"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.True(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.SampleMessages);
-        Assert.True(model.RawData.ContainsKey("sample_messages"));
-        Assert.Null(model.StartMessage);
-        Assert.True(model.RawData.ContainsKey("start_message"));
-        Assert.Null(model.Status);
-        Assert.True(model.RawData.ContainsKey("status"));
-        Assert.Null(model.StopMessage);
-        Assert.True(model.RawData.ContainsKey("stop_message"));
-        Assert.Null(model.TermsAndConditionsUrl);
-        Assert.True(model.RawData.ContainsKey("terms_and_conditions_url"));
-        Assert.Null(model.WebsiteUrl);
+        Assert.True(model.RawData.ContainsKey("id"));Assert.Null(model.AgentUseCase);
+        Assert.True(model.RawData.ContainsKey("agent_use_case"));Assert.Null(model.BrandColor);
+        Assert.True(model.RawData.ContainsKey("brand_color"));Assert.Null(model.BrandEmail);
+        Assert.True(model.RawData.ContainsKey("brand_email"));Assert.Null(model.BrandName);
+        Assert.True(model.RawData.ContainsKey("brand_name"));Assert.Null(model.BrandPhoneNumber);
+        Assert.True(model.RawData.ContainsKey("brand_phone_number"));Assert.Null(model.BriefCompanyDescription);
+        Assert.True(model.RawData.ContainsKey("brief_company_description"));Assert.Null(model.CompanyEin);
+        Assert.True(model.RawData.ContainsKey("company_ein"));Assert.Null(model.ContactNameAndTitle);
+        Assert.True(model.RawData.ContainsKey("contact_name_and_title"));Assert.Null(model.CreatedAt);
+        Assert.True(model.RawData.ContainsKey("created_at"));Assert.Null(model.CustomerSupportEmail);
+        Assert.True(model.RawData.ContainsKey("customer_support_email"));Assert.Null(model.CustomerSupportPhoneNumber);
+        Assert.True(model.RawData.ContainsKey("customer_support_phone_number"));Assert.Null(model.Description);
+        Assert.True(model.RawData.ContainsKey("description"));Assert.Null(model.DisplayName);
+        Assert.True(model.RawData.ContainsKey("display_name"));Assert.Null(model.EntityType);
+        Assert.True(model.RawData.ContainsKey("entity_type"));Assert.Null(model.HelpMessage);
+        Assert.True(model.RawData.ContainsKey("help_message"));Assert.Null(model.OfficialAddress);
+        Assert.True(model.RawData.ContainsKey("official_address"));Assert.Null(model.OptInProcessDescription);
+        Assert.True(model.RawData.ContainsKey("opt_in_process_description"));Assert.Null(model.PhoneNumber);
+        Assert.True(model.RawData.ContainsKey("phone_number"));Assert.Null(model.PrivacyPolicyUrl);
+        Assert.True(model.RawData.ContainsKey("privacy_policy_url"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.SampleMessages);
+        Assert.True(model.RawData.ContainsKey("sample_messages"));Assert.Null(model.StartMessage);
+        Assert.True(model.RawData.ContainsKey("start_message"));Assert.Null(model.Status);
+        Assert.True(model.RawData.ContainsKey("status"));Assert.Null(model.StopMessage);
+        Assert.True(model.RawData.ContainsKey("stop_message"));Assert.Null(model.TermsAndConditionsUrl);
+        Assert.True(model.RawData.ContainsKey("terms_and_conditions_url"));Assert.Null(model.WebsiteUrl);
         Assert.True(model.RawData.ContainsKey("website_url"));
+
     }
 
     [Fact]
@@ -504,34 +348,9 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = null,
-            AgentUseCase = null,
-            BrandColor = null,
-            BrandEmail = null,
-            BrandName = null,
-            BrandPhoneNumber = null,
-            BriefCompanyDescription = null,
-            CompanyEin = null,
-            ContactNameAndTitle = null,
-            CreatedAt = null,
-            CustomerSupportEmail = null,
-            CustomerSupportPhoneNumber = null,
-            Description = null,
-            DisplayName = null,
-            EntityType = null,
-            HelpMessage = null,
-            OfficialAddress = null,
-            OptInProcessDescription = null,
-            PhoneNumber = null,
-            PrivacyPolicyUrl = null,
-            Reason = null,
-            ReasonCode = null,
-            SampleMessages = null,
-            StartMessage = null,
-            Status = null,
-            StopMessage = null,
-            TermsAndConditionsUrl = null,
-            WebsiteUrl = null,
+
+
+            ID = null,AgentUseCase = null,BrandColor = null,BrandEmail = null,BrandName = null,BrandPhoneNumber = null,BriefCompanyDescription = null,CompanyEin = null,ContactNameAndTitle = null,CreatedAt = null,CustomerSupportEmail = null,CustomerSupportPhoneNumber = null,Description = null,DisplayName = null,EntityType = null,HelpMessage = null,OfficialAddress = null,OptInProcessDescription = null,PhoneNumber = null,PrivacyPolicyUrl = null,Reason = null,ReasonCode = null,SampleMessages = null,StartMessage = null,Status = null,StopMessage = null,TermsAndConditionsUrl = null,WebsiteUrl = null,
         };
 
         model.Validate();
@@ -542,41 +361,19 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+
+            )
             {
                 City = "city",
                 Country = "country",
                 PostalCode = "postal_code",
                 State = "state",
                 Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages = ["string"],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
+            },OptInProcessDescription = "opt_in_process_description",PhoneNumber = "phone_number",PrivacyPolicyUrl = "privacy_policy_url",Reason = "reason",ReasonCode = "reason_code",SampleMessages =
+            [
+                "string"
+            ],StartMessage = "start_message",Status = Status.Provisioning,StopMessage = "stop_message",TermsAndConditionsUrl = "terms_and_conditions_url",WebsiteUrl = "website_url",
         };
 
         RcsAgent copied = new(model);
@@ -585,14 +382,60 @@ public class RcsAgentTest : TestBase
     }
 }
 
+public class OfficialAddressTest : TestBase
+{
+    [Fact]
+    public void RcsValidationWorks()
+    {
+        OfficialAddress value = new RcsAddress()
+        {
+            City = "city",
+            Country = "country",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        OfficialAddress value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void RcsSerializationRoundtripWorks()
+    {
+        OfficialAddress value = new RcsAddress()
+        {
+            City = "city",
+            Country = "country",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<OfficialAddress>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        OfficialAddress value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<OfficialAddress>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
 public class StatusTest : TestBase
 {
-    [Theory]
-    [InlineData(Status.Provisioning)]
-    [InlineData(Status.ActionNeeded)]
-    [InlineData(Status.PendingReview)]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Inactive)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)]
     public void Validation_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -603,31 +446,20 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory]
-    [InlineData(Status.Provisioning)]
-    [InlineData(Status.ActionNeeded)]
-    [InlineData(Status.PendingReview)]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Inactive)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)]
     public void SerializationRoundtrip_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, Status> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -635,15 +467,9 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

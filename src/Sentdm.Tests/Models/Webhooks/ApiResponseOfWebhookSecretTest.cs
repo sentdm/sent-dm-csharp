@@ -13,28 +13,43 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        WebhookSecret expectedData = new() { SigningSecret = "signing_secret" };
-        ErrorDetail expectedError = new()
+        ApiResponseOfWebhookSecretData expectedData = new WebhookSecret()
+        {
+            SigningSecret = "signing_secret"
+        };
+        ApiResponseOfWebhookSecretError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -57,28 +72,31 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecret>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecret>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -88,35 +106,47 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecret>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        WebhookSecret expectedData = new() { SigningSecret = "signing_secret" };
-        ErrorDetail expectedError = new()
+        ApiResponseOfWebhookSecretData expectedData = new WebhookSecret()
+        {
+            SigningSecret = "signing_secret"
+        };
+        ApiResponseOfWebhookSecretError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -139,21 +169,27 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -164,20 +200,28 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -185,11 +229,19 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -203,24 +255,31 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -228,18 +287,25 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -255,14 +321,13 @@ public class ApiResponseOfWebhookSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -275,8 +340,7 @@ public class ApiResponseOfWebhookSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -292,17 +356,15 @@ public class ApiResponseOfWebhookSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -315,11 +377,9 @@ public class ApiResponseOfWebhookSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -330,25 +390,135 @@ public class ApiResponseOfWebhookSecretTest : TestBase
     {
         var model = new ApiResponseOfWebhookSecret
         {
-            Data = new() { SigningSecret = "signing_secret" },
-            Error = new()
+            Data = new WebhookSecret()
+            {
+                SigningSecret = "signing_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfWebhookSecret copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ApiResponseOfWebhookSecretDataTest : TestBase
+{
+    [Fact]
+    public void WebhookSecretValidationWorks()
+    {
+        ApiResponseOfWebhookSecretData value = new WebhookSecret()
+        {
+            SigningSecret = "signing_secret"
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfWebhookSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void WebhookSecretSerializationRoundtripWorks()
+    {
+        ApiResponseOfWebhookSecretData value = new WebhookSecret()
+        {
+            SigningSecret = "signing_secret"
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecretData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfWebhookSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecretData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ApiResponseOfWebhookSecretErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        ApiResponseOfWebhookSecretError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfWebhookSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        ApiResponseOfWebhookSecretError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecretError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfWebhookSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookSecretError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

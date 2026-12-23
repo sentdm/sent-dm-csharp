@@ -13,24 +13,25 @@ public sealed class ComplianceService : IComplianceService
     readonly Lazy<IComplianceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IComplianceServiceWithRawResponse WithRawResponse
-    {
+    public IComplianceServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public IComplianceService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new ComplianceService(this._client.WithOptions(modifier));
-    }
+    public IComplianceService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new ComplianceService(this._client.WithOptions(modifier)); }
 
-    public ComplianceService(ISentClient client)
+    public ComplianceService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new ComplianceServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new ComplianceServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -40,9 +41,7 @@ public sealed class ComplianceService : IComplianceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RetrieveRequirements(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.RetrieveRequirements(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -60,10 +59,8 @@ public sealed class ComplianceServiceWithRawResponse : IComplianceServiceWithRaw
         return new ComplianceServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public ComplianceServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public ComplianceServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     [Obsolete("deprecated")]
@@ -80,19 +77,12 @@ public sealed class ComplianceServiceWithRawResponse : IComplianceServiceWithRaw
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfComplianceRequirements = await response
-                    .Deserialize<ApiResponseOfComplianceRequirements>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfComplianceRequirements.Validate();
-                }
-                return apiResponseOfComplianceRequirements;
+        return new(response, async ( token )=>{
+            var apiResponseOfComplianceRequirements = await response.Deserialize<ApiResponseOfComplianceRequirements>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfComplianceRequirements.Validate();
             }
-        );
+            return apiResponseOfComplianceRequirements;
+        });
     }
 }

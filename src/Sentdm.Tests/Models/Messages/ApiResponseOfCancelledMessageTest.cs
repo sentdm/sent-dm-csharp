@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Webhooks;
+using Webhooks = Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Messages;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -34,22 +34,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -58,6 +102,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -70,29 +115,32 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        CancelledMessage expectedData = new()
+        Data expectedData = new CancelledMessage()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ActiveContactPrice = 0,
@@ -112,22 +160,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                     ReasonCode = "reason_code",
                 },
             ],
-            MessageBody = new()
+            MessageBody = new MessageMessageBody()
             {
                 Buttons =
                 [
                     new()
                     {
+                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                        )
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                        )
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new() { Type = "type", Url = "url" },
+                HeaderMedia = new MessageHeaderMedia()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
                 Media =
                 [
                     new()
@@ -136,6 +228,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -148,20 +241,26 @@ public class ApiResponseOfCancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -180,7 +279,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -200,22 +299,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -224,6 +367,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -236,33 +380,33 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCancelledMessage>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCancelledMessage>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -272,7 +416,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -292,22 +436,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -316,6 +504,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -328,36 +517,36 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCancelledMessage>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCancelledMessage>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        CancelledMessage expectedData = new()
+        Data expectedData = new CancelledMessage()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ActiveContactPrice = 0,
@@ -377,22 +566,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                     ReasonCode = "reason_code",
                 },
             ],
-            MessageBody = new()
+            MessageBody = new MessageMessageBody()
             {
                 Buttons =
                 [
                     new()
                     {
+                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                        )
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                        )
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new() { Type = "type", Url = "url" },
+                HeaderMedia = new MessageHeaderMedia()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
                 Media =
                 [
                     new()
@@ -401,6 +634,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -413,20 +647,26 @@ public class ApiResponseOfCancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -445,7 +685,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -465,22 +705,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -489,6 +773,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -501,26 +786,29 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -531,7 +819,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -551,22 +839,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -575,6 +907,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -587,25 +920,30 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -613,7 +951,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -633,22 +971,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -657,6 +1039,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -669,16 +1052,21 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -692,7 +1080,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -712,22 +1100,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -736,6 +1168,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -748,29 +1181,33 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -778,7 +1215,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -798,22 +1235,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -822,6 +1303,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -834,23 +1316,27 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -866,14 +1352,13 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -886,8 +1371,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -903,17 +1387,15 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -926,11 +1408,9 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -941,7 +1421,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
     {
         var model = new ApiResponseOfCancelledMessage
         {
-            Data = new()
+            Data = new CancelledMessage()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -961,22 +1441,66 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new()
+                MessageBody = new MessageMessageBody()
                 {
                     Buttons =
                     [
                         new()
                         {
+                            Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                            )
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                            )
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                    )
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new MessageHeaderMedia()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -985,6 +1509,7 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -997,30 +1522,343 @@ public class ApiResponseOfCancelledMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfCancelledMessage copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class DataTest : TestBase
+{
+    [Fact]
+    public void CancelledMessageValidationWorks()
+    {
+        Data value = new CancelledMessage()
+        {
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ActiveContactPrice = 0,
+            Channel = "channel",
+            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Direction = "direction",
+            Events =
+            [
+                new()
+                {
+                    Status = "status",
+                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Description = "description",
+                    Reason = "reason",
+                    ReasonCode = "reason_code",
+                },
+            ],
+            MessageBody = new MessageMessageBody()
+            {
+                Buttons =
+                [
+                    new()
+                    {
+                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                        )
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                        )
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
+                        PostbackData = "postbackData",
+                        Text = "text",
+                        Type = "type",
+                        Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
+                    },
+                ],
+                Content = "content",
+                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
+                Footer = "footer",
+                Header = "header",
+                HeaderMedia = new MessageHeaderMedia()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
+                Media =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
+                    },
+                ],
+                Subject = "subject",
+            },
+            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Phone = "phone",
+            PhoneInternational = "phone_international",
+            Price = 0,
+            Reason = "reason",
+            ReasonCode = "reason_code",
+            RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateCategory = "template_category",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void CancelledMessageSerializationRoundtripWorks()
+    {
+        Data value = new CancelledMessage()
+        {
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ActiveContactPrice = 0,
+            Channel = "channel",
+            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Direction = "direction",
+            Events =
+            [
+                new()
+                {
+                    Status = "status",
+                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Description = "description",
+                    Reason = "reason",
+                    ReasonCode = "reason_code",
+                },
+            ],
+            MessageBody = new MessageMessageBody()
+            {
+                Buttons =
+                [
+                    new()
+                    {
+                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                        )
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                        )
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
+                        PostbackData = "postbackData",
+                        Text = "text",
+                        Type = "type",
+                        Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
+                    },
+                ],
+                Content = "content",
+                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
+                Footer = "footer",
+                Header = "header",
+                HeaderMedia = new MessageHeaderMedia()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
+                Media =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
+                    },
+                ],
+                Subject = "subject",
+            },
+            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Phone = "phone",
+            PhoneInternational = "phone_international",
+            Price = 0,
+            Reason = "reason",
+            ReasonCode = "reason_code",
+            RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateCategory = "template_category",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

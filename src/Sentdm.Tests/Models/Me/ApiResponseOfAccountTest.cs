@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Me;
-using Sentdm.Models.Webhooks;
+using Webhooks = Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Me;
 
@@ -14,13 +14,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -61,7 +69,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -74,30 +82,41 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        Account expectedData = new()
+        Data expectedData = new Account()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channels = new()
             {
-                Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                Rcs = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Sms = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
                 Whatsapp = new()
                 {
                     BusinessName = "business_name",
@@ -138,7 +157,7 @@ public class ApiResponseOfAccountTest : TestBase
             ],
             SendingPhoneNumber = "sending_phone_number",
             SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Settings = new()
+            Settings = new ProfileSettings()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -152,14 +171,20 @@ public class ApiResponseOfAccountTest : TestBase
             Status = "status",
             Type = "type",
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -178,13 +203,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -225,7 +258,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -238,28 +271,28 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfAccount>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfAccount>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -269,13 +302,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -316,7 +357,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -329,37 +370,45 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfAccount>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfAccount>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Account expectedData = new()
+        Data expectedData = new Account()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channels = new()
             {
-                Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                Rcs = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Sms = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
                 Whatsapp = new()
                 {
                     BusinessName = "business_name",
@@ -400,7 +449,7 @@ public class ApiResponseOfAccountTest : TestBase
             ],
             SendingPhoneNumber = "sending_phone_number",
             SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Settings = new()
+            Settings = new ProfileSettings()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -414,14 +463,20 @@ public class ApiResponseOfAccountTest : TestBase
             Status = "status",
             Type = "type",
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -440,13 +495,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -487,7 +550,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -500,21 +563,24 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -525,13 +591,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -572,7 +646,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -585,20 +659,25 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -606,13 +685,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -653,7 +740,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -666,11 +753,16 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -684,13 +776,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -731,7 +831,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -744,24 +844,28 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -769,13 +873,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -816,7 +928,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -829,18 +941,22 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -856,14 +972,13 @@ public class ApiResponseOfAccountTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -876,8 +991,7 @@ public class ApiResponseOfAccountTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -893,17 +1007,15 @@ public class ApiResponseOfAccountTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -916,11 +1028,9 @@ public class ApiResponseOfAccountTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -931,13 +1041,21 @@ public class ApiResponseOfAccountTest : TestBase
     {
         var model = new ApiResponseOfAccount
         {
-            Data = new()
+            Data = new Account()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channels = new()
                 {
-                    Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-                    Sms = new() { Configured = true, PhoneNumber = "phone_number" },
+                    Rcs = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
+                    Sms = new()
+                    {
+                        Configured = true,
+                        PhoneNumber = "phone_number",
+                    },
                     Whatsapp = new()
                     {
                         BusinessName = "business_name",
@@ -978,7 +1096,7 @@ public class ApiResponseOfAccountTest : TestBase
                 ],
                 SendingPhoneNumber = "sending_phone_number",
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Settings = new()
+                Settings = new ProfileSettings()
                 {
                     AllowContactSharing = true,
                     AllowTemplateSharing = true,
@@ -991,25 +1109,262 @@ public class ApiResponseOfAccountTest : TestBase
                 ShortName = "short_name",
                 Status = "status",
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfAccount copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class DataTest : TestBase
+{
+    [Fact]
+    public void AccountValidationWorks()
+    {
+        Data value = new Account()
+        {
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Channels = new()
+            {
+                Rcs = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Sms = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Whatsapp = new()
+                {
+                    BusinessName = "business_name",
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Email = "email",
+            EnableTemplateAutoCreationForSp = true,
+            Icon = "icon",
+            Name = "name",
+            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Profiles =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Description = "description",
+                    Icon = "icon",
+                    Name = "name",
+                    Role = "role",
+                    Settings = new()
+                    {
+                        AllowContactSharing = true,
+                        AllowTemplateSharing = true,
+                        BillingModel = "billing_model",
+                        InheritContacts = true,
+                        InheritTcrBrand = true,
+                        InheritTcrCampaign = true,
+                        InheritTemplates = true,
+                    },
+                    ShortName = "short_name",
+                    Status = "status",
+                },
+            ],
+            SendingPhoneNumber = "sending_phone_number",
+            SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Settings = new ProfileSettings()
+            {
+                AllowContactSharing = true,
+                AllowTemplateSharing = true,
+                BillingModel = "billing_model",
+                InheritContacts = true,
+                InheritTcrBrand = true,
+                InheritTcrCampaign = true,
+                InheritTemplates = true,
+            },
+            ShortName = "short_name",
+            Status = "status",
+            Type = "type",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void AccountSerializationRoundtripWorks()
+    {
+        Data value = new Account()
+        {
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Channels = new()
+            {
+                Rcs = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Sms = new()
+                {
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+                Whatsapp = new()
+                {
+                    BusinessName = "business_name",
+                    Configured = true,
+                    PhoneNumber = "phone_number",
+                },
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Email = "email",
+            EnableTemplateAutoCreationForSp = true,
+            Icon = "icon",
+            Name = "name",
+            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Profiles =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Description = "description",
+                    Icon = "icon",
+                    Name = "name",
+                    Role = "role",
+                    Settings = new()
+                    {
+                        AllowContactSharing = true,
+                        AllowTemplateSharing = true,
+                        BillingModel = "billing_model",
+                        InheritContacts = true,
+                        InheritTcrBrand = true,
+                        InheritTcrCampaign = true,
+                        InheritTemplates = true,
+                    },
+                    ShortName = "short_name",
+                    Status = "status",
+                },
+            ],
+            SendingPhoneNumber = "sending_phone_number",
+            SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Settings = new ProfileSettings()
+            {
+                AllowContactSharing = true,
+                AllowTemplateSharing = true,
+                BillingModel = "billing_model",
+                InheritContacts = true,
+                InheritTcrBrand = true,
+                InheritTcrCampaign = true,
+                InheritTemplates = true,
+            },
+            ShortName = "short_name",
+            Status = "status",
+            Type = "type",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

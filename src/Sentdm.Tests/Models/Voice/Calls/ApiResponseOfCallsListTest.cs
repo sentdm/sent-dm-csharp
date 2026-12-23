@@ -14,7 +14,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -29,7 +29,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -55,36 +59,47 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        CallsList expectedData = new()
+        ApiResponseOfCallsListData expectedData = new CallsList()
         {
             Calls =
             [
@@ -99,7 +114,11 @@ public class ApiResponseOfCallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new() { Kind = "kind", Value = "value" },
+                    From = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Legs =
                     [
                         new()
@@ -125,12 +144,20 @@ public class ApiResponseOfCallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new() { Kind = "kind", Value = "value" },
+                    To = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                 },
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new PaginationCursors()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -138,10 +165,16 @@ public class ApiResponseOfCallsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfCallsListError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -164,7 +197,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -179,7 +212,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -205,40 +242,48 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsList>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsList>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -248,7 +293,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -263,7 +308,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -289,43 +338,51 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsList>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        CallsList expectedData = new()
+        ApiResponseOfCallsListData expectedData = new CallsList()
         {
             Calls =
             [
@@ -340,7 +397,11 @@ public class ApiResponseOfCallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new() { Kind = "kind", Value = "value" },
+                    From = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Legs =
                     [
                         new()
@@ -366,12 +427,20 @@ public class ApiResponseOfCallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new() { Kind = "kind", Value = "value" },
+                    To = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                 },
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new PaginationCursors()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -379,10 +448,16 @@ public class ApiResponseOfCallsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfCallsListError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -405,7 +480,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -420,7 +495,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -446,33 +525,44 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -483,7 +573,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -498,7 +588,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -524,32 +618,45 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -557,7 +664,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -572,7 +679,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -598,23 +709,36 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -628,7 +752,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -643,7 +767,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -669,36 +797,48 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -706,7 +846,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -721,7 +861,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -747,30 +891,42 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -786,14 +942,13 @@ public class ApiResponseOfCallsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -806,8 +961,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -823,17 +977,15 @@ public class ApiResponseOfCallsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -846,11 +998,9 @@ public class ApiResponseOfCallsListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -861,7 +1011,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new()
+            Data = new CallsList()
             {
                 Calls =
                 [
@@ -876,7 +1026,11 @@ public class ApiResponseOfCallsListTest : TestBase
                         DurationSeconds = 0,
                         EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         FailureReason = "failure_reason",
-                        From = new() { Kind = "kind", Value = "value" },
+                        From = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                         Legs =
                         [
                             new()
@@ -902,37 +1056,276 @@ public class ApiResponseOfCallsListTest : TestBase
                                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        To = new() { Kind = "kind", Value = "value" },
+                        To = new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
                     },
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new PaginationCursors()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfCallsList copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ApiResponseOfCallsListDataTest : TestBase
+{
+    [Fact]
+    public void CallsListValidationWorks()
+    {
+        ApiResponseOfCallsListData value = new CallsList()
+        {
+            Calls =
+            [
+                new()
+                {
+                    ID = "id",
+                    AgentID = "agent_id",
+                    AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    CallerIDUsed = "caller_id_used",
+                    ConnectedNumber = "connected_number",
+                    Direction = "direction",
+                    DurationSeconds = 0,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FailureReason = "failure_reason",
+                    From = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                    Legs =
+                    [
+                        new()
+                        {
+                            BilledMinutes = 0,
+                            Cost = 0,
+                            Currency = "currency",
+                            Direction = "direction",
+                            Number = "number",
+                        },
+                    ],
+                    Mode = "mode",
+                    Number = "number",
+                    Price = 0,
+                    RecordingAvailable = true,
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = "status",
+                    Timeline =
+                    [
+                        new()
+                        {
+                            Status = "status",
+                            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        },
+                    ],
+                    To = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                },
+            ],
+            Pagination = new()
+            {
+                Cursors = new PaginationCursors()
+                {
+                    After = "after",
+                    Before = "before",
+                },
+                HasMore = true,
+                Page = 0,
+                PageSize = 0,
+                TotalCount = 0,
+                TotalPages = 0,
+            },
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfCallsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void CallsListSerializationRoundtripWorks()
+    {
+        ApiResponseOfCallsListData value = new CallsList()
+        {
+            Calls =
+            [
+                new()
+                {
+                    ID = "id",
+                    AgentID = "agent_id",
+                    AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    CallerIDUsed = "caller_id_used",
+                    ConnectedNumber = "connected_number",
+                    Direction = "direction",
+                    DurationSeconds = 0,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FailureReason = "failure_reason",
+                    From = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                    Legs =
+                    [
+                        new()
+                        {
+                            BilledMinutes = 0,
+                            Cost = 0,
+                            Currency = "currency",
+                            Direction = "direction",
+                            Number = "number",
+                        },
+                    ],
+                    Mode = "mode",
+                    Number = "number",
+                    Price = 0,
+                    RecordingAvailable = true,
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = "status",
+                    Timeline =
+                    [
+                        new()
+                        {
+                            Status = "status",
+                            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        },
+                    ],
+                    To = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                },
+            ],
+            Pagination = new()
+            {
+                Cursors = new PaginationCursors()
+                {
+                    After = "after",
+                    Before = "before",
+                },
+                HasMore = true,
+                Page = 0,
+                PageSize = 0,
+                TotalCount = 0,
+                TotalPages = 0,
+            },
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfCallsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ApiResponseOfCallsListErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        ApiResponseOfCallsListError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfCallsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        ApiResponseOfCallsListError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfCallsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

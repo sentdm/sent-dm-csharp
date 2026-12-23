@@ -14,28 +14,43 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        VoiceSecret expectedData = new() { CallbackSecret = "callback_secret" };
-        ErrorDetail expectedError = new()
+        ApiResponseOfVoiceSecretData expectedData = new VoiceSecret()
+        {
+            CallbackSecret = "callback_secret"
+        };
+        ApiResponseOfVoiceSecretError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -58,28 +73,31 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecret>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecret>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -89,35 +107,47 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecret>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        VoiceSecret expectedData = new() { CallbackSecret = "callback_secret" };
-        ErrorDetail expectedError = new()
+        ApiResponseOfVoiceSecretData expectedData = new VoiceSecret()
+        {
+            CallbackSecret = "callback_secret"
+        };
+        ApiResponseOfVoiceSecretError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -140,21 +170,27 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -165,20 +201,28 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -186,11 +230,19 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -204,24 +256,31 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -229,18 +288,25 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -256,14 +322,13 @@ public class ApiResponseOfVoiceSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -276,8 +341,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -293,17 +357,15 @@ public class ApiResponseOfVoiceSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -316,11 +378,9 @@ public class ApiResponseOfVoiceSecretTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -331,25 +391,135 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new() { CallbackSecret = "callback_secret" },
-            Error = new()
+            Data = new VoiceSecret()
+            {
+                CallbackSecret = "callback_secret"
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfVoiceSecret copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ApiResponseOfVoiceSecretDataTest : TestBase
+{
+    [Fact]
+    public void VoiceSecretValidationWorks()
+    {
+        ApiResponseOfVoiceSecretData value = new VoiceSecret()
+        {
+            CallbackSecret = "callback_secret"
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfVoiceSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void VoiceSecretSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceSecretData value = new VoiceSecret()
+        {
+            CallbackSecret = "callback_secret"
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ApiResponseOfVoiceSecretErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        ApiResponseOfVoiceSecretError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfVoiceSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceSecretError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

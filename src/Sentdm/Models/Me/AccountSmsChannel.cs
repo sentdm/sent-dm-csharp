@@ -16,17 +16,15 @@ public sealed record class AccountSmsChannel : JsonModel
     /// <summary>
     /// Whether SMS is configured for this account
     /// </summary>
-    public bool? Configured
-    {
-        get
-        {
+    public bool? Configured {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("configured");
+            return this._rawData.GetNullableStruct<bool>(
+                "configured"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -35,14 +33,14 @@ public sealed record class AccountSmsChannel : JsonModel
     }
 
     /// <summary>
-    /// Sending phone number in E.164 format
+    /// Configured SMS number, short code or alphanumeric sender ID. Omitted when unset.
     /// </summary>
-    public string? PhoneNumber
-    {
-        get
-        {
+    public string? PhoneNumber {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("phone_number");
+            return this._rawData.GetNullableClass<string>(
+                "phone_number"
+            );
         }
         init { this._rawData.Set("phone_number", value); }
     }
@@ -54,39 +52,38 @@ public sealed record class AccountSmsChannel : JsonModel
         _ = this.PhoneNumber;
     }
 
-    public AccountSmsChannel() { }
+    public AccountSmsChannel ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AccountSmsChannel(AccountSmsChannel accountSmsChannel)
-        : base(accountSmsChannel) { }
-#pragma warning restore CS8618
+    public AccountSmsChannel (AccountSmsChannel accountSmsChannel) : base(
+        accountSmsChannel
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public AccountSmsChannel(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public AccountSmsChannel (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    AccountSmsChannel(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    AccountSmsChannel (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="AccountSmsChannelFromRaw.FromRawUnchecked"/>
     public static AccountSmsChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class AccountSmsChannelFromRaw : IFromRawJson<AccountSmsChannel>
 {
     /// <inheritdoc/>
-    public AccountSmsChannel FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        AccountSmsChannel.FromRawUnchecked(rawData);
+    public AccountSmsChannel FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>AccountSmsChannel.FromRawUnchecked(rawData);
 }

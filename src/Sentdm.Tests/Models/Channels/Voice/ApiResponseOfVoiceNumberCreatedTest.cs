@@ -14,7 +14,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -22,27 +22,33 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        VoiceNumberCreated expectedData = new()
+        ApiResponseOfVoiceNumberCreatedData expectedData = new VoiceNumberCreated(
+
+        )
         {
             AgentID = "agent_id",
             CallbackUrl = "callback_url",
@@ -50,14 +56,21 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CallbackSecret = "callback_secret",
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfVoiceNumberCreatedError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -80,7 +93,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -88,31 +101,32 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreated>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreated>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -122,7 +136,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -130,34 +144,37 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreated>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreated>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        VoiceNumberCreated expectedData = new()
+        ApiResponseOfVoiceNumberCreatedData expectedData = new VoiceNumberCreated(
+
+        )
         {
             AgentID = "agent_id",
             CallbackUrl = "callback_url",
@@ -165,14 +182,21 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CallbackSecret = "callback_secret",
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfVoiceNumberCreatedError expectedError = new ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -195,7 +219,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -203,24 +227,28 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -231,7 +259,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -239,23 +267,29 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -263,7 +297,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -271,14 +305,20 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -292,7 +332,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -300,27 +340,32 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -328,7 +373,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -336,21 +381,26 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -366,14 +416,13 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -386,8 +435,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -403,17 +451,15 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -426,11 +472,9 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -441,7 +485,7 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumberCreated
         {
-            Data = new()
+            Data = new VoiceNumberCreated()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -449,28 +493,154 @@ public class ApiResponseOfVoiceNumberCreatedTest : TestBase
                 DefaultForAppCalls = true,
                 Number = "number",
                 RoutesTo = "routes_to",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CallbackSecret = "callback_secret",
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfVoiceNumberCreated copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ApiResponseOfVoiceNumberCreatedDataTest : TestBase
+{
+    [Fact]
+    public void VoiceNumberCreatedValidationWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedData value = new VoiceNumberCreated()
+        {
+            AgentID = "agent_id",
+            CallbackUrl = "callback_url",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DefaultForAppCalls = true,
+            Number = "number",
+            RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallbackSecret = "callback_secret",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void VoiceNumberCreatedSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedData value = new VoiceNumberCreated()
+        {
+            AgentID = "agent_id",
+            CallbackUrl = "callback_url",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DefaultForAppCalls = true,
+            Number = "number",
+            RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallbackSecret = "callback_secret",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreatedData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreatedData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ApiResponseOfVoiceNumberCreatedErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreatedError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfVoiceNumberCreatedError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberCreatedError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

@@ -19,12 +19,12 @@ public sealed record class VoiceNumber : JsonModel
     /// It wins over callback_url for calls to the number; calls your app places from
     /// the number still follow your app. Null when no agent answers the number.
     /// </summary>
-    public string? AgentID
-    {
-        get
-        {
+    public string? AgentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("agent_id");
+            return this._rawData.GetNullableClass<string>(
+                "agent_id"
+            );
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -35,27 +35,25 @@ public sealed record class VoiceNumber : JsonModel
     /// decides the call. The signing secret is not on this read; it is shown when
     /// voice is turned on and by the rotate endpoint.
     /// </summary>
-    public string? CallbackUrl
-    {
-        get
-        {
+    public string? CallbackUrl {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("callback_url");
+            return this._rawData.GetNullableClass<string>(
+                "callback_url"
+            );
         }
         init { this._rawData.Set("callback_url", value); }
     }
 
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -68,17 +66,15 @@ public sealed record class VoiceNumber : JsonModel
     /// token names no number. Exactly one active voice number carries it while the
     /// profile has any.
     /// </summary>
-    public bool? DefaultForAppCalls
-    {
-        get
-        {
+    public bool? DefaultForAppCalls {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("default_for_app_calls");
+            return this._rawData.GetNullableStruct<bool>(
+                "default_for_app_calls"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -89,17 +85,15 @@ public sealed record class VoiceNumber : JsonModel
     /// <summary>
     /// The number, in E.164.
     /// </summary>
-    public string? Number
-    {
-        get
-        {
+    public string? Number {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("number");
+            return this._rawData.GetNullableClass<string>(
+                "number"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -108,22 +102,21 @@ public sealed record class VoiceNumber : JsonModel
     }
 
     /// <summary>
-    /// Who answers calls to this number: agent, the voice agent in agent_id; agent_pending,
-    /// that agent once the number has finished moving to it, with calls possibly
-    /// unanswered until then; callback, your callback_url; or none, in which case
-    /// calls to it are declined.
+    /// Configured destination, retained even while inactive. Check status first:
+    /// only ACTIVE numbers route calls. agent routes to the voice agent in agent_id;
+    /// agent_pending, that agent once the number has finished moving to it, with
+    /// calls possibly unanswered until then; callback, your callback_url; or none,
+    /// in which case calls to it are declined.
     /// </summary>
-    public string? RoutesTo
-    {
-        get
-        {
+    public string? RoutesTo {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("routes_to");
+            return this._rawData.GetNullableClass<string>(
+                "routes_to"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -132,21 +125,38 @@ public sealed record class VoiceNumber : JsonModel
     }
 
     /// <summary>
+    /// The voice sender's UUID, usable in agent channels.sender_ids.
+    /// </summary>
+    public string? SenderID {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "sender_id"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("sender_id", value);
+        }
+    }
+
+    /// <summary>
     /// ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
     /// provisions: a number the customer holds can carry calls the moment voice is
     /// turned on for it.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -154,17 +164,15 @@ public sealed record class VoiceNumber : JsonModel
         }
     }
 
-    public DateTimeOffset? UpdatedAt
-    {
-        get
-        {
+    public DateTimeOffset? UpdatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "updated_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -181,41 +189,41 @@ public sealed record class VoiceNumber : JsonModel
         _ = this.DefaultForAppCalls;
         _ = this.Number;
         _ = this.RoutesTo;
+        _ = this.SenderID;
         _ = this.Status;
         _ = this.UpdatedAt;
     }
 
-    public VoiceNumber() { }
+    public VoiceNumber ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceNumber(VoiceNumber voiceNumber)
-        : base(voiceNumber) { }
-#pragma warning restore CS8618
+    public VoiceNumber (VoiceNumber voiceNumber) : base(voiceNumber)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceNumber(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceNumber (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceNumber(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceNumber (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceNumberFromRaw.FromRawUnchecked"/>
-    public static VoiceNumber FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static VoiceNumber FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceNumberFromRaw : IFromRawJson<VoiceNumber>
 {
     /// <inheritdoc/>
-    public VoiceNumber FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceNumber.FromRawUnchecked(rawData);
+    public VoiceNumber FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceNumber.FromRawUnchecked(rawData);
 }

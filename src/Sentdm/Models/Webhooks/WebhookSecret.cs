@@ -10,17 +10,15 @@ namespace Sentdm.Models.Webhooks;
 [JsonConverter(typeof(JsonModelConverter<WebhookSecret, WebhookSecretFromRaw>))]
 public sealed record class WebhookSecret : JsonModel
 {
-    public string? SigningSecret
-    {
-        get
-        {
+    public string? SigningSecret {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("signing_secret");
+            return this._rawData.GetNullableClass<string>(
+                "signing_secret"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -30,41 +28,38 @@ public sealed record class WebhookSecret : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    {
-        _ = this.SigningSecret;
-    }
+    { _ = this.SigningSecret; }
 
-    public WebhookSecret() { }
+    public WebhookSecret ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WebhookSecret(WebhookSecret webhookSecret)
-        : base(webhookSecret) { }
-#pragma warning restore CS8618
+    public WebhookSecret (WebhookSecret webhookSecret) : base(webhookSecret)
+    {  }
+    #pragma warning restore CS8618
 
-    public WebhookSecret(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public WebhookSecret (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    WebhookSecret(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    WebhookSecret (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="WebhookSecretFromRaw.FromRawUnchecked"/>
-    public static WebhookSecret FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static WebhookSecret FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class WebhookSecretFromRaw : IFromRawJson<WebhookSecret>
 {
     /// <inheritdoc/>
-    public WebhookSecret FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        WebhookSecret.FromRawUnchecked(rawData);
+    public WebhookSecret FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>WebhookSecret.FromRawUnchecked(rawData);
 }

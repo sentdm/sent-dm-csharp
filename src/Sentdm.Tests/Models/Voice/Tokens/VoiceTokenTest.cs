@@ -12,10 +12,7 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
+            Token = "token",ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Identity = "identity",Number = "number",
         };
 
         string expectedToken = "token";
@@ -34,17 +31,11 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
+            Token = "token",ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Identity = "identity",Number = "number",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceToken>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceToken>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -54,17 +45,11 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
+            Token = "token",ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Identity = "identity",Number = "number",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceToken>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceToken>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedToken = "token";
@@ -83,10 +68,7 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
+            Token = "token",ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Identity = "identity",Number = "number",
         };
 
         model.Validate();
@@ -95,22 +77,26 @@ public class VoiceTokenTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceToken { };
+        var model = new VoiceToken
+        {
+
+        };
 
         Assert.Null(model.Token);
-        Assert.False(model.RawData.ContainsKey("token"));
-        Assert.Null(model.ExpiresAt);
-        Assert.False(model.RawData.ContainsKey("expires_at"));
-        Assert.Null(model.Identity);
-        Assert.False(model.RawData.ContainsKey("identity"));
-        Assert.Null(model.Number);
+        Assert.False(model.RawData.ContainsKey("token"));Assert.Null(model.ExpiresAt);
+        Assert.False(model.RawData.ContainsKey("expires_at"));Assert.Null(model.Identity);
+        Assert.False(model.RawData.ContainsKey("identity"));Assert.Null(model.Number);
         Assert.False(model.RawData.ContainsKey("number"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceToken { };
+        var model = new VoiceToken
+        {
+
+        };
 
         model.Validate();
     }
@@ -120,21 +106,18 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Token = null,
-            ExpiresAt = null,
-            Identity = null,
-            Number = null,
+            Token = null,ExpiresAt = null,Identity = null,Number = null,
         };
 
         Assert.Null(model.Token);
-        Assert.False(model.RawData.ContainsKey("token"));
-        Assert.Null(model.ExpiresAt);
-        Assert.False(model.RawData.ContainsKey("expires_at"));
-        Assert.Null(model.Identity);
-        Assert.False(model.RawData.ContainsKey("identity"));
-        Assert.Null(model.Number);
+        Assert.False(model.RawData.ContainsKey("token"));Assert.Null(model.ExpiresAt);
+        Assert.False(model.RawData.ContainsKey("expires_at"));Assert.Null(model.Identity);
+        Assert.False(model.RawData.ContainsKey("identity"));Assert.Null(model.Number);
         Assert.False(model.RawData.ContainsKey("number"));
+
     }
 
     [Fact]
@@ -142,11 +125,10 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Token = null,
-            ExpiresAt = null,
-            Identity = null,
-            Number = null,
+            Token = null,ExpiresAt = null,Identity = null,Number = null,
         };
 
         model.Validate();
@@ -157,10 +139,7 @@ public class VoiceTokenTest : TestBase
     {
         var model = new VoiceToken
         {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
+            Token = "token",ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Identity = "identity",Number = "number",
         };
 
         VoiceToken copied = new(model);

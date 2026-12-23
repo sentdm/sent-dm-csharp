@@ -31,8 +31,7 @@ public class MarketComplianceTest : TestBase
                 TaxID = "xx",
                 TaxIDType = "tax_id_type",
                 Website = "website",
-            },
-            Campaign = new()
+            },Campaign = new()
             {
                 Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                 HelpKeywords = "help_keywords",
@@ -49,7 +48,10 @@ public class MarketComplianceTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            "xxxxxxxxxxxxxxxxxxxx"
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -93,7 +95,10 @@ public class MarketComplianceTest : TestBase
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
             ],
@@ -127,8 +132,7 @@ public class MarketComplianceTest : TestBase
                 TaxID = "xx",
                 TaxIDType = "tax_id_type",
                 Website = "website",
-            },
-            Campaign = new()
+            },Campaign = new()
             {
                 Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                 HelpKeywords = "help_keywords",
@@ -145,7 +149,10 @@ public class MarketComplianceTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            "xxxxxxxxxxxxxxxxxxxx"
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -154,10 +161,7 @@ public class MarketComplianceTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MarketCompliance>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MarketCompliance>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -185,8 +189,7 @@ public class MarketComplianceTest : TestBase
                 TaxID = "xx",
                 TaxIDType = "tax_id_type",
                 Website = "website",
-            },
-            Campaign = new()
+            },Campaign = new()
             {
                 Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                 HelpKeywords = "help_keywords",
@@ -203,7 +206,10 @@ public class MarketComplianceTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            "xxxxxxxxxxxxxxxxxxxx"
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -212,10 +218,7 @@ public class MarketComplianceTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MarketCompliance>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MarketCompliance>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         Brand expectedBrand = new()
@@ -254,7 +257,10 @@ public class MarketComplianceTest : TestBase
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
             ],
@@ -288,8 +294,7 @@ public class MarketComplianceTest : TestBase
                 TaxID = "xx",
                 TaxIDType = "tax_id_type",
                 Website = "website",
-            },
-            Campaign = new()
+            },Campaign = new()
             {
                 Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                 HelpKeywords = "help_keywords",
@@ -306,7 +311,10 @@ public class MarketComplianceTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            "xxxxxxxxxxxxxxxxxxxx"
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -320,18 +328,24 @@ public class MarketComplianceTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MarketCompliance { };
+        var model = new MarketCompliance
+        {
+
+        };
 
         Assert.Null(model.Brand);
-        Assert.False(model.RawData.ContainsKey("brand"));
-        Assert.Null(model.Campaign);
+        Assert.False(model.RawData.ContainsKey("brand"));Assert.Null(model.Campaign);
         Assert.False(model.RawData.ContainsKey("campaign"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MarketCompliance { };
+        var model = new MarketCompliance
+        {
+
+        };
 
         model.Validate();
     }
@@ -341,15 +355,16 @@ public class MarketComplianceTest : TestBase
     {
         var model = new MarketCompliance
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Brand = null,
-            Campaign = null,
+            Brand = null,Campaign = null,
         };
 
         Assert.Null(model.Brand);
-        Assert.False(model.RawData.ContainsKey("brand"));
-        Assert.Null(model.Campaign);
+        Assert.False(model.RawData.ContainsKey("brand"));Assert.Null(model.Campaign);
         Assert.False(model.RawData.ContainsKey("campaign"));
+
     }
 
     [Fact]
@@ -357,9 +372,10 @@ public class MarketComplianceTest : TestBase
     {
         var model = new MarketCompliance
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Brand = null,
-            Campaign = null,
+            Brand = null,Campaign = null,
         };
 
         model.Validate();
@@ -388,8 +404,7 @@ public class MarketComplianceTest : TestBase
                 TaxID = "xx",
                 TaxIDType = "tax_id_type",
                 Website = "website",
-            },
-            Campaign = new()
+            },Campaign = new()
             {
                 Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                 HelpKeywords = "help_keywords",
@@ -406,7 +421,10 @@ public class MarketComplianceTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            "xxxxxxxxxxxxxxxxxxxx"
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -427,22 +445,7 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
-            BusinessName = "xxx",
-            City = "city",
-            ContactEmail = "dev@stainless.com",
-            ContactName = "contact_name",
-            ContactPhone = "contact_phone",
-            Country = "country",
-            EinIssuingCountry = "ein_issuing_country",
-            EntityType = EntityType.PrivateProfit,
-            Inherit = true,
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "xx",
-            TaxIDType = "tax_id_type",
-            Website = "website",
+            BusinessName = "xxx",City = "city",ContactEmail = "dev@stainless.com",ContactName = "contact_name",ContactPhone = "contact_phone",Country = "country",EinIssuingCountry = "ein_issuing_country",EntityType = EntityType.PrivateProfit,Inherit = true,LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "xx",TaxIDType = "tax_id_type",Website = "website",
         };
 
         string expectedBusinessName = "xxx";
@@ -485,22 +488,7 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
-            BusinessName = "xxx",
-            City = "city",
-            ContactEmail = "dev@stainless.com",
-            ContactName = "contact_name",
-            ContactPhone = "contact_phone",
-            Country = "country",
-            EinIssuingCountry = "ein_issuing_country",
-            EntityType = EntityType.PrivateProfit,
-            Inherit = true,
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "xx",
-            TaxIDType = "tax_id_type",
-            Website = "website",
+            BusinessName = "xxx",City = "city",ContactEmail = "dev@stainless.com",ContactName = "contact_name",ContactPhone = "contact_phone",Country = "country",EinIssuingCountry = "ein_issuing_country",EntityType = EntityType.PrivateProfit,Inherit = true,LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "xx",TaxIDType = "tax_id_type",Website = "website",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -514,22 +502,7 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
-            BusinessName = "xxx",
-            City = "city",
-            ContactEmail = "dev@stainless.com",
-            ContactName = "contact_name",
-            ContactPhone = "contact_phone",
-            Country = "country",
-            EinIssuingCountry = "ein_issuing_country",
-            EntityType = EntityType.PrivateProfit,
-            Inherit = true,
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "xx",
-            TaxIDType = "tax_id_type",
-            Website = "website",
+            BusinessName = "xxx",City = "city",ContactEmail = "dev@stainless.com",ContactName = "contact_name",ContactPhone = "contact_phone",Country = "country",EinIssuingCountry = "ein_issuing_country",EntityType = EntityType.PrivateProfit,Inherit = true,LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "xx",TaxIDType = "tax_id_type",Website = "website",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -576,22 +549,7 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
-            BusinessName = "xxx",
-            City = "city",
-            ContactEmail = "dev@stainless.com",
-            ContactName = "contact_name",
-            ContactPhone = "contact_phone",
-            Country = "country",
-            EinIssuingCountry = "ein_issuing_country",
-            EntityType = EntityType.PrivateProfit,
-            Inherit = true,
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "xx",
-            TaxIDType = "tax_id_type",
-            Website = "website",
+            BusinessName = "xxx",City = "city",ContactEmail = "dev@stainless.com",ContactName = "contact_name",ContactPhone = "contact_phone",Country = "country",EinIssuingCountry = "ein_issuing_country",EntityType = EntityType.PrivateProfit,Inherit = true,LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "xx",TaxIDType = "tax_id_type",Website = "website",
         };
 
         model.Validate();
@@ -600,46 +558,38 @@ public class BrandTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Brand { };
+        var model = new Brand
+        {
+
+        };
 
         Assert.Null(model.BusinessName);
-        Assert.False(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.City);
-        Assert.False(model.RawData.ContainsKey("city"));
-        Assert.Null(model.ContactEmail);
-        Assert.False(model.RawData.ContainsKey("contact_email"));
-        Assert.Null(model.ContactName);
-        Assert.False(model.RawData.ContainsKey("contact_name"));
-        Assert.Null(model.ContactPhone);
-        Assert.False(model.RawData.ContainsKey("contact_phone"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.EinIssuingCountry);
-        Assert.False(model.RawData.ContainsKey("ein_issuing_country"));
-        Assert.Null(model.EntityType);
-        Assert.False(model.RawData.ContainsKey("entity_type"));
-        Assert.Null(model.Inherit);
-        Assert.False(model.RawData.ContainsKey("inherit"));
-        Assert.Null(model.LegalName);
-        Assert.False(model.RawData.ContainsKey("legal_name"));
-        Assert.Null(model.PostalCode);
-        Assert.False(model.RawData.ContainsKey("postal_code"));
-        Assert.Null(model.State);
-        Assert.False(model.RawData.ContainsKey("state"));
-        Assert.Null(model.Street);
-        Assert.False(model.RawData.ContainsKey("street"));
-        Assert.Null(model.TaxID);
-        Assert.False(model.RawData.ContainsKey("tax_id"));
-        Assert.Null(model.TaxIDType);
-        Assert.False(model.RawData.ContainsKey("tax_id_type"));
-        Assert.Null(model.Website);
+        Assert.False(model.RawData.ContainsKey("business_name"));Assert.Null(model.City);
+        Assert.False(model.RawData.ContainsKey("city"));Assert.Null(model.ContactEmail);
+        Assert.False(model.RawData.ContainsKey("contact_email"));Assert.Null(model.ContactName);
+        Assert.False(model.RawData.ContainsKey("contact_name"));Assert.Null(model.ContactPhone);
+        Assert.False(model.RawData.ContainsKey("contact_phone"));Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.EinIssuingCountry);
+        Assert.False(model.RawData.ContainsKey("ein_issuing_country"));Assert.Null(model.EntityType);
+        Assert.False(model.RawData.ContainsKey("entity_type"));Assert.Null(model.Inherit);
+        Assert.False(model.RawData.ContainsKey("inherit"));Assert.Null(model.LegalName);
+        Assert.False(model.RawData.ContainsKey("legal_name"));Assert.Null(model.PostalCode);
+        Assert.False(model.RawData.ContainsKey("postal_code"));Assert.Null(model.State);
+        Assert.False(model.RawData.ContainsKey("state"));Assert.Null(model.Street);
+        Assert.False(model.RawData.ContainsKey("street"));Assert.Null(model.TaxID);
+        Assert.False(model.RawData.ContainsKey("tax_id"));Assert.Null(model.TaxIDType);
+        Assert.False(model.RawData.ContainsKey("tax_id_type"));Assert.Null(model.Website);
         Assert.False(model.RawData.ContainsKey("website"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Brand { };
+        var model = new Brand
+        {
+
+        };
 
         model.Validate();
     }
@@ -649,57 +599,30 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
+
+
             // Null should be interpreted as omitted for these properties
-            BusinessName = null,
-            City = null,
-            ContactEmail = null,
-            ContactName = null,
-            ContactPhone = null,
-            Country = null,
-            EinIssuingCountry = null,
-            EntityType = null,
-            Inherit = null,
-            LegalName = null,
-            PostalCode = null,
-            State = null,
-            Street = null,
-            TaxID = null,
-            TaxIDType = null,
-            Website = null,
+            BusinessName = null,City = null,ContactEmail = null,ContactName = null,ContactPhone = null,Country = null,EinIssuingCountry = null,EntityType = null,Inherit = null,LegalName = null,PostalCode = null,State = null,Street = null,TaxID = null,TaxIDType = null,Website = null,
         };
 
         Assert.Null(model.BusinessName);
-        Assert.False(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.City);
-        Assert.False(model.RawData.ContainsKey("city"));
-        Assert.Null(model.ContactEmail);
-        Assert.False(model.RawData.ContainsKey("contact_email"));
-        Assert.Null(model.ContactName);
-        Assert.False(model.RawData.ContainsKey("contact_name"));
-        Assert.Null(model.ContactPhone);
-        Assert.False(model.RawData.ContainsKey("contact_phone"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.EinIssuingCountry);
-        Assert.False(model.RawData.ContainsKey("ein_issuing_country"));
-        Assert.Null(model.EntityType);
-        Assert.False(model.RawData.ContainsKey("entity_type"));
-        Assert.Null(model.Inherit);
-        Assert.False(model.RawData.ContainsKey("inherit"));
-        Assert.Null(model.LegalName);
-        Assert.False(model.RawData.ContainsKey("legal_name"));
-        Assert.Null(model.PostalCode);
-        Assert.False(model.RawData.ContainsKey("postal_code"));
-        Assert.Null(model.State);
-        Assert.False(model.RawData.ContainsKey("state"));
-        Assert.Null(model.Street);
-        Assert.False(model.RawData.ContainsKey("street"));
-        Assert.Null(model.TaxID);
-        Assert.False(model.RawData.ContainsKey("tax_id"));
-        Assert.Null(model.TaxIDType);
-        Assert.False(model.RawData.ContainsKey("tax_id_type"));
-        Assert.Null(model.Website);
+        Assert.False(model.RawData.ContainsKey("business_name"));Assert.Null(model.City);
+        Assert.False(model.RawData.ContainsKey("city"));Assert.Null(model.ContactEmail);
+        Assert.False(model.RawData.ContainsKey("contact_email"));Assert.Null(model.ContactName);
+        Assert.False(model.RawData.ContainsKey("contact_name"));Assert.Null(model.ContactPhone);
+        Assert.False(model.RawData.ContainsKey("contact_phone"));Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.EinIssuingCountry);
+        Assert.False(model.RawData.ContainsKey("ein_issuing_country"));Assert.Null(model.EntityType);
+        Assert.False(model.RawData.ContainsKey("entity_type"));Assert.Null(model.Inherit);
+        Assert.False(model.RawData.ContainsKey("inherit"));Assert.Null(model.LegalName);
+        Assert.False(model.RawData.ContainsKey("legal_name"));Assert.Null(model.PostalCode);
+        Assert.False(model.RawData.ContainsKey("postal_code"));Assert.Null(model.State);
+        Assert.False(model.RawData.ContainsKey("state"));Assert.Null(model.Street);
+        Assert.False(model.RawData.ContainsKey("street"));Assert.Null(model.TaxID);
+        Assert.False(model.RawData.ContainsKey("tax_id"));Assert.Null(model.TaxIDType);
+        Assert.False(model.RawData.ContainsKey("tax_id_type"));Assert.Null(model.Website);
         Assert.False(model.RawData.ContainsKey("website"));
+
     }
 
     [Fact]
@@ -707,23 +630,10 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
+
+
             // Null should be interpreted as omitted for these properties
-            BusinessName = null,
-            City = null,
-            ContactEmail = null,
-            ContactName = null,
-            ContactPhone = null,
-            Country = null,
-            EinIssuingCountry = null,
-            EntityType = null,
-            Inherit = null,
-            LegalName = null,
-            PostalCode = null,
-            State = null,
-            Street = null,
-            TaxID = null,
-            TaxIDType = null,
-            Website = null,
+            BusinessName = null,City = null,ContactEmail = null,ContactName = null,ContactPhone = null,Country = null,EinIssuingCountry = null,EntityType = null,Inherit = null,LegalName = null,PostalCode = null,State = null,Street = null,TaxID = null,TaxIDType = null,Website = null,
         };
 
         model.Validate();
@@ -734,22 +644,7 @@ public class BrandTest : TestBase
     {
         var model = new Brand
         {
-            BusinessName = "xxx",
-            City = "city",
-            ContactEmail = "dev@stainless.com",
-            ContactName = "contact_name",
-            ContactPhone = "contact_phone",
-            Country = "country",
-            EinIssuingCountry = "ein_issuing_country",
-            EntityType = EntityType.PrivateProfit,
-            Inherit = true,
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "xx",
-            TaxIDType = "tax_id_type",
-            Website = "website",
+            BusinessName = "xxx",City = "city",ContactEmail = "dev@stainless.com",ContactName = "contact_name",ContactPhone = "contact_phone",Country = "country",EinIssuingCountry = "ein_issuing_country",EntityType = EntityType.PrivateProfit,Inherit = true,LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "xx",TaxIDType = "tax_id_type",Website = "website",
         };
 
         Brand copied = new(model);
@@ -760,12 +655,7 @@ public class BrandTest : TestBase
 
 public class EntityTypeTest : TestBase
 {
-    [Theory]
-    [InlineData(EntityType.PrivateProfit)]
-    [InlineData(EntityType.PublicProfit)]
-    [InlineData(EntityType.NonProfit)]
-    [InlineData(EntityType.SoleProprietor)]
-    [InlineData(EntityType.Government)]
+    [Theory][InlineData(EntityType.PrivateProfit)][InlineData(EntityType.PublicProfit)][InlineData(EntityType.NonProfit)][InlineData(EntityType.SoleProprietor)][InlineData(EntityType.Government)]
     public void Validation_Works(EntityType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -776,31 +666,20 @@ public class EntityTypeTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory]
-    [InlineData(EntityType.PrivateProfit)]
-    [InlineData(EntityType.PublicProfit)]
-    [InlineData(EntityType.NonProfit)]
-    [InlineData(EntityType.SoleProprietor)]
-    [InlineData(EntityType.Government)]
+    [Theory][InlineData(EntityType.PrivateProfit)][InlineData(EntityType.PublicProfit)][InlineData(EntityType.NonProfit)][InlineData(EntityType.SoleProprietor)][InlineData(EntityType.Government)]
     public void SerializationRoundtrip_Works(EntityType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, EntityType> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -808,15 +687,9 @@ public class EntityTypeTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EntityType>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -829,26 +702,17 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
-            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            HelpKeywords = "help_keywords",
-            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-            Inherit = true,
-            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            OptInKeywords = "opt_in_keywords",
-            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-            OptOutKeywords = "opt_out_keywords",
-            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-            PrivacyPolicyLink = "privacy_policy_link",
-            TermsAndConditionsLink = "terms_and_conditions_link",
-            UseCases =
+            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",HelpKeywords = "help_keywords",HelpMessage = "xxxxxxxxxxxxxxxxxxxx",Inherit = true,MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",OptInKeywords = "opt_in_keywords",OptInMessage = "xxxxxxxxxxxxxxxxxxxx",OptOutKeywords = "opt_out_keywords",OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",PrivacyPolicyLink = "privacy_policy_link",TermsAndConditionsLink = "terms_and_conditions_link",UseCases =
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
-            ],
-            Volume = "volume",
+            ],Volume = "volume",
         };
 
         string expectedDescription = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
@@ -866,7 +730,10 @@ public class CampaignTest : TestBase
         [
             new()
             {
-                SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                SampleMessages =
+                [
+                    "xxxxxxxxxxxxxxxxxxxx"
+                ],
                 UseCaseValue = UseCaseUseCase.Marketing,
             },
         ];
@@ -897,26 +764,17 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
-            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            HelpKeywords = "help_keywords",
-            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-            Inherit = true,
-            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            OptInKeywords = "opt_in_keywords",
-            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-            OptOutKeywords = "opt_out_keywords",
-            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-            PrivacyPolicyLink = "privacy_policy_link",
-            TermsAndConditionsLink = "terms_and_conditions_link",
-            UseCases =
+            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",HelpKeywords = "help_keywords",HelpMessage = "xxxxxxxxxxxxxxxxxxxx",Inherit = true,MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",OptInKeywords = "opt_in_keywords",OptInMessage = "xxxxxxxxxxxxxxxxxxxx",OptOutKeywords = "opt_out_keywords",OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",PrivacyPolicyLink = "privacy_policy_link",TermsAndConditionsLink = "terms_and_conditions_link",UseCases =
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
-            ],
-            Volume = "volume",
+            ],Volume = "volume",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -930,33 +788,21 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
-            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            HelpKeywords = "help_keywords",
-            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-            Inherit = true,
-            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            OptInKeywords = "opt_in_keywords",
-            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-            OptOutKeywords = "opt_out_keywords",
-            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-            PrivacyPolicyLink = "privacy_policy_link",
-            TermsAndConditionsLink = "terms_and_conditions_link",
-            UseCases =
+            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",HelpKeywords = "help_keywords",HelpMessage = "xxxxxxxxxxxxxxxxxxxx",Inherit = true,MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",OptInKeywords = "opt_in_keywords",OptInMessage = "xxxxxxxxxxxxxxxxxxxx",OptOutKeywords = "opt_out_keywords",OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",PrivacyPolicyLink = "privacy_policy_link",TermsAndConditionsLink = "terms_and_conditions_link",UseCases =
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
-            ],
-            Volume = "volume",
+            ],Volume = "volume",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Campaign>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<Campaign>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedDescription = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
@@ -974,7 +820,10 @@ public class CampaignTest : TestBase
         [
             new()
             {
-                SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                SampleMessages =
+                [
+                    "xxxxxxxxxxxxxxxxxxxx"
+                ],
                 UseCaseValue = UseCaseUseCase.Marketing,
             },
         ];
@@ -1005,26 +854,17 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
-            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            HelpKeywords = "help_keywords",
-            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-            Inherit = true,
-            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            OptInKeywords = "opt_in_keywords",
-            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-            OptOutKeywords = "opt_out_keywords",
-            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-            PrivacyPolicyLink = "privacy_policy_link",
-            TermsAndConditionsLink = "terms_and_conditions_link",
-            UseCases =
+            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",HelpKeywords = "help_keywords",HelpMessage = "xxxxxxxxxxxxxxxxxxxx",Inherit = true,MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",OptInKeywords = "opt_in_keywords",OptInMessage = "xxxxxxxxxxxxxxxxxxxx",OptOutKeywords = "opt_out_keywords",OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",PrivacyPolicyLink = "privacy_policy_link",TermsAndConditionsLink = "terms_and_conditions_link",UseCases =
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
-            ],
-            Volume = "volume",
+            ],Volume = "volume",
         };
 
         model.Validate();
@@ -1033,40 +873,35 @@ public class CampaignTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Campaign { };
+        var model = new Campaign
+        {
+
+        };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.HelpKeywords);
-        Assert.False(model.RawData.ContainsKey("help_keywords"));
-        Assert.Null(model.HelpMessage);
-        Assert.False(model.RawData.ContainsKey("help_message"));
-        Assert.Null(model.Inherit);
-        Assert.False(model.RawData.ContainsKey("inherit"));
-        Assert.Null(model.MessageFlow);
-        Assert.False(model.RawData.ContainsKey("message_flow"));
-        Assert.Null(model.OptInKeywords);
-        Assert.False(model.RawData.ContainsKey("opt_in_keywords"));
-        Assert.Null(model.OptInMessage);
-        Assert.False(model.RawData.ContainsKey("opt_in_message"));
-        Assert.Null(model.OptOutKeywords);
-        Assert.False(model.RawData.ContainsKey("opt_out_keywords"));
-        Assert.Null(model.OptOutMessage);
-        Assert.False(model.RawData.ContainsKey("opt_out_message"));
-        Assert.Null(model.PrivacyPolicyLink);
-        Assert.False(model.RawData.ContainsKey("privacy_policy_link"));
-        Assert.Null(model.TermsAndConditionsLink);
-        Assert.False(model.RawData.ContainsKey("terms_and_conditions_link"));
-        Assert.Null(model.UseCases);
-        Assert.False(model.RawData.ContainsKey("use_cases"));
-        Assert.Null(model.Volume);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.HelpKeywords);
+        Assert.False(model.RawData.ContainsKey("help_keywords"));Assert.Null(model.HelpMessage);
+        Assert.False(model.RawData.ContainsKey("help_message"));Assert.Null(model.Inherit);
+        Assert.False(model.RawData.ContainsKey("inherit"));Assert.Null(model.MessageFlow);
+        Assert.False(model.RawData.ContainsKey("message_flow"));Assert.Null(model.OptInKeywords);
+        Assert.False(model.RawData.ContainsKey("opt_in_keywords"));Assert.Null(model.OptInMessage);
+        Assert.False(model.RawData.ContainsKey("opt_in_message"));Assert.Null(model.OptOutKeywords);
+        Assert.False(model.RawData.ContainsKey("opt_out_keywords"));Assert.Null(model.OptOutMessage);
+        Assert.False(model.RawData.ContainsKey("opt_out_message"));Assert.Null(model.PrivacyPolicyLink);
+        Assert.False(model.RawData.ContainsKey("privacy_policy_link"));Assert.Null(model.TermsAndConditionsLink);
+        Assert.False(model.RawData.ContainsKey("terms_and_conditions_link"));Assert.Null(model.UseCases);
+        Assert.False(model.RawData.ContainsKey("use_cases"));Assert.Null(model.Volume);
         Assert.False(model.RawData.ContainsKey("volume"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Campaign { };
+        var model = new Campaign
+        {
+
+        };
 
         model.Validate();
     }
@@ -1076,48 +911,27 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Description = null,
-            HelpKeywords = null,
-            HelpMessage = null,
-            Inherit = null,
-            MessageFlow = null,
-            OptInKeywords = null,
-            OptInMessage = null,
-            OptOutKeywords = null,
-            OptOutMessage = null,
-            PrivacyPolicyLink = null,
-            TermsAndConditionsLink = null,
-            UseCases = null,
-            Volume = null,
+            Description = null,HelpKeywords = null,HelpMessage = null,Inherit = null,MessageFlow = null,OptInKeywords = null,OptInMessage = null,OptOutKeywords = null,OptOutMessage = null,PrivacyPolicyLink = null,TermsAndConditionsLink = null,UseCases = null,Volume = null,
         };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.HelpKeywords);
-        Assert.False(model.RawData.ContainsKey("help_keywords"));
-        Assert.Null(model.HelpMessage);
-        Assert.False(model.RawData.ContainsKey("help_message"));
-        Assert.Null(model.Inherit);
-        Assert.False(model.RawData.ContainsKey("inherit"));
-        Assert.Null(model.MessageFlow);
-        Assert.False(model.RawData.ContainsKey("message_flow"));
-        Assert.Null(model.OptInKeywords);
-        Assert.False(model.RawData.ContainsKey("opt_in_keywords"));
-        Assert.Null(model.OptInMessage);
-        Assert.False(model.RawData.ContainsKey("opt_in_message"));
-        Assert.Null(model.OptOutKeywords);
-        Assert.False(model.RawData.ContainsKey("opt_out_keywords"));
-        Assert.Null(model.OptOutMessage);
-        Assert.False(model.RawData.ContainsKey("opt_out_message"));
-        Assert.Null(model.PrivacyPolicyLink);
-        Assert.False(model.RawData.ContainsKey("privacy_policy_link"));
-        Assert.Null(model.TermsAndConditionsLink);
-        Assert.False(model.RawData.ContainsKey("terms_and_conditions_link"));
-        Assert.Null(model.UseCases);
-        Assert.False(model.RawData.ContainsKey("use_cases"));
-        Assert.Null(model.Volume);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.HelpKeywords);
+        Assert.False(model.RawData.ContainsKey("help_keywords"));Assert.Null(model.HelpMessage);
+        Assert.False(model.RawData.ContainsKey("help_message"));Assert.Null(model.Inherit);
+        Assert.False(model.RawData.ContainsKey("inherit"));Assert.Null(model.MessageFlow);
+        Assert.False(model.RawData.ContainsKey("message_flow"));Assert.Null(model.OptInKeywords);
+        Assert.False(model.RawData.ContainsKey("opt_in_keywords"));Assert.Null(model.OptInMessage);
+        Assert.False(model.RawData.ContainsKey("opt_in_message"));Assert.Null(model.OptOutKeywords);
+        Assert.False(model.RawData.ContainsKey("opt_out_keywords"));Assert.Null(model.OptOutMessage);
+        Assert.False(model.RawData.ContainsKey("opt_out_message"));Assert.Null(model.PrivacyPolicyLink);
+        Assert.False(model.RawData.ContainsKey("privacy_policy_link"));Assert.Null(model.TermsAndConditionsLink);
+        Assert.False(model.RawData.ContainsKey("terms_and_conditions_link"));Assert.Null(model.UseCases);
+        Assert.False(model.RawData.ContainsKey("use_cases"));Assert.Null(model.Volume);
         Assert.False(model.RawData.ContainsKey("volume"));
+
     }
 
     [Fact]
@@ -1125,20 +939,10 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Description = null,
-            HelpKeywords = null,
-            HelpMessage = null,
-            Inherit = null,
-            MessageFlow = null,
-            OptInKeywords = null,
-            OptInMessage = null,
-            OptOutKeywords = null,
-            OptOutMessage = null,
-            PrivacyPolicyLink = null,
-            TermsAndConditionsLink = null,
-            UseCases = null,
-            Volume = null,
+            Description = null,HelpKeywords = null,HelpMessage = null,Inherit = null,MessageFlow = null,OptInKeywords = null,OptInMessage = null,OptOutKeywords = null,OptOutMessage = null,PrivacyPolicyLink = null,TermsAndConditionsLink = null,UseCases = null,Volume = null,
         };
 
         model.Validate();
@@ -1149,26 +953,17 @@ public class CampaignTest : TestBase
     {
         var model = new Campaign
         {
-            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            HelpKeywords = "help_keywords",
-            HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
-            Inherit = true,
-            MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            OptInKeywords = "opt_in_keywords",
-            OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-            OptOutKeywords = "opt_out_keywords",
-            OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-            PrivacyPolicyLink = "privacy_policy_link",
-            TermsAndConditionsLink = "terms_and_conditions_link",
-            UseCases =
+            Description = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",HelpKeywords = "help_keywords",HelpMessage = "xxxxxxxxxxxxxxxxxxxx",Inherit = true,MessageFlow = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",OptInKeywords = "opt_in_keywords",OptInMessage = "xxxxxxxxxxxxxxxxxxxx",OptOutKeywords = "opt_out_keywords",OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",PrivacyPolicyLink = "privacy_policy_link",TermsAndConditionsLink = "terms_and_conditions_link",UseCases =
             [
                 new()
                 {
-                    SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                    SampleMessages =
+                    [
+                        "xxxxxxxxxxxxxxxxxxxx"
+                    ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
-            ],
-            Volume = "volume",
+            ],Volume = "volume",
         };
 
         Campaign copied = new(model);
@@ -1184,17 +979,22 @@ public class UseCaseTest : TestBase
     {
         var model = new UseCase
         {
-            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
-            UseCaseValue = UseCaseUseCase.Marketing,
+            SampleMessages =
+            [
+                "xxxxxxxxxxxxxxxxxxxx"
+            ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
-        List<JsonElement> expectedSampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")];
+        List<string> expectedSampleMessages =
+        [
+            "xxxxxxxxxxxxxxxxxxxx"
+        ];
         ApiEnum<string, UseCaseUseCase> expectedUseCaseValue = UseCaseUseCase.Marketing;
 
         Assert.Equal(expectedSampleMessages.Count, model.SampleMessages.Count);
         for (int i = 0; i < expectedSampleMessages.Count; i++)
         {
-            Assert.True(JsonElement.DeepEquals(expectedSampleMessages[i], model.SampleMessages[i]));
+            Assert.Equal(expectedSampleMessages[i], model.SampleMessages[i]);
         }
         Assert.Equal(expectedUseCaseValue, model.UseCaseValue);
     }
@@ -1204,8 +1004,10 @@ public class UseCaseTest : TestBase
     {
         var model = new UseCase
         {
-            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
-            UseCaseValue = UseCaseUseCase.Marketing,
+            SampleMessages =
+            [
+                "xxxxxxxxxxxxxxxxxxxx"
+            ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1219,26 +1021,26 @@ public class UseCaseTest : TestBase
     {
         var model = new UseCase
         {
-            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
-            UseCaseValue = UseCaseUseCase.Marketing,
+            SampleMessages =
+            [
+                "xxxxxxxxxxxxxxxxxxxx"
+            ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UseCase>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<UseCase>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        List<JsonElement> expectedSampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")];
+        List<string> expectedSampleMessages =
+        [
+            "xxxxxxxxxxxxxxxxxxxx"
+        ];
         ApiEnum<string, UseCaseUseCase> expectedUseCaseValue = UseCaseUseCase.Marketing;
 
         Assert.Equal(expectedSampleMessages.Count, deserialized.SampleMessages.Count);
         for (int i = 0; i < expectedSampleMessages.Count; i++)
         {
-            Assert.True(
-                JsonElement.DeepEquals(expectedSampleMessages[i], deserialized.SampleMessages[i])
-            );
+            Assert.Equal(expectedSampleMessages[i], deserialized.SampleMessages[i]);
         }
         Assert.Equal(expectedUseCaseValue, deserialized.UseCaseValue);
     }
@@ -1248,8 +1050,10 @@ public class UseCaseTest : TestBase
     {
         var model = new UseCase
         {
-            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
-            UseCaseValue = UseCaseUseCase.Marketing,
+            SampleMessages =
+            [
+                "xxxxxxxxxxxxxxxxxxxx"
+            ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
         model.Validate();
@@ -1260,8 +1064,10 @@ public class UseCaseTest : TestBase
     {
         var model = new UseCase
         {
-            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
-            UseCaseValue = UseCaseUseCase.Marketing,
+            SampleMessages =
+            [
+                "xxxxxxxxxxxxxxxxxxxx"
+            ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
         UseCase copied = new(model);
@@ -1272,18 +1078,7 @@ public class UseCaseTest : TestBase
 
 public class UseCaseUseCaseTest : TestBase
 {
-    [Theory]
-    [InlineData(UseCaseUseCase.Marketing)]
-    [InlineData(UseCaseUseCase.AccountNotification)]
-    [InlineData(UseCaseUseCase.CustomerCare)]
-    [InlineData(UseCaseUseCase.FraudAlert)]
-    [InlineData(UseCaseUseCase.V2Fa)]
-    [InlineData(UseCaseUseCase.DeliveryNotification)]
-    [InlineData(UseCaseUseCase.SecurityAlert)]
-    [InlineData(UseCaseUseCase.M2M)]
-    [InlineData(UseCaseUseCase.HigherEducation)]
-    [InlineData(UseCaseUseCase.PollingVoting)]
-    [InlineData(UseCaseUseCase.PublicServiceAnnouncement)]
+    [Theory][InlineData(UseCaseUseCase.Marketing)][InlineData(UseCaseUseCase.AccountNotification)][InlineData(UseCaseUseCase.CustomerCare)][InlineData(UseCaseUseCase.FraudAlert)][InlineData(UseCaseUseCase.V2Fa)][InlineData(UseCaseUseCase.DeliveryNotification)][InlineData(UseCaseUseCase.SecurityAlert)][InlineData(UseCaseUseCase.M2M)][InlineData(UseCaseUseCase.HigherEducation)][InlineData(UseCaseUseCase.PollingVoting)][InlineData(UseCaseUseCase.PublicServiceAnnouncement)]
     public void Validation_Works(UseCaseUseCase rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1294,37 +1089,20 @@ public class UseCaseUseCaseTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory]
-    [InlineData(UseCaseUseCase.Marketing)]
-    [InlineData(UseCaseUseCase.AccountNotification)]
-    [InlineData(UseCaseUseCase.CustomerCare)]
-    [InlineData(UseCaseUseCase.FraudAlert)]
-    [InlineData(UseCaseUseCase.V2Fa)]
-    [InlineData(UseCaseUseCase.DeliveryNotification)]
-    [InlineData(UseCaseUseCase.SecurityAlert)]
-    [InlineData(UseCaseUseCase.M2M)]
-    [InlineData(UseCaseUseCase.HigherEducation)]
-    [InlineData(UseCaseUseCase.PollingVoting)]
-    [InlineData(UseCaseUseCase.PublicServiceAnnouncement)]
+    [Theory][InlineData(UseCaseUseCase.Marketing)][InlineData(UseCaseUseCase.AccountNotification)][InlineData(UseCaseUseCase.CustomerCare)][InlineData(UseCaseUseCase.FraudAlert)][InlineData(UseCaseUseCase.V2Fa)][InlineData(UseCaseUseCase.DeliveryNotification)][InlineData(UseCaseUseCase.SecurityAlert)][InlineData(UseCaseUseCase.M2M)][InlineData(UseCaseUseCase.HigherEducation)][InlineData(UseCaseUseCase.PollingVoting)][InlineData(UseCaseUseCase.PublicServiceAnnouncement)]
     public void SerializationRoundtrip_Works(UseCaseUseCase rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, UseCaseUseCase> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1332,15 +1110,9 @@ public class UseCaseUseCaseTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UseCaseUseCase>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
