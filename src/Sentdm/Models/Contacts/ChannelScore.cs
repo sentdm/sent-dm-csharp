@@ -29,7 +29,8 @@ public sealed record class ChannelScore : JsonModel
     }
 
     /// <summary>
-    /// Percentage (0-100) of messages on this channel that ended in FAILED.
+    /// Percentage ending in FAILED. Excludes FILTERED, BLOCKED, SCHEDULED and CANCELLED
+    /// from the denominator.
     /// </summary>
     public int? FailScore
     {
@@ -50,8 +51,8 @@ public sealed record class ChannelScore : JsonModel
     }
 
     /// <summary>
-    /// Percentage (0-100) of messages on this channel that reached a successful terminal
-    /// state: SENT/DELIVERED/READ for outbound, RECEIVED for inbound.
+    /// Percentage reaching SENT/DELIVERED/READ outbound or RECEIVED inbound. Excludes
+    /// FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator.
     /// </summary>
     public int? SuccessScore
     {

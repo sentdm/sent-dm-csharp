@@ -58,7 +58,7 @@ public sealed record class BrandContact : JsonModel
     }
 
     /// <summary>
-    /// Contact phone number in E.164 format
+    /// Contact phone as submitted. No specific format is enforced.
     /// </summary>
     public string? Phone
     {

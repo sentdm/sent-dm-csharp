@@ -30,7 +30,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
         string expectedChannel = "sms";
         string expectedCountry = "US";
         string expectedType = "TEN_DLC";
-        List<SmsNumberRequest?> expectedNumbers =
+        List<SmsNumberRequest> expectedNumbers =
         [
             new() { AreaCode = "415", Quantity = 2 },
             new() { AreaCode = "212", Quantity = 1 },

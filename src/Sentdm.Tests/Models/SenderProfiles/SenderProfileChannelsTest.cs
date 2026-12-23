@@ -13,18 +13,18 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
+                Description = "P",
                 AgentUseCase = "agent_use_case",
                 BannerUrl = "banner_url",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
                 BrandName = "brand_name",
                 BrandPhoneNumber = "brand_phone_number",
                 BriefCompanyDescription = "brief_company_description",
                 CompanyEin = "company_ein",
                 ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
+                CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "customer_support_phone_number",
                 DisplayName = "display_name",
                 EntityType = "entity_type",
@@ -53,26 +53,26 @@ public class SenderProfileChannelsTest : TestBase
                 Country = "x",
                 AreaCodes = ["string"],
                 NumberType = "number_type",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
 
         SenderProfileRcs expectedRcs = new()
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -101,14 +101,10 @@ public class SenderProfileChannelsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
-        SenderProfileWhatsapp expectedWhatsapp = new()
-        {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
-        };
+        SenderProfileWhatsapp expectedWhatsapp = new() { PhoneNumberID = "x", WabaID = "P" };
 
         Assert.Equal(expectedRcs, model.Rcs);
         Assert.Equal(expectedSms, model.Sms);
@@ -122,18 +118,18 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
+                Description = "P",
                 AgentUseCase = "agent_use_case",
                 BannerUrl = "banner_url",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
                 BrandName = "brand_name",
                 BrandPhoneNumber = "brand_phone_number",
                 BriefCompanyDescription = "brief_company_description",
                 CompanyEin = "company_ein",
                 ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
+                CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "customer_support_phone_number",
                 DisplayName = "display_name",
                 EntityType = "entity_type",
@@ -162,10 +158,10 @@ public class SenderProfileChannelsTest : TestBase
                 Country = "x",
                 AreaCodes = ["string"],
                 NumberType = "number_type",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -184,18 +180,18 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
+                Description = "P",
                 AgentUseCase = "agent_use_case",
                 BannerUrl = "banner_url",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
                 BrandName = "brand_name",
                 BrandPhoneNumber = "brand_phone_number",
                 BriefCompanyDescription = "brief_company_description",
                 CompanyEin = "company_ein",
                 ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
+                CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "customer_support_phone_number",
                 DisplayName = "display_name",
                 EntityType = "entity_type",
@@ -224,10 +220,10 @@ public class SenderProfileChannelsTest : TestBase
                 Country = "x",
                 AreaCodes = ["string"],
                 NumberType = "number_type",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -239,18 +235,18 @@ public class SenderProfileChannelsTest : TestBase
 
         SenderProfileRcs expectedRcs = new()
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -279,14 +275,10 @@ public class SenderProfileChannelsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
-        SenderProfileWhatsapp expectedWhatsapp = new()
-        {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
-        };
+        SenderProfileWhatsapp expectedWhatsapp = new() { PhoneNumberID = "x", WabaID = "P" };
 
         Assert.Equal(expectedRcs, deserialized.Rcs);
         Assert.Equal(expectedSms, deserialized.Sms);
@@ -300,18 +292,18 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
+                Description = "P",
                 AgentUseCase = "agent_use_case",
                 BannerUrl = "banner_url",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
                 BrandName = "brand_name",
                 BrandPhoneNumber = "brand_phone_number",
                 BriefCompanyDescription = "brief_company_description",
                 CompanyEin = "company_ein",
                 ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
+                CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "customer_support_phone_number",
                 DisplayName = "display_name",
                 EntityType = "entity_type",
@@ -340,10 +332,10 @@ public class SenderProfileChannelsTest : TestBase
                 Country = "x",
                 AreaCodes = ["string"],
                 NumberType = "number_type",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
 
         model.Validate();
@@ -408,18 +400,18 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
+                Description = "P",
                 AgentUseCase = "agent_use_case",
                 BannerUrl = "banner_url",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
                 BrandName = "brand_name",
                 BrandPhoneNumber = "brand_phone_number",
                 BriefCompanyDescription = "brief_company_description",
                 CompanyEin = "company_ein",
                 ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
+                CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "customer_support_phone_number",
                 DisplayName = "display_name",
                 EntityType = "entity_type",
@@ -448,10 +440,10 @@ public class SenderProfileChannelsTest : TestBase
                 Country = "x",
                 AreaCodes = ["string"],
                 NumberType = "number_type",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
 
         SenderProfileChannels copied = new(model);

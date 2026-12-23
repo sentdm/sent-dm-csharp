@@ -104,8 +104,7 @@ public sealed record class AccountProfile : JsonModel
     }
 
     /// <summary>
-    /// User's role in this profile: admin, billing, developer (inherited from organization
-    /// if not explicitly set)
+    /// Reserved. The account summary leaves the role null.
     /// </summary>
     public string? Role
     {
@@ -152,7 +151,7 @@ public sealed record class AccountProfile : JsonModel
     }
 
     /// <summary>
-    /// Profile setup status: incomplete, pending_review, approved, rejected
+    /// Profile setup status: incomplete, processing, pending_review or approved.
     /// </summary>
     public string? Status
     {

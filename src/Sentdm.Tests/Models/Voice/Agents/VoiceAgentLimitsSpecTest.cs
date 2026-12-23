@@ -13,13 +13,13 @@ public class VoiceAgentLimitsSpecTest : TestBase
         var model = new VoiceAgentLimitsSpec
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
 
         List<string> expectedAllowedCountries = ["string"];
-        int expectedMaxCallSeconds = 0;
-        int expectedMaxConcurrentCalls = 0;
+        int expectedMaxCallSeconds = 60;
+        int expectedMaxConcurrentCalls = 1;
 
         Assert.NotNull(model.AllowedCountries);
         Assert.Equal(expectedAllowedCountries.Count, model.AllowedCountries.Count);
@@ -37,8 +37,8 @@ public class VoiceAgentLimitsSpecTest : TestBase
         var model = new VoiceAgentLimitsSpec
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -56,8 +56,8 @@ public class VoiceAgentLimitsSpecTest : TestBase
         var model = new VoiceAgentLimitsSpec
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -68,8 +68,8 @@ public class VoiceAgentLimitsSpecTest : TestBase
         Assert.NotNull(deserialized);
 
         List<string> expectedAllowedCountries = ["string"];
-        int expectedMaxCallSeconds = 0;
-        int expectedMaxConcurrentCalls = 0;
+        int expectedMaxCallSeconds = 60;
+        int expectedMaxConcurrentCalls = 1;
 
         Assert.NotNull(deserialized.AllowedCountries);
         Assert.Equal(expectedAllowedCountries.Count, deserialized.AllowedCountries.Count);
@@ -87,8 +87,8 @@ public class VoiceAgentLimitsSpecTest : TestBase
         var model = new VoiceAgentLimitsSpec
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
 
         model.Validate();
@@ -152,8 +152,8 @@ public class VoiceAgentLimitsSpecTest : TestBase
         var model = new VoiceAgentLimitsSpec
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
 
         VoiceAgentLimitsSpec copied = new(model);

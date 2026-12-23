@@ -20,12 +20,10 @@ namespace Sentdm.Models.SenderProfiles;
 /// provisions a sender. Folding them in here would give those fields two writers
 /// and no way to say which one wins.</para>
 ///
-/// <para>Omitting a field leaves it alone; sending `null` clears it. Those are different
-/// requests, so `{}` changes nothing and is refused rather than silently accepted
-/// — a caller who misspelt every field would otherwise get a `200` and an unchanged profile.</para>
-///
-/// <para>`name` and `short_name` cannot be cleared: `short_name` is the SMS sender
-/// id, so a supplied value must be 3–11 characters of letters, numbers and spaces
+/// <para>Supply at least one change. Omitted fields keep their values. Only `description`
+/// can be cleared with `null`. A supplied `name` must be nonblank and at most 200
+/// characters. `notifications` cannot be cleared. `short_name` is the SMS sender
+/// ID, so a supplied value must be 3–11 characters of letters, numbers and spaces
 /// with at least one letter.</para>
 ///
 /// <para>Returns the profile as `GET /v3/sender-profiles/{id}` would, so the result
@@ -89,8 +87,8 @@ public record class SenderProfileUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
@@ -110,6 +108,10 @@ public record class SenderProfileUpdateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with
+    /// at least one letter.
+    /// </summary>
     public string? ShortName
     {
         get
