@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
+using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 using Sentdm.Models.SenderProfiles;
 using Sentdm.Models.Webhooks;
-using Markets = Sentdm.Models.Channels.Markets;
-using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 
 namespace Sentdm.Tests.Models.SenderProfiles;
 
@@ -68,7 +68,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -114,6 +117,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -133,6 +137,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -152,17 +157,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -181,21 +186,24 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         SenderProfile expectedData = new()
@@ -249,7 +257,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -295,6 +306,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -314,6 +326,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -333,17 +346,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -366,7 +379,13 @@ public class ApiResponseOfSenderProfileTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -440,7 +459,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -486,6 +508,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -505,6 +528,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -524,17 +548,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -553,28 +577,28 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfSenderProfile>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfSenderProfile>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -635,7 +659,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -681,6 +708,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -700,6 +728,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -719,17 +748,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -748,28 +777,28 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfSenderProfile>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfSenderProfile>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         SenderProfile expectedData = new()
@@ -823,7 +852,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                     PrivacyPolicyUrl = "privacy_policy_url",
                     Reason = "reason",
                     ReasonCode = "reason_code",
-                    SampleMessages = ["string"],
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
                     StartMessage = "start_message",
                     Status = Status.Provisioning,
                     StopMessage = "stop_message",
@@ -869,6 +901,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             {
                                 AreaCode = "area_code",
                                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 SenderValue = "sender_value",
                                 Status = "status",
                             },
@@ -888,6 +921,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         DefaultForAppCalls = true,
                         Number = "number",
                         RoutesTo = "routes_to",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Status = "status",
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
@@ -907,17 +941,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -940,7 +974,13 @@ public class ApiResponseOfSenderProfileTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -1014,7 +1054,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -1060,6 +1103,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -1079,6 +1123,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1098,17 +1143,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1127,21 +1172,24 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -1203,7 +1251,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -1249,6 +1300,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -1268,6 +1320,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1287,17 +1340,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1316,20 +1369,25 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -1388,7 +1446,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -1434,6 +1495,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -1453,6 +1515,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1472,17 +1535,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1501,11 +1564,16 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -1570,7 +1638,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -1616,6 +1687,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -1635,6 +1707,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1654,17 +1727,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1683,24 +1756,28 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -1759,7 +1836,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -1805,6 +1885,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -1824,6 +1905,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1843,17 +1925,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1872,18 +1954,22 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -1899,14 +1985,13 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -1919,8 +2004,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -1936,17 +2020,15 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -1959,11 +2041,9 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -2025,7 +2105,10 @@ public class ApiResponseOfSenderProfileTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -2071,6 +2154,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -2090,6 +2174,7 @@ public class ApiResponseOfSenderProfileTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -2109,17 +2194,17 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -2138,21 +2223,24 @@ public class ApiResponseOfSenderProfileTest : TestBase
                 Notifications = "notifications",
                 OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfSenderProfile copied = new(model);

@@ -9,7 +9,10 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ProfileCompletionResult { Message = "message", Status = "status" };
+        var model = new ProfileCompletionResult
+        {
+            Message = "message",Status = "status",
+        };
 
         string expectedMessage = "message";
         string expectedStatus = "status";
@@ -21,13 +24,13 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ProfileCompletionResult { Message = "message", Status = "status" };
+        var model = new ProfileCompletionResult
+        {
+            Message = "message",Status = "status",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileCompletionResult>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ProfileCompletionResult>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -35,13 +38,13 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ProfileCompletionResult { Message = "message", Status = "status" };
+        var model = new ProfileCompletionResult
+        {
+            Message = "message",Status = "status",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileCompletionResult>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ProfileCompletionResult>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedMessage = "message";
@@ -54,7 +57,10 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ProfileCompletionResult { Message = "message", Status = "status" };
+        var model = new ProfileCompletionResult
+        {
+            Message = "message",Status = "status",
+        };
 
         model.Validate();
     }
@@ -62,18 +68,24 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ProfileCompletionResult { };
+        var model = new ProfileCompletionResult
+        {
+
+        };
 
         Assert.Null(model.Message);
-        Assert.False(model.RawData.ContainsKey("message"));
-        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("message"));Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ProfileCompletionResult { };
+        var model = new ProfileCompletionResult
+        {
+
+        };
 
         model.Validate();
     }
@@ -83,15 +95,16 @@ public class ProfileCompletionResultTest : TestBase
     {
         var model = new ProfileCompletionResult
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Message = null,
-            Status = null,
+            Message = null,Status = null,
         };
 
         Assert.Null(model.Message);
-        Assert.False(model.RawData.ContainsKey("message"));
-        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("message"));Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
+
     }
 
     [Fact]
@@ -99,9 +112,10 @@ public class ProfileCompletionResultTest : TestBase
     {
         var model = new ProfileCompletionResult
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Message = null,
-            Status = null,
+            Message = null,Status = null,
         };
 
         model.Validate();
@@ -110,7 +124,10 @@ public class ProfileCompletionResultTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ProfileCompletionResult { Message = "message", Status = "status" };
+        var model = new ProfileCompletionResult
+        {
+            Message = "message",Status = "status",
+        };
 
         ProfileCompletionResult copied = new(model);
 

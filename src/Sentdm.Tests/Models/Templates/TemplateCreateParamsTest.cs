@@ -9,12 +9,13 @@ public class TemplateCreateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
+
+
         var parameters = new TemplateCreateParams
         {
-            AutoCreateForSp = false,
-            Category = "MARKETING",
-            CreationSource = null,
-            Definition = new()
+            AutoCreateForSp = false,Category = "MARKETING",CreationSource = null,Definition = new(
+
+            )
             {
                 Body = new()
                 {
@@ -29,25 +30,31 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template =
-                            "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
+                        Template = "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
                         Type = "text",
                         Variables =
                         [
@@ -56,13 +63,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "name",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "John",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 0,
@@ -72,13 +79,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "company",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "SentDM",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 1,
@@ -87,7 +94,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -96,13 +103,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -111,7 +118,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -120,13 +127,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -135,7 +142,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -144,13 +151,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -170,12 +177,16 @@ public class TemplateCreateParamsTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -184,22 +195,18 @@ public class TemplateCreateParamsTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -208,7 +215,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -217,13 +224,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -232,8 +239,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -242,6 +248,7 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -250,26 +257,20 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            Language = "en_US",
-            Name = "Welcome Message",
-            Sandbox = false,
-            SubmitForReview = false,
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Language = "en_US",Name = "Welcome Message",Sandbox = false,SubmitForReview = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         bool expectedAutoCreateForSp = false;
@@ -289,25 +290,31 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
                 {
-                    Template =
-                        "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
+                    Template = "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
                     Type = "text",
                     Variables =
                     [
@@ -316,13 +323,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "name",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "John",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "text",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "variable",
                             ID = 0,
@@ -332,13 +339,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "company",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "SentDM",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "text",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "variable",
                             ID = 1,
@@ -347,7 +354,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Rcs = new()
                 {
-                    Template = "template",
+                    Template = "x",
                     Type = "type",
                     Variables =
                     [
@@ -356,13 +363,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -371,7 +378,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Sms = new()
                 {
-                    Template = "template",
+                    Template = "x",
                     Type = "type",
                     Variables =
                     [
@@ -380,13 +387,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -395,7 +402,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Whatsapp = new()
                 {
-                    Template = "template",
+                    Template = "x",
                     Type = "type",
                     Variables =
                     [
@@ -404,13 +411,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -430,12 +437,16 @@ public class TemplateCreateParamsTest : TestBase
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -444,22 +455,18 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
@@ -468,7 +475,7 @@ public class TemplateCreateParamsTest : TestBase
             DefinitionVersion = "1.0",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -477,13 +484,13 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -492,8 +499,7 @@ public class TemplateCreateParamsTest : TestBase
             },
             Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -502,6 +508,7 @@ public class TemplateCreateParamsTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -510,13 +517,13 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -546,68 +553,54 @@ public class TemplateCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new TemplateCreateParams
         {
-            Category = "MARKETING",
-            CreationSource = null,
-            Language = "en_US",
-            Name = "Welcome Message",
+            Category = "MARKETING",CreationSource = null,Language = "en_US",Name = "Welcome Message",
         };
 
         Assert.Null(parameters.AutoCreateForSp);
-        Assert.False(parameters.RawBodyData.ContainsKey("auto_create_for_sp"));
-        Assert.Null(parameters.Definition);
-        Assert.False(parameters.RawBodyData.ContainsKey("definition"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.SubmitForReview);
-        Assert.False(parameters.RawBodyData.ContainsKey("submit_for_review"));
-        Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_create_for_sp"));Assert.Null(parameters.Definition);
+        Assert.False(parameters.RawBodyData.ContainsKey("definition"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.SubmitForReview);
+        Assert.False(parameters.RawBodyData.ContainsKey("submit_for_review"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
+
+
         var parameters = new TemplateCreateParams
         {
-            Category = "MARKETING",
-            CreationSource = null,
-            Language = "en_US",
-            Name = "Welcome Message",
+            Category = "MARKETING",CreationSource = null,Language = "en_US",Name = "Welcome Message",
 
             // Null should be interpreted as omitted for these properties
-            AutoCreateForSp = null,
-            Definition = null,
-            Sandbox = null,
-            SubmitForReview = null,
-            IdempotencyKey = null,
-            XProfileID = null,
+            AutoCreateForSp = null,Definition = null,Sandbox = null,SubmitForReview = null,IdempotencyKey = null,XProfileID = null,
         };
 
         Assert.Null(parameters.AutoCreateForSp);
-        Assert.False(parameters.RawBodyData.ContainsKey("auto_create_for_sp"));
-        Assert.Null(parameters.Definition);
-        Assert.False(parameters.RawBodyData.ContainsKey("definition"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.SubmitForReview);
-        Assert.False(parameters.RawBodyData.ContainsKey("submit_for_review"));
-        Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-        Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_create_for_sp"));Assert.Null(parameters.Definition);
+        Assert.False(parameters.RawBodyData.ContainsKey("definition"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.SubmitForReview);
+        Assert.False(parameters.RawBodyData.ContainsKey("submit_for_review"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new TemplateCreateParams
         {
-            AutoCreateForSp = false,
-            Definition = new()
+            AutoCreateForSp = false,Definition = new()
             {
                 Body = new()
                 {
@@ -622,25 +615,31 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template =
-                            "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
+                        Template = "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
                         Type = "text",
                         Variables =
                         [
@@ -649,13 +648,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "name",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "John",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 0,
@@ -665,13 +664,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "company",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "SentDM",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 1,
@@ -680,7 +679,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -689,13 +688,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -704,7 +703,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -713,13 +712,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -728,7 +727,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -737,13 +736,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -763,12 +762,16 @@ public class TemplateCreateParamsTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -777,22 +780,18 @@ public class TemplateCreateParamsTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -801,7 +800,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -810,13 +809,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -825,8 +824,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -835,6 +833,7 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -843,43 +842,38 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            Sandbox = false,
-            SubmitForReview = false,
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Sandbox = false,SubmitForReview = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.Category);
-        Assert.False(parameters.RawBodyData.ContainsKey("category"));
-        Assert.Null(parameters.CreationSource);
-        Assert.False(parameters.RawBodyData.ContainsKey("creation_source"));
-        Assert.Null(parameters.Language);
-        Assert.False(parameters.RawBodyData.ContainsKey("language"));
-        Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("category"));Assert.Null(parameters.CreationSource);
+        Assert.False(parameters.RawBodyData.ContainsKey("creation_source"));Assert.Null(parameters.Language);
+        Assert.False(parameters.RawBodyData.ContainsKey("language"));Assert.Null(parameters.Name);
         Assert.False(parameters.RawBodyData.ContainsKey("name"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
+
+
         var parameters = new TemplateCreateParams
         {
-            AutoCreateForSp = false,
-            Definition = new()
+            AutoCreateForSp = false,Definition = new()
             {
                 Body = new()
                 {
@@ -894,25 +888,31 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template =
-                            "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
+                        Template = "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
                         Type = "text",
                         Variables =
                         [
@@ -921,13 +921,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "name",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "John",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 0,
@@ -937,13 +937,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "company",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "SentDM",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 1,
@@ -952,7 +952,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -961,13 +961,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -976,7 +976,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -985,13 +985,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1000,7 +1000,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1009,13 +1009,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1035,12 +1035,16 @@ public class TemplateCreateParamsTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1049,22 +1053,18 @@ public class TemplateCreateParamsTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -1073,7 +1073,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1082,13 +1082,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1097,8 +1097,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -1107,6 +1106,7 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -1115,39 +1115,30 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            Sandbox = false,
-            SubmitForReview = false,
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Sandbox = false,SubmitForReview = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            Category = null,
-            CreationSource = null,
-            Language = null,
-            Name = null,
+            Category = null,CreationSource = null,Language = null,Name = null,
         };
 
         Assert.Null(parameters.Category);
-        Assert.True(parameters.RawBodyData.ContainsKey("category"));
-        Assert.Null(parameters.CreationSource);
-        Assert.True(parameters.RawBodyData.ContainsKey("creation_source"));
-        Assert.Null(parameters.Language);
-        Assert.True(parameters.RawBodyData.ContainsKey("language"));
-        Assert.Null(parameters.Name);
+        Assert.True(parameters.RawBodyData.ContainsKey("category"));Assert.Null(parameters.CreationSource);
+        Assert.True(parameters.RawBodyData.ContainsKey("creation_source"));Assert.Null(parameters.Language);
+        Assert.True(parameters.RawBodyData.ContainsKey("language"));Assert.Null(parameters.Name);
         Assert.True(parameters.RawBodyData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -1155,7 +1146,12 @@ public class TemplateCreateParamsTest : TestBase
     {
         TemplateCreateParams parameters = new();
 
-        var url = parameters.Url(new() { ApiKey = "My API Key" });
+        var url = parameters.Url(
+            new()
+            {
+                ApiKey = "My API Key"
+            }
+        );
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/templates"), url));
     }
@@ -1170,13 +1166,15 @@ public class TemplateCreateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
-
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
-        Assert.Equal(
-            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
-            requestMessage.Headers.GetValues("x-profile-id")
+        parameters.AddHeadersToRequest(
+            requestMessage,
+            new()
+            {
+                ApiKey = "My API Key"
+            }
         );
+
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
     }
 
     [Fact]
@@ -1202,25 +1200,31 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template =
-                            "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
+                        Template = "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have you on board.",
                         Type = "text",
                         Variables =
                         [
@@ -1229,13 +1233,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "name",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "John",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 0,
@@ -1245,13 +1249,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "company",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "SentDM",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "text",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "variable",
                                 ID = 1,
@@ -1260,7 +1264,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1269,13 +1273,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1284,7 +1288,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1293,13 +1297,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1308,7 +1312,7 @@ public class TemplateCreateParamsTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1317,13 +1321,13 @@ public class TemplateCreateParamsTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1343,12 +1347,16 @@ public class TemplateCreateParamsTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1357,22 +1365,18 @@ public class TemplateCreateParamsTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -1381,7 +1385,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1390,13 +1394,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1405,8 +1409,7 @@ public class TemplateCreateParamsTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -1415,6 +1418,7 @@ public class TemplateCreateParamsTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -1423,13 +1427,13 @@ public class TemplateCreateParamsTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,

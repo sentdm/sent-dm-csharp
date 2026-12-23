@@ -20,12 +20,10 @@ namespace Sentdm.Models.SenderProfiles;
 /// provisions a sender. Folding them in here would give those fields two writers
 /// and no way to say which one wins.</para>
 ///
-/// <para>Omitting a field leaves it alone; sending `null` clears it. Those are different
-/// requests, so `{}` changes nothing and is refused rather than silently accepted
-/// — a caller who misspelt every field would otherwise get a `200` and an unchanged profile.</para>
-///
-/// <para>`name` and `short_name` cannot be cleared: `short_name` is the SMS sender
-/// id, so a supplied value must be 3–11 characters of letters, numbers and spaces
+/// <para>Supply at least one change. Omitted fields keep their values. Only `description`
+/// can be cleared with `null`. A supplied `name` must be nonblank and at most 200
+/// characters. `notifications` cannot be cleared. `short_name` is the SMS sender
+/// ID, so a supplied value must be 3–11 characters of letters, numbers and spaces
 /// with at least one letter.</para>
 ///
 /// <para>Returns the profile as `GET /v3/sender-profiles/{id}` would, so the result
@@ -37,35 +35,31 @@ namespace Sentdm.Models.SenderProfiles;
 /// </summary>
 public record class SenderProfileUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
     public string? ID { get; init; }
 
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("description");
+            return this._rawBodyData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawBodyData.Set("description", value); }
     }
 
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -78,31 +72,29 @@ public record class SenderProfileUpdateParams : ParamsBase
     /// or ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value
     /// must be one of those.
     /// </summary>
-    public string? Notifications
-    {
-        get
-        {
+    public string? Notifications {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("notifications");
+            return this._rawBodyData.GetNullableClass<string>(
+                "notifications"
+            );
         }
         init { this._rawBodyData.Set("notifications", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -110,27 +102,25 @@ public record class SenderProfileUpdateParams : ParamsBase
         }
     }
 
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("short_name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawBodyData.Set("short_name", value); }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -138,20 +128,22 @@ public record class SenderProfileUpdateParams : ParamsBase
         }
     }
 
-    public SenderProfileUpdateParams() { }
+    public SenderProfileUpdateParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileUpdateParams(SenderProfileUpdateParams senderProfileUpdateParams)
-        : base(senderProfileUpdateParams)
+    public SenderProfileUpdateParams (
+        SenderProfileUpdateParams senderProfileUpdateParams
+    ) : base(senderProfileUpdateParams)
     {
         this.ID = senderProfileUpdateParams.ID;
 
         this._rawBodyData = new(senderProfileUpdateParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public SenderProfileUpdateParams(
+    public SenderProfileUpdateParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -162,9 +154,9 @@ public record class SenderProfileUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileUpdateParams(
+    SenderProfileUpdateParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -176,7 +168,7 @@ public record class SenderProfileUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static SenderProfileUpdateParams FromRawUnchecked(
@@ -191,26 +183,19 @@ public record class SenderProfileUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(SenderProfileUpdateParams? other)
     {
@@ -218,21 +203,20 @@ public record class SenderProfileUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/sender-profiles/{0}", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/sender-profiles/{0}",
+            this.ID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -241,10 +225,12 @@ public record class SenderProfileUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -254,7 +240,5 @@ public record class SenderProfileUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

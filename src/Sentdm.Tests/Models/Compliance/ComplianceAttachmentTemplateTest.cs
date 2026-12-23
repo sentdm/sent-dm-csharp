@@ -11,9 +11,7 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Label = "label",
-            Required = true,
+            FieldName = "field_name",Label = "label",Required = true,
         };
 
         string expectedFieldName = "field_name";
@@ -30,16 +28,11 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Label = "label",
-            Required = true,
+            FieldName = "field_name",Label = "label",Required = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceAttachmentTemplate>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ComplianceAttachmentTemplate>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -49,16 +42,11 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Label = "label",
-            Required = true,
+            FieldName = "field_name",Label = "label",Required = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceAttachmentTemplate>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ComplianceAttachmentTemplate>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedFieldName = "field_name";
@@ -75,9 +63,7 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Label = "label",
-            Required = true,
+            FieldName = "field_name",Label = "label",Required = true,
         };
 
         model.Validate();
@@ -86,18 +72,24 @@ public class ComplianceAttachmentTemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ComplianceAttachmentTemplate { Label = "label" };
+        var model = new ComplianceAttachmentTemplate
+        {
+            Label = "label",
+        };
 
         Assert.Null(model.FieldName);
-        Assert.False(model.RawData.ContainsKey("field_name"));
-        Assert.Null(model.Required);
+        Assert.False(model.RawData.ContainsKey("field_name"));Assert.Null(model.Required);
         Assert.False(model.RawData.ContainsKey("required"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ComplianceAttachmentTemplate { Label = "label" };
+        var model = new ComplianceAttachmentTemplate
+        {
+            Label = "label",
+        };
 
         model.Validate();
     }
@@ -110,14 +102,13 @@ public class ComplianceAttachmentTemplateTest : TestBase
             Label = "label",
 
             // Null should be interpreted as omitted for these properties
-            FieldName = null,
-            Required = null,
+            FieldName = null,Required = null,
         };
 
         Assert.Null(model.FieldName);
-        Assert.False(model.RawData.ContainsKey("field_name"));
-        Assert.Null(model.Required);
+        Assert.False(model.RawData.ContainsKey("field_name"));Assert.Null(model.Required);
         Assert.False(model.RawData.ContainsKey("required"));
+
     }
 
     [Fact]
@@ -128,8 +119,7 @@ public class ComplianceAttachmentTemplateTest : TestBase
             Label = "label",
 
             // Null should be interpreted as omitted for these properties
-            FieldName = null,
-            Required = null,
+            FieldName = null,Required = null,
         };
 
         model.Validate();
@@ -138,16 +128,23 @@ public class ComplianceAttachmentTemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ComplianceAttachmentTemplate { FieldName = "field_name", Required = true };
+        var model = new ComplianceAttachmentTemplate
+        {
+            FieldName = "field_name",Required = true,
+        };
 
         Assert.Null(model.Label);
         Assert.False(model.RawData.ContainsKey("label"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ComplianceAttachmentTemplate { FieldName = "field_name", Required = true };
+        var model = new ComplianceAttachmentTemplate
+        {
+            FieldName = "field_name",Required = true,
+        };
 
         model.Validate();
     }
@@ -157,14 +154,14 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Required = true,
+            FieldName = "field_name",Required = true,
 
             Label = null,
         };
 
         Assert.Null(model.Label);
         Assert.True(model.RawData.ContainsKey("label"));
+
     }
 
     [Fact]
@@ -172,8 +169,7 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Required = true,
+            FieldName = "field_name",Required = true,
 
             Label = null,
         };
@@ -186,9 +182,7 @@ public class ComplianceAttachmentTemplateTest : TestBase
     {
         var model = new ComplianceAttachmentTemplate
         {
-            FieldName = "field_name",
-            Label = "label",
-            Required = true,
+            FieldName = "field_name",Label = "label",Required = true,
         };
 
         ComplianceAttachmentTemplate copied = new(model);

@@ -23,7 +23,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -40,24 +44,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -66,13 +77,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -81,7 +92,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -90,13 +101,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -105,7 +116,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -114,13 +125,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -129,7 +140,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -138,13 +149,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -164,12 +175,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -178,22 +193,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -202,7 +213,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -211,13 +222,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -226,8 +237,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -236,6 +246,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -244,13 +255,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -261,25 +272,39 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Template expectedData = new()
@@ -291,7 +316,11 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
-            Channels = ["string"],
+            Channels =
+            [
+                "string"
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -308,24 +337,31 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -334,13 +370,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -349,7 +385,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -358,13 +394,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -373,7 +409,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -382,13 +418,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -397,7 +433,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -406,13 +442,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -432,12 +468,16 @@ public class ApiResponseTemplateTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -446,22 +486,18 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -470,7 +506,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -479,13 +515,13 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -494,8 +530,7 @@ public class ApiResponseTemplateTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -504,6 +539,7 @@ public class ApiResponseTemplateTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -512,13 +548,13 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -529,15 +565,32 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+            )
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Variables = ["string"],
+            Variables =
+            [
+                "string"
+            ],
         };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -569,7 +622,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -586,24 +643,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -612,13 +676,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -627,7 +691,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -636,13 +700,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -651,7 +715,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -660,13 +724,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -675,7 +739,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -684,13 +748,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -710,12 +774,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -724,22 +792,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -748,7 +812,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -757,13 +821,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -772,8 +836,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -782,6 +845,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -790,13 +854,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -807,32 +871,43 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseTemplate>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseTemplate>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -851,7 +926,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -868,24 +947,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -894,13 +980,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -909,7 +995,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -918,13 +1004,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -933,7 +1019,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -942,13 +1028,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -957,7 +1043,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -966,13 +1052,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -992,12 +1078,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1006,22 +1096,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -1030,7 +1116,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1039,13 +1125,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1054,8 +1140,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1064,6 +1149,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -1072,13 +1158,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1089,32 +1175,43 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseTemplate>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseTemplate>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         Template expectedData = new()
@@ -1126,7 +1223,11 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
-            Channels = ["string"],
+            Channels =
+            [
+                "string"
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -1143,24 +1244,31 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
                         Subject = "subject",
                     },
                     MultiChannel = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1169,13 +1277,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1184,7 +1292,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Rcs = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1193,13 +1301,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1208,7 +1316,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Sms = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1217,13 +1325,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1232,7 +1340,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Whatsapp = new()
                     {
-                        Template = "template",
+                        Template = "x",
                         Type = "type",
                         Variables =
                         [
@@ -1241,13 +1349,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1267,12 +1375,16 @@ public class ApiResponseTemplateTest : TestBase
                         Props = new()
                         {
                             ActiveFor = 1,
+                            AutofillText = "autofillText",
                             CountryCode = "x",
                             OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
                             PhoneNumber = "x",
                             QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
                             Text = "text",
-                            Url = "url",
+                            Url = "https://",
                             UrlType = "x",
                             Variables =
                             [
@@ -1281,22 +1393,18 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            AutofillText = "autofillText",
-                            OtpType = "otpType",
-                            PackageName = "packageName",
-                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
@@ -1305,7 +1413,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1314,13 +1422,13 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1329,8 +1437,7 @@ public class ApiResponseTemplateTest : TestBase
                 },
                 Header = new()
                 {
-                    Template = "template",
-                    ExampleUrl = "example_url",
+                    ExampleUrl = "https://example.com",
                     Location = new()
                     {
                         Address = "x",
@@ -1339,6 +1446,7 @@ public class ApiResponseTemplateTest : TestBase
                         Name = "x",
                     },
                     StaticResource = true,
+                    Template = "template",
                     Type = "type",
                     Variables =
                     [
@@ -1347,13 +1455,13 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1364,15 +1472,32 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+            )
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Variables = ["string"],
+            Variables =
+            [
+                "string"
+            ],
         };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -1404,7 +1529,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1421,24 +1550,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1447,13 +1583,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1462,7 +1598,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1471,13 +1607,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1486,7 +1622,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1495,13 +1631,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1510,7 +1646,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1519,13 +1655,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1545,12 +1681,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1559,22 +1699,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -1583,7 +1719,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1592,13 +1728,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1607,8 +1743,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1617,6 +1752,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -1625,13 +1761,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1642,25 +1778,39 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -1680,7 +1830,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1697,24 +1851,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1723,13 +1884,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1738,7 +1899,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1747,13 +1908,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1762,7 +1923,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1771,13 +1932,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1786,7 +1947,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1795,13 +1956,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1821,12 +1982,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -1835,22 +2000,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -1859,7 +2020,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1868,13 +2029,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1883,8 +2044,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -1893,6 +2053,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -1901,13 +2062,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1918,24 +2079,40 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -1952,7 +2129,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1969,24 +2150,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -1995,13 +2183,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2010,7 +2198,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2019,13 +2207,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2034,7 +2222,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2043,13 +2231,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2058,7 +2246,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2067,13 +2255,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2093,12 +2281,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2107,22 +2299,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -2131,7 +2319,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2140,13 +2328,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2155,8 +2343,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2165,6 +2352,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -2173,13 +2361,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2190,15 +2378,31 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -2221,7 +2425,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2238,24 +2446,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2264,13 +2479,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2279,7 +2494,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2288,13 +2503,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2303,7 +2518,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2312,13 +2527,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2327,7 +2542,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2336,13 +2551,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2362,12 +2577,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2376,22 +2595,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -2400,7 +2615,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2409,13 +2624,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2424,8 +2639,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2434,6 +2648,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -2442,13 +2657,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2459,28 +2674,43 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -2497,7 +2727,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2514,24 +2748,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2540,13 +2781,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2555,7 +2796,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2564,13 +2805,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2579,7 +2820,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2588,13 +2829,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2603,7 +2844,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2612,13 +2853,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2638,12 +2879,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -2652,22 +2897,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -2676,7 +2917,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2685,13 +2926,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2700,8 +2941,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -2710,6 +2950,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -2718,13 +2959,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2735,22 +2976,37 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -2766,14 +3022,13 @@ public class ApiResponseTemplateTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -2786,8 +3041,7 @@ public class ApiResponseTemplateTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -2803,17 +3057,15 @@ public class ApiResponseTemplateTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -2826,11 +3078,9 @@ public class ApiResponseTemplateTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -2850,7 +3100,11 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
-                Channels = ["string"],
+                Channels =
+                [
+                    "string"
+                ],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2867,24 +3121,31 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
                                 },
                             ],
-                            Media = [new() { MediaType = "mediaType", Url = "url" }],
+                            Media =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    Url = "https://example.com",
+                                },
+                            ],
                             Subject = "subject",
                         },
                         MultiChannel = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2893,13 +3154,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2908,7 +3169,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2917,13 +3178,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2932,7 +3193,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2941,13 +3202,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2956,7 +3217,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "template",
+                            Template = "x",
                             Type = "type",
                             Variables =
                             [
@@ -2965,13 +3226,13 @@ public class ApiResponseTemplateTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2991,12 +3252,16 @@ public class ApiResponseTemplateTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
-                                Url = "url",
+                                Url = "https://",
                                 UrlType = "x",
                                 Variables =
                                 [
@@ -3005,22 +3270,18 @@ public class ApiResponseTemplateTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -3029,7 +3290,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -3038,13 +3299,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -3053,8 +3314,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
-                        ExampleUrl = "example_url",
+                        ExampleUrl = "https://example.com",
                         Location = new()
                         {
                             Address = "x",
@@ -3063,6 +3323,7 @@ public class ApiResponseTemplateTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -3071,13 +3332,13 @@ public class ApiResponseTemplateTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -3088,25 +3349,39 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+
+                )
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Variables = ["string"],
-            },
-            Error = new()
+                Variables =
+                [
+                    "string"
+                ],
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseTemplate copied = new(model);

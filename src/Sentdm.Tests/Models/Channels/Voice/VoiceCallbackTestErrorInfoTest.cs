@@ -11,9 +11,7 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Path = "path",
-            Reason = "reason",
+            Message = "message",Path = "path",Reason = "reason",
         };
 
         string expectedMessage = "message";
@@ -30,16 +28,11 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Path = "path",
-            Reason = "reason",
+            Message = "message",Path = "path",Reason = "reason",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestErrorInfo>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestErrorInfo>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -49,16 +42,11 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Path = "path",
-            Reason = "reason",
+            Message = "message",Path = "path",Reason = "reason",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestErrorInfo>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestErrorInfo>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedMessage = "message";
@@ -75,9 +63,7 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Path = "path",
-            Reason = "reason",
+            Message = "message",Path = "path",Reason = "reason",
         };
 
         model.Validate();
@@ -86,18 +72,24 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTestErrorInfo { Path = "path" };
+        var model = new VoiceCallbackTestErrorInfo
+        {
+            Path = "path",
+        };
 
         Assert.Null(model.Message);
-        Assert.False(model.RawData.ContainsKey("message"));
-        Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("message"));Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTestErrorInfo { Path = "path" };
+        var model = new VoiceCallbackTestErrorInfo
+        {
+            Path = "path",
+        };
 
         model.Validate();
     }
@@ -110,14 +102,13 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
             Path = "path",
 
             // Null should be interpreted as omitted for these properties
-            Message = null,
-            Reason = null,
+            Message = null,Reason = null,
         };
 
         Assert.Null(model.Message);
-        Assert.False(model.RawData.ContainsKey("message"));
-        Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("message"));Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
+
     }
 
     [Fact]
@@ -128,8 +119,7 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
             Path = "path",
 
             // Null should be interpreted as omitted for these properties
-            Message = null,
-            Reason = null,
+            Message = null,Reason = null,
         };
 
         model.Validate();
@@ -138,16 +128,23 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTestErrorInfo { Message = "message", Reason = "reason" };
+        var model = new VoiceCallbackTestErrorInfo
+        {
+            Message = "message",Reason = "reason",
+        };
 
         Assert.Null(model.Path);
         Assert.False(model.RawData.ContainsKey("path"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTestErrorInfo { Message = "message", Reason = "reason" };
+        var model = new VoiceCallbackTestErrorInfo
+        {
+            Message = "message",Reason = "reason",
+        };
 
         model.Validate();
     }
@@ -157,14 +154,14 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Reason = "reason",
+            Message = "message",Reason = "reason",
 
             Path = null,
         };
 
         Assert.Null(model.Path);
         Assert.True(model.RawData.ContainsKey("path"));
+
     }
 
     [Fact]
@@ -172,8 +169,7 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Reason = "reason",
+            Message = "message",Reason = "reason",
 
             Path = null,
         };
@@ -186,9 +182,7 @@ public class VoiceCallbackTestErrorInfoTest : TestBase
     {
         var model = new VoiceCallbackTestErrorInfo
         {
-            Message = "message",
-            Path = "path",
-            Reason = "reason",
+            Message = "message",Path = "path",Reason = "reason",
         };
 
         VoiceCallbackTestErrorInfo copied = new(model);

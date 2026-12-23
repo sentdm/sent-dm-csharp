@@ -9,11 +9,7 @@ using Sentdm.Core;
 namespace Sentdm.Models.Compliance;
 
 /// <summary>
-/// One call to make, with a body that can be sent as it stands.              The
-/// steps are ordered and the order is load-bearing: a channel that registers with
-/// a regime is filed against a brand, so the brand call comes first and the channel
-/// call refuses until it has been made. Doing them in order is the whole of setting
-/// a market up.
+/// A channel setup request with blanks for the caller's answers.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<ComplianceSetupStep, ComplianceSetupStepFromRaw>))]
 public sealed record class ComplianceSetupStep : JsonModel
@@ -21,17 +17,14 @@ public sealed record class ComplianceSetupStep : JsonModel
     /// <summary>
     /// Files to attach as multipart, when this call takes any. Absent when it does not.
     /// </summary>
-    public IReadOnlyList<ComplianceAttachmentTemplate>? Attachments
-    {
-        get
-        {
+    public IReadOnlyList<ComplianceAttachmentTemplate>? Attachments {
+        get {
             this._rawData.Freeze();
             return this._rawData.GetNullableStruct<ImmutableArray<ComplianceAttachmentTemplate>>(
                 "attachments"
             );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<ComplianceAttachmentTemplate>?>(
                 "attachments",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -44,17 +37,15 @@ public sealed record class ComplianceSetupStep : JsonModel
     /// values left blank. Send it as it stands and the response names each blank
     /// that still has to be filled.
     /// </summary>
-    public JsonElement? Body
-    {
-        get
-        {
+    public JsonElement? Body {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<JsonElement>("body");
+            return this._rawData.GetNullableStruct<JsonElement>(
+                "body"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -62,17 +53,15 @@ public sealed record class ComplianceSetupStep : JsonModel
         }
     }
 
-    public string? Method
-    {
-        get
-        {
+    public string? Method {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("method");
+            return this._rawData.GetNullableClass<string>(
+                "method"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -85,17 +74,15 @@ public sealed record class ComplianceSetupStep : JsonModel
     /// the same call for one of your sender profiles — there is no separate path
     /// for that.
     /// </summary>
-    public string? Path
-    {
-        get
-        {
+    public string? Path {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("path");
+            return this._rawData.GetNullableClass<string>(
+                "path"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -104,19 +91,17 @@ public sealed record class ComplianceSetupStep : JsonModel
     }
 
     /// <summary>
-    /// What this call sets up: brand or channel.
+    /// Always channel. Supply any required brand in compliance.brand on the same request.
     /// </summary>
-    public string? Resource
-    {
-        get
-        {
+    public string? Resource {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("resource");
+            return this._rawData.GetNullableClass<string>(
+                "resource"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -127,17 +112,15 @@ public sealed record class ComplianceSetupStep : JsonModel
     /// <summary>
     /// Position in the sequence, from 1. Steps must be performed in this order.
     /// </summary>
-    public int? Step
-    {
-        get
-        {
+    public int? Step {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("step");
+            return this._rawData.GetNullableStruct<int>(
+                "step"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -148,17 +131,15 @@ public sealed record class ComplianceSetupStep : JsonModel
     /// <summary>
     /// Why this market needs this call, in one sentence.
     /// </summary>
-    public string? Why
-    {
-        get
-        {
+    public string? Why {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("why");
+            return this._rawData.GetNullableClass<string>(
+                "why"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -181,39 +162,40 @@ public sealed record class ComplianceSetupStep : JsonModel
         _ = this.Why;
     }
 
-    public ComplianceSetupStep() { }
+    public ComplianceSetupStep ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ComplianceSetupStep(ComplianceSetupStep complianceSetupStep)
-        : base(complianceSetupStep) { }
-#pragma warning restore CS8618
+    public ComplianceSetupStep (ComplianceSetupStep complianceSetupStep) : base(
+        complianceSetupStep
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public ComplianceSetupStep(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ComplianceSetupStep (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ComplianceSetupStep(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ComplianceSetupStep (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ComplianceSetupStepFromRaw.FromRawUnchecked"/>
     public static ComplianceSetupStep FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ComplianceSetupStepFromRaw : IFromRawJson<ComplianceSetupStep>
 {
     /// <inheritdoc/>
-    public ComplianceSetupStep FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ComplianceSetupStep.FromRawUnchecked(rawData);
+    public ComplianceSetupStep FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>ComplianceSetupStep.FromRawUnchecked(rawData);
 }

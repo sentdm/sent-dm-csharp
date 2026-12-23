@@ -11,9 +11,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
-            Key = "key",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",Key = "key",
         };
 
         string expectedDocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -30,16 +28,11 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
-            Key = "key",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",Key = "key",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SuppliedDocument>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SuppliedDocument>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -49,16 +42,11 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
-            Key = "key",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",Key = "key",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SuppliedDocument>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SuppliedDocument>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedDocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -75,9 +63,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
-            Key = "key",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",Key = "key",
         };
 
         model.Validate();
@@ -88,12 +74,12 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",
         };
 
         Assert.Null(model.Key);
         Assert.False(model.RawData.ContainsKey("key"));
+
     }
 
     [Fact]
@@ -101,8 +87,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",
         };
 
         model.Validate();
@@ -113,8 +98,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",
 
             // Null should be interpreted as omitted for these properties
             Key = null,
@@ -122,6 +106,7 @@ public class SuppliedDocumentTest : TestBase
 
         Assert.Null(model.Key);
         Assert.False(model.RawData.ContainsKey("key"));
+
     }
 
     [Fact]
@@ -129,8 +114,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",
 
             // Null should be interpreted as omitted for these properties
             Key = null,
@@ -142,18 +126,24 @@ public class SuppliedDocumentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SuppliedDocument { Key = "key" };
+        var model = new SuppliedDocument
+        {
+            Key = "key",
+        };
 
         Assert.Null(model.DocumentID);
-        Assert.False(model.RawData.ContainsKey("document_id"));
-        Assert.Null(model.FileName);
+        Assert.False(model.RawData.ContainsKey("document_id"));Assert.Null(model.FileName);
         Assert.False(model.RawData.ContainsKey("file_name"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SuppliedDocument { Key = "key" };
+        var model = new SuppliedDocument
+        {
+            Key = "key",
+        };
 
         model.Validate();
     }
@@ -165,14 +155,13 @@ public class SuppliedDocumentTest : TestBase
         {
             Key = "key",
 
-            DocumentID = null,
-            FileName = null,
+            DocumentID = null,FileName = null,
         };
 
         Assert.Null(model.DocumentID);
-        Assert.True(model.RawData.ContainsKey("document_id"));
-        Assert.Null(model.FileName);
+        Assert.True(model.RawData.ContainsKey("document_id"));Assert.Null(model.FileName);
         Assert.True(model.RawData.ContainsKey("file_name"));
+
     }
 
     [Fact]
@@ -182,8 +171,7 @@ public class SuppliedDocumentTest : TestBase
         {
             Key = "key",
 
-            DocumentID = null,
-            FileName = null,
+            DocumentID = null,FileName = null,
         };
 
         model.Validate();
@@ -194,9 +182,7 @@ public class SuppliedDocumentTest : TestBase
     {
         var model = new SuppliedDocument
         {
-            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            FileName = "file_name",
-            Key = "key",
+            DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",FileName = "file_name",Key = "key",
         };
 
         SuppliedDocument copied = new(model);

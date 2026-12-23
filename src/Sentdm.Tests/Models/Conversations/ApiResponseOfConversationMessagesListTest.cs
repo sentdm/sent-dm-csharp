@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Conversations;
+using Sentdm.Models.Messages;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Conversations;
@@ -44,16 +45,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -62,6 +107,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -74,6 +120,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -82,28 +129,35 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ConversationMessagesList expectedData = new()
@@ -136,16 +190,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                )
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                )
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                        )
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new() { Type = "type", Url = "url" },
+                        HeaderMedia = new()
+                        {
+                            Type = "type",
+                            Url = "url",
+                        },
                         Media =
                         [
                             new()
@@ -154,6 +252,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -166,6 +265,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -174,7 +274,11 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -185,7 +289,13 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -238,16 +348,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -256,6 +410,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -268,6 +423,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -276,35 +432,39 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfConversationMessagesList>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfConversationMessagesList>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -344,16 +504,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -362,6 +566,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -374,6 +579,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -382,35 +588,39 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfConversationMessagesList>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfConversationMessagesList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         ConversationMessagesList expectedData = new()
@@ -443,16 +653,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         [
                             new()
                             {
+                                Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                )
+                                {
+                                    Description = "description",
+                                    End = "end",
+                                    Start = "start",
+                                    Title = "title",
+                                },
+                                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                )
+                                {
+                                    Label = "label",
+                                    Latitude = "latitude",
+                                    Longitude = "longitude",
+                                },
                                 PostbackData = "postbackData",
                                 Text = "text",
                                 Type = "type",
                                 Value = "value",
+                                Webview = "webview",
+                            },
+                        ],
+                        CardCount = 0,
+                        CardMedia =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                MimeType = "mimeType",
+                                SizeBytes = 0,
+                                SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
+                                Url = "url",
                             },
                         ],
                         Content = "content",
+                        FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                        )
+                        {
+                            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            FlowID = "flowId",
+                            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new() { Type = "type", Url = "url" },
+                        HeaderMedia = new()
+                        {
+                            Type = "type",
+                            Url = "url",
+                        },
                         Media =
                         [
                             new()
@@ -461,6 +715,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 MimeType = "mimeType",
                                 SizeBytes = 0,
                                 SourceHashSha256 = "sourceHashSha256",
+                                ThumbnailUrl = "thumbnailUrl",
                                 Url = "url",
                             },
                         ],
@@ -473,6 +728,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                     RegionCode = "region_code",
+                    ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = "status",
                     TemplateCategory = "template_category",
                     TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -481,7 +737,11 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -492,7 +752,13 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -545,16 +811,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -563,6 +873,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -575,6 +886,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -583,28 +895,35 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -645,16 +964,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -663,6 +1026,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -675,6 +1039,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -683,27 +1048,36 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -741,16 +1115,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -759,6 +1177,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -771,6 +1190,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -779,18 +1199,27 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -834,16 +1263,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -852,6 +1325,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -864,6 +1338,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -872,31 +1347,39 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -934,16 +1417,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -952,6 +1479,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -964,6 +1492,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -972,25 +1501,33 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -1006,14 +1543,13 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -1026,8 +1562,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -1043,17 +1578,15 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -1066,11 +1599,9 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -1111,16 +1642,60 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
+                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
+
+                                    )
+                                    {
+                                        Description = "description",
+                                        End = "end",
+                                        Start = "start",
+                                        Title = "title",
+                                    },
+                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
+
+                                    )
+                                    {
+                                        Label = "label",
+                                        Latitude = "latitude",
+                                        Longitude = "longitude",
+                                    },
                                     PostbackData = "postbackData",
                                     Text = "text",
                                     Type = "type",
                                     Value = "value",
+                                    Webview = "webview",
+                                },
+                            ],
+                            CardCount = 0,
+                            CardMedia =
+                            [
+                                new()
+                                {
+                                    MediaType = "mediaType",
+                                    MimeType = "mimeType",
+                                    SizeBytes = 0,
+                                    SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
+                                    Url = "url",
                                 },
                             ],
                             Content = "content",
+                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
+
+                            )
+                            {
+                                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                                FlowID = "flowId",
+                                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            },
                             Footer = "footer",
                             Header = "header",
-                            HeaderMedia = new() { Type = "type", Url = "url" },
+                            HeaderMedia = new()
+                            {
+                                Type = "type",
+                                Url = "url",
+                            },
                             Media =
                             [
                                 new()
@@ -1129,6 +1704,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                     MimeType = "mimeType",
                                     SizeBytes = 0,
                                     SourceHashSha256 = "sourceHashSha256",
+                                    ThumbnailUrl = "thumbnailUrl",
                                     Url = "url",
                                 },
                             ],
@@ -1141,6 +1717,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         RegionCode = "region_code",
+                        ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Status = "status",
                         TemplateCategory = "template_category",
                         TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1149,28 +1726,35 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new() { After = "after", Before = "before" },
+                    Cursors = new()
+                    {
+                        After = "after",
+                        Before = "before",
+                    },
                     HasMore = true,
                     Page = 0,
                     PageSize = 0,
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfConversationMessagesList copied = new(model);

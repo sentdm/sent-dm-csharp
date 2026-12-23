@@ -11,9 +11,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -26,9 +24,7 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string expectedEvent = "event";
@@ -62,9 +58,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -77,16 +71,11 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEvent>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ContactEvent>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -96,9 +85,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -111,16 +98,11 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEvent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ContactEvent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedEvent = "event";
@@ -154,9 +136,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -169,9 +149,7 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         model.Validate();
@@ -182,8 +160,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -196,14 +173,13 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -211,8 +187,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -225,8 +200,7 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
         };
 
         model.Validate();
@@ -237,8 +211,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -251,18 +224,16 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,
-            Timestamp = null,
+            Field = null,Timestamp = null,
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -270,8 +241,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -284,12 +254,10 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,
-            Timestamp = null,
+            Field = null,Timestamp = null,
         };
 
         model.Validate();
@@ -298,20 +266,25 @@ public class ContactEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ContactEvent { Field = "field", Timestamp = "timestamp" };
+        var model = new ContactEvent
+        {
+            Field = "field",Timestamp = "timestamp",
+        };
 
         Assert.Null(model.Event);
-        Assert.False(model.RawData.ContainsKey("event"));
-        Assert.Null(model.Payload);
-        Assert.False(model.RawData.ContainsKey("payload"));
-        Assert.Null(model.RequestID);
+        Assert.False(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
+        Assert.False(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
         Assert.False(model.RawData.ContainsKey("request_id"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ContactEvent { Field = "field", Timestamp = "timestamp" };
+        var model = new ContactEvent
+        {
+            Field = "field",Timestamp = "timestamp",
+        };
 
         model.Validate();
     }
@@ -321,20 +294,16 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Field = "field",
-            Timestamp = "timestamp",
+            Field = "field",Timestamp = "timestamp",
 
-            Event = null,
-            Payload = null,
-            RequestID = null,
+            Event = null,Payload = null,RequestID = null,
         };
 
         Assert.Null(model.Event);
-        Assert.True(model.RawData.ContainsKey("event"));
-        Assert.Null(model.Payload);
-        Assert.True(model.RawData.ContainsKey("payload"));
-        Assert.Null(model.RequestID);
+        Assert.True(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
+        Assert.True(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
         Assert.True(model.RawData.ContainsKey("request_id"));
+
     }
 
     [Fact]
@@ -342,12 +311,9 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Field = "field",
-            Timestamp = "timestamp",
+            Field = "field",Timestamp = "timestamp",
 
-            Event = null,
-            Payload = null,
-            RequestID = null,
+            Event = null,Payload = null,RequestID = null,
         };
 
         model.Validate();
@@ -358,9 +324,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -373,9 +337,7 @@ public class ContactEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Text = "text",
                 To = "to",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         ContactEvent copied = new(model);

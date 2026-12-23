@@ -36,150 +36,158 @@ public interface IWebhookService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IWebhookService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IWebhookService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    ;
 
     /// <summary>
-    /// Creates a new webhook endpoint for the authenticated customer. Deliveries are
-    /// signed with the webhook-id, webhook-timestamp and webhook-signature headers and
-    /// retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
-    /// accepted and ignored; an organization's webhook reaches its sender profiles
-    /// through is_inheritable.
-    /// </summary>
+/// Creates a new webhook endpoint for the authenticated customer. Deliveries are
+/// signed with the webhook-id, webhook-timestamp and webhook-signature headers and
+/// retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
+/// accepted and ignored; an organization's webhook reaches its sender profiles
+/// through is_inheritable.
+/// </summary>
     Task<ApiResponseWebhook> Create(
         WebhookCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Retrieves a single webhook by ID for the authenticated customer.
-    /// </summary>
+/// Retrieves a single webhook by ID for the authenticated customer.
+/// </summary>
     Task<ApiResponseWebhook> Retrieve(
         WebhookRetrieveParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Retrieve(WebhookRetrieveParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Retrieve(WebhookRetrieveParams, CancellationToken)"/>
     Task<ApiResponseWebhook> Retrieve(
         string id,
         WebhookRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Updates an existing webhook for the authenticated customer. sender_profile,
-    /// retry_count and timeout_seconds are accepted and ignored: a webhook reaches
-    /// sender profiles through is_inheritable, and deliveries are retried on a fixed
-    /// schedule.
-    /// </summary>
+/// Updates an existing webhook for the authenticated customer. sender_profile,
+/// retry_count and timeout_seconds are accepted and ignored: a webhook reaches
+/// sender profiles through is_inheritable, and deliveries are retried on a fixed
+/// schedule.
+/// </summary>
     Task<ApiResponseWebhook> Update(
         WebhookUpdateParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Update(WebhookUpdateParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Update(WebhookUpdateParams, CancellationToken)"/>
     Task<ApiResponseWebhook> Update(
         string id,
         WebhookUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Retrieves a paginated list of webhooks for the authenticated customer.
-    /// </summary>
+/// Retrieves a paginated list of webhooks for the authenticated customer.
+/// </summary>
     Task<WebhookListPage> List(
         WebhookListParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Deletes a webhook for the authenticated customer.
-    /// </summary>
-    Task Delete(WebhookDeleteParams parameters, CancellationToken cancellationToken = default);
-
-    /// <inheritdoc cref="Delete(WebhookDeleteParams, CancellationToken)"/>
+/// Deletes a webhook you own. A sandbox request returns 204 without deleting
+/// anything. Inherited webhooks return 409 CONFLICT_016. Use the owning
+/// organization's credentials.
+/// </summary>
+    Task Delete(
+        WebhookDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    ;/// <inheritdoc cref="Delete(WebhookDeleteParams, CancellationToken)"/>
     Task Delete(
         string id,
         WebhookDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Retrieves all available webhook event types that can be subscribed to.
-    /// </summary>
+/// Retrieves all available webhook event types that can be subscribed to.
+/// </summary>
     Task<ApiResponseOfWebhookEventTypesList> ListEventTypes(
         WebhookListEventTypesParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Retrieves a paginated list of delivery events for the specified webhook, newest
-    /// first. If the webhook is inheritable by your sender profiles (is_inheritable),
-    /// the list includes their events; read payload.account_id to tell whose event it
-    /// is. A sender profile may read its organization's inheritable webhook too, and
-    /// gets the events about itself.
-    /// </summary>
+/// Pages through a window of up to 1,000 delivery events. Totals and `has_more`
+/// refer to that window. `event_data` can be null if the payload is no longer
+/// available. For an inheritable webhook, the organization can distinguish profiles
+/// by `payload.account_id`. Each profile sees only its own events.
+/// </summary>
     Task<WebhookListEventsPage> ListEvents(
         WebhookListEventsParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="ListEvents(WebhookListEventsParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="ListEvents(WebhookListEventsParams, CancellationToken)"/>
     Task<WebhookListEventsPage> ListEvents(
         string id,
         WebhookListEventsParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Generates a new signing secret for the specified webhook. Deliveries are signed
-    /// with the new secret at once, and with the old one as well for the next 24 hours,
-    /// so a receiver can switch over without rejecting any; after that the old secret
-    /// no longer verifies.
-    /// </summary>
+/// Generates a new signing secret for a webhook you own. Update your receiver
+/// promptly and allow both secrets during the transition. Inherited webhooks return
+/// 409 CONFLICT_016. Use the owning organization's credentials.
+/// </summary>
     Task<ApiResponseOfWebhookSecret> RotateSecret(
         WebhookRotateSecretParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>
     Task<ApiResponseOfWebhookSecret> RotateSecret(
         string id,
         WebhookRotateSecretParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Sends a test event to the specified webhook endpoint to verify connectivity. A
-    /// version 1 webhook is tested at once and the answer says whether it was
-    /// delivered; a version 2 webhook's test is queued and delivered right after, and
-    /// the answer says it was queued.
-    /// </summary>
+/// Sends a test event to the specified webhook endpoint to verify connectivity. A
+/// version 1 webhook is tested at once and the answer says whether it was
+/// delivered; a version 2 webhook's test is queued and delivered right after, and
+/// the answer says it was queued.
+/// </summary>
     Task<ApiResponseOfWebhookTest> Test(
         WebhookTestParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Test(WebhookTestParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Test(WebhookTestParams, CancellationToken)"/>
     Task<ApiResponseOfWebhookTest> Test(
         string id,
         WebhookTestParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Activates or deactivates a webhook for the authenticated customer.
-    /// </summary>
+/// Activates or deactivates a webhook you own. Inherited webhooks return 409
+/// CONFLICT_016. Use the owning organization's credentials.
+/// </summary>
     Task<ApiResponseWebhook> ToggleStatus(
         WebhookToggleStatusParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>
     Task<ApiResponseWebhook> ToggleStatus(
         string id,
         WebhookToggleStatusParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }
 
 /// <summary>
@@ -193,144 +201,150 @@ public interface IWebhookServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IWebhookServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IWebhookServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>post /v3/webhooks</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.Create(WebhookCreateParams?, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>post /v3/webhooks</c>, but is otherwise the
+/// same as <see cref="IWebhookService.Create(WebhookCreateParams?, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseWebhook>> Create(
         WebhookCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v3/webhooks/{id}</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.Retrieve(WebhookRetrieveParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>get /v3/webhooks/{id}</c>, but is otherwise the
+/// same as <see cref="IWebhookService.Retrieve(WebhookRetrieveParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseWebhook>> Retrieve(
         WebhookRetrieveParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Retrieve(WebhookRetrieveParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Retrieve(WebhookRetrieveParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseWebhook>> Retrieve(
         string id,
         WebhookRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>put /v3/webhooks/{id}</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.Update(WebhookUpdateParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>put /v3/webhooks/{id}</c>, but is otherwise the
+/// same as <see cref="IWebhookService.Update(WebhookUpdateParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseWebhook>> Update(
         WebhookUpdateParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Update(WebhookUpdateParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Update(WebhookUpdateParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseWebhook>> Update(
         string id,
         WebhookUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v3/webhooks</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.List(WebhookListParams?, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>get /v3/webhooks</c>, but is otherwise the
+/// same as <see cref="IWebhookService.List(WebhookListParams?, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<WebhookListPage>> List(
         WebhookListParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>delete /v3/webhooks/{id}</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.Delete(WebhookDeleteParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>delete /v3/webhooks/{id}</c>, but is otherwise the
+/// same as <see cref="IWebhookService.Delete(WebhookDeleteParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse> Delete(
         WebhookDeleteParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Delete(WebhookDeleteParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Delete(WebhookDeleteParams, CancellationToken)"/>
     Task<HttpResponse> Delete(
         string id,
         WebhookDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v3/webhooks/event-types</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.ListEventTypes(WebhookListEventTypesParams?, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>get /v3/webhooks/event-types</c>, but is otherwise the
+/// same as <see cref="IWebhookService.ListEventTypes(WebhookListEventTypesParams?, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseOfWebhookEventTypesList>> ListEventTypes(
         WebhookListEventTypesParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v3/webhooks/{id}/events</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.ListEvents(WebhookListEventsParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>get /v3/webhooks/{id}/events</c>, but is otherwise the
+/// same as <see cref="IWebhookService.ListEvents(WebhookListEventsParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<WebhookListEventsPage>> ListEvents(
         WebhookListEventsParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="ListEvents(WebhookListEventsParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="ListEvents(WebhookListEventsParams, CancellationToken)"/>
     Task<HttpResponse<WebhookListEventsPage>> ListEvents(
         string id,
         WebhookListEventsParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>post /v3/webhooks/{id}/rotate-secret</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>post /v3/webhooks/{id}/rotate-secret</c>, but is otherwise the
+/// same as <see cref="IWebhookService.RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseOfWebhookSecret>> RotateSecret(
         WebhookRotateSecretParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="RotateSecret(WebhookRotateSecretParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfWebhookSecret>> RotateSecret(
         string id,
         WebhookRotateSecretParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>post /v3/webhooks/{id}/test</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.Test(WebhookTestParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>post /v3/webhooks/{id}/test</c>, but is otherwise the
+/// same as <see cref="IWebhookService.Test(WebhookTestParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseOfWebhookTest>> Test(
         WebhookTestParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Test(WebhookTestParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="Test(WebhookTestParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfWebhookTest>> Test(
         string id,
         WebhookTestParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>patch /v3/webhooks/{id}/toggle-status</c>, but is otherwise the
-    /// same as <see cref="IWebhookService.ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>patch /v3/webhooks/{id}/toggle-status</c>, but is otherwise the
+/// same as <see cref="IWebhookService.ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseWebhook>> ToggleStatus(
         WebhookToggleStatusParams parameters,
         CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>
+    )
+    ;/// <inheritdoc cref="ToggleStatus(WebhookToggleStatusParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseWebhook>> ToggleStatus(
         string id,
         WebhookToggleStatusParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }

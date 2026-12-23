@@ -13,24 +13,23 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new()
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Compliance = new(
+
+            )
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -42,13 +41,7 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",Status = "status",UpdatedAt = "updated_at",
         };
 
         string expectedCountry = "country";
@@ -58,17 +51,17 @@ public class ChannelEventPayloadTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -105,24 +98,23 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new()
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Compliance = new(
+
+            )
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -134,20 +126,11 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",Status = "status",UpdatedAt = "updated_at",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -157,24 +140,23 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new()
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Compliance = new(
+
+            )
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -186,20 +168,11 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",Status = "status",UpdatedAt = "updated_at",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedCountry = "country";
@@ -209,17 +182,17 @@ public class ChannelEventPayloadTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -256,24 +229,23 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new()
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Compliance = new(
+
+            )
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -285,13 +257,7 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",Status = "status",UpdatedAt = "updated_at",
         };
 
         model.Validate();
@@ -302,22 +268,21 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            Compliance = new()
+            Country = "country",Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -329,21 +294,15 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));
-        Assert.Null(model.UpdatedAt);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.UpdatedAt);
         Assert.False(model.RawData.ContainsKey("updated_at"));
+
     }
 
     [Fact]
@@ -351,22 +310,21 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            Compliance = new()
+            Country = "country",Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -378,11 +336,7 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",
         };
 
         model.Validate();
@@ -393,22 +347,21 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            Compliance = new()
+            Country = "country",Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -420,27 +373,18 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Channel = null,
-            Status = null,
-            UpdatedAt = null,
+            AccountID = null,Channel = null,Status = null,UpdatedAt = null,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));
-        Assert.Null(model.UpdatedAt);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.UpdatedAt);
         Assert.False(model.RawData.ContainsKey("updated_at"));
+
     }
 
     [Fact]
@@ -448,22 +392,21 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            Compliance = new()
+            Country = "country",Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -475,17 +418,10 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Channel = null,
-            Status = null,
-            UpdatedAt = null,
+            AccountID = null,Channel = null,Status = null,UpdatedAt = null,
         };
 
         model.Validate();
@@ -496,23 +432,16 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Status = "status",UpdatedAt = "updated_at",
         };
 
         Assert.Null(model.Compliance);
-        Assert.False(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.NumberType);
-        Assert.False(model.RawData.ContainsKey("number_type"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.False(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.SenderValue);
+        Assert.False(model.RawData.ContainsKey("compliance"));Assert.Null(model.NumberType);
+        Assert.False(model.RawData.ContainsKey("number_type"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.SenderValue);
         Assert.False(model.RawData.ContainsKey("sender_value"));
+
     }
 
     [Fact]
@@ -520,11 +449,7 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Status = "status",UpdatedAt = "updated_at",
         };
 
         model.Validate();
@@ -535,29 +460,18 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Status = "status",UpdatedAt = "updated_at",
 
-            Compliance = null,
-            NumberType = null,
-            Reason = null,
-            ReasonCode = null,
-            SenderValue = null,
+            Compliance = null,NumberType = null,Reason = null,ReasonCode = null,SenderValue = null,
         };
 
         Assert.Null(model.Compliance);
-        Assert.True(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.NumberType);
-        Assert.True(model.RawData.ContainsKey("number_type"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.True(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.SenderValue);
+        Assert.True(model.RawData.ContainsKey("compliance"));Assert.Null(model.NumberType);
+        Assert.True(model.RawData.ContainsKey("number_type"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.SenderValue);
         Assert.True(model.RawData.ContainsKey("sender_value"));
+
     }
 
     [Fact]
@@ -565,17 +479,9 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Status = "status",UpdatedAt = "updated_at",
 
-            Compliance = null,
-            NumberType = null,
-            Reason = null,
-            ReasonCode = null,
-            SenderValue = null,
+            Compliance = null,NumberType = null,Reason = null,ReasonCode = null,SenderValue = null,
         };
 
         model.Validate();
@@ -586,24 +492,23 @@ public class ChannelEventPayloadTest : TestBase
     {
         var model = new ChannelEventPayload
         {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new()
+            Country = "country",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Compliance = new(
+
+            )
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -615,13 +520,7 @@ public class ChannelEventPayloadTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
+            },NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",SenderValue = "sender_value",Status = "status",UpdatedAt = "updated_at",
         };
 
         ChannelEventPayload copied = new(model);

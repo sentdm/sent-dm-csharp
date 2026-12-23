@@ -10,25 +10,21 @@ namespace Sentdm.Models.Channels.Voice;
 /// <summary>
 /// Why the test did not end with ok
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<VoiceCallbackTestErrorInfo, VoiceCallbackTestErrorInfoFromRaw>)
-)]
+[JsonConverter(typeof(JsonModelConverter<VoiceCallbackTestErrorInfo, VoiceCallbackTestErrorInfoFromRaw>))]
 public sealed record class VoiceCallbackTestErrorInfo : JsonModel
 {
     /// <summary>
     /// What to fix
     /// </summary>
-    public string? Message
-    {
-        get
-        {
+    public string? Message {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message");
+            return this._rawData.GetNullableClass<string>(
+                "message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -40,12 +36,12 @@ public sealed record class VoiceCallbackTestErrorInfo : JsonModel
     /// Dotted path of the answer field at fault, such as action.action, when one
     /// field is to blame
     /// </summary>
-    public string? Path
-    {
-        get
-        {
+    public string? Path {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("path");
+            return this._rawData.GetNullableClass<string>(
+                "path"
+            );
         }
         init { this._rawData.Set("path", value); }
     }
@@ -54,17 +50,15 @@ public sealed record class VoiceCallbackTestErrorInfo : JsonModel
     /// Machine-readable reason, such as timeout, http_error, malformed_json, missing_action
     /// or unknown_action
     /// </summary>
-    public string? Reason
-    {
-        get
-        {
+    public string? Reason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason");
+            return this._rawData.GetNullableClass<string>(
+                "reason"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -80,34 +74,33 @@ public sealed record class VoiceCallbackTestErrorInfo : JsonModel
         _ = this.Reason;
     }
 
-    public VoiceCallbackTestErrorInfo() { }
+    public VoiceCallbackTestErrorInfo ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCallbackTestErrorInfo(VoiceCallbackTestErrorInfo voiceCallbackTestErrorInfo)
-        : base(voiceCallbackTestErrorInfo) { }
-#pragma warning restore CS8618
+    public VoiceCallbackTestErrorInfo (
+        VoiceCallbackTestErrorInfo voiceCallbackTestErrorInfo
+    ) : base(voiceCallbackTestErrorInfo)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceCallbackTestErrorInfo(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceCallbackTestErrorInfo (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCallbackTestErrorInfo(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceCallbackTestErrorInfo (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceCallbackTestErrorInfoFromRaw.FromRawUnchecked"/>
     public static VoiceCallbackTestErrorInfo FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceCallbackTestErrorInfoFromRaw : IFromRawJson<VoiceCallbackTestErrorInfo>
@@ -115,5 +108,6 @@ class VoiceCallbackTestErrorInfoFromRaw : IFromRawJson<VoiceCallbackTestErrorInf
     /// <inheritdoc/>
     public VoiceCallbackTestErrorInfo FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => VoiceCallbackTestErrorInfo.FromRawUnchecked(rawData);
+    )
+    =>VoiceCallbackTestErrorInfo.FromRawUnchecked(rawData);
 }

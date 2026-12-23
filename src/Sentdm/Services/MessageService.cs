@@ -14,24 +14,25 @@ public sealed class MessageService : IMessageService
     readonly Lazy<IMessageServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IMessageServiceWithRawResponse WithRawResponse
-    {
+    public IMessageServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public IMessageService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new MessageService(this._client.WithOptions(modifier));
-    }
+    public IMessageService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new MessageService(this._client.WithOptions(modifier)); }
 
-    public MessageService(ISentClient client)
+    public MessageService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new MessageServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new MessageServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -40,13 +41,9 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Cancel(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Cancel(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfCancelledMessage> Cancel(
         string id,
         MessageCancelParams? parameters = null,
@@ -55,7 +52,9 @@ public sealed class MessageService : IMessageService
     {
         parameters ??= new();
 
-        return this.Cancel(parameters with { ID = id }, cancellationToken);
+        return this.Cancel(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -64,13 +63,9 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Resend(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Resend(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<MessageSendResponse> Resend(
         string id,
         MessageResendParams? parameters = null,
@@ -79,7 +74,9 @@ public sealed class MessageService : IMessageService
     {
         parameters ??= new();
 
-        return this.Resend(parameters with { ID = id }, cancellationToken);
+        return this.Resend(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -88,13 +85,9 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RetrieveActivities(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.RetrieveActivities(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfMessageActivities> RetrieveActivities(
         string id,
         MessageRetrieveActivitiesParams? parameters = null,
@@ -103,7 +96,9 @@ public sealed class MessageService : IMessageService
     {
         parameters ??= new();
 
-        return this.RetrieveActivities(parameters with { ID = id }, cancellationToken);
+        return this.RetrieveActivities(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -112,13 +107,9 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RetrieveStatus(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.RetrieveStatus(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfMessage> RetrieveStatus(
         string id,
         MessageRetrieveStatusParams? parameters = null,
@@ -127,7 +118,9 @@ public sealed class MessageService : IMessageService
     {
         parameters ??= new();
 
-        return this.RetrieveStatus(parameters with { ID = id }, cancellationToken);
+        return this.RetrieveStatus(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -136,9 +129,7 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Send(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Send(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -149,15 +140,15 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public IMessageServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public IMessageServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new MessageServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public MessageServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public MessageServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfCancelledMessage>> Cancel(
@@ -167,7 +158,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<MessageCancelParams> request = new()
@@ -176,23 +169,14 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfCancelledMessage = await response
-                    .Deserialize<ApiResponseOfCancelledMessage>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfCancelledMessage.Validate();
-                }
-                return apiResponseOfCancelledMessage;
+        return new(response, async ( token )=>{
+            var apiResponseOfCancelledMessage = await response.Deserialize<ApiResponseOfCancelledMessage>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfCancelledMessage.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfCancelledMessage;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfCancelledMessage>> Cancel(
         string id,
         MessageCancelParams? parameters = null,
@@ -201,7 +185,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         parameters ??= new();
 
-        return this.Cancel(parameters with { ID = id }, cancellationToken);
+        return this.Cancel(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -212,7 +198,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<MessageResendParams> request = new()
@@ -221,23 +209,14 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var messageSendResponse = await response
-                    .Deserialize<MessageSendResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    messageSendResponse.Validate();
-                }
-                return messageSendResponse;
+        return new(response, async ( token )=>{
+            var messageSendResponse = await response.Deserialize<MessageSendResponse>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                messageSendResponse.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return messageSendResponse;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<MessageSendResponse>> Resend(
         string id,
         MessageResendParams? parameters = null,
@@ -246,7 +225,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         parameters ??= new();
 
-        return this.Resend(parameters with { ID = id }, cancellationToken);
+        return this.Resend(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -257,7 +238,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<MessageRetrieveActivitiesParams> request = new()
@@ -266,23 +249,14 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfMessageActivities = await response
-                    .Deserialize<ApiResponseOfMessageActivities>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfMessageActivities.Validate();
-                }
-                return apiResponseOfMessageActivities;
+        return new(response, async ( token )=>{
+            var apiResponseOfMessageActivities = await response.Deserialize<ApiResponseOfMessageActivities>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfMessageActivities.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfMessageActivities;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfMessageActivities>> RetrieveActivities(
         string id,
         MessageRetrieveActivitiesParams? parameters = null,
@@ -291,7 +265,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         parameters ??= new();
 
-        return this.RetrieveActivities(parameters with { ID = id }, cancellationToken);
+        return this.RetrieveActivities(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -302,7 +278,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<MessageRetrieveStatusParams> request = new()
@@ -311,23 +289,14 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfMessage = await response
-                    .Deserialize<ApiResponseOfMessage>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfMessage.Validate();
-                }
-                return apiResponseOfMessage;
+        return new(response, async ( token )=>{
+            var apiResponseOfMessage = await response.Deserialize<ApiResponseOfMessage>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfMessage.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfMessage;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfMessage>> RetrieveStatus(
         string id,
         MessageRetrieveStatusParams? parameters = null,
@@ -336,7 +305,9 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
     {
         parameters ??= new();
 
-        return this.RetrieveStatus(parameters with { ID = id }, cancellationToken);
+        return this.RetrieveStatus(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -353,19 +324,12 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var messageSendResponse = await response
-                    .Deserialize<MessageSendResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    messageSendResponse.Validate();
-                }
-                return messageSendResponse;
+        return new(response, async ( token )=>{
+            var messageSendResponse = await response.Deserialize<MessageSendResponse>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                messageSendResponse.Validate();
             }
-        );
+            return messageSendResponse;
+        });
     }
 }

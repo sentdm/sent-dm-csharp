@@ -10,25 +10,21 @@ namespace Sentdm.Models.Channels.Voice;
 /// <summary>
 /// The test question exactly as it was sent
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<VoiceCallbackTestRequestInfo, VoiceCallbackTestRequestInfoFromRaw>)
-)]
+[JsonConverter(typeof(JsonModelConverter<VoiceCallbackTestRequestInfo, VoiceCallbackTestRequestInfoFromRaw>))]
 public sealed record class VoiceCallbackTestRequestInfo : JsonModel
 {
     /// <summary>
     /// The request body byte for byte. This is what the signature covers.
     /// </summary>
-    public string? Body
-    {
-        get
-        {
+    public string? Body {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("body");
+            return this._rawData.GetNullableClass<string>(
+                "body"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -40,17 +36,15 @@ public sealed record class VoiceCallbackTestRequestInfo : JsonModel
     /// Every header Sent added, the signature included, so you can compare against
     /// what your endpoint verified. The signing secret itself is never included.
     /// </summary>
-    public IReadOnlyDictionary<string, string>? Headers
-    {
-        get
-        {
+    public IReadOnlyDictionary<string, string>? Headers {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<FrozenDictionary<string, string>>("headers");
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string>>(
+                "headers"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -64,17 +58,15 @@ public sealed record class VoiceCallbackTestRequestInfo : JsonModel
     /// <summary>
     /// The callback URL that was called
     /// </summary>
-    public string? Url
-    {
-        get
-        {
+    public string? Url {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("url");
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -90,34 +82,33 @@ public sealed record class VoiceCallbackTestRequestInfo : JsonModel
         _ = this.Url;
     }
 
-    public VoiceCallbackTestRequestInfo() { }
+    public VoiceCallbackTestRequestInfo ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCallbackTestRequestInfo(VoiceCallbackTestRequestInfo voiceCallbackTestRequestInfo)
-        : base(voiceCallbackTestRequestInfo) { }
-#pragma warning restore CS8618
+    public VoiceCallbackTestRequestInfo (
+        VoiceCallbackTestRequestInfo voiceCallbackTestRequestInfo
+    ) : base(voiceCallbackTestRequestInfo)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceCallbackTestRequestInfo(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceCallbackTestRequestInfo (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCallbackTestRequestInfo(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceCallbackTestRequestInfo (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceCallbackTestRequestInfoFromRaw.FromRawUnchecked"/>
     public static VoiceCallbackTestRequestInfo FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceCallbackTestRequestInfoFromRaw : IFromRawJson<VoiceCallbackTestRequestInfo>
@@ -125,5 +116,6 @@ class VoiceCallbackTestRequestInfoFromRaw : IFromRawJson<VoiceCallbackTestReques
     /// <inheritdoc/>
     public VoiceCallbackTestRequestInfo FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => VoiceCallbackTestRequestInfo.FromRawUnchecked(rawData);
+    )
+    =>VoiceCallbackTestRequestInfo.FromRawUnchecked(rawData);
 }

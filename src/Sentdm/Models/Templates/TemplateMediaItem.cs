@@ -14,37 +14,30 @@ namespace Sentdm.Models.Templates;
 public sealed record class TemplateMediaItem : JsonModel
 {
     /// <summary>
-    /// One of MmsMediaTypes. Advisory: the carrier reads the Content-Type off the
-    ///             fetched object, not this field. It exists so an authoring UI
-    /// can render the right preview and so a             reviewer can see what was intended.
+    /// Optional, case-insensitive: image, video, document or contact.
     /// </summary>
-    public string? MediaType
-    {
-        get
-        {
+    public string? MediaType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("mediaType");
+            return this._rawData.GetNullableClass<string>(
+                "mediaType"
+            );
         }
         init { this._rawData.Set("mediaType", value); }
     }
 
     /// <summary>
-    /// Publicly fetchable https URL. The carrier's MMSC fetches this at send time,
-    /// so it has to             stay reachable and unauthenticated for the life of
-    /// the send — including retries and a DLQ             replay — which is why a
-    /// presigned URL is not a valid value here.
+    /// Public HTTPS URL with a DNS hostname. IP literals are refused.
     /// </summary>
-    public string? Url
-    {
-        get
-        {
+    public string? Url {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("url");
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -59,39 +52,38 @@ public sealed record class TemplateMediaItem : JsonModel
         _ = this.Url;
     }
 
-    public TemplateMediaItem() { }
+    public TemplateMediaItem ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateMediaItem(TemplateMediaItem templateMediaItem)
-        : base(templateMediaItem) { }
-#pragma warning restore CS8618
+    public TemplateMediaItem (TemplateMediaItem templateMediaItem) : base(
+        templateMediaItem
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateMediaItem(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateMediaItem (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateMediaItem(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateMediaItem (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateMediaItemFromRaw.FromRawUnchecked"/>
     public static TemplateMediaItem FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateMediaItemFromRaw : IFromRawJson<TemplateMediaItem>
 {
     /// <inheritdoc/>
-    public TemplateMediaItem FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateMediaItem.FromRawUnchecked(rawData);
+    public TemplateMediaItem FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>TemplateMediaItem.FromRawUnchecked(rawData);
 }

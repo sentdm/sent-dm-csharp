@@ -15,8 +15,7 @@ public sealed class CallService : ICallService
     readonly Lazy<ICallServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public ICallServiceWithRawResponse WithRawResponse
-    {
+    public ICallServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
@@ -24,21 +23,20 @@ public sealed class CallService : ICallService
 
     /// <inheritdoc/>
     public ICallService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new CallService(this._client.WithOptions(modifier));
-    }
+    { return new CallService(this._client.WithOptions(modifier)); }
 
-    public CallService(ISentClient client)
+    public CallService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new CallServiceWithRawResponse(client.WithRawResponse));
-        _participants = new(() => new ParticipantService(client));
+        _withRawResponse =new(
+            () => new CallServiceWithRawResponse(client.WithRawResponse)
+        ) ;
+        _participants =new(() => new ParticipantService(client)) ;
     }
 
     readonly Lazy<IParticipantService> _participants;
-    public IParticipantService Participants
-    {
+    public IParticipantService Participants {
         get { return _participants.Value; }
     }
 
@@ -48,13 +46,9 @@ public sealed class CallService : ICallService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Retrieve(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfCall> Retrieve(
         string id,
         CallRetrieveParams? parameters = null,
@@ -63,7 +57,9 @@ public sealed class CallService : ICallService
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with { ID = id }, cancellationToken);
+        return this.Retrieve(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -72,19 +68,18 @@ public sealed class CallService : ICallService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
-    public Task Hangup(CallHangupParams parameters, CancellationToken cancellationToken = default)
+    public Task Hangup(
+        CallHangupParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         return this.WithRawResponse.Hangup(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task Hangup(
         string id,
         CallHangupParams? parameters = null,
@@ -93,7 +88,9 @@ public sealed class CallService : ICallService
     {
         parameters ??= new();
 
-        await this.Hangup(parameters with { ID = id }, cancellationToken).ConfigureAwait(false);
+        await this.Hangup(parameters with{
+            ID = id
+        }, cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -102,13 +99,9 @@ public sealed class CallService : ICallService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.ListRecordings(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.ListRecordings(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfCallRecordings> ListRecordings(
         string id,
         CallListRecordingsParams? parameters = null,
@@ -117,16 +110,19 @@ public sealed class CallService : ICallService
     {
         parameters ??= new();
 
-        return this.ListRecordings(parameters with { ID = id }, cancellationToken);
+        return this.ListRecordings(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
-    public Task Record(CallRecordParams parameters, CancellationToken cancellationToken = default)
+    public Task Record(
+        CallRecordParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         return this.WithRawResponse.Record(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task Record(
         string id,
         CallRecordParams? parameters = null,
@@ -135,7 +131,9 @@ public sealed class CallService : ICallService
     {
         parameters ??= new();
 
-        await this.Record(parameters with { ID = id }, cancellationToken).ConfigureAwait(false);
+        await this.Record(parameters with{
+            ID = id
+        }, cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -145,21 +143,24 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public ICallServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public ICallServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new CallServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public CallServiceWithRawResponse(ISentClientWithRawResponse client)
+    public CallServiceWithRawResponse (ISentClientWithRawResponse client)
     {
-        _client = client;
+        _client =client ;
 
-        _participants = new(() => new ParticipantServiceWithRawResponse(client));
+        _participants =new(
+            () => new ParticipantServiceWithRawResponse(client)
+        ) ;
     }
 
     readonly Lazy<IParticipantServiceWithRawResponse> _participants;
-    public IParticipantServiceWithRawResponse Participants
-    {
+    public IParticipantServiceWithRawResponse Participants {
         get { return _participants.Value; }
     }
 
@@ -171,7 +172,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<CallRetrieveParams> request = new()
@@ -180,23 +183,14 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfCall = await response
-                    .Deserialize<ApiResponseOfCall>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfCall.Validate();
-                }
-                return apiResponseOfCall;
+        return new(response, async ( token )=>{
+            var apiResponseOfCall = await response.Deserialize<ApiResponseOfCall>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfCall.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfCall;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfCall>> Retrieve(
         string id,
         CallRetrieveParams? parameters = null,
@@ -205,7 +199,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with { ID = id }, cancellationToken);
+        return this.Retrieve(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -222,20 +218,13 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var page = await response
-                    .Deserialize<ApiResponseOfCallsList>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new CallListPage(this, parameters, page);
+        return new(response, async ( token )=>{
+            var page = await response.Deserialize<ApiResponseOfCallsList>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                page.Validate();
             }
-        );
+            return new CallListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -246,7 +235,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<CallHangupParams> request = new()
@@ -255,9 +246,7 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> Hangup(
         string id,
         CallHangupParams? parameters = null,
@@ -266,7 +255,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Hangup(parameters with { ID = id }, cancellationToken);
+        return this.Hangup(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -277,7 +268,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<CallListRecordingsParams> request = new()
@@ -286,23 +279,14 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfCallRecordings = await response
-                    .Deserialize<ApiResponseOfCallRecordings>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfCallRecordings.Validate();
-                }
-                return apiResponseOfCallRecordings;
+        return new(response, async ( token )=>{
+            var apiResponseOfCallRecordings = await response.Deserialize<ApiResponseOfCallRecordings>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfCallRecordings.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfCallRecordings;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfCallRecordings>> ListRecordings(
         string id,
         CallListRecordingsParams? parameters = null,
@@ -311,7 +295,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.ListRecordings(parameters with { ID = id }, cancellationToken);
+        return this.ListRecordings(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -322,7 +308,9 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<CallRecordParams> request = new()
@@ -331,9 +319,7 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> Record(
         string id,
         CallRecordParams? parameters = null,
@@ -342,6 +328,8 @@ public sealed class CallServiceWithRawResponse : ICallServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Record(parameters with { ID = id }, cancellationToken);
+        return this.Record(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 }

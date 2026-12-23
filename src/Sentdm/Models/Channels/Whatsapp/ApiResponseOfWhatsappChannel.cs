@@ -11,20 +11,19 @@ namespace Sentdm.Models.Channels.Whatsapp;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<ApiResponseOfWhatsappChannel, ApiResponseOfWhatsappChannelFromRaw>)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfWhatsappChannel, ApiResponseOfWhatsappChannelFromRaw>))]
 public sealed record class ApiResponseOfWhatsappChannel : JsonModel
 {
     /// <summary>
-    /// The profile's WhatsApp account. Its status is Meta's verification state.
+    /// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+    /// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
     /// </summary>
-    public WhatsappChannel? Data
-    {
-        get
-        {
+    public WhatsappChannel? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<WhatsappChannel>("data");
+            return this._rawData.GetNullableClass<WhatsappChannel>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -32,12 +31,12 @@ public sealed record class ApiResponseOfWhatsappChannel : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -45,17 +44,15 @@ public sealed record class ApiResponseOfWhatsappChannel : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -66,17 +63,15 @@ public sealed record class ApiResponseOfWhatsappChannel : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -93,34 +88,33 @@ public sealed record class ApiResponseOfWhatsappChannel : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfWhatsappChannel() { }
+    public ApiResponseOfWhatsappChannel ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfWhatsappChannel(ApiResponseOfWhatsappChannel apiResponseOfWhatsappChannel)
-        : base(apiResponseOfWhatsappChannel) { }
-#pragma warning restore CS8618
+    public ApiResponseOfWhatsappChannel (
+        ApiResponseOfWhatsappChannel apiResponseOfWhatsappChannel
+    ) : base(apiResponseOfWhatsappChannel)
+    {  }
+    #pragma warning restore CS8618
 
-    public ApiResponseOfWhatsappChannel(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ApiResponseOfWhatsappChannel (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfWhatsappChannel(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfWhatsappChannel (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfWhatsappChannelFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfWhatsappChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfWhatsappChannelFromRaw : IFromRawJson<ApiResponseOfWhatsappChannel>
@@ -128,5 +122,6 @@ class ApiResponseOfWhatsappChannelFromRaw : IFromRawJson<ApiResponseOfWhatsappCh
     /// <inheritdoc/>
     public ApiResponseOfWhatsappChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfWhatsappChannel.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfWhatsappChannel.FromRawUnchecked(rawData);
 }

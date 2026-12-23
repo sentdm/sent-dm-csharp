@@ -11,9 +11,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            Configured = true,
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",Configured = true,PhoneNumber = "phone_number",
         };
 
         string expectedBusinessName = "business_name";
@@ -30,16 +28,11 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            Configured = true,
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",Configured = true,PhoneNumber = "phone_number",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountWhatsappChannel>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AccountWhatsappChannel>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -49,16 +42,11 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            Configured = true,
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",Configured = true,PhoneNumber = "phone_number",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountWhatsappChannel>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AccountWhatsappChannel>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedBusinessName = "business_name";
@@ -75,9 +63,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            Configured = true,
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",Configured = true,PhoneNumber = "phone_number",
         };
 
         model.Validate();
@@ -88,12 +74,12 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",PhoneNumber = "phone_number",
         };
 
         Assert.Null(model.Configured);
         Assert.False(model.RawData.ContainsKey("configured"));
+
     }
 
     [Fact]
@@ -101,8 +87,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",PhoneNumber = "phone_number",
         };
 
         model.Validate();
@@ -113,8 +98,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",PhoneNumber = "phone_number",
 
             // Null should be interpreted as omitted for these properties
             Configured = null,
@@ -122,6 +106,7 @@ public class AccountWhatsappChannelTest : TestBase
 
         Assert.Null(model.Configured);
         Assert.False(model.RawData.ContainsKey("configured"));
+
     }
 
     [Fact]
@@ -129,8 +114,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",PhoneNumber = "phone_number",
 
             // Null should be interpreted as omitted for these properties
             Configured = null,
@@ -142,18 +126,24 @@ public class AccountWhatsappChannelTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new AccountWhatsappChannel { Configured = true };
+        var model = new AccountWhatsappChannel
+        {
+            Configured = true,
+        };
 
         Assert.Null(model.BusinessName);
-        Assert.False(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.PhoneNumber);
+        Assert.False(model.RawData.ContainsKey("business_name"));Assert.Null(model.PhoneNumber);
         Assert.False(model.RawData.ContainsKey("phone_number"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new AccountWhatsappChannel { Configured = true };
+        var model = new AccountWhatsappChannel
+        {
+            Configured = true,
+        };
 
         model.Validate();
     }
@@ -165,14 +155,13 @@ public class AccountWhatsappChannelTest : TestBase
         {
             Configured = true,
 
-            BusinessName = null,
-            PhoneNumber = null,
+            BusinessName = null,PhoneNumber = null,
         };
 
         Assert.Null(model.BusinessName);
-        Assert.True(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.PhoneNumber);
+        Assert.True(model.RawData.ContainsKey("business_name"));Assert.Null(model.PhoneNumber);
         Assert.True(model.RawData.ContainsKey("phone_number"));
+
     }
 
     [Fact]
@@ -182,8 +171,7 @@ public class AccountWhatsappChannelTest : TestBase
         {
             Configured = true,
 
-            BusinessName = null,
-            PhoneNumber = null,
+            BusinessName = null,PhoneNumber = null,
         };
 
         model.Validate();
@@ -194,9 +182,7 @@ public class AccountWhatsappChannelTest : TestBase
     {
         var model = new AccountWhatsappChannel
         {
-            BusinessName = "business_name",
-            Configured = true,
-            PhoneNumber = "phone_number",
+            BusinessName = "business_name",Configured = true,PhoneNumber = "phone_number",
         };
 
         AccountWhatsappChannel copied = new(model);

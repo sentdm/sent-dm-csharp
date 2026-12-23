@@ -13,12 +13,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            ErrorMessage = "error_message",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",ErrorMessage = "error_message",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -48,12 +45,7 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            },EventType = "event_type",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -94,12 +86,8 @@ public class WebhookDeliveryTest : TestBase
         };
         string expectedEventType = "event_type";
         int expectedHttpStatusCode = 0;
-        DateTimeOffset expectedProcessingCompletedAt = DateTimeOffset.Parse(
-            "2019-12-27T18:11:19.117Z"
-        );
-        DateTimeOffset expectedProcessingStartedAt = DateTimeOffset.Parse(
-            "2019-12-27T18:11:19.117Z"
-        );
+        DateTimeOffset expectedProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedResponseBody = "response_body";
 
         Assert.Equal(expectedID, model.ID);
@@ -120,12 +108,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            ErrorMessage = "error_message",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",ErrorMessage = "error_message",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -155,19 +140,11 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            },EventType = "event_type",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookDelivery>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookDelivery>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -177,12 +154,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            ErrorMessage = "error_message",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",ErrorMessage = "error_message",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -212,19 +186,11 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            },EventType = "event_type",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookDelivery>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookDelivery>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -265,12 +231,8 @@ public class WebhookDeliveryTest : TestBase
         };
         string expectedEventType = "event_type";
         int expectedHttpStatusCode = 0;
-        DateTimeOffset expectedProcessingCompletedAt = DateTimeOffset.Parse(
-            "2019-12-27T18:11:19.117Z"
-        );
-        DateTimeOffset expectedProcessingStartedAt = DateTimeOffset.Parse(
-            "2019-12-27T18:11:19.117Z"
-        );
+        DateTimeOffset expectedProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedResponseBody = "response_body";
 
         Assert.Equal(expectedID, deserialized.ID);
@@ -291,12 +253,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            ErrorMessage = "error_message",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",ErrorMessage = "error_message",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -326,12 +285,7 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            },EventType = "event_type",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         model.Validate();
@@ -342,25 +296,17 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ErrorMessage = "error_message",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.DeliveryAttempts);
-        Assert.False(model.RawData.ContainsKey("delivery_attempts"));
-        Assert.Null(model.DeliveryStatus);
-        Assert.False(model.RawData.ContainsKey("delivery_status"));
-        Assert.Null(model.EventData);
-        Assert.False(model.RawData.ContainsKey("event_data"));
-        Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
+        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
+        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventData);
+        Assert.False(model.RawData.ContainsKey("event_data"));Assert.Null(model.EventType);
         Assert.False(model.RawData.ContainsKey("event_type"));
+
     }
 
     [Fact]
@@ -368,11 +314,7 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ErrorMessage = "error_message",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         model.Validate();
@@ -383,33 +325,20 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ErrorMessage = "error_message",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            DeliveryAttempts = null,
-            DeliveryStatus = null,
-            EventData = null,
-            EventType = null,
+            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventData = null,EventType = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.DeliveryAttempts);
-        Assert.False(model.RawData.ContainsKey("delivery_attempts"));
-        Assert.Null(model.DeliveryStatus);
-        Assert.False(model.RawData.ContainsKey("delivery_status"));
-        Assert.Null(model.EventData);
-        Assert.False(model.RawData.ContainsKey("event_data"));
-        Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
+        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
+        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventData);
+        Assert.False(model.RawData.ContainsKey("event_data"));Assert.Null(model.EventType);
         Assert.False(model.RawData.ContainsKey("event_type"));
+
     }
 
     [Fact]
@@ -417,19 +346,10 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ErrorMessage = "error_message",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            DeliveryAttempts = null,
-            DeliveryStatus = null,
-            EventData = null,
-            EventType = null,
+            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventData = null,EventType = null,
         };
 
         model.Validate();
@@ -440,11 +360,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -474,20 +392,16 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
+            },EventType = "event_type",
         };
 
         Assert.Null(model.ErrorMessage);
-        Assert.False(model.RawData.ContainsKey("error_message"));
-        Assert.Null(model.HttpStatusCode);
-        Assert.False(model.RawData.ContainsKey("http_status_code"));
-        Assert.Null(model.ProcessingCompletedAt);
-        Assert.False(model.RawData.ContainsKey("processing_completed_at"));
-        Assert.Null(model.ProcessingStartedAt);
-        Assert.False(model.RawData.ContainsKey("processing_started_at"));
-        Assert.Null(model.ResponseBody);
+        Assert.False(model.RawData.ContainsKey("error_message"));Assert.Null(model.HttpStatusCode);
+        Assert.False(model.RawData.ContainsKey("http_status_code"));Assert.Null(model.ProcessingCompletedAt);
+        Assert.False(model.RawData.ContainsKey("processing_completed_at"));Assert.Null(model.ProcessingStartedAt);
+        Assert.False(model.RawData.ContainsKey("processing_started_at"));Assert.Null(model.ResponseBody);
         Assert.False(model.RawData.ContainsKey("response_body"));
+
     }
 
     [Fact]
@@ -495,11 +409,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -529,8 +441,7 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
+            },EventType = "event_type",
         };
 
         model.Validate();
@@ -541,11 +452,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -575,26 +484,18 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
+            },EventType = "event_type",
 
-            ErrorMessage = null,
-            HttpStatusCode = null,
-            ProcessingCompletedAt = null,
-            ProcessingStartedAt = null,
-            ResponseBody = null,
+            ErrorMessage = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
         };
 
         Assert.Null(model.ErrorMessage);
-        Assert.True(model.RawData.ContainsKey("error_message"));
-        Assert.Null(model.HttpStatusCode);
-        Assert.True(model.RawData.ContainsKey("http_status_code"));
-        Assert.Null(model.ProcessingCompletedAt);
-        Assert.True(model.RawData.ContainsKey("processing_completed_at"));
-        Assert.Null(model.ProcessingStartedAt);
-        Assert.True(model.RawData.ContainsKey("processing_started_at"));
-        Assert.Null(model.ResponseBody);
+        Assert.True(model.RawData.ContainsKey("error_message"));Assert.Null(model.HttpStatusCode);
+        Assert.True(model.RawData.ContainsKey("http_status_code"));Assert.Null(model.ProcessingCompletedAt);
+        Assert.True(model.RawData.ContainsKey("processing_completed_at"));Assert.Null(model.ProcessingStartedAt);
+        Assert.True(model.RawData.ContainsKey("processing_started_at"));Assert.Null(model.ResponseBody);
         Assert.True(model.RawData.ContainsKey("response_body"));
+
     }
 
     [Fact]
@@ -602,11 +503,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -636,14 +535,9 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
+            },EventType = "event_type",
 
-            ErrorMessage = null,
-            HttpStatusCode = null,
-            ProcessingCompletedAt = null,
-            ProcessingStartedAt = null,
-            ResponseBody = null,
+            ErrorMessage = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
         };
 
         model.Validate();
@@ -654,12 +548,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryAttempts = 0,
-            DeliveryStatus = "delivery_status",
-            ErrorMessage = "error_message",
-            EventData = new MessageEvent()
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",ErrorMessage = "error_message",EventData = new MessageEvent(
+
+            )
             {
                 Event = "event",
                 Field = "field",
@@ -689,12 +580,7 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },
-            EventType = "event_type",
-            HttpStatusCode = 0,
-            ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            ResponseBody = "response_body",
+            },EventType = "event_type",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
         };
 
         WebhookDelivery copied = new(model);
@@ -756,6 +642,15 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -801,6 +696,7 @@ public class EventDataTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -824,17 +720,17 @@ public class EventDataTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1011,10 +907,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1033,6 +926,15 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+
+                )
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -1057,10 +959,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1084,15 +983,13 @@ public class EventDataTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1113,17 +1010,17 @@ public class EventDataTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -1147,10 +1044,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1180,10 +1074,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1219,10 +1110,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1253,10 +1141,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -1287,10 +1172,7 @@ public class EventDataTest : TestBase
             Timestamp = "timestamp",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventData>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<EventData>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

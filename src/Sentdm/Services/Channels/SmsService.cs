@@ -15,8 +15,7 @@ public sealed class SmsService : ISmsService
     readonly Lazy<ISmsServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public ISmsServiceWithRawResponse WithRawResponse
-    {
+    public ISmsServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
@@ -24,23 +23,20 @@ public sealed class SmsService : ISmsService
 
     /// <inheritdoc/>
     public ISmsService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new SmsService(this._client.WithOptions(modifier));
-    }
+    { return new SmsService(this._client.WithOptions(modifier)); }
 
-    public SmsService(ISentClient client)
+    public SmsService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new SmsServiceWithRawResponse(client.WithRawResponse));
-        _tenDlc = new(() => new TenDlcService(client));
+        _withRawResponse =new(
+            () => new SmsServiceWithRawResponse(client.WithRawResponse)
+        ) ;
+        _tenDlc =new(() => new TenDlcService(client)) ;
     }
 
     readonly Lazy<ITenDlcService> _tenDlc;
-    public ITenDlcService TenDlc
-    {
-        get { return _tenDlc.Value; }
-    }
+    public ITenDlcService TenDlc { get { return _tenDlc.Value; } }
 
     /// <inheritdoc/>
     public async Task<ApiResponseOfChannelMarket> Create(
@@ -48,9 +44,7 @@ public sealed class SmsService : ISmsService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -61,21 +55,22 @@ public sealed class SmsServiceWithRawResponse : ISmsServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public ISmsServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public ISmsServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new SmsServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public SmsServiceWithRawResponse(ISentClientWithRawResponse client)
+    public SmsServiceWithRawResponse (ISentClientWithRawResponse client)
     {
-        _client = client;
+        _client =client ;
 
-        _tenDlc = new(() => new TenDlcServiceWithRawResponse(client));
+        _tenDlc =new(() => new TenDlcServiceWithRawResponse(client)) ;
     }
 
     readonly Lazy<ITenDlcServiceWithRawResponse> _tenDlc;
-    public ITenDlcServiceWithRawResponse TenDlc
-    {
+    public ITenDlcServiceWithRawResponse TenDlc {
         get { return _tenDlc.Value; }
     }
 
@@ -91,19 +86,12 @@ public sealed class SmsServiceWithRawResponse : ISmsServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfChannelMarket = await response
-                    .Deserialize<ApiResponseOfChannelMarket>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfChannelMarket.Validate();
-                }
-                return apiResponseOfChannelMarket;
+        return new(response, async ( token )=>{
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfChannelMarket.Validate();
             }
-        );
+            return apiResponseOfChannelMarket;
+        });
     }
 }

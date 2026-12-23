@@ -11,16 +11,7 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",Category = "category",Channel = "channel",Language = "language",Reason = "reason",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",Version = 0,
         };
 
         string expectedStatus = "status";
@@ -33,6 +24,7 @@ public class TemplateEventPayloadTest : TestBase
         string expectedReason = "reason";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
+        int expectedVersion = 0;
 
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedWhatsappTemplateID, model.WhatsappTemplateID);
@@ -44,6 +36,7 @@ public class TemplateEventPayloadTest : TestBase
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedTemplateID, model.TemplateID);
         Assert.Equal(expectedTemplateName, model.TemplateName);
+        Assert.Equal(expectedVersion, model.Version);
     }
 
     [Fact]
@@ -51,23 +44,11 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",Category = "category",Channel = "channel",Language = "language",Reason = "reason",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",Version = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -77,23 +58,11 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",Category = "category",Channel = "channel",Language = "language",Reason = "reason",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",Version = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedStatus = "status";
@@ -106,6 +75,7 @@ public class TemplateEventPayloadTest : TestBase
         string expectedReason = "reason";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
+        int expectedVersion = 0;
 
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedWhatsappTemplateID, deserialized.WhatsappTemplateID);
@@ -117,6 +87,7 @@ public class TemplateEventPayloadTest : TestBase
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
         Assert.Equal(expectedTemplateName, deserialized.TemplateName);
+        Assert.Equal(expectedVersion, deserialized.Version);
     }
 
     [Fact]
@@ -124,16 +95,7 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",Category = "category",Channel = "channel",Language = "language",Reason = "reason",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",Version = 0,
         };
 
         model.Validate();
@@ -144,23 +106,16 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AutoReplyAction = "auto_reply_action",
-            Channel = "channel",
-            Reason = "reason",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AutoReplyAction = "auto_reply_action",Channel = "channel",Reason = "reason",Version = 0,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Category);
-        Assert.False(model.RawData.ContainsKey("category"));
-        Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));
-        Assert.Null(model.TemplateID);
-        Assert.False(model.RawData.ContainsKey("template_id"));
-        Assert.Null(model.TemplateName);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Category);
+        Assert.False(model.RawData.ContainsKey("category"));Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
+
     }
 
     [Fact]
@@ -168,11 +123,7 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AutoReplyAction = "auto_reply_action",
-            Channel = "channel",
-            Reason = "reason",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AutoReplyAction = "auto_reply_action",Channel = "channel",Reason = "reason",Version = 0,
         };
 
         model.Validate();
@@ -183,30 +134,19 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AutoReplyAction = "auto_reply_action",
-            Channel = "channel",
-            Reason = "reason",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AutoReplyAction = "auto_reply_action",Channel = "channel",Reason = "reason",Version = 0,
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Category = null,
-            Language = null,
-            TemplateID = null,
-            TemplateName = null,
+            AccountID = null,Category = null,Language = null,TemplateID = null,TemplateName = null,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Category);
-        Assert.False(model.RawData.ContainsKey("category"));
-        Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));
-        Assert.Null(model.TemplateID);
-        Assert.False(model.RawData.ContainsKey("template_id"));
-        Assert.Null(model.TemplateName);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Category);
+        Assert.False(model.RawData.ContainsKey("category"));Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
+
     }
 
     [Fact]
@@ -214,18 +154,10 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AutoReplyAction = "auto_reply_action",
-            Channel = "channel",
-            Reason = "reason",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AutoReplyAction = "auto_reply_action",Channel = "channel",Reason = "reason",Version = 0,
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Category = null,
-            Language = null,
-            TemplateID = null,
-            TemplateName = null,
+            AccountID = null,Category = null,Language = null,TemplateID = null,TemplateName = null,
         };
 
         model.Validate();
@@ -236,21 +168,15 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Category = "category",
-            Language = "language",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",Language = "language",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
         };
 
         Assert.Null(model.AutoReplyAction);
-        Assert.False(model.RawData.ContainsKey("auto_reply_action"));
-        Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
+        Assert.False(model.RawData.ContainsKey("auto_reply_action"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("version"));
+
     }
 
     [Fact]
@@ -258,13 +184,7 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Category = "category",
-            Language = "language",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",Language = "language",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
         };
 
         model.Validate();
@@ -275,25 +195,17 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Category = "category",
-            Language = "language",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",Language = "language",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
 
-            AutoReplyAction = null,
-            Channel = null,
-            Reason = null,
+            AutoReplyAction = null,Channel = null,Reason = null,Version = null,
         };
 
         Assert.Null(model.AutoReplyAction);
-        Assert.True(model.RawData.ContainsKey("auto_reply_action"));
-        Assert.Null(model.Channel);
-        Assert.True(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
+        Assert.True(model.RawData.ContainsKey("auto_reply_action"));Assert.Null(model.Channel);
+        Assert.True(model.RawData.ContainsKey("channel"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.Version);
+        Assert.True(model.RawData.ContainsKey("version"));
+
     }
 
     [Fact]
@@ -301,17 +213,9 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Category = "category",
-            Language = "language",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",Language = "language",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
 
-            AutoReplyAction = null,
-            Channel = null,
-            Reason = null,
+            AutoReplyAction = null,Channel = null,Reason = null,Version = null,
         };
 
         model.Validate();
@@ -322,16 +226,7 @@ public class TemplateEventPayloadTest : TestBase
     {
         var model = new TemplateEventPayload
         {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
+            Status = "status",WhatsappTemplateID = "whatsapp_template_id",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",Category = "category",Channel = "channel",Language = "language",Reason = "reason",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",Version = 0,
         };
 
         TemplateEventPayload copied = new(model);

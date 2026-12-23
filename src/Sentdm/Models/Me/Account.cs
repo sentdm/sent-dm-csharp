@@ -20,17 +20,15 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Customer ID (organization, account, or profile)
     /// </summary>
-    public string? ID
-    {
-        get
-        {
+    public string? ID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("id");
+            return this._rawData.GetNullableClass<string>(
+                "id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -42,17 +40,15 @@ public sealed record class Account : JsonModel
     /// Messaging channel configuration. All three channels are always present. Each
     /// channel has a "configured" flag; configured channels expose additional details.
     /// </summary>
-    public AccountChannels? Channels
-    {
-        get
-        {
+    public AccountChannels? Channels {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<AccountChannels>("channels");
+            return this._rawData.GetNullableClass<AccountChannels>(
+                "channels"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -63,17 +59,15 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// When the account was created
     /// </summary>
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -84,12 +78,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Account description
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawData.Set("description", value); }
     }
@@ -97,12 +91,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Contact email address
     /// </summary>
-    public string? Email
-    {
-        get
-        {
+    public string? Email {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("email");
+            return this._rawData.GetNullableClass<string>(
+                "email"
+            );
         }
         init { this._rawData.Set("email", value); }
     }
@@ -120,17 +114,15 @@ public sealed record class Account : JsonModel
     /// read the flag. The admin GET /customers/{id} reports the stored value instead,
     /// because that is the one an operator granted.
     /// </summary>
-    public bool? EnableTemplateAutoCreationForSp
-    {
-        get
-        {
+    public bool? EnableTemplateAutoCreationForSp {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("enable_template_auto_creation_for_sp");
+            return this._rawData.GetNullableStruct<bool>(
+                "enable_template_auto_creation_for_sp"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -141,12 +133,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Account icon URL
     /// </summary>
-    public string? Icon
-    {
-        get
-        {
+    public string? Icon {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("icon");
+            return this._rawData.GetNullableClass<string>(
+                "icon"
+            );
         }
         init { this._rawData.Set("icon", value); }
     }
@@ -154,17 +146,15 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Account name
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("name");
+            return this._rawData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -175,12 +165,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Organization ID (only for profile type — the parent organization)
     /// </summary>
-    public string? OrganizationID
-    {
-        get
-        {
+    public string? OrganizationID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("organization_id");
+            return this._rawData.GetNullableClass<string>(
+                "organization_id"
+            );
         }
         init { this._rawData.Set("organization_id", value); }
     }
@@ -188,17 +178,15 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// List of profiles (populated for organization type, empty for user and profile types)
     /// </summary>
-    public IReadOnlyList<AccountProfile>? Profiles
-    {
-        get
-        {
+    public IReadOnlyList<AccountProfile>? Profiles {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<AccountProfile>>("profiles");
+            return this._rawData.GetNullableStruct<ImmutableArray<AccountProfile>>(
+                "profiles"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -210,22 +198,19 @@ public sealed record class Account : JsonModel
     }
 
     /// <summary>
-    /// The SMS sender this account sends from in the United States, in E.164 form.
-    /// Null when the account has no US SMS sender.              The same value as
-    /// channels.sms.phone_number, published under both names on purpose: sending_phone_number
-    /// is what this value is already called on GET /v3/profiles, so the same key
-    /// answers the same question whichever of the two endpoints you ask. Neither
-    /// name is preferred over the other and neither is deprecated.              The
-    /// same value, not the same presence: this key is always written, including
-    /// as null, whereas channels.sms.phone_number is left out entirely when there
-    /// is no sender.
+    /// Configured US SMS sender: a phone number, short code or alphanumeric sender
+    /// ID. Null when the account has no US SMS sender.              The same value
+    /// as channels.sms.phone_number. Neither name is preferred over the other and
+    /// neither is deprecated.              The same value, not the same presence:
+    /// this key is always written, including as null, whereas channels.sms.phone_number
+    /// is left out entirely when there is no sender.
     /// </summary>
-    public string? SendingPhoneNumber
-    {
-        get
-        {
+    public string? SendingPhoneNumber {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sending_phone_number");
+            return this._rawData.GetNullableClass<string>(
+                "sending_phone_number"
+            );
         }
         init { this._rawData.Set("sending_phone_number", value); }
     }
@@ -236,12 +221,12 @@ public sealed record class Account : JsonModel
     /// Null when there is no US sender, or when the sender is not a number drawn
     /// from inventory — an alphanumeric sender ID or a short code.
     /// </summary>
-    public string? SendingPhoneNumberProfileID
-    {
-        get
-        {
+    public string? SendingPhoneNumberProfileID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sending_phone_number_profile_id");
+            return this._rawData.GetNullableClass<string>(
+                "sending_phone_number_profile_id"
+            );
         }
         init { this._rawData.Set("sending_phone_number_profile_id", value); }
     }
@@ -249,12 +234,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Profile configuration settings
     /// </summary>
-    public ProfileSettings? Settings
-    {
-        get
-        {
+    public ProfileSettings? Settings {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProfileSettings>("settings");
+            return this._rawData.GetNullableClass<ProfileSettings>(
+                "settings"
+            );
         }
         init { this._rawData.Set("settings", value); }
     }
@@ -262,12 +247,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Short name / abbreviation (only for profile type)
     /// </summary>
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("short_name");
+            return this._rawData.GetNullableClass<string>(
+                "short_name"
+            );
         }
         init { this._rawData.Set("short_name", value); }
     }
@@ -275,12 +260,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// Profile status (only for profile type): incomplete, pending_review, approved, etc.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
@@ -289,17 +274,15 @@ public sealed record class Account : JsonModel
     /// Account type: "organization" (has profiles), "user" (no profiles), or "profile"
     /// (child of an organization)
     /// </summary>
-    public string? Type
-    {
-        get
-        {
+    public string? Type {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("type");
+            return this._rawData.GetNullableClass<string>(
+                "type"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -331,37 +314,36 @@ public sealed record class Account : JsonModel
         _ = this.Type;
     }
 
-    public Account() { }
+    public Account ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Account(Account account)
-        : base(account) { }
-#pragma warning restore CS8618
+    public Account (Account account) : base(account)
+    {  }
+    #pragma warning restore CS8618
 
-    public Account(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public Account (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Account(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    Account (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="AccountFromRaw.FromRawUnchecked"/>
-    public static Account FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static Account FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class AccountFromRaw : IFromRawJson<Account>
 {
     /// <inheritdoc/>
-    public Account FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Account.FromRawUnchecked(rawData);
+    public Account FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>Account.FromRawUnchecked(rawData);
 }

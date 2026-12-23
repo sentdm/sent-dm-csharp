@@ -12,26 +12,20 @@ namespace Sentdm.Models.Channels.Markets;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        ApiResponseOfListOfChannelMarket,
-        ApiResponseOfListOfChannelMarketFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfListOfChannelMarket, ApiResponseOfListOfChannelMarketFromRaw>))]
 public sealed record class ApiResponseOfListOfChannelMarket : JsonModel
 {
     /// <summary>
     /// The response data (null if error)
     /// </summary>
-    public IReadOnlyList<ChannelMarket>? Data
-    {
-        get
-        {
+    public IReadOnlyList<ChannelMarket>? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ChannelMarket>>("data");
+            return this._rawData.GetNullableStruct<ImmutableArray<ChannelMarket>>(
+                "data"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<ChannelMarket>?>(
                 "data",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -42,12 +36,12 @@ public sealed record class ApiResponseOfListOfChannelMarket : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -55,17 +49,15 @@ public sealed record class ApiResponseOfListOfChannelMarket : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -76,17 +68,15 @@ public sealed record class ApiResponseOfListOfChannelMarket : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -106,36 +96,35 @@ public sealed record class ApiResponseOfListOfChannelMarket : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfListOfChannelMarket() { }
+    public ApiResponseOfListOfChannelMarket ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfListOfChannelMarket(
+    public ApiResponseOfListOfChannelMarket (
         ApiResponseOfListOfChannelMarket apiResponseOfListOfChannelMarket
+    ) : base(apiResponseOfListOfChannelMarket)
+    {  }
+    #pragma warning restore CS8618
+
+    public ApiResponseOfListOfChannelMarket (
+        IReadOnlyDictionary<string, JsonElement> rawData
     )
-        : base(apiResponseOfListOfChannelMarket) { }
-#pragma warning restore CS8618
+    { this._rawData = new(rawData); }
 
-    public ApiResponseOfListOfChannelMarket(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfListOfChannelMarket(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfListOfChannelMarket (
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfListOfChannelMarketFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfListOfChannelMarket FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfListOfChannelMarketFromRaw : IFromRawJson<ApiResponseOfListOfChannelMarket>
@@ -143,5 +132,6 @@ class ApiResponseOfListOfChannelMarketFromRaw : IFromRawJson<ApiResponseOfListOf
     /// <inheritdoc/>
     public ApiResponseOfListOfChannelMarket FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfListOfChannelMarket.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfListOfChannelMarket.FromRawUnchecked(rawData);
 }

@@ -11,14 +11,13 @@ namespace Sentdm.Models.Voice.Calls.Participants;
 
 /// <summary>
 /// Dials one of your app users or a phone number into a call that is in a conference
-/// room, and answers with the participant's own call record. The participant is
-/// a call of their own: it has its own id, can be looked up and hung up, and is billed
-/// and reported through call.completed and call.failed like any other call. Every
-/// participant needs a payment method on file and a positive balance. A phone participant
-/// is called from caller_id, which must be one of your numbers, or from the call's
-/// owning number when omitted, and needs a destination you may call. Only a call
-/// your answer connected to a conference can take participants: a call connected
-/// to a user or a number answers 409.
+/// room, and answers with the participant's own call record. Use `DELETE /v3/voice/calls/{id}/participants/{participantId}`
+/// to remove an app user. Hangup returns 409 for a participant without a phone leg.
+/// Every participant needs a payment method on file and a positive balance. A phone
+/// participant is called from caller_id, which must be one of your numbers, or from
+/// the call's owning number when omitted, and needs a destination you may call.
+/// Only a call your answer connected to a conference can take participants: a call
+/// connected to a user or a number answers 409.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -26,9 +25,7 @@ namespace Sentdm.Models.Voice.Calls.Participants;
 /// </summary>
 public record class ParticipantAddParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -38,31 +35,29 @@ public record class ParticipantAddParams : ParamsBase
     /// The number shown to a phone participant as the caller, in E.164 format. Must
     /// be one of your numbers. The call's owning number when omitted
     /// </summary>
-    public string? CallerID
-    {
-        get
-        {
+    public string? CallerID {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("caller_id");
+            return this._rawBodyData.GetNullableClass<string>(
+                "caller_id"
+            );
         }
         init { this._rawBodyData.Set("caller_id", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -73,17 +68,15 @@ public record class ParticipantAddParams : ParamsBase
     /// <summary>
     /// A participant to add to a call
     /// </summary>
-    public CallParticipantTarget? To
-    {
-        get
-        {
+    public CallParticipantTarget? To {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<CallParticipantTarget>("to");
+            return this._rawBodyData.GetNullableClass<CallParticipantTarget>(
+                "to"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -91,17 +84,15 @@ public record class ParticipantAddParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -109,17 +100,15 @@ public record class ParticipantAddParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -127,20 +116,22 @@ public record class ParticipantAddParams : ParamsBase
         }
     }
 
-    public ParticipantAddParams() { }
+    public ParticipantAddParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ParticipantAddParams(ParticipantAddParams participantAddParams)
-        : base(participantAddParams)
+    public ParticipantAddParams (
+        ParticipantAddParams participantAddParams
+    ) : base(participantAddParams)
     {
         this.ID = participantAddParams.ID;
 
         this._rawBodyData = new(participantAddParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public ParticipantAddParams(
+    public ParticipantAddParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -151,9 +142,9 @@ public record class ParticipantAddParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ParticipantAddParams(
+    ParticipantAddParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -165,7 +156,7 @@ public record class ParticipantAddParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static ParticipantAddParams FromRawUnchecked(
@@ -180,26 +171,19 @@ public record class ParticipantAddParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(ParticipantAddParams? other)
     {
@@ -207,21 +191,20 @@ public record class ParticipantAddParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/voice/calls/{0}/participants", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/voice/calls/{0}/participants",
+            this.ID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -230,10 +213,12 @@ public record class ParticipantAddParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -243,7 +228,5 @@ public record class ParticipantAddParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

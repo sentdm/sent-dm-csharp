@@ -12,11 +12,7 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Reason = "reason",
-            ReasonCode = "reason_code",
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Reason = "reason",ReasonCode = "reason_code",
         };
 
         string expectedStatus = "status";
@@ -37,18 +33,11 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Reason = "reason",
-            ReasonCode = "reason_code",
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Reason = "reason",ReasonCode = "reason_code",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageStatusEvent>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageStatusEvent>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -58,18 +47,11 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Reason = "reason",
-            ReasonCode = "reason_code",
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Reason = "reason",ReasonCode = "reason_code",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageStatusEvent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageStatusEvent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedStatus = "status";
@@ -90,11 +72,7 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Reason = "reason",
-            ReasonCode = "reason_code",
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Reason = "reason",ReasonCode = "reason_code",
         };
 
         model.Validate();
@@ -105,16 +83,14 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
         Assert.False(model.RawData.ContainsKey("reason_code"));
+
     }
 
     [Fact]
@@ -122,8 +98,7 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -134,20 +109,16 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
-            Description = null,
-            Reason = null,
-            ReasonCode = null,
+            Description = null,Reason = null,ReasonCode = null,
         };
 
         Assert.Null(model.Description);
-        Assert.True(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
+        Assert.True(model.RawData.ContainsKey("description"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
         Assert.True(model.RawData.ContainsKey("reason_code"));
+
     }
 
     [Fact]
@@ -155,12 +126,9 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
-            Description = null,
-            Reason = null,
-            ReasonCode = null,
+            Description = null,Reason = null,ReasonCode = null,
         };
 
         model.Validate();
@@ -171,11 +139,7 @@ public class MessageStatusEventTest : TestBase
     {
         var model = new MessageStatusEvent
         {
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Reason = "reason",
-            ReasonCode = "reason_code",
+            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Reason = "reason",ReasonCode = "reason_code",
         };
 
         MessageStatusEvent copied = new(model);

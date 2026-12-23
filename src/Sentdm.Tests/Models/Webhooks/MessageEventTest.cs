@@ -11,9 +11,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -36,9 +34,7 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string expectedEvent = "event";
@@ -82,9 +78,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -107,16 +101,11 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageEvent>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageEvent>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -126,9 +115,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -151,16 +138,11 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageEvent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageEvent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedEvent = "event";
@@ -204,9 +186,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -229,9 +209,7 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         model.Validate();
@@ -242,8 +220,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -266,14 +243,13 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -281,8 +257,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -305,8 +280,7 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
         };
 
         model.Validate();
@@ -317,8 +291,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -341,18 +314,16 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,
-            Timestamp = null,
+            Field = null,Timestamp = null,
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -360,8 +331,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Payload = new()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -384,12 +354,10 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
+            },RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,
-            Timestamp = null,
+            Field = null,Timestamp = null,
         };
 
         model.Validate();
@@ -398,20 +366,25 @@ public class MessageEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageEvent { Field = "field", Timestamp = "timestamp" };
+        var model = new MessageEvent
+        {
+            Field = "field",Timestamp = "timestamp",
+        };
 
         Assert.Null(model.Event);
-        Assert.False(model.RawData.ContainsKey("event"));
-        Assert.Null(model.Payload);
-        Assert.False(model.RawData.ContainsKey("payload"));
-        Assert.Null(model.RequestID);
+        Assert.False(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
+        Assert.False(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
         Assert.False(model.RawData.ContainsKey("request_id"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageEvent { Field = "field", Timestamp = "timestamp" };
+        var model = new MessageEvent
+        {
+            Field = "field",Timestamp = "timestamp",
+        };
 
         model.Validate();
     }
@@ -421,20 +394,16 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Field = "field",
-            Timestamp = "timestamp",
+            Field = "field",Timestamp = "timestamp",
 
-            Event = null,
-            Payload = null,
-            RequestID = null,
+            Event = null,Payload = null,RequestID = null,
         };
 
         Assert.Null(model.Event);
-        Assert.True(model.RawData.ContainsKey("event"));
-        Assert.Null(model.Payload);
-        Assert.True(model.RawData.ContainsKey("payload"));
-        Assert.Null(model.RequestID);
+        Assert.True(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
+        Assert.True(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
         Assert.True(model.RawData.ContainsKey("request_id"));
+
     }
 
     [Fact]
@@ -442,12 +411,9 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Field = "field",
-            Timestamp = "timestamp",
+            Field = "field",Timestamp = "timestamp",
 
-            Event = null,
-            Payload = null,
-            RequestID = null,
+            Event = null,Payload = null,RequestID = null,
         };
 
         model.Validate();
@@ -458,9 +424,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",
-            Field = "field",
-            Payload = new()
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -483,9 +447,7 @@ public class MessageEventTest : TestBase
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
                 UpdatedAt = "updated_at",
-            },
-            RequestID = "request_id",
-            Timestamp = "timestamp",
+            },RequestID = "request_id",Timestamp = "timestamp",
         };
 
         MessageEvent copied = new(model);
