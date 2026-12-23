@@ -13,15 +13,16 @@ public class TenDlcServiceTest : TestBase
             new()
             {
                 Description = "Appointment reminders for patients who opted in when booking.",
-                HelpKeywords = "help_keywords",
-                HelpMessage = "xxxxxxxxxxxxxxxxxxxx",
+                HelpKeywords = "HELP",
+                HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
                 MessageFlow = "Patients opt in on the booking form by checking a consent box.",
-                OptInKeywords = "opt_in_keywords",
-                OptInMessage = "xxxxxxxxxxxxxxxxxxxx",
-                OptOutKeywords = "opt_out_keywords",
-                OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
-                PrivacyPolicyLink = "privacy_policy_link",
-                TermsAndConditionsLink = "terms_and_conditions_link",
+                OptInKeywords = "START",
+                OptInMessage =
+                    "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+                OptOutKeywords = "STOP",
+                OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
+                PrivacyPolicyLink = "https://example.com/privacy",
+                TermsAndConditionsLink = "https://example.com/terms",
                 UseCases =
                 [
                     new()
@@ -35,7 +36,7 @@ public class TenDlcServiceTest : TestBase
                         UseCase = UseCase.AccountNotification,
                     },
                 ],
-                Volume = "volume",
+                Volume = "1000",
                 IdempotencyKey = "req_abc123_retry1",
             },
             TestContext.Current.CancellationToken

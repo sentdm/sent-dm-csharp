@@ -9,15 +9,15 @@ using Sentdm.Core;
 namespace Sentdm.Models.Messages;
 
 /// <summary>
-/// A single message activity event for v3 API.              The activity list mixes
-/// statuses, so unlike a message it is one shape rather than two: a SCHEDULED entry
-/// carries scheduled_at, and every other entry has no such key.
+/// A single message activity event for v3 API.              SCHEDULED and CANCELLED
+/// can carry scheduled_at.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<MessageActivity, MessageActivityFromRaw>))]
 public sealed record class MessageActivity : JsonModel
 {
     /// <summary>
-    /// Active contact markup applied on top of the channel cost, formatted to 4 decimal places.
+    /// Total active contact markup for the message, repeated on each activity to
+    /// four decimal places.
     /// </summary>
     public string? ActiveContactPrice
     {
@@ -65,8 +65,7 @@ public sealed record class MessageActivity : JsonModel
     }
 
     /// <summary>
-    /// Channel cost for this activity (e.g., SMS/WhatsApp provider cost), formatted
-    /// to 4 decimal places.
+    /// Total channel cost for the message, repeated on each activity to four decimal places.
     /// </summary>
     public string? Price
     {
@@ -110,12 +109,8 @@ public sealed record class MessageActivity : JsonModel
     }
 
     /// <summary>
-    /// SCHEDULED and CANCELLED activities only, in UTC: on a SCHEDULED entry, when
-    /// the held message will be released for delivery; on a CANCELLED entry, the
-    /// instant that was called off. Same wire name as on the send response, the message
-    /// and the webhook. Omitted on every other activity. A message that quiet hours
-    /// moved at release has two SCHEDULED entries, each carrying the instant as it
-    /// stood at that moment.
+    /// Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet
+    /// hours move the hold, the timeline returns only the later SCHEDULED entry.
     /// </summary>
     public DateTimeOffset? ScheduledAt
     {
@@ -129,7 +124,7 @@ public sealed record class MessageActivity : JsonModel
 
     /// <summary>
     /// Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT, DELIVERED,
-    /// READ, FAILED. Inbound (from contact): RECEIVED (terminal).
+    /// READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact): RECEIVED (terminal).
     /// </summary>
     public string? Status
     {

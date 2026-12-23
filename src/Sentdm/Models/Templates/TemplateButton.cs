@@ -14,7 +14,9 @@ namespace Sentdm.Models.Templates;
 public sealed record class TemplateButton : JsonModel
 {
     /// <summary>
-    /// Properties specific to the button type
+    /// Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+    /// needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+    /// activeFor, and URL needs urlType and url. A dynamic URL needs one trailing variable.
     /// </summary>
     public required TemplateButtonProps Props
     {
@@ -27,7 +29,8 @@ public sealed record class TemplateButton : JsonModel
     }
 
     /// <summary>
-    /// The type of button (e.g., QUICK_REPLY, URL, PHONE_NUMBER, VOICE_CALL, COPY_CODE)
+    /// Use QUICK_REPLY, URL, VOICE_CALL, PHONE_NUMBER, COPY_CODE or OTP. Button types
+    /// are case-sensitive.
     /// </summary>
     public required string Type
     {

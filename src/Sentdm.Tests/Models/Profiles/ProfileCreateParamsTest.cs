@@ -67,10 +67,10 @@ public class ProfileCreateParamsTest : TestBase
             Name = "Sales Team",
             PaymentDetails = new()
             {
-                CardNumber = "4111111111111111",
-                Cvc = "123",
-                Expiry = "09/27",
-                ZipCode = "10001",
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
             },
             Sandbox = false,
             ShortName = "SALES",
@@ -134,10 +134,10 @@ public class ProfileCreateParamsTest : TestBase
         string expectedName = "Sales Team";
         PaymentDetails expectedPaymentDetails = new()
         {
-            CardNumber = "4111111111111111",
-            Cvc = "123",
-            Expiry = "09/27",
-            ZipCode = "10001",
+            CardNumber = "3216699102256101",
+            Cvc = "3216",
+            Expiry = "11/66",
+            ZipCode = "x",
         };
         bool expectedSandbox = false;
         string expectedShortName = "SALES";
@@ -228,10 +228,10 @@ public class ProfileCreateParamsTest : TestBase
             InheritTemplates = null,
             PaymentDetails = new()
             {
-                CardNumber = "4111111111111111",
-                Cvc = "123",
-                Expiry = "09/27",
-                ZipCode = "10001",
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
             },
             ShortName = "SALES",
             WhatsappBusinessAccount = new()
@@ -310,10 +310,10 @@ public class ProfileCreateParamsTest : TestBase
             InheritTemplates = null,
             PaymentDetails = new()
             {
-                CardNumber = "4111111111111111",
-                Cvc = "123",
-                Expiry = "09/27",
-                ZipCode = "10001",
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
             },
             ShortName = "SALES",
             WhatsappBusinessAccount = new()
@@ -525,10 +525,10 @@ public class ProfileCreateParamsTest : TestBase
             Name = "Sales Team",
             PaymentDetails = new()
             {
-                CardNumber = "4111111111111111",
-                Cvc = "123",
-                Expiry = "09/27",
-                ZipCode = "10001",
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
             },
             Sandbox = false,
             ShortName = "SALES",

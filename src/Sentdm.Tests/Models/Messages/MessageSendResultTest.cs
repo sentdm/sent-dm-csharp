@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
@@ -22,6 +23,7 @@ public class MessageSendResultTest : TestBase
                     To = "to",
                 },
             ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -37,6 +39,7 @@ public class MessageSendResultTest : TestBase
                 To = "to",
             },
         ];
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
@@ -47,6 +50,7 @@ public class MessageSendResultTest : TestBase
         {
             Assert.Equal(expectedRecipients[i], model.Recipients[i]);
         }
+        Assert.Equal(expectedScheduledAt, model.ScheduledAt);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedTemplateID, model.TemplateID);
         Assert.Equal(expectedTemplateName, model.TemplateName);
@@ -67,6 +71,7 @@ public class MessageSendResultTest : TestBase
                     To = "to",
                 },
             ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -96,6 +101,7 @@ public class MessageSendResultTest : TestBase
                     To = "to",
                 },
             ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -118,6 +124,7 @@ public class MessageSendResultTest : TestBase
                 To = "to",
             },
         ];
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
@@ -128,6 +135,7 @@ public class MessageSendResultTest : TestBase
         {
             Assert.Equal(expectedRecipients[i], deserialized.Recipients[i]);
         }
+        Assert.Equal(expectedScheduledAt, deserialized.ScheduledAt);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
         Assert.Equal(expectedTemplateName, deserialized.TemplateName);
@@ -148,6 +156,7 @@ public class MessageSendResultTest : TestBase
                     To = "to",
                 },
             ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -163,6 +172,8 @@ public class MessageSendResultTest : TestBase
 
         Assert.Null(model.Recipients);
         Assert.False(model.RawData.ContainsKey("recipients"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
         Assert.Null(model.TemplateID);
@@ -186,6 +197,7 @@ public class MessageSendResultTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             Recipients = null,
+            ScheduledAt = null,
             Status = null,
             TemplateID = null,
             TemplateName = null,
@@ -193,6 +205,8 @@ public class MessageSendResultTest : TestBase
 
         Assert.Null(model.Recipients);
         Assert.False(model.RawData.ContainsKey("recipients"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
         Assert.Null(model.TemplateID);
@@ -208,6 +222,7 @@ public class MessageSendResultTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             Recipients = null,
+            ScheduledAt = null,
             Status = null,
             TemplateID = null,
             TemplateName = null,
@@ -231,6 +246,7 @@ public class MessageSendResultTest : TestBase
                     To = "to",
                 },
             ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",

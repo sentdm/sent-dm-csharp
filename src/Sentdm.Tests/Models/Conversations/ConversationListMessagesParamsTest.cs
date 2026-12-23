@@ -12,14 +12,14 @@ public class ConversationListMessagesParamsTest : TestBase
         var parameters = new ConversationListMessagesParams
         {
             ID = "08fab313-c9e2-502c-975e-08b0356c432e",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "08fab313-c9e2-502c-975e-08b0356c432e";
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedID, parameters.ID);
@@ -71,8 +71,8 @@ public class ConversationListMessagesParamsTest : TestBase
         ConversationListMessagesParams parameters = new()
         {
             ID = "08fab313-c9e2-502c-975e-08b0356c432e",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -80,7 +80,7 @@ public class ConversationListMessagesParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/conversations/08fab313-c9e2-502c-975e-08b0356c432e?page=0&page_size=0"
+                    "https://api.sent.dm/v3/conversations/08fab313-c9e2-502c-975e-08b0356c432e?page=1&page_size=1"
                 ),
                 url
             )
@@ -111,8 +111,8 @@ public class ConversationListMessagesParamsTest : TestBase
         var parameters = new ConversationListMessagesParams
         {
             ID = "08fab313-c9e2-502c-975e-08b0356c432e",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 

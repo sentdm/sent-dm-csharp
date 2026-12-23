@@ -12,7 +12,7 @@ namespace Sentdm.Models.Channels.Whatsapp;
 /// <summary>
 /// Connects a WhatsApp Business Account shared with us through a Multi-Partner Solution
 /// to the calling sender profile. Send `x-profile-id` for the profile the account
-/// belongs to.
+/// belongs to. Sandbox checks the profile and simulates the connection without contacting Meta.
 ///
 /// <para>**Two fields, because everything else is derived.** `waba_id` says which
 /// of your organization's shared accounts this is — you hold one per client, and
@@ -69,8 +69,8 @@ public record class WhatsappCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

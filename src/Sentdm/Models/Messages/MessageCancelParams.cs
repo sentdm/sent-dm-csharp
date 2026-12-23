@@ -25,10 +25,9 @@ namespace Sentdm.Models.Messages;
 /// <para>**Cancelling is free**, and nothing was charged for the hold in the first
 /// place — a scheduled message is only priced and billed at release.</para>
 ///
-/// <para>**A cancellation fires `message.cancelled`** on your webhook, exactly once,
-/// carrying the `scheduled_at` that was called off so a consumer can un-record the
-/// send it was expecting. Cancelling the same message again returns this same response
-/// and fires no second event. `Idempotency-Key` is honoured.</para>
+/// <para>**The `message.cancelled` event** carries the original `scheduled_at`. Repeating
+/// the cancellation returns `200` without creating another event. Webhook delivery
+/// can retry. `Idempotency-Key` is honoured.</para>
 ///
 /// <para>A cancelled message cannot be resent — send a new one.</para>
 ///
@@ -37,11 +36,9 @@ namespace Sentdm.Models.Messages;
 /// `scheduled_at` is the time it would have gone out. `GET /v3/messages/{id}` keeps
 /// reporting both afterwards.</para>
 ///
-/// <para>`events` is the message lifecycle as it stood immediately before the cancellation:
-/// the CANCELLED entry is written asynchronously and lands a moment later, so read
-/// `status` for the outcome. If you need the entry itself, re-fetch the message
-/// after a few seconds — `GET /v3/messages/{id}` is cached briefly, so an immediate
-/// re-fetch can still show the pre-cancellation state.</para>
+/// <para>Sent writes CANCELLED before reading the timeline, so the returned `events`
+/// includes the cancellation. A separate cached message lookup can briefly show
+/// the previous state.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -58,8 +55,8 @@ public record class MessageCancelParams : ParamsBase
     public string? ID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

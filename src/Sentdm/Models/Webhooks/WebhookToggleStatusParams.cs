@@ -10,7 +10,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Activates or deactivates a webhook for the authenticated customer.
+/// Activates or deactivates a webhook you own. Inherited webhooks return 409 CONFLICT_016.
+/// Use the owning organization's credentials.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -45,8 +46,8 @@ public record class WebhookToggleStatusParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

@@ -37,6 +37,47 @@ public sealed record class MessageBody : JsonModel
         }
     }
 
+    /// <summary>
+    /// How many RCS rich cards the message sent in its card message: one is a standalone
+    /// card, more is a carousel. Null on every other message, and on a card message
+    /// recorded before it was kept (RcsBillingUnits then counts CardMedia). CardMedia
+    /// cannot say it, as a card needs no image.
+    /// </summary>
+    public int? CardCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("cardCount");
+        }
+        init { this._rawData.Set("cardCount", value); }
+    }
+
+    /// <summary>
+    /// The images and videos of the RCS rich cards a message sent, in card order;
+    /// null on every other message. The cards' titles and descriptions are lines
+    /// of Content and their suggestions are in Buttons, so history and the inbox
+    /// show them as they show any message.              Not Media: a replay resends
+    /// that as the request's attachments (MessageReplayCommandBuilder), which would
+    /// turn a card's picture into an MMS attachment or a WhatsApp header on the
+    /// next attempt.
+    /// </summary>
+    public IReadOnlyList<MessageMedia>? CardMedia
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<MessageMedia>>("cardMedia");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<MessageMedia>?>(
+                "cardMedia",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     public string? Content
     {
         get
@@ -53,6 +94,21 @@ public sealed record class MessageBody : JsonModel
 
             this._rawData.Set("content", value);
         }
+    }
+
+    /// <summary>
+    /// The answers to a WhatsApp Flow, with the message the contact answered. The
+    /// answers are kept as WhatsApp returned them, keyed by the Flow's own field
+    /// names, which only the customer who built the Flow knows the meaning of.
+    /// </summary>
+    public FlowResponse? FlowResponse
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FlowResponse>("flowResponse");
+        }
+        init { this._rawData.Set("flowResponse", value); }
     }
 
     public string? Footer
@@ -89,11 +145,12 @@ public sealed record class MessageBody : JsonModel
     }
 
     /// <summary>
-    /// MMS attachments, as the publicly fetchable URLs handed to the carrier. Null
-    /// on every other channel.              Persisted rather than derived because
-    /// a resend and a curfew release rebuild the send from the stored row — MessageReplayCommandBuilder
-    /// reads templateId and templateVariables and nothing else — so media that lives
-    /// only on the original request would silently turn a replayed MMS into a text message.
+    /// Media recorded with the message, including MMS attachments, RCS files and
+    /// template media, and captured inbound attachments.              Persisted
+    /// rather than derived because a resend and a curfew release rebuild the send
+    /// from the stored row — MessageReplayCommandBuilder reads templateId and templateVariables
+    /// and nothing else — so media that lives only on the original request would
+    /// silently turn a replayed MMS into a text message.
     /// </summary>
     public IReadOnlyList<MessageMedia>? Media
     {
@@ -131,7 +188,13 @@ public sealed record class MessageBody : JsonModel
         {
             item.Validate();
         }
+        _ = this.CardCount;
+        foreach (var item in this.CardMedia ?? [])
+        {
+            item.Validate();
+        }
         _ = this.Content;
+        this.FlowResponse?.Validate();
         _ = this.Footer;
         _ = this.Header;
         this.HeaderMedia?.Validate();
@@ -175,4 +238,114 @@ class MessageBodyFromRaw : IFromRawJson<MessageBody>
     /// <inheritdoc/>
     public MessageBody FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         MessageBody.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The answers to a WhatsApp Flow, with the message the contact answered. The answers
+/// are kept as WhatsApp returned them, keyed by the Flow's own field names, which
+/// only the customer who built the Flow knows the meaning of.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<FlowResponse, FlowResponseFromRaw>))]
+public sealed record class FlowResponse : JsonModel
+{
+    public JsonElement? Answers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<JsonElement>("answers");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("answers", value);
+        }
+    }
+
+    /// <summary>
+    /// The Flow the message's button opened, as the message recorded it.
+    /// </summary>
+    public string? FlowID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("flowId");
+        }
+        init { this._rawData.Set("flowId", value); }
+    }
+
+    /// <summary>
+    /// The message whose Flow was submitted; null when the reply names none this
+    /// customer sent.
+    /// </summary>
+    public string? InReplyTo
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("inReplyTo");
+        }
+        init { this._rawData.Set("inReplyTo", value); }
+    }
+
+    /// <summary>
+    /// The template that message was sent from.
+    /// </summary>
+    public string? TemplateID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("templateId");
+        }
+        init { this._rawData.Set("templateId", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Answers;
+        _ = this.FlowID;
+        _ = this.InReplyTo;
+        _ = this.TemplateID;
+    }
+
+    public FlowResponse() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public FlowResponse(FlowResponse flowResponse)
+        : base(flowResponse) { }
+#pragma warning restore CS8618
+
+    public FlowResponse(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    FlowResponse(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="FlowResponseFromRaw.FromRawUnchecked"/>
+    public static FlowResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class FlowResponseFromRaw : IFromRawJson<FlowResponse>
+{
+    /// <inheritdoc/>
+    public FlowResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        FlowResponse.FromRawUnchecked(rawData);
 }
