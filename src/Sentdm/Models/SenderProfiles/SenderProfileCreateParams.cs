@@ -5,7 +5,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 using Sentdm.Models.Channels.Sms;
 
 namespace Sentdm.Models.SenderProfiles;
@@ -214,9 +216,7 @@ namespace Sentdm.Models.SenderProfiles;
 /// </summary>
 public record class SenderProfileCreateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -228,36 +228,29 @@ public record class SenderProfileCreateParams : ParamsBase
     /// Agents must be enabled for the organization. A sender profile's own template
     /// cannot be used: it is that profile's alone.
     /// </summary>
-    public string? AgentTemplateID
-    {
-        get
-        {
+    public string? AgentTemplateID {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("agent_template_id");
+            return this._rawBodyData.GetNullableClass<string>(
+                "agent_template_id"
+            );
         }
         init { this._rawBodyData.Set("agent_template_id", value); }
     }
 
     /// <summary>
-    /// Who pays for what a sender profile sends.              Ownership reads the
-    /// same way as BrandRequest and CampaignRequest: inherit: true is the organization
-    /// paying; inherit: false (or an empty block) is the profile paying for itself.
-    ///              An absent block is the one place billing differs from brand
-    /// and campaign: a profile still has to be paid for, so omitting billing stores
-    /// ProfileAndOrganizationBilling — the profile pays first and its organization
-    /// covers what the profile's balance cannot (see ResolveStored). { "name": "..."
-    /// } stays a complete request.              Billing carries no fields of its
-    /// own yet, so a profile paying for itself is { "inherit": false } — or an empty
-    /// block, which means the same. That is thinner than brand and campaign, where
-    /// supplying data is the act of owning; it becomes ordinary the moment billing
-    /// gains a contact or a payment method to carry.
+    /// Who pays for what this profile sends. { "inherit": true } bills the organization;
+    /// { "inherit": false } (or an empty block) bills the profile only. Omitting
+    /// the block bills the profile first, with the organization covering what the
+    /// profile's balance cannot. Reads report that default as { "inherit": false
+    /// }; GET /v3/me reports it in settings.billing_model.
     /// </summary>
-    public SenderProfileBillingRequest? Billing
-    {
-        get
-        {
+    public Billing? Billing {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<SenderProfileBillingRequest>("billing");
+            return this._rawBodyData.GetNullableClass<Billing>(
+                "billing"
+            );
         }
         init { this._rawBodyData.Set("billing", value); }
     }
@@ -272,32 +265,30 @@ public record class SenderProfileCreateParams : ParamsBase
     /// that accepts one entry: the constraint is in the type, and there is no later
     /// widening to break the contract.
     /// </summary>
-    public SenderProfileChannels? Channels
-    {
-        get
-        {
+    public SenderProfileCreateParamsChannels? Channels {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<SenderProfileChannels>("channels");
+            return this._rawBodyData.GetNullableClass<SenderProfileCreateParamsChannels>(
+                "channels"
+            );
         }
         init { this._rawBodyData.Set("channels", value); }
     }
 
     /// <summary>
     /// The compliance values a market registers with. `brand` and `campaign` apply
-    /// to US `TEN_DLC`; other markets fill this map with the document keys their
-    /// own requirements name.
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
     /// </summary>
-    public MarketCompliance? Compliance
-    {
-        get
-        {
+    public MarketCompliance? Compliance {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<MarketCompliance>("compliance");
+            return this._rawBodyData.GetNullableClass<MarketCompliance>(
+                "compliance"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -305,12 +296,12 @@ public record class SenderProfileCreateParams : ParamsBase
         }
     }
 
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("description");
+            return this._rawBodyData.GetNullableClass<string>(
+                "description"
+            );
         }
         init { this._rawBodyData.Set("description", value); }
     }
@@ -318,17 +309,15 @@ public record class SenderProfileCreateParams : ParamsBase
     /// <summary>
     /// Display name for the profile. Required.
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -341,31 +330,29 @@ public record class SenderProfileCreateParams : ParamsBase
     /// or ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the profile on the
     /// Organization default.
     /// </summary>
-    public string? Notifications
-    {
-        get
-        {
+    public ApiEnum<string, Notifications>? Notifications {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("notifications");
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Notifications>>(
+                "notifications"
+            );
         }
         init { this._rawBodyData.Set("notifications", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -377,17 +364,15 @@ public record class SenderProfileCreateParams : ParamsBase
     /// Short name, which is also the SMS sender id — required. 3–11 characters of
     /// letters, numbers and spaces, with at least one letter.
     /// </summary>
-    public string? ShortName
-    {
-        get
-        {
+    public string? ShortName {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("short_name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "short_name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -395,17 +380,15 @@ public record class SenderProfileCreateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -413,18 +396,18 @@ public record class SenderProfileCreateParams : ParamsBase
         }
     }
 
-    public SenderProfileCreateParams() { }
+    public SenderProfileCreateParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileCreateParams(SenderProfileCreateParams senderProfileCreateParams)
-        : base(senderProfileCreateParams)
-    {
-        this._rawBodyData = new(senderProfileCreateParams._rawBodyData);
-    }
-#pragma warning restore CS8618
+    public SenderProfileCreateParams (
+        SenderProfileCreateParams senderProfileCreateParams
+    ) : base(senderProfileCreateParams)
+    { this._rawBodyData = new(senderProfileCreateParams._rawBodyData); }
+    #pragma warning restore CS8618
 
-    public SenderProfileCreateParams(
+    public SenderProfileCreateParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -435,9 +418,9 @@ public record class SenderProfileCreateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileCreateParams(
+    SenderProfileCreateParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -447,7 +430,7 @@ public record class SenderProfileCreateParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static SenderProfileCreateParams FromRawUnchecked(
@@ -460,25 +443,18 @@ public record class SenderProfileCreateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(SenderProfileCreateParams? other)
     {
@@ -486,17 +462,19 @@ public record class SenderProfileCreateParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/sender-profiles")
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/') + "/v3/sender-profiles"
+        )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -505,10 +483,12 @@ public record class SenderProfileCreateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -518,7 +498,533 @@ public record class SenderProfileCreateParams : ParamsBase
     }
 
     public override int GetHashCode()
+    { return 0; }
+}
+
+/// <summary>
+/// Who pays for what this profile sends. { "inherit": true } bills the organization;
+/// { "inherit": false } (or an empty block) bills the profile only. Omitting the
+/// block bills the profile first, with the organization covering what the profile's
+/// balance cannot. Reads report that default as { "inherit": false }; GET /v3/me
+/// reports it in settings.billing_model.
+/// </summary>
+[JsonConverter(typeof(BillingConverter))]
+public record class Billing : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json {
+        get {
+            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
+        }
+    }
+
+    public Billing (
+        SenderProfileBillingRequest value, JsonElement? element = null
+    )
     {
-        return 0;
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Billing (JsonElement element)
+    {
+        this._element = element;
+        this.Value = element;
+    }
+
+    /// <summary>
+/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+/// type <see cref="SenderProfileBillingRequest"/>.
+/// 
+/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+/// 
+/// <example>
+/// <code>
+/// if (instance.TryPickSenderProfileBillingRequest(out var value)) {
+///     // `value` is of type `SenderProfileBillingRequest`
+///     Console.WriteLine(value);
+/// }
+/// </code>
+/// </example>
+/// </summary>
+    public bool TryPickSenderProfileBillingRequest(
+        [NotNullWhen(true)] out SenderProfileBillingRequest? value
+    )
+    {
+        value =this.Value as SenderProfileBillingRequest ;
+        return value != null ;
+    }
+
+    /// <summary>
+/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+/// type <see cref="JsonElement"/>.
+/// 
+/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+/// 
+/// <example>
+/// <code>
+/// if (instance.TryPickJsonElement(out var value)) {
+///     // `value` is of type `JsonElement`
+///     Console.WriteLine(value);
+/// }
+/// </code>
+/// </example>
+/// </summary>
+    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
+    {
+        value =this.Value as JsonElement? ;
+        return value != null ;
+    }
+
+    /// <summary>
+/// Calls the function parameter corresponding to the variant the instance was constructed with.
+/// 
+/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+/// if you need your function parameters to return something.</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+/// that doesn't match any variant's expected shape).
+/// </exception>
+/// 
+/// <example>
+/// <code>
+/// instance.Switch(
+///     (SenderProfileBillingRequest value) =&gt; {...},
+///     (JsonElement value) =&gt; {...}
+/// );
+/// </code>
+/// </example>
+/// </summary>
+    public void Switch(
+        Action<SenderProfileBillingRequest> senderProfileBillingRequest,
+        Action<JsonElement> jsonElement
+    )
+    {
+        switch (this.Value)
+        {
+            case SenderProfileBillingRequest value:
+                senderProfileBillingRequest(value);
+                break;
+            case JsonElement value:
+                jsonElement(value);
+                break;
+            default:
+                throw new SentInvalidDataException("Data did not match any variant of Billing");
+
+        }
+    }
+
+    /// <summary>
+/// Calls the function parameter corresponding to the variant the instance was constructed with and
+/// returns its result.
+/// 
+/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+/// if you don't need your function parameters to return a value.</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+/// that doesn't match any variant's expected shape).
+/// </exception>
+/// 
+/// <example>
+/// <code>
+/// var result = instance.Match(
+///     (SenderProfileBillingRequest value) =&gt; {...},
+///     (JsonElement value) =&gt; {...}
+/// );
+/// </code>
+/// </example>
+/// </summary>
+    public T Match<T>
+    (
+        Func<SenderProfileBillingRequest, T> senderProfileBillingRequest,
+        Func<JsonElement, T> jsonElement
+    )
+    {
+        return this.Value switch
+        {
+            SenderProfileBillingRequest value=>senderProfileBillingRequest(value),
+            JsonElement value=>jsonElement(value),
+            _ =>throw new SentInvalidDataException("Data did not match any variant of Billing")
+        } ;
+    }
+
+    public static implicit operator Billing (
+        SenderProfileBillingRequest value
+    )=> new(value) ;
+
+    public static implicit operator Billing (JsonElement value)=> new(value) ;
+
+    /// <summary>
+/// Validates that the instance was constructed with a known variant and that this variant is valid
+/// (based on its own <c>Validate</c> method).
+/// 
+/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance does not pass validation.
+/// </exception>
+/// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new SentInvalidDataException("Data did not match any variant of Billing");
+        }
+        this.Switch((senderProfileBillingRequest) => senderProfileBillingRequest.Validate(),
+        (_) => {});
+    }
+
+    public virtual bool Equals(Billing? other)
+    =>other != null &&
+    this.VariantIndex() == other.VariantIndex() &&
+    JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    { return 0; }
+
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        { SenderProfileBillingRequest _=>0, JsonElement _=>1, _ =>-1 } ;
+    }
+}
+
+sealed class BillingConverter : JsonConverter<Billing?>
+{
+    public override Billing? Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(
+            ref reader,
+            options
+        );
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<SenderProfileBillingRequest>(element, options);
+            if (deserialized != null) {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
+        {
+            // ignore
+        }
+
+        try
+        {
+            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
+        }
+        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
+        {
+            // ignore
+        }
+
+        return new(element);
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer, Billing? value, JsonSerializerOptions options
+    )
+    { JsonSerializer.Serialize(writer, value?.Json, options); }
+}
+
+/// <summary>
+/// The channels the profile sends on. Each is independently the profile's own or
+/// absent — none can be inherited, so none carries a mode and presence is the whole
+/// of the request.              A profile can send SMS in several markets, but create
+/// takes one — the market it starts in. Further markets are added through POST /v3/channels/sms
+/// with x-profile-id, and a read returns them all as a list. Create stays singular
+/// permanently rather than being a list that accepts one entry: the constraint is
+/// in the type, and there is no later widening to break the contract.
+/// </summary>
+[JsonConverter(typeof(SenderProfileCreateParamsChannelsConverter))]
+public record class SenderProfileCreateParamsChannels : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json {
+        get {
+            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
+        }
+    }
+
+    public SenderProfileCreateParamsChannels (
+        SenderProfileSenderProfileChannels value, JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public SenderProfileCreateParamsChannels (JsonElement element)
+    {
+        this._element = element;
+        this.Value = element;
+    }
+
+    /// <summary>
+/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+/// type <see cref="SenderProfileSenderProfileChannels"/>.
+/// 
+/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+/// 
+/// <example>
+/// <code>
+/// if (instance.TryPickSenderProfile(out var value)) {
+///     // `value` is of type `SenderProfileSenderProfileChannels`
+///     Console.WriteLine(value);
+/// }
+/// </code>
+/// </example>
+/// </summary>
+    public bool TryPickSenderProfile(
+        [NotNullWhen(true)] out SenderProfileSenderProfileChannels? value
+    )
+    {
+        value =this.Value as SenderProfileSenderProfileChannels ;
+        return value != null ;
+    }
+
+    /// <summary>
+/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+/// type <see cref="JsonElement"/>.
+/// 
+/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+/// 
+/// <example>
+/// <code>
+/// if (instance.TryPickJsonElement(out var value)) {
+///     // `value` is of type `JsonElement`
+///     Console.WriteLine(value);
+/// }
+/// </code>
+/// </example>
+/// </summary>
+    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
+    {
+        value =this.Value as JsonElement? ;
+        return value != null ;
+    }
+
+    /// <summary>
+/// Calls the function parameter corresponding to the variant the instance was constructed with.
+/// 
+/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+/// if you need your function parameters to return something.</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+/// that doesn't match any variant's expected shape).
+/// </exception>
+/// 
+/// <example>
+/// <code>
+/// instance.Switch(
+///     (SenderProfileSenderProfileChannels value) =&gt; {...},
+///     (JsonElement value) =&gt; {...}
+/// );
+/// </code>
+/// </example>
+/// </summary>
+    public void Switch(
+        Action<SenderProfileSenderProfileChannels> senderProfile,
+        Action<JsonElement> jsonElement
+    )
+    {
+        switch (this.Value)
+        {
+            case SenderProfileSenderProfileChannels value:
+                senderProfile(value);
+                break;
+            case JsonElement value:
+                jsonElement(value);
+                break;
+            default:
+                throw new SentInvalidDataException("Data did not match any variant of SenderProfileCreateParamsChannels");
+
+        }
+    }
+
+    /// <summary>
+/// Calls the function parameter corresponding to the variant the instance was constructed with and
+/// returns its result.
+/// 
+/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+/// if you don't need your function parameters to return a value.</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+/// that doesn't match any variant's expected shape).
+/// </exception>
+/// 
+/// <example>
+/// <code>
+/// var result = instance.Match(
+///     (SenderProfileSenderProfileChannels value) =&gt; {...},
+///     (JsonElement value) =&gt; {...}
+/// );
+/// </code>
+/// </example>
+/// </summary>
+    public T Match<T>
+    (
+        Func<SenderProfileSenderProfileChannels, T> senderProfile,
+        Func<JsonElement, T> jsonElement
+    )
+    {
+        return this.Value switch
+        {
+            SenderProfileSenderProfileChannels value=>senderProfile(value),
+            JsonElement value=>jsonElement(value),
+            _ =>throw new SentInvalidDataException("Data did not match any variant of SenderProfileCreateParamsChannels")
+        } ;
+    }
+
+    public static implicit operator SenderProfileCreateParamsChannels (
+        SenderProfileSenderProfileChannels value
+    )=> new(value) ;
+
+    public static implicit operator SenderProfileCreateParamsChannels (
+        JsonElement value
+    )=> new(value) ;
+
+    /// <summary>
+/// Validates that the instance was constructed with a known variant and that this variant is valid
+/// (based on its own <c>Validate</c> method).
+/// 
+/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+/// 
+/// <exception cref="SentInvalidDataException">
+/// Thrown when the instance does not pass validation.
+/// </exception>
+/// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new SentInvalidDataException("Data did not match any variant of SenderProfileCreateParamsChannels");
+        }
+        this.Switch((senderProfile) => senderProfile.Validate(), (_) => {});
+    }
+
+    public virtual bool Equals(SenderProfileCreateParamsChannels? other)
+    =>other != null &&
+    this.VariantIndex() == other.VariantIndex() &&
+    JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    { return 0; }
+
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        { SenderProfileSenderProfileChannels _=>0, JsonElement _=>1, _ =>-1 } ;
+    }
+}
+
+sealed class SenderProfileCreateParamsChannelsConverter : JsonConverter<SenderProfileCreateParamsChannels?>
+{
+    public override SenderProfileCreateParamsChannels? Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(
+            ref reader,
+            options
+        );
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<SenderProfileSenderProfileChannels>(element, options);
+            if (deserialized != null) {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
+        {
+            // ignore
+        }
+
+        try
+        {
+            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
+        }
+        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
+        {
+            // ignore
+        }
+
+        return new(element);
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SenderProfileCreateParamsChannels? value,
+        JsonSerializerOptions options
+    )
+    { JsonSerializer.Serialize(writer, value?.Json, options); }
+}
+
+/// <summary>
+/// Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
+/// ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the profile on the Organization default.
+/// </summary>
+[JsonConverter(typeof(NotificationsConverter))]
+public enum Notifications
+{
+    Organization, SenderProfile, OrganizationAndSenderProfile
+}
+
+sealed class NotificationsConverter : JsonConverter<Notifications>
+{
+    public override Notifications Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "ORGANIZATION"=>Notifications.Organization,
+            "SENDER_PROFILE"=>Notifications.SenderProfile,
+            "ORGANIZATION_AND_SENDER_PROFILE"=>Notifications.OrganizationAndSenderProfile,
+            _ =>(Notifications)(-1)
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        Notifications value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value switch
+        {
+            Notifications.Organization=>"ORGANIZATION",
+            Notifications.SenderProfile=>"SENDER_PROFILE",
+            Notifications.OrganizationAndSenderProfile=>"ORGANIZATION_AND_SENDER_PROFILE",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }

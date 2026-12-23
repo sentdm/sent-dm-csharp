@@ -16,22 +16,22 @@ public sealed record class SuppliedDocument : JsonModel
     /// <summary>
     /// Identifier of the upload, for fetching it back through the documents endpoints.
     /// </summary>
-    public string? DocumentID
-    {
-        get
-        {
+    public string? DocumentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("document_id");
+            return this._rawData.GetNullableClass<string>(
+                "document_id"
+            );
         }
         init { this._rawData.Set("document_id", value); }
     }
 
-    public string? FileName
-    {
-        get
-        {
+    public string? FileName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("file_name");
+            return this._rawData.GetNullableClass<string>(
+                "file_name"
+            );
         }
         init { this._rawData.Set("file_name", value); }
     }
@@ -39,17 +39,15 @@ public sealed record class SuppliedDocument : JsonModel
     /// <summary>
     /// The catalog's name for this document, matching the requirement it satisfies.
     /// </summary>
-    public string? Key
-    {
-        get
-        {
+    public string? Key {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("key");
+            return this._rawData.GetNullableClass<string>(
+                "key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -65,39 +63,38 @@ public sealed record class SuppliedDocument : JsonModel
         _ = this.Key;
     }
 
-    public SuppliedDocument() { }
+    public SuppliedDocument ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SuppliedDocument(SuppliedDocument suppliedDocument)
-        : base(suppliedDocument) { }
-#pragma warning restore CS8618
+    public SuppliedDocument (SuppliedDocument suppliedDocument) : base(
+        suppliedDocument
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public SuppliedDocument(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public SuppliedDocument (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SuppliedDocument(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    SuppliedDocument (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="SuppliedDocumentFromRaw.FromRawUnchecked"/>
     public static SuppliedDocument FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class SuppliedDocumentFromRaw : IFromRawJson<SuppliedDocument>
 {
     /// <inheritdoc/>
-    public SuppliedDocument FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        SuppliedDocument.FromRawUnchecked(rawData);
+    public SuppliedDocument FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>SuppliedDocument.FromRawUnchecked(rawData);
 }

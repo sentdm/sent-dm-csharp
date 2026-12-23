@@ -13,14 +13,10 @@ public sealed record class TemplateBodyContent : JsonModel
 {
     /// <summary>
     /// The body copy, with variables written as {{index:variable}}.
-    ///  Length cap depends on which channel this body belongs to: TemplateContentLimits.MaxBodyLength
-    /// (1024) for multiChannel, sms and whatsapp — Meta's BODY limit, which a multiChannel
-    /// body may be delivered under — and TemplateContentLimits.MaxRcsBodyLength
-    /// (3072) for an rcs body, which never reaches Meta. The maxLength advertised
-    /// on this schema is the 1024 one, because all four channel bodies share this
-    /// single schema — an rcs body between the two is accepted.              Meta
-    /// requires every variable to carry surrounding context, so a body is refused
-    /// unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
+    ///  Up to 1,024 characters for multiChannel, sms and whatsapp, 1,600 for mms
+    /// and 3,072 for rcs. MMS may omit text when it supplies an attachment.
+    ///         Meta requires every variable to carry surrounding context, so a body
+    /// is refused unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
     /// At least one letter before the first variable and after the last — trailing
     /// punctuation such as "... {{1:variable}}." does not count. At least (2 × variable
     /// count) + 1 words once the placeholders are removed. No two variables adjacent
@@ -30,14 +26,20 @@ public sealed record class TemplateBodyContent : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public required string Template
-    {
-        get
-        {
+    public string? Template {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("template");
+            return this._rawData.GetNullableClass<string>(
+                "template"
+            );
         }
-        init { this._rawData.Set("template", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("template", value);
+        }
     }
 
     /// <summary>
@@ -45,12 +47,12 @@ public sealed record class TemplateBodyContent : JsonModel
     /// it in when reading stored bodies saved without it; the template editor refuses
     /// to load a body with no type.
     /// </summary>
-    public string? Type
-    {
-        get
-        {
+    public string? Type {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("type");
+            return this._rawData.GetNullableClass<string>(
+                "type"
+            );
         }
         init { this._rawData.Set("type", value); }
     }
@@ -58,15 +60,14 @@ public sealed record class TemplateBodyContent : JsonModel
     /// <summary>
     /// The variables referenced by the body copy, one entry per {{index:variable}} placeholder.
     /// </summary>
-    public IReadOnlyList<TemplateVariable>? Variables
-    {
-        get
-        {
+    public IReadOnlyList<TemplateVariable>? Variables {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>("variables");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>(
+                "variables"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<TemplateVariable>?>(
                 "variables",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -85,46 +86,40 @@ public sealed record class TemplateBodyContent : JsonModel
         }
     }
 
-    public TemplateBodyContent() { }
+    public TemplateBodyContent ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateBodyContent(TemplateBodyContent templateBodyContent)
-        : base(templateBodyContent) { }
-#pragma warning restore CS8618
+    public TemplateBodyContent (TemplateBodyContent templateBodyContent) : base(
+        templateBodyContent
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateBodyContent(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateBodyContent (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateBodyContent(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateBodyContent (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateBodyContentFromRaw.FromRawUnchecked"/>
     public static TemplateBodyContent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public TemplateBodyContent(string template)
-        : this()
-    {
-        this.Template = template;
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateBodyContentFromRaw : IFromRawJson<TemplateBodyContent>
 {
     /// <inheritdoc/>
-    public TemplateBodyContent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateBodyContent.FromRawUnchecked(rawData);
+    public TemplateBodyContent FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>TemplateBodyContent.FromRawUnchecked(rawData);
 }

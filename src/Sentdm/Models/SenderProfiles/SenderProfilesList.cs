@@ -18,17 +18,15 @@ public sealed record class SenderProfilesList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination
-    {
-        get
-        {
+    public PaginationMeta? Pagination {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
+            return this._rawData.GetNullableClass<PaginationMeta>(
+                "pagination"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -39,23 +37,19 @@ public sealed record class SenderProfilesList : JsonModel
     /// <summary>
     /// The sender_profiles on this page.
     /// </summary>
-    public IReadOnlyList<SenderProfile>? SenderProfiles
-    {
-        get
-        {
+    public IReadOnlyList<global::Sentdm.Models.SenderProfiles.SenderProfile>? SenderProfiles {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<SenderProfile>>(
+            return this._rawData.GetNullableStruct<ImmutableArray<global::Sentdm.Models.SenderProfiles.SenderProfile>>(
                 "sender_profiles"
             );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<SenderProfile>?>(
+            this._rawData.Set<ImmutableArray<global::Sentdm.Models.SenderProfiles.SenderProfile>?>(
                 "sender_profiles",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -72,39 +66,38 @@ public sealed record class SenderProfilesList : JsonModel
         }
     }
 
-    public SenderProfilesList() { }
+    public SenderProfilesList ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfilesList(SenderProfilesList senderProfilesList)
-        : base(senderProfilesList) { }
-#pragma warning restore CS8618
+    public SenderProfilesList (SenderProfilesList senderProfilesList) : base(
+        senderProfilesList
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public SenderProfilesList(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public SenderProfilesList (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfilesList(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    SenderProfilesList (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfilesListFromRaw.FromRawUnchecked"/>
     public static SenderProfilesList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class SenderProfilesListFromRaw : IFromRawJson<SenderProfilesList>
 {
     /// <inheritdoc/>
-    public SenderProfilesList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        SenderProfilesList.FromRawUnchecked(rawData);
+    public SenderProfilesList FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>SenderProfilesList.FromRawUnchecked(rawData);
 }

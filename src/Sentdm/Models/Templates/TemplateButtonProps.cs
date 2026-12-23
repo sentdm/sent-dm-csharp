@@ -1,3 +1,4 @@
+using System = System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -5,60 +6,131 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Templates;
 
 [JsonConverter(typeof(JsonModelConverter<TemplateButtonProps, TemplateButtonPropsFromRaw>))]
 public sealed record class TemplateButtonProps : JsonModel
 {
-    public required int ActiveFor
-    {
-        get
-        {
+    public int? ActiveFor {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<int>("activeFor");
+            return this._rawData.GetNullableStruct<int>(
+                "activeFor"
+            );
         }
-        init { this._rawData.Set("activeFor", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("activeFor", value);
+        }
     }
 
-    public required string CountryCode
-    {
-        get
-        {
+    public string? AutofillText {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("countryCode");
+            return this._rawData.GetNullableClass<string>(
+                "autofillText"
+            );
         }
-        init { this._rawData.Set("countryCode", value); }
+        init { this._rawData.Set("autofillText", value); }
     }
 
-    public required string OfferCode
-    {
-        get
-        {
+    public string? CountryCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("offerCode");
+            return this._rawData.GetNullableClass<string>(
+                "countryCode"
+            );
         }
-        init { this._rawData.Set("offerCode", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("countryCode", value);
+        }
     }
 
-    public required string PhoneNumber
-    {
-        get
-        {
+    public string? OfferCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("phoneNumber");
+            return this._rawData.GetNullableClass<string>(
+                "offerCode"
+            );
         }
-        init { this._rawData.Set("phoneNumber", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("offerCode", value);
+        }
     }
 
-    public required string QuickReplyType
-    {
-        get
-        {
+    public string? OtpType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("quickReplyType");
+            return this._rawData.GetNullableClass<string>(
+                "otpType"
+            );
         }
-        init { this._rawData.Set("quickReplyType", value); }
+        init { this._rawData.Set("otpType", value); }
+    }
+
+    public string? PackageName {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "packageName"
+            );
+        }
+        init { this._rawData.Set("packageName", value); }
+    }
+
+    public string? PhoneNumber {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "phoneNumber"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("phoneNumber", value);
+        }
+    }
+
+    public ApiEnum<string, QuickReplyType>? QuickReplyType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, QuickReplyType>>(
+                "quickReplyType"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("quickReplyType", value);
+        }
+    }
+
+    public string? SignatureHash {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "signatureHash"
+            );
+        }
+        init { this._rawData.Set("signatureHash", value); }
     }
 
     /// <summary>
@@ -71,34 +143,55 @@ public sealed record class TemplateButtonProps : JsonModel
     ///      AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their
     /// label from the template language, and the converter drops whatever text was sent.
     /// </summary>
-    public required string Text
-    {
-        get
-        {
+    public string? Text {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("text");
+            return this._rawData.GetNullableClass<string>(
+                "text"
+            );
         }
-        init { this._rawData.Set("text", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("text", value);
+        }
     }
 
-    public required string Url
-    {
-        get
-        {
+    /// <summary>
+    /// Static URLs have no variables. A dynamic URL ends in its single variable placeholder.
+    /// </summary>
+    public string? Url {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("url");
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
         }
-        init { this._rawData.Set("url", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("url", value);
+        }
     }
 
-    public required string UrlType
-    {
-        get
-        {
+    public ApiEnum<string, TemplateButtonPropsUrlType>? UrlType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("urlType");
+            return this._rawData.GetNullableClass<ApiEnum<string, TemplateButtonPropsUrlType>>(
+                "urlType"
+            );
         }
-        init { this._rawData.Set("urlType", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("urlType", value);
+        }
     }
 
     /// <summary>
@@ -106,116 +199,152 @@ public sealed record class TemplateButtonProps : JsonModel
     /// Count is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder
     /// must appear at the end of Url (validated in TemplateDefinitionValidator).
     /// </summary>
-    public required IReadOnlyList<TemplateVariable> Variables
-    {
-        get
-        {
+    public IReadOnlyList<TemplateVariable>? Variables {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<TemplateVariable>>("variables");
-        }
-        init
-        {
-            this._rawData.Set<ImmutableArray<TemplateVariable>>(
-                "variables",
-                ImmutableArray.ToImmutableArray(value)
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>(
+                "variables"
             );
         }
-    }
+        init {
+            if (value == null) {
+                return;
+            }
 
-    public string? AutofillText
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("autofillText");
+            this._rawData.Set<ImmutableArray<TemplateVariable>?>(
+                "variables",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
         }
-        init { this._rawData.Set("autofillText", value); }
-    }
-
-    public string? OtpType
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("otpType");
-        }
-        init { this._rawData.Set("otpType", value); }
-    }
-
-    public string? PackageName
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("packageName");
-        }
-        init { this._rawData.Set("packageName", value); }
-    }
-
-    public string? SignatureHash
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("signatureHash");
-        }
-        init { this._rawData.Set("signatureHash", value); }
     }
 
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ActiveFor;
+        _ = this.AutofillText;
         _ = this.CountryCode;
         _ = this.OfferCode;
+        _ = this.OtpType;
+        _ = this.PackageName;
         _ = this.PhoneNumber;
-        _ = this.QuickReplyType;
+        this.QuickReplyType?.Validate();
+        _ = this.SignatureHash;
         _ = this.Text;
         _ = this.Url;
-        _ = this.UrlType;
-        foreach (var item in this.Variables)
+        this.UrlType?.Validate();
+        foreach (var item in this.Variables ?? [])
         {
             item.Validate();
         }
-        _ = this.AutofillText;
-        _ = this.OtpType;
-        _ = this.PackageName;
-        _ = this.SignatureHash;
     }
 
-    public TemplateButtonProps() { }
+    public TemplateButtonProps ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateButtonProps(TemplateButtonProps templateButtonProps)
-        : base(templateButtonProps) { }
-#pragma warning restore CS8618
+    public TemplateButtonProps (TemplateButtonProps templateButtonProps) : base(
+        templateButtonProps
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateButtonProps(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateButtonProps (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateButtonProps(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateButtonProps (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateButtonPropsFromRaw.FromRawUnchecked"/>
     public static TemplateButtonProps FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateButtonPropsFromRaw : IFromRawJson<TemplateButtonProps>
 {
     /// <inheritdoc/>
-    public TemplateButtonProps FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateButtonProps.FromRawUnchecked(rawData);
+    public TemplateButtonProps FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>TemplateButtonProps.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(QuickReplyTypeConverter))]
+public enum QuickReplyType
+{
+    Custom, PreConfigured
+}sealed class QuickReplyTypeConverter : JsonConverter<QuickReplyType>
+{
+    public override QuickReplyType Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "custom"=>QuickReplyType.Custom,
+            "pre-configured"=>QuickReplyType.PreConfigured,
+            _ =>(QuickReplyType)(-1)
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        QuickReplyType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value switch
+        {
+            QuickReplyType.Custom=>"custom",
+            QuickReplyType.PreConfigured=>"pre-configured",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
+    }
+}[JsonConverter(typeof(TemplateButtonPropsUrlTypeConverter))]
+public enum TemplateButtonPropsUrlType
+{
+    Static, Dynamic
+}sealed class TemplateButtonPropsUrlTypeConverter : JsonConverter<TemplateButtonPropsUrlType>
+{
+    public override TemplateButtonPropsUrlType Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "static"=>TemplateButtonPropsUrlType.Static,
+            "dynamic"=>TemplateButtonPropsUrlType.Dynamic,
+            _ =>(TemplateButtonPropsUrlType)(-1)
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        TemplateButtonPropsUrlType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value switch
+        {
+            TemplateButtonPropsUrlType.Static=>"static",
+            TemplateButtonPropsUrlType.Dynamic=>"dynamic",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
+    }
 }

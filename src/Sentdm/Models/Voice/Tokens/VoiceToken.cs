@@ -18,17 +18,15 @@ public sealed record class VoiceToken : JsonModel
     /// The signed token. Hand it to the client SDK unchanged. Treat it as opaque:
     /// read the identity, number, and expiry from this response, not from the token.
     /// </summary>
-    public string? Token
-    {
-        get
-        {
+    public string? Token {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("token");
+            return this._rawData.GetNullableClass<string>(
+                "token"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -39,17 +37,15 @@ public sealed record class VoiceToken : JsonModel
     /// <summary>
     /// When the token expires (UTC)
     /// </summary>
-    public DateTimeOffset? ExpiresAt
-    {
-        get
-        {
+    public DateTimeOffset? ExpiresAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("expires_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "expires_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -60,17 +56,15 @@ public sealed record class VoiceToken : JsonModel
     /// <summary>
     /// The identity the token was minted for
     /// </summary>
-    public string? Identity
-    {
-        get
-        {
+    public string? Identity {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("identity");
+            return this._rawData.GetNullableClass<string>(
+                "identity"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -81,17 +75,15 @@ public sealed record class VoiceToken : JsonModel
     /// <summary>
     /// The phone number this identity is now bound to, in E.164 format
     /// </summary>
-    public string? Number
-    {
-        get
-        {
+    public string? Number {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("number");
+            return this._rawData.GetNullableClass<string>(
+                "number"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -108,37 +100,36 @@ public sealed record class VoiceToken : JsonModel
         _ = this.Number;
     }
 
-    public VoiceToken() { }
+    public VoiceToken ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceToken(VoiceToken voiceToken)
-        : base(voiceToken) { }
-#pragma warning restore CS8618
+    public VoiceToken (VoiceToken voiceToken) : base(voiceToken)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceToken(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceToken (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceToken(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceToken (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceTokenFromRaw.FromRawUnchecked"/>
-    public static VoiceToken FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static VoiceToken FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceTokenFromRaw : IFromRawJson<VoiceToken>
 {
     /// <inheritdoc/>
-    public VoiceToken FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceToken.FromRawUnchecked(rawData);
+    public VoiceToken FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceToken.FromRawUnchecked(rawData);
 }

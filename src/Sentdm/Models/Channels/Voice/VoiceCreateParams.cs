@@ -13,7 +13,7 @@ namespace Sentdm.Models.Channels.Voice;
 /// Adds voice to one of the numbers you hold, or gives you a new one. Send `number`
 /// for a number that is already yours (see `GET /v3/channels`); leave it out to be
 /// given a new US number, optionally in a particular `area_code`. Sending both is
-/// refused. Nothing registers, so the number can carry calls as soon as this returns.
+/// refused. Provider changes can take time to take effect.
 ///
 /// <para>A number given to you this way carries calls only: it is not on an SMS
 /// campaign and cannot send messages. To call and text from the same US number,
@@ -30,13 +30,12 @@ namespace Sentdm.Models.Channels.Voice;
 /// sends a test question and reports the verdict.</para>
 ///
 /// <para>Send `agent_id` instead of `callback_url`, or with it, to have one of your
-/// voice agents (`GET /v3/voice/agents`) answer calls to the number. The agent wins
-/// over the callback URL for calls to the number; calls your app places from it
-/// still follow your app. `routes_to` in the response says which answers, and reads
-/// `agent_pending` while the number is still being moved to the agent. Calls follow
-/// the move within about an hour, as the provider applies it on its own clock. While
-/// numbers cannot be bound to agents, a request with `agent_id` is refused with `502`
-/// before any number is obtained or anything is written; send `callback_url` instead.</para>
+/// voice agents (`GET /v3/voice/agents`) answer calls to the number. You can also
+/// supply a plain Sent agent UUID. A live request can provision its backing voice
+/// agent. The agent wins over the callback URL for calls to the number; calls your
+/// app places from it still follow your app. `routes_to` in the response says which
+/// answers, and reads `agent_pending` while the number is still being moved to the
+/// agent. Provider changes can take time. If binding is unavailable, use `callback_url` instead.</para>
 ///
 /// <para>Your first voice number becomes the line app-originated calls are placed
 /// from when a voice token names no number; send `default_for_app_calls: true` to
@@ -56,9 +55,7 @@ namespace Sentdm.Models.Channels.Voice;
 /// </summary>
 public record class VoiceCreateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -68,12 +65,12 @@ public record class VoiceCreateParams : ParamsBase
     /// number, and both may be sent; calls your app places from the number still
     /// follow your app. Send it instead of callback_url for a number only an agent answers.
     /// </summary>
-    public string? AgentID
-    {
-        get
-        {
+    public string? AgentID {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("agent_id");
+            return this._rawBodyData.GetNullableClass<string>(
+                "agent_id"
+            );
         }
         init { this._rawBodyData.Set("agent_id", value); }
     }
@@ -84,12 +81,12 @@ public record class VoiceCreateParams : ParamsBase
     /// to use, and is refused. Omit it too and the number comes from anywhere in
     /// the country.
     /// </summary>
-    public string? AreaCode
-    {
-        get
-        {
+    public string? AreaCode {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("area_code");
+            return this._rawBodyData.GetNullableClass<string>(
+                "area_code"
+            );
         }
         init { this._rawBodyData.Set("area_code", value); }
     }
@@ -102,12 +99,12 @@ public record class VoiceCreateParams : ParamsBase
     /// way your webhooks are signed. Turning the number on again with a different
     /// URL replaces it and keeps the secret. Required unless agent_id is sent.
     /// </summary>
-    public string? CallbackUrl
-    {
-        get
-        {
+    public string? CallbackUrl {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("callback_url");
+            return this._rawBodyData.GetNullableClass<string>(
+                "callback_url"
+            );
         }
         init { this._rawBodyData.Set("callback_url", value); }
     }
@@ -117,12 +114,12 @@ public record class VoiceCreateParams : ParamsBase
     /// names no number. Omit it and your first voice number takes that role; a later
     /// one leaves it where it is.
     /// </summary>
-    public bool? DefaultForAppCalls
-    {
-        get
-        {
+    public bool? DefaultForAppCalls {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("default_for_app_calls");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "default_for_app_calls"
+            );
         }
         init { this._rawBodyData.Set("default_for_app_calls", value); }
     }
@@ -135,31 +132,29 @@ public record class VoiceCreateParams : ParamsBase
     /// with POST /v3/channels/sms/US/TEN_DLC/numbers first and send it here once
     /// it has a sender_value.
     /// </summary>
-    public string? Number
-    {
-        get
-        {
+    public string? Number {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("number");
+            return this._rawBodyData.GetNullableClass<string>(
+                "number"
+            );
         }
         init { this._rawBodyData.Set("number", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -167,17 +162,15 @@ public record class VoiceCreateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -185,17 +178,15 @@ public record class VoiceCreateParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -203,18 +194,18 @@ public record class VoiceCreateParams : ParamsBase
         }
     }
 
-    public VoiceCreateParams() { }
+    public VoiceCreateParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCreateParams(VoiceCreateParams voiceCreateParams)
-        : base(voiceCreateParams)
-    {
-        this._rawBodyData = new(voiceCreateParams._rawBodyData);
-    }
-#pragma warning restore CS8618
+    public VoiceCreateParams (VoiceCreateParams voiceCreateParams) : base(
+        voiceCreateParams
+    )
+    { this._rawBodyData = new(voiceCreateParams._rawBodyData); }
+    #pragma warning restore CS8618
 
-    public VoiceCreateParams(
+    public VoiceCreateParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -225,9 +216,9 @@ public record class VoiceCreateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCreateParams(
+    VoiceCreateParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -237,7 +228,7 @@ public record class VoiceCreateParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static VoiceCreateParams FromRawUnchecked(
@@ -250,25 +241,18 @@ public record class VoiceCreateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(VoiceCreateParams? other)
     {
@@ -276,17 +260,19 @@ public record class VoiceCreateParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/voice")
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/voice"
+        )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -295,10 +281,12 @@ public record class VoiceCreateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -308,7 +296,5 @@ public record class VoiceCreateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

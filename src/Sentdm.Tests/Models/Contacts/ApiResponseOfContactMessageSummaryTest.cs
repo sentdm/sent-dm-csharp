@@ -14,7 +14,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -25,29 +25,37 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        ContactMessageSummary expectedData = new()
+        ApiResponseOfContactMessageSummaryData expectedData = new ContactMessageSummary(
+
+        )
         {
             ChannelScores =
             [
@@ -58,16 +66,27 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                     SuccessScore = 0,
                 },
             ],
-            ChannelsUsed = ["string"],
+            ChannelsUsed =
+            [
+                "string"
+            ],
             ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             MessageCount = 0,
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfContactMessageSummaryError expectedError = new ErrorDetail(
+
+        )
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -90,7 +109,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -101,33 +120,36 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummary>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummary>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -137,7 +159,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -148,36 +170,41 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummary>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummary>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ContactMessageSummary expectedData = new()
+        ApiResponseOfContactMessageSummaryData expectedData = new ContactMessageSummary(
+
+        )
         {
             ChannelScores =
             [
@@ -188,16 +215,27 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                     SuccessScore = 0,
                 },
             ],
-            ChannelsUsed = ["string"],
+            ChannelsUsed =
+            [
+                "string"
+            ],
             ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             MessageCount = 0,
         };
-        ErrorDetail expectedError = new()
+        ApiResponseOfContactMessageSummaryError expectedError = new ErrorDetail(
+
+        )
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -220,7 +258,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -231,26 +269,32 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -261,7 +305,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -272,25 +316,33 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -298,7 +350,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -309,16 +361,24 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -332,7 +392,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -343,29 +403,36 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -373,7 +440,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -384,23 +451,30 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -416,14 +490,13 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -436,8 +509,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -453,17 +525,15 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -476,11 +546,9 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -491,7 +559,7 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
     {
         var model = new ApiResponseOfContactMessageSummary
         {
-            Data = new()
+            Data = new ContactMessageSummary()
             {
                 ChannelScores =
                 [
@@ -502,30 +570,176 @@ public class ApiResponseOfContactMessageSummaryTest : TestBase
                         SuccessScore = 0,
                     },
                 ],
-                ChannelsUsed = ["string"],
+                ChannelsUsed =
+                [
+                    "string"
+                ],
                 ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 MessageCount = 0,
-            },
-            Error = new()
+            },Error = new ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfContactMessageSummary copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ApiResponseOfContactMessageSummaryDataTest : TestBase
+{
+    [Fact]
+    public void ContactMessageSummaryValidationWorks()
+    {
+        ApiResponseOfContactMessageSummaryData value = new ContactMessageSummary(
+
+        )
+        {
+            ChannelScores =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    FailScore = 0,
+                    SuccessScore = 0,
+                },
+            ],
+            ChannelsUsed =
+            [
+                "string"
+            ],
+            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            MessageCount = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfContactMessageSummaryData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void ContactMessageSummarySerializationRoundtripWorks()
+    {
+        ApiResponseOfContactMessageSummaryData value = new ContactMessageSummary(
+
+        )
+        {
+            ChannelScores =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    FailScore = 0,
+                    SuccessScore = 0,
+                },
+            ],
+            ChannelsUsed =
+            [
+                "string"
+            ],
+            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FirstMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            LastMessageAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            MessageCount = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummaryData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfContactMessageSummaryData value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummaryData>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ApiResponseOfContactMessageSummaryErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        ApiResponseOfContactMessageSummaryError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        ApiResponseOfContactMessageSummaryError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        ApiResponseOfContactMessageSummaryError value = new ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummaryError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        ApiResponseOfContactMessageSummaryError value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactMessageSummaryError>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

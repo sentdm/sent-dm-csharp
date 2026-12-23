@@ -13,17 +13,15 @@ public sealed record class VoiceCatalogueVoice : JsonModel
     /// <summary>
     /// Whether this is the voice used when an agent names none.
     /// </summary>
-    public bool? Default
-    {
-        get
-        {
+    public bool? Default {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("default");
+            return this._rawData.GetNullableStruct<bool>(
+                "default"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -31,17 +29,15 @@ public sealed record class VoiceCatalogueVoice : JsonModel
         }
     }
 
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -52,17 +48,15 @@ public sealed record class VoiceCatalogueVoice : JsonModel
     /// <summary>
     /// The language the voice speaks.
     /// </summary>
-    public string? Language
-    {
-        get
-        {
+    public string? Language {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("language");
+            return this._rawData.GetNullableClass<string>(
+                "language"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -73,17 +67,15 @@ public sealed record class VoiceCatalogueVoice : JsonModel
     /// <summary>
     /// The value to send as speech.voice.
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("name");
+            return this._rawData.GetNullableClass<string>(
+                "name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -100,39 +92,40 @@ public sealed record class VoiceCatalogueVoice : JsonModel
         _ = this.Name;
     }
 
-    public VoiceCatalogueVoice() { }
+    public VoiceCatalogueVoice ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCatalogueVoice(VoiceCatalogueVoice voiceCatalogueVoice)
-        : base(voiceCatalogueVoice) { }
-#pragma warning restore CS8618
+    public VoiceCatalogueVoice (VoiceCatalogueVoice voiceCatalogueVoice) : base(
+        voiceCatalogueVoice
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceCatalogueVoice(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceCatalogueVoice (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCatalogueVoice(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceCatalogueVoice (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceCatalogueVoiceFromRaw.FromRawUnchecked"/>
     public static VoiceCatalogueVoice FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceCatalogueVoiceFromRaw : IFromRawJson<VoiceCatalogueVoice>
 {
     /// <inheritdoc/>
-    public VoiceCatalogueVoice FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceCatalogueVoice.FromRawUnchecked(rawData);
+    public VoiceCatalogueVoice FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceCatalogueVoice.FromRawUnchecked(rawData);
 }

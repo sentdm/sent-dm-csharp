@@ -18,17 +18,15 @@ public sealed record class CallRecordings : JsonModel
     /// Every recording of the call, oldest first. Empty until the first call.recording_ready
     /// webhook has been sent, and for a call that was never recorded
     /// </summary>
-    public IReadOnlyList<CallRecording>? Recordings
-    {
-        get
-        {
+    public IReadOnlyList<CallRecording>? Recordings {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<CallRecording>>("recordings");
+            return this._rawData.GetNullableStruct<ImmutableArray<CallRecording>>(
+                "recordings"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -48,37 +46,36 @@ public sealed record class CallRecordings : JsonModel
         }
     }
 
-    public CallRecordings() { }
+    public CallRecordings ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallRecordings(CallRecordings callRecordings)
-        : base(callRecordings) { }
-#pragma warning restore CS8618
+    public CallRecordings (CallRecordings callRecordings) : base(callRecordings)
+    {  }
+    #pragma warning restore CS8618
 
-    public CallRecordings(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public CallRecordings (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallRecordings(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    CallRecordings (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="CallRecordingsFromRaw.FromRawUnchecked"/>
-    public static CallRecordings FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static CallRecordings FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class CallRecordingsFromRaw : IFromRawJson<CallRecordings>
 {
     /// <inheritdoc/>
-    public CallRecordings FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        CallRecordings.FromRawUnchecked(rawData);
+    public CallRecordings FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>CallRecordings.FromRawUnchecked(rawData);
 }

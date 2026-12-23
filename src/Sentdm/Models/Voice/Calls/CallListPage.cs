@@ -11,49 +11,42 @@ namespace Sentdm.Models.Voice.Calls;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ICallService.List(CallListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class CallListPage(
-    ICallServiceWithRawResponse service,
-    CallListParams parameters,
-    ApiResponseOfCallsList response
-) : IPage<Call>
+public sealed class CallListPage(ICallServiceWithRawResponse service,
+CallListParams parameters,
+ApiResponseOfCallsList response) : IPage<Call>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<Call> Items
-    {
-        get { return response.Data?.Calls ?? []; }
-    }
+    public IReadOnlyList<Call> Items { get { return response.Data ?? []; } }
 
     /// <inheritdoc/>
     public bool HasNext()
-    {
-        return this.Items.Count > 0;
-    }
+    { return this.Items.Count > 0; }
 
     /// <inheritdoc/>
-    async Task<IPage<Call>> IPage<Call>.Next(CancellationToken cancellationToken) =>
-        await this.Next(cancellationToken).ConfigureAwait(false);
+    async Task<IPage<Call>> IPage<Call>.Next(
+        CancellationToken cancellationToken
+    )
+    =>await this.Next(cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc cref="IPage{T}.Next"/>
-    public async Task<CallListPage> Next(CancellationToken cancellationToken = default)
+    public async Task<CallListPage> Next(
+        CancellationToken cancellationToken = default
+    )
     {
         var currentPageNumber = parameters.Page ?? 1;
-        using var nextResponse = await service
-            .List(parameters with { Page = currentPageNumber + 1 }, cancellationToken)
-            .ConfigureAwait(false);
+        using var nextResponse = await service.List(
+            parameters with { Page = currentPageNumber + 1 },
+            cancellationToken
+        ).ConfigureAwait(false);
         return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
     public void Validate()
-    {
-        response.Validate();
-    }
+    { response.Validate(); }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)), ModelBase.ToStringSerializerOptions);
 
     public override bool Equals(object? obj)
     {
@@ -65,5 +58,6 @@ public sealed class CallListPage(
         return Enumerable.SequenceEqual(this.Items, other.Items);
     }
 
-    public override int GetHashCode() => 0;
+    public override int GetHashCode()
+    =>0;
 }

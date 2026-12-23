@@ -8,10 +8,13 @@ public class SmsServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task Create_Works()
     {
-        var apiResponseOfChannelMarket = await this.client.Channels.Sms.Create(
-            new() { NumberType = NumberType.TenDlc },
-            TestContext.Current.CancellationToken
-        );
+        var apiResponseOfChannelMarket = await this.client.Channels.Sms.Create(new(
+
+        )
+        {
+            Country = "US",
+            NumberType = NumberType.TenDlc,
+        }, TestContext.Current.CancellationToken);
         apiResponseOfChannelMarket.Validate();
     }
 }

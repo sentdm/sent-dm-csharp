@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Webhooks;
@@ -14,13 +15,27 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
         };
 
-        Dictionary<string, List<string>> expectedEventFilters = new() { { "foo", ["string"] } };
-        List<string> expectedEventTypes = ["string"];
+        Dictionary<string, List<string>> expectedEventFilters = new()
+        {
+            { "foo",
+            [
+                "string"
+            ] },
+        };
+        List<ApiEnum<string, WebhookSenderProfileConfigEventType>> expectedEventTypes =
+        [
+            WebhookSenderProfileConfigEventType.Agent
+        ];
 
         Assert.NotNull(model.EventFilters);
         Assert.Equal(expectedEventFilters.Count, model.EventFilters.Count);
@@ -49,16 +64,18 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfileConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfileConfig>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -70,20 +87,31 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfileConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfileConfig>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Dictionary<string, List<string>> expectedEventFilters = new() { { "foo", ["string"] } };
-        List<string> expectedEventTypes = ["string"];
+        Dictionary<string, List<string>> expectedEventFilters = new()
+        {
+            { "foo",
+            [
+                "string"
+            ] },
+        };
+        List<ApiEnum<string, WebhookSenderProfileConfigEventType>> expectedEventTypes =
+        [
+            WebhookSenderProfileConfigEventType.Agent
+        ];
 
         Assert.NotNull(deserialized.EventFilters);
         Assert.Equal(expectedEventFilters.Count, deserialized.EventFilters.Count);
@@ -112,9 +140,14 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
         };
 
         model.Validate();
@@ -127,12 +160,16 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
         };
 
         Assert.Null(model.EventTypes);
         Assert.False(model.RawData.ContainsKey("event_types"));
+
     }
 
     [Fact]
@@ -142,7 +179,10 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
         };
 
@@ -156,7 +196,10 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
 
             // Null should be interpreted as omitted for these properties
@@ -165,6 +208,7 @@ public class WebhookSenderProfileConfigTest : TestBase
 
         Assert.Null(model.EventTypes);
         Assert.False(model.RawData.ContainsKey("event_types"));
+
     }
 
     [Fact]
@@ -174,7 +218,10 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
 
             // Null should be interpreted as omitted for these properties
@@ -187,16 +234,29 @@ public class WebhookSenderProfileConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhookSenderProfileConfig { EventTypes = ["string"] };
+        var model = new WebhookSenderProfileConfig
+        {
+            EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
+        };
 
         Assert.Null(model.EventFilters);
         Assert.False(model.RawData.ContainsKey("event_filters"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhookSenderProfileConfig { EventTypes = ["string"] };
+        var model = new WebhookSenderProfileConfig
+        {
+            EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
+        };
 
         model.Validate();
     }
@@ -206,13 +266,17 @@ public class WebhookSenderProfileConfigTest : TestBase
     {
         var model = new WebhookSenderProfileConfig
         {
-            EventTypes = ["string"],
+            EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
 
             EventFilters = null,
         };
 
         Assert.Null(model.EventFilters);
         Assert.True(model.RawData.ContainsKey("event_filters"));
+
     }
 
     [Fact]
@@ -220,7 +284,10 @@ public class WebhookSenderProfileConfigTest : TestBase
     {
         var model = new WebhookSenderProfileConfig
         {
-            EventTypes = ["string"],
+            EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
 
             EventFilters = null,
         };
@@ -235,13 +302,62 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                WebhookSenderProfileConfigEventType.Agent
+            ],
         };
 
         WebhookSenderProfileConfig copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class WebhookSenderProfileConfigEventTypeTest : TestBase
+{
+    [Theory][InlineData(WebhookSenderProfileConfigEventType.Agent)][InlineData(WebhookSenderProfileConfigEventType.Call)][InlineData(WebhookSenderProfileConfigEventType.Channel)][InlineData(WebhookSenderProfileConfigEventType.Contact)][InlineData(WebhookSenderProfileConfigEventType.Link)][InlineData(WebhookSenderProfileConfigEventType.Message)][InlineData(WebhookSenderProfileConfigEventType.Templates)]
+    public void Validation_Works(WebhookSenderProfileConfigEventType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WebhookSenderProfileConfigEventType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<SentInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory][InlineData(WebhookSenderProfileConfigEventType.Agent)][InlineData(WebhookSenderProfileConfigEventType.Call)][InlineData(WebhookSenderProfileConfigEventType.Channel)][InlineData(WebhookSenderProfileConfigEventType.Contact)][InlineData(WebhookSenderProfileConfigEventType.Link)][InlineData(WebhookSenderProfileConfigEventType.Message)][InlineData(WebhookSenderProfileConfigEventType.Templates)]
+    public void SerializationRoundtrip_Works(
+        WebhookSenderProfileConfigEventType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WebhookSenderProfileConfigEventType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

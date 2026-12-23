@@ -12,22 +12,25 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = "country",
-            From = ["string"],
-            Strategy = "strategy",
+            From =
+            [
+                "string"
+            ],Country = "country",Strategy = "strategy",
         };
 
+        List<string> expectedFrom =
+        [
+            "string"
+        ];
         string expectedCountry = "country";
-        List<string> expectedFrom = ["string"];
         string expectedStrategy = "strategy";
 
-        Assert.Equal(expectedCountry, model.Country);
-        Assert.NotNull(model.From);
         Assert.Equal(expectedFrom.Count, model.From.Count);
         for (int i = 0; i < expectedFrom.Count; i++)
         {
             Assert.Equal(expectedFrom[i], model.From[i]);
         }
+        Assert.Equal(expectedCountry, model.Country);
         Assert.Equal(expectedStrategy, model.Strategy);
     }
 
@@ -36,16 +39,14 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = "country",
-            From = ["string"],
-            Strategy = "strategy",
+            From =
+            [
+                "string"
+            ],Country = "country",Strategy = "strategy",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageChannelOptions>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageChannelOptions>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -55,29 +56,29 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = "country",
-            From = ["string"],
-            Strategy = "strategy",
+            From =
+            [
+                "string"
+            ],Country = "country",Strategy = "strategy",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageChannelOptions>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageChannelOptions>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
+        List<string> expectedFrom =
+        [
+            "string"
+        ];
         string expectedCountry = "country";
-        List<string> expectedFrom = ["string"];
         string expectedStrategy = "strategy";
 
-        Assert.Equal(expectedCountry, deserialized.Country);
-        Assert.NotNull(deserialized.From);
         Assert.Equal(expectedFrom.Count, deserialized.From.Count);
         for (int i = 0; i < expectedFrom.Count; i++)
         {
             Assert.Equal(expectedFrom[i], deserialized.From[i]);
         }
+        Assert.Equal(expectedCountry, deserialized.Country);
         Assert.Equal(expectedStrategy, deserialized.Strategy);
     }
 
@@ -86,9 +87,10 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = "country",
-            From = ["string"],
-            Strategy = "strategy",
+            From =
+            [
+                "string"
+            ],Country = "country",Strategy = "strategy",
         };
 
         model.Validate();
@@ -97,20 +99,30 @@ public class MessageChannelOptionsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageChannelOptions { };
+        var model = new MessageChannelOptions
+        {
+            From =
+            [
+                "string"
+            ],
+        };
 
         Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.From);
-        Assert.False(model.RawData.ContainsKey("from"));
-        Assert.Null(model.Strategy);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.Strategy);
         Assert.False(model.RawData.ContainsKey("strategy"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageChannelOptions { };
+        var model = new MessageChannelOptions
+        {
+            From =
+            [
+                "string"
+            ],
+        };
 
         model.Validate();
     }
@@ -120,17 +132,18 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = null,
-            From = null,
-            Strategy = null,
+            From =
+            [
+                "string"
+            ],
+
+            Country = null,Strategy = null,
         };
 
         Assert.Null(model.Country);
-        Assert.True(model.RawData.ContainsKey("country"));
-        Assert.Null(model.From);
-        Assert.True(model.RawData.ContainsKey("from"));
-        Assert.Null(model.Strategy);
+        Assert.True(model.RawData.ContainsKey("country"));Assert.Null(model.Strategy);
         Assert.True(model.RawData.ContainsKey("strategy"));
+
     }
 
     [Fact]
@@ -138,9 +151,12 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = null,
-            From = null,
-            Strategy = null,
+            From =
+            [
+                "string"
+            ],
+
+            Country = null,Strategy = null,
         };
 
         model.Validate();
@@ -151,9 +167,10 @@ public class MessageChannelOptionsTest : TestBase
     {
         var model = new MessageChannelOptions
         {
-            Country = "country",
-            From = ["string"],
-            Strategy = "strategy",
+            From =
+            [
+                "string"
+            ],Country = "country",Strategy = "strategy",
         };
 
         MessageChannelOptions copied = new(model);

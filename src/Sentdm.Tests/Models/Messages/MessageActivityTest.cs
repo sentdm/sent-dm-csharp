@@ -12,15 +12,7 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            Description = "description",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",Description = "description",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedActiveContactPrice = "active_contact_price";
@@ -49,22 +41,11 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            Description = "description",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",Description = "description",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageActivity>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageActivity>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -74,22 +55,11 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            Description = "description",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",Description = "description",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageActivity>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<MessageActivity>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedActiveContactPrice = "active_contact_price";
@@ -118,15 +88,7 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            Description = "description",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",Description = "description",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -137,20 +99,14 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -158,12 +114,7 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -174,25 +125,17 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
-            Description = null,
-            Status = null,
-            Timestamp = null,
+            Description = null,Status = null,Timestamp = null,
         };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));
-        Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
+
     }
 
     [Fact]
@@ -200,17 +143,10 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
-            Description = null,
-            Status = null,
-            Timestamp = null,
+            Description = null,Status = null,Timestamp = null,
         };
 
         model.Validate();
@@ -221,23 +157,17 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            Description = "description",
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.ActiveContactPrice);
-        Assert.False(model.RawData.ContainsKey("active_contact_price"));
-        Assert.Null(model.From);
-        Assert.False(model.RawData.ContainsKey("from"));
-        Assert.Null(model.Price);
-        Assert.False(model.RawData.ContainsKey("price"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.False(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("active_contact_price"));Assert.Null(model.From);
+        Assert.False(model.RawData.ContainsKey("from"));Assert.Null(model.Price);
+        Assert.False(model.RawData.ContainsKey("price"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.ScheduledAt);
         Assert.False(model.RawData.ContainsKey("scheduled_at"));
+
     }
 
     [Fact]
@@ -245,9 +175,7 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            Description = "description",
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -258,30 +186,19 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            Description = "description",
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
-            ActiveContactPrice = null,
-            From = null,
-            Price = null,
-            Reason = null,
-            ReasonCode = null,
-            ScheduledAt = null,
+            ActiveContactPrice = null,From = null,Price = null,Reason = null,ReasonCode = null,ScheduledAt = null,
         };
 
         Assert.Null(model.ActiveContactPrice);
-        Assert.True(model.RawData.ContainsKey("active_contact_price"));
-        Assert.Null(model.From);
-        Assert.True(model.RawData.ContainsKey("from"));
-        Assert.Null(model.Price);
-        Assert.True(model.RawData.ContainsKey("price"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.True(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.ScheduledAt);
+        Assert.True(model.RawData.ContainsKey("active_contact_price"));Assert.Null(model.From);
+        Assert.True(model.RawData.ContainsKey("from"));Assert.Null(model.Price);
+        Assert.True(model.RawData.ContainsKey("price"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.ScheduledAt);
         Assert.True(model.RawData.ContainsKey("scheduled_at"));
+
     }
 
     [Fact]
@@ -289,16 +206,9 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            Description = "description",
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
-            ActiveContactPrice = null,
-            From = null,
-            Price = null,
-            Reason = null,
-            ReasonCode = null,
-            ScheduledAt = null,
+            ActiveContactPrice = null,From = null,Price = null,Reason = null,ReasonCode = null,ScheduledAt = null,
         };
 
         model.Validate();
@@ -309,15 +219,7 @@ public class MessageActivityTest : TestBase
     {
         var model = new MessageActivity
         {
-            ActiveContactPrice = "active_contact_price",
-            Description = "description",
-            From = "from",
-            Price = "price",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ActiveContactPrice = "active_contact_price",Description = "description",From = "from",Price = "price",Reason = "reason",ReasonCode = "reason_code",ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         MessageActivity copied = new(model);

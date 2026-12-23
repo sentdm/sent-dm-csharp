@@ -11,15 +11,14 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
+            WabaID = "P",PhoneNumberID = "x",
         };
 
-        string expectedPhoneNumberID = "phone_number_id";
-        string expectedWabaID = "waba_id";
+        string expectedWabaID = "P";
+        string expectedPhoneNumberID = "x";
 
-        Assert.Equal(expectedPhoneNumberID, model.PhoneNumberID);
         Assert.Equal(expectedWabaID, model.WabaID);
+        Assert.Equal(expectedPhoneNumberID, model.PhoneNumberID);
     }
 
     [Fact]
@@ -27,15 +26,11 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
+            WabaID = "P",PhoneNumberID = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -45,22 +40,18 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
+            WabaID = "P",PhoneNumberID = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        string expectedPhoneNumberID = "phone_number_id";
-        string expectedWabaID = "waba_id";
+        string expectedWabaID = "P";
+        string expectedPhoneNumberID = "x";
 
-        Assert.Equal(expectedPhoneNumberID, deserialized.PhoneNumberID);
         Assert.Equal(expectedWabaID, deserialized.WabaID);
+        Assert.Equal(expectedPhoneNumberID, deserialized.PhoneNumberID);
     }
 
     [Fact]
@@ -68,8 +59,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
+            WabaID = "P",PhoneNumberID = "x",
         };
 
         model.Validate();
@@ -78,18 +68,23 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfileWhatsapp { };
+        var model = new SenderProfileWhatsapp
+        {
+            WabaID = "P",
+        };
 
         Assert.Null(model.PhoneNumberID);
         Assert.False(model.RawData.ContainsKey("phone_number_id"));
-        Assert.Null(model.WabaID);
-        Assert.False(model.RawData.ContainsKey("waba_id"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfileWhatsapp { };
+        var model = new SenderProfileWhatsapp
+        {
+            WabaID = "P",
+        };
 
         model.Validate();
     }
@@ -97,18 +92,27 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = null, WabaID = null };
+        var model = new SenderProfileWhatsapp
+        {
+            WabaID = "P",
+
+            PhoneNumberID = null,
+        };
 
         Assert.Null(model.PhoneNumberID);
         Assert.True(model.RawData.ContainsKey("phone_number_id"));
-        Assert.Null(model.WabaID);
-        Assert.True(model.RawData.ContainsKey("waba_id"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = null, WabaID = null };
+        var model = new SenderProfileWhatsapp
+        {
+            WabaID = "P",
+
+            PhoneNumberID = null,
+        };
 
         model.Validate();
     }
@@ -118,8 +122,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            PhoneNumberID = "phone_number_id",
-            WabaID = "waba_id",
+            WabaID = "P",PhoneNumberID = "x",
         };
 
         SenderProfileWhatsapp copied = new(model);

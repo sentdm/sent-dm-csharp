@@ -9,7 +9,10 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceSecret { CallbackSecret = "callback_secret" };
+        var model = new VoiceSecret
+        {
+            CallbackSecret = "callback_secret",
+        };
 
         string expectedCallbackSecret = "callback_secret";
 
@@ -19,13 +22,13 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceSecret { CallbackSecret = "callback_secret" };
+        var model = new VoiceSecret
+        {
+            CallbackSecret = "callback_secret",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceSecret>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceSecret>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -33,13 +36,13 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceSecret { CallbackSecret = "callback_secret" };
+        var model = new VoiceSecret
+        {
+            CallbackSecret = "callback_secret",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceSecret>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedCallbackSecret = "callback_secret";
@@ -50,7 +53,10 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceSecret { CallbackSecret = "callback_secret" };
+        var model = new VoiceSecret
+        {
+            CallbackSecret = "callback_secret",
+        };
 
         model.Validate();
     }
@@ -58,16 +64,23 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceSecret { };
+        var model = new VoiceSecret
+        {
+
+        };
 
         Assert.Null(model.CallbackSecret);
         Assert.False(model.RawData.ContainsKey("callback_secret"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceSecret { };
+        var model = new VoiceSecret
+        {
+
+        };
 
         model.Validate();
     }
@@ -77,12 +90,15 @@ public class VoiceSecretTest : TestBase
     {
         var model = new VoiceSecret
         {
+
+
             // Null should be interpreted as omitted for these properties
             CallbackSecret = null,
         };
 
         Assert.Null(model.CallbackSecret);
         Assert.False(model.RawData.ContainsKey("callback_secret"));
+
     }
 
     [Fact]
@@ -90,6 +106,8 @@ public class VoiceSecretTest : TestBase
     {
         var model = new VoiceSecret
         {
+
+
             // Null should be interpreted as omitted for these properties
             CallbackSecret = null,
         };
@@ -100,7 +118,10 @@ public class VoiceSecretTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceSecret { CallbackSecret = "callback_secret" };
+        var model = new VoiceSecret
+        {
+            CallbackSecret = "callback_secret",
+        };
 
         VoiceSecret copied = new(model);
 

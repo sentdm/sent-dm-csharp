@@ -11,10 +11,7 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
-            Default = true,
-            Description = "description",
-            Language = "language",
-            Name = "name",
+            Default = true,Description = "description",Language = "language",Name = "name",
         };
 
         bool expectedDefault = true;
@@ -33,17 +30,11 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
-            Default = true,
-            Description = "description",
-            Language = "language",
-            Name = "name",
+            Default = true,Description = "description",Language = "language",Name = "name",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCatalogueVoice>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCatalogueVoice>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -53,17 +44,11 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
-            Default = true,
-            Description = "description",
-            Language = "language",
-            Name = "name",
+            Default = true,Description = "description",Language = "language",Name = "name",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCatalogueVoice>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCatalogueVoice>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         bool expectedDefault = true;
@@ -82,10 +67,7 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
-            Default = true,
-            Description = "description",
-            Language = "language",
-            Name = "name",
+            Default = true,Description = "description",Language = "language",Name = "name",
         };
 
         model.Validate();
@@ -94,22 +76,26 @@ public class VoiceCatalogueVoiceTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCatalogueVoice { };
+        var model = new VoiceCatalogueVoice
+        {
+
+        };
 
         Assert.Null(model.Default);
-        Assert.False(model.RawData.ContainsKey("default"));
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));
-        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("default"));Assert.Null(model.Description);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCatalogueVoice { };
+        var model = new VoiceCatalogueVoice
+        {
+
+        };
 
         model.Validate();
     }
@@ -119,21 +105,18 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Default = null,
-            Description = null,
-            Language = null,
-            Name = null,
+            Default = null,Description = null,Language = null,Name = null,
         };
 
         Assert.Null(model.Default);
-        Assert.False(model.RawData.ContainsKey("default"));
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-        Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));
-        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("default"));Assert.Null(model.Description);
+        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -141,11 +124,10 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Default = null,
-            Description = null,
-            Language = null,
-            Name = null,
+            Default = null,Description = null,Language = null,Name = null,
         };
 
         model.Validate();
@@ -156,10 +138,7 @@ public class VoiceCatalogueVoiceTest : TestBase
     {
         var model = new VoiceCatalogueVoice
         {
-            Default = true,
-            Description = "description",
-            Language = "language",
-            Name = "name",
+            Default = true,Description = "description",Language = "language",Name = "name",
         };
 
         VoiceCatalogueVoice copied = new(model);

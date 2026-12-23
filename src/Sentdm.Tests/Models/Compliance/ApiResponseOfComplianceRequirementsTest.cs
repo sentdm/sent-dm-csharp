@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Compliance;
-using Sentdm.Models.Webhooks;
+using Webhooks = Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Compliance;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -24,7 +24,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -32,7 +35,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -63,24 +69,27 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
-        ComplianceRequirements expectedData = new()
+        Data expectedData = new ComplianceRequirements()
         {
             Channel = "channel",
             Country = "country",
@@ -90,7 +99,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 new()
                 {
                     Format = "format",
-                    ItemFields = [],
+                    ItemFields =
+                    [
+
+                    ],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -98,7 +110,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options = ["string"],
+                    Options =
+                    [
+                        "string"
+                    ],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
@@ -130,14 +145,20 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
             ],
             Type = "type",
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -156,7 +177,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -166,7 +187,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -174,7 +198,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -205,28 +232,28 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfComplianceRequirements>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfComplianceRequirements>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -236,7 +263,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -246,7 +273,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -254,7 +284,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -285,31 +318,31 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfComplianceRequirements>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfComplianceRequirements>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ComplianceRequirements expectedData = new()
+        Data expectedData = new ComplianceRequirements()
         {
             Channel = "channel",
             Country = "country",
@@ -319,7 +352,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 new()
                 {
                     Format = "format",
-                    ItemFields = [],
+                    ItemFields =
+                    [
+
+                    ],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -327,7 +363,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options = ["string"],
+                    Options =
+                    [
+                        "string"
+                    ],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
@@ -359,14 +398,20 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
             ],
             Type = "type",
         };
-        ErrorDetail expectedError = new()
+        Error expectedError = new Webhooks::ErrorDetail()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
-        ApiMeta expectedMeta = new()
+        Webhooks::ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -385,7 +430,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -395,7 +440,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -403,7 +451,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -434,21 +485,24 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -459,7 +513,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -469,7 +523,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -477,7 +534,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -508,20 +568,25 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -529,7 +594,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -539,7 +604,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -547,7 +615,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -578,11 +649,16 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -596,7 +672,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -606,7 +682,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -614,7 +693,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -645,24 +727,28 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -670,7 +756,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -680,7 +766,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -688,7 +777,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -719,18 +811,22 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -746,14 +842,13 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -766,8 +861,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -783,17 +877,15 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -806,11 +898,9 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -821,7 +911,7 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
     {
         var model = new ApiResponseOfComplianceRequirements
         {
-            Data = new()
+            Data = new ComplianceRequirements()
             {
                 Channel = "channel",
                 Country = "country",
@@ -831,7 +921,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     new()
                     {
                         Format = "format",
-                        ItemFields = [],
+                        ItemFields =
+                        [
+
+                        ],
                         Key = "key",
                         Label = "label",
                         MaxItems = 0,
@@ -839,7 +932,10 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                         MinItems = 0,
                         MinLength = 0,
                         Notes = "notes",
-                        Options = ["string"],
+                        Options =
+                        [
+                            "string"
+                        ],
                         Pattern = "pattern",
                         PatternMessage = "pattern_message",
                         Required = true,
@@ -870,25 +966,236 @@ public class ApiResponseOfComplianceRequirementsTest : TestBase
                     },
                 ],
                 Type = "type",
-            },
-            Error = new()
+            },Error = new Webhooks::ErrorDetail()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfComplianceRequirements copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class DataTest : TestBase
+{
+    [Fact]
+    public void ComplianceRequirementsValidationWorks()
+    {
+        Data value = new ComplianceRequirements()
+        {
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
+            [
+                new()
+                {
+                    Format = "format",
+                    ItemFields =
+                    [
+
+                    ],
+                    Key = "key",
+                    Label = "label",
+                    MaxItems = 0,
+                    MaxLength = 0,
+                    MinItems = 0,
+                    MinLength = 0,
+                    Notes = "notes",
+                    Options =
+                    [
+                        "string"
+                    ],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
+                    Required = true,
+                    RequiredWhen = "required_when",
+                    Type = "type",
+                },
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
+            [
+                new()
+                {
+                    Attachments =
+                    [
+                        new()
+                        {
+                            FieldName = "field_name",
+                            Label = "label",
+                            Required = true,
+                        },
+                    ],
+                    Body = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Method = "method",
+                    Path = "path",
+                    Resource = "resource",
+                    Step = 0,
+                    Why = "why",
+                },
+            ],
+            Type = "type",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void ComplianceRequirementsSerializationRoundtripWorks()
+    {
+        Data value = new ComplianceRequirements()
+        {
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
+            [
+                new()
+                {
+                    Format = "format",
+                    ItemFields =
+                    [
+
+                    ],
+                    Key = "key",
+                    Label = "label",
+                    MaxItems = 0,
+                    MaxLength = 0,
+                    MinItems = 0,
+                    MinLength = 0,
+                    Notes = "notes",
+                    Options =
+                    [
+                        "string"
+                    ],
+                    Pattern = "pattern",
+                    PatternMessage = "pattern_message",
+                    Required = true,
+                    RequiredWhen = "required_when",
+                    Type = "type",
+                },
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
+            [
+                new()
+                {
+                    Attachments =
+                    [
+                        new()
+                        {
+                            FieldName = "field_name",
+                            Label = "label",
+                            Required = true,
+                        },
+                    ],
+                    Body = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Method = "method",
+                    Path = "path",
+                    Resource = "resource",
+                    Step = 0,
+                    Why = "why",
+                },
+            ],
+            Type = "type",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ErrorTest : TestBase
+{
+    [Fact]
+    public void DetailValidationWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void JsonElementValidationWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        value.Validate();
+    }
+
+    [Fact]
+    public void DetailSerializationRoundtripWorks()
+    {
+        Error value = new Webhooks::ErrorDetail()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void JsonElementSerializationRoundtripWorks()
+    {
+        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

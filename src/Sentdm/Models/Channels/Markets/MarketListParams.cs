@@ -1,10 +1,12 @@
-using System;
+using System = System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Channels.Markets;
 
@@ -24,19 +26,17 @@ namespace Sentdm.Models.Channels.Markets;
 /// </summary>
 public record class MarketListParams : ParamsBase
 {
-    public string? Channel { get; init; }
+    public ApiEnum<string, MarketListParamsChannel>? Channel { get; init; }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -44,18 +44,18 @@ public record class MarketListParams : ParamsBase
         }
     }
 
-    public MarketListParams() { }
+    public MarketListParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MarketListParams(MarketListParams marketListParams)
-        : base(marketListParams)
-    {
-        this.Channel = marketListParams.Channel;
-    }
-#pragma warning restore CS8618
+    public MarketListParams (MarketListParams marketListParams) : base(
+        marketListParams
+    )
+    { this.Channel = marketListParams.Channel; }
+    #pragma warning restore CS8618
 
-    public MarketListParams(
+    public MarketListParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -64,50 +64,43 @@ public record class MarketListParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MarketListParams(
+    MarketListParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        string channel
+        ApiEnum<string, MarketListParamsChannel> channel
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
         this.Channel = channel;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static MarketListParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        string channel
+        ApiEnum<string, MarketListParamsChannel> channel
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             channel
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(MarketListParams? other)
     {
@@ -115,23 +108,23 @@ public record class MarketListParams : ParamsBase
         {
             return false;
         }
-        return (this.Channel?.Equals(other.Channel) ?? other.Channel == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+        return (this.Channel?.Equals(other.Channel) ?? other.Channel == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
-    public override Uri Url(ClientOptions options)
+    public override System::Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/channels/{0}", this.Channel)
+        return new System::UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}",
+            this.Channel?.Raw())
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -141,7 +134,42 @@ public record class MarketListParams : ParamsBase
     }
 
     public override int GetHashCode()
+    { return 0; }
+}
+
+[JsonConverter(typeof(MarketListParamsChannelConverter))]
+public enum MarketListParamsChannel
+{
+    Sms
+}
+
+sealed class MarketListParamsChannelConverter : JsonConverter<MarketListParamsChannel>
+{
+    public override MarketListParamsChannel Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
     {
-        return 0;
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "sms"=>MarketListParamsChannel.Sms,
+            _ =>(MarketListParamsChannel)(-1)
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        MarketListParamsChannel value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value switch
+        {
+            MarketListParamsChannel.Sms=>"sms",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }
