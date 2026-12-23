@@ -13,21 +13,25 @@ namespace Sentdm.Models.Conversations;
 /// <summary>
 /// A paginated list of messages — used by both conversation read endpoints.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<ConversationMessagesList, ConversationMessagesListFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<ConversationMessagesList, ConversationMessagesListFromRaw>)
+)]
 public sealed record class ConversationMessagesList : JsonModel
 {
     /// <summary>
     /// The messages on this page.
     /// </summary>
-    public IReadOnlyList<Message>? Messages {
-        get {
+    public IReadOnlyList<Message>? Messages
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Message>>(
-                "messages"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<Message>>("messages");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -41,15 +45,17 @@ public sealed record class ConversationMessagesList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination {
-        get {
+    public PaginationMeta? Pagination
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>(
-                "pagination"
-            );
+            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -67,33 +73,34 @@ public sealed record class ConversationMessagesList : JsonModel
         this.Pagination?.Validate();
     }
 
-    public ConversationMessagesList ()
-    {  }
+    public ConversationMessagesList() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ConversationMessagesList (
-        ConversationMessagesList conversationMessagesList
-    ) : base(conversationMessagesList)
-    {  }
-    #pragma warning restore CS8618
+    public ConversationMessagesList(ConversationMessagesList conversationMessagesList)
+        : base(conversationMessagesList) { }
+#pragma warning restore CS8618
 
-    public ConversationMessagesList (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ConversationMessagesList(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ConversationMessagesList (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ConversationMessagesList(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ConversationMessagesListFromRaw.FromRawUnchecked"/>
     public static ConversationMessagesList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ConversationMessagesListFromRaw : IFromRawJson<ConversationMessagesList>
@@ -101,6 +108,5 @@ class ConversationMessagesListFromRaw : IFromRawJson<ConversationMessagesList>
     /// <inheritdoc/>
     public ConversationMessagesList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ConversationMessagesList.FromRawUnchecked(rawData);
+    ) => ConversationMessagesList.FromRawUnchecked(rawData);
 }

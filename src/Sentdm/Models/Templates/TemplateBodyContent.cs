@@ -26,12 +26,12 @@ public sealed record class TemplateBodyContent : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public required string Template {
-        get {
+    public required string Template
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "template"
-            );
+            return this._rawData.GetNotNullClass<string>("template");
         }
         init { this._rawData.Set("template", value); }
     }
@@ -41,12 +41,12 @@ public sealed record class TemplateBodyContent : JsonModel
     /// it in when reading stored bodies saved without it; the template editor refuses
     /// to load a body with no type.
     /// </summary>
-    public string? Type {
-        get {
+    public string? Type
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "type"
-            );
+            return this._rawData.GetNullableClass<string>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -54,14 +54,15 @@ public sealed record class TemplateBodyContent : JsonModel
     /// <summary>
     /// The variables referenced by the body copy, one entry per {{index:variable}} placeholder.
     /// </summary>
-    public IReadOnlyList<TemplateVariable>? Variables {
-        get {
+    public IReadOnlyList<TemplateVariable>? Variables
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>(
-                "variables"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>("variables");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<TemplateVariable>?>(
                 "variables",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -80,44 +81,46 @@ public sealed record class TemplateBodyContent : JsonModel
         }
     }
 
-    public TemplateBodyContent ()
-    {  }
+    public TemplateBodyContent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateBodyContent (TemplateBodyContent templateBodyContent) : base(
-        templateBodyContent
-    )
-    {  }
-    #pragma warning restore CS8618
+    public TemplateBodyContent(TemplateBodyContent templateBodyContent)
+        : base(templateBodyContent) { }
+#pragma warning restore CS8618
 
-    public TemplateBodyContent (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public TemplateBodyContent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateBodyContent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateBodyContent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateBodyContentFromRaw.FromRawUnchecked"/>
     public static TemplateBodyContent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 
     [SetsRequiredMembers]
-    public TemplateBodyContent (string template) : this()
-    { this.Template = template; }
+    public TemplateBodyContent(string template)
+        : this()
+    {
+        this.Template = template;
+    }
 }
 
 class TemplateBodyContentFromRaw : IFromRawJson<TemplateBodyContent>
 {
     /// <inheritdoc/>
-    public TemplateBodyContent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateBodyContent.FromRawUnchecked(rawData);
+    public TemplateBodyContent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateBodyContent.FromRawUnchecked(rawData);
 }

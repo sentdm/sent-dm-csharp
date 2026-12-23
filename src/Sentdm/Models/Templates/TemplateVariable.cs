@@ -14,22 +14,22 @@ public sealed record class TemplateVariable : JsonModel
     /// The variable's name, and the key callers use for it in a send request's parameters
     /// object. Must start with a letter and hold only letters, digits and underscores.
     /// </summary>
-    public required string Name {
-        get {
+    public required string Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "name"
-            );
+            return this._rawData.GetNotNullClass<string>("name");
         }
         init { this._rawData.Set("name", value); }
     }
 
-    public required TemplateVariableProps Props {
-        get {
+    public required TemplateVariableProps Props
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<TemplateVariableProps>(
-                "props"
-            );
+            return this._rawData.GetNotNullClass<TemplateVariableProps>("props");
         }
         init { this._rawData.Set("props", value); }
     }
@@ -37,12 +37,12 @@ public sealed record class TemplateVariable : JsonModel
     /// <summary>
     /// One of variable, link or media. Decides which Props fields are required.
     /// </summary>
-    public required string Type {
-        get {
+    public required string Type
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "type"
-            );
+            return this._rawData.GetNotNullClass<string>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -55,15 +55,17 @@ public sealed record class TemplateVariable : JsonModel
     /// the unique-id rule ("variables must have unique IDs"). Number them from 0
     /// in the order they appear.
     /// </summary>
-    public int? ID {
-        get {
+    public int? ID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "id"
-            );
+            return this._rawData.GetNullableStruct<int>("id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -80,38 +82,39 @@ public sealed record class TemplateVariable : JsonModel
         _ = this.ID;
     }
 
-    public TemplateVariable ()
-    {  }
+    public TemplateVariable() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateVariable (TemplateVariable templateVariable) : base(
-        templateVariable
-    )
-    {  }
-    #pragma warning restore CS8618
+    public TemplateVariable(TemplateVariable templateVariable)
+        : base(templateVariable) { }
+#pragma warning restore CS8618
 
-    public TemplateVariable (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public TemplateVariable(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateVariable (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateVariable(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateVariableFromRaw.FromRawUnchecked"/>
     public static TemplateVariable FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class TemplateVariableFromRaw : IFromRawJson<TemplateVariable>
 {
     /// <inheritdoc/>
-    public TemplateVariable FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateVariable.FromRawUnchecked(rawData);
+    public TemplateVariable FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateVariable.FromRawUnchecked(rawData);
 }

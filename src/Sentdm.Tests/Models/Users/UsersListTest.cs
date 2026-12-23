@@ -16,17 +16,14 @@ public class UsersListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Users =
+            },
+            Users =
             [
                 new()
                 {
@@ -46,11 +43,7 @@ public class UsersListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -90,17 +83,14 @@ public class UsersListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Users =
+            },
+            Users =
             [
                 new()
                 {
@@ -131,17 +121,14 @@ public class UsersListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Users =
+            },
+            Users =
             [
                 new()
                 {
@@ -160,16 +147,15 @@ public class UsersListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UsersList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UsersList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -209,17 +195,14 @@ public class UsersListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Users =
+            },
+            Users =
             [
                 new()
                 {
@@ -243,24 +226,18 @@ public class UsersListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new UsersList
-        {
-
-        };
+        var model = new UsersList { };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Users);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Users);
         Assert.False(model.RawData.ContainsKey("users"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new UsersList
-        {
-
-        };
+        var model = new UsersList { };
 
         model.Validate();
     }
@@ -270,16 +247,15 @@ public class UsersListTest : TestBase
     {
         var model = new UsersList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Users = null,
+            Pagination = null,
+            Users = null,
         };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Users);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Users);
         Assert.False(model.RawData.ContainsKey("users"));
-
     }
 
     [Fact]
@@ -287,10 +263,9 @@ public class UsersListTest : TestBase
     {
         var model = new UsersList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Users = null,
+            Pagination = null,
+            Users = null,
         };
 
         model.Validate();
@@ -303,17 +278,14 @@ public class UsersListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Users =
+            },
+            Users =
             [
                 new()
                 {

@@ -59,7 +59,10 @@ public class CallRecordingsTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallRecordings>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallRecordings>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -81,7 +84,10 @@ public class CallRecordingsTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallRecordings>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallRecordings>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<CallRecording> expectedRecordings =
@@ -124,23 +130,16 @@ public class CallRecordingsTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallRecordings
-        {
-
-        };
+        var model = new CallRecordings { };
 
         Assert.Null(model.Recordings);
         Assert.False(model.RawData.ContainsKey("recordings"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallRecordings
-        {
-
-        };
+        var model = new CallRecordings { };
 
         model.Validate();
     }
@@ -150,15 +149,12 @@ public class CallRecordingsTest : TestBase
     {
         var model = new CallRecordings
         {
-
-
             // Null should be interpreted as omitted for these properties
             Recordings = null,
         };
 
         Assert.Null(model.Recordings);
         Assert.False(model.RawData.ContainsKey("recordings"));
-
     }
 
     [Fact]
@@ -166,8 +162,6 @@ public class CallRecordingsTest : TestBase
     {
         var model = new CallRecordings
         {
-
-
             // Null should be interpreted as omitted for these properties
             Recordings = null,
         };

@@ -21,15 +21,17 @@ public sealed record class ComplianceRequirements : JsonModel
     /// type — but a caller reading the payload had to infer that from the path to
     /// know it.
     /// </summary>
-    public string? Channel {
-        get {
+    public string? Channel
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "channel"
-            );
+            return this._rawData.GetNullableClass<string>("channel");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -40,15 +42,17 @@ public sealed record class ComplianceRequirements : JsonModel
     /// <summary>
     /// ISO 3166-1 alpha-2 country the requirements apply to.
     /// </summary>
-    public string? Country {
-        get {
+    public string? Country
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "country"
-            );
+            return this._rawData.GetNullableClass<string>("country");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -60,15 +64,17 @@ public sealed record class ComplianceRequirements : JsonModel
     /// True when the requirements list is nonempty, even if every entry is optional.
     /// Supply answers in a compliance object keyed by requirement name.
     /// </summary>
-    public bool? Required {
-        get {
+    public bool? Required
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "required"
-            );
+            return this._rawData.GetNullableStruct<bool>("required");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -81,15 +87,19 @@ public sealed record class ComplianceRequirements : JsonModel
     /// Sent supplies on your behalf are never listed, and neither are ones it derives
     /// from what you send.
     /// </summary>
-    public IReadOnlyList<ComplianceRequirement>? Requirements {
-        get {
+    public IReadOnlyList<ComplianceRequirement>? Requirements
+    {
+        get
+        {
             this._rawData.Freeze();
             return this._rawData.GetNullableStruct<ImmutableArray<ComplianceRequirement>>(
                 "requirements"
             );
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -104,12 +114,12 @@ public sealed record class ComplianceRequirements : JsonModel
     /// Pattern the sender's own value must match, where the market dictates one
     /// — alphanumeric sender ids and short codes. Null when the value is carrier-assigned.
     /// </summary>
-    public string? SenderIDPattern {
-        get {
+    public string? SenderIDPattern
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_id_pattern"
-            );
+            return this._rawData.GetNullableClass<string>("sender_id_pattern");
         }
         init { this._rawData.Set("sender_id_pattern", value); }
     }
@@ -118,15 +128,17 @@ public sealed record class ComplianceRequirements : JsonModel
     /// One channel step. Fill in the required values and POST to /v3/channels/sms.
     /// Include brand identity under compliance.brand in the same request when needed.
     /// </summary>
-    public IReadOnlyList<ComplianceSetupStep>? Setup {
-        get {
+    public IReadOnlyList<ComplianceSetupStep>? Setup
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ComplianceSetupStep>>(
-                "setup"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<ComplianceSetupStep>>("setup");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -145,15 +157,17 @@ public sealed record class ComplianceRequirements : JsonModel
     /// a shape the API never sends is the same mistake as publishing a field it does
     /// not have.
     /// </summary>
-    public string? Type {
-        get {
+    public string? Type
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "type"
-            );
+            return this._rawData.GetNullableClass<string>("type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -179,33 +193,34 @@ public sealed record class ComplianceRequirements : JsonModel
         _ = this.Type;
     }
 
-    public ComplianceRequirements ()
-    {  }
+    public ComplianceRequirements() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ComplianceRequirements (
-        ComplianceRequirements complianceRequirements
-    ) : base(complianceRequirements)
-    {  }
-    #pragma warning restore CS8618
+    public ComplianceRequirements(ComplianceRequirements complianceRequirements)
+        : base(complianceRequirements) { }
+#pragma warning restore CS8618
 
-    public ComplianceRequirements (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ComplianceRequirements(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ComplianceRequirements (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ComplianceRequirements(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ComplianceRequirementsFromRaw.FromRawUnchecked"/>
     public static ComplianceRequirements FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ComplianceRequirementsFromRaw : IFromRawJson<ComplianceRequirements>
@@ -213,6 +228,5 @@ class ComplianceRequirementsFromRaw : IFromRawJson<ComplianceRequirements>
     /// <inheritdoc/>
     public ComplianceRequirements FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ComplianceRequirements.FromRawUnchecked(rawData);
+    ) => ComplianceRequirements.FromRawUnchecked(rawData);
 }

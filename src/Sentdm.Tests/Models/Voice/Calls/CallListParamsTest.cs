@@ -9,11 +9,18 @@ public class CallListParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new CallListParams
         {
-            AgentID = "agent_id",Direction = "direction",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Mode = "mode",Number = "number",Page = 1,PageSize = 1,Status = "status",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AgentID = "agent_id",
+            Direction = "direction",
+            From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Mode = "mode",
+            Number = "number",
+            Page = 1,
+            PageSize = 1,
+            Status = "status",
+            To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedAgentID = "agent_id";
@@ -42,82 +49,110 @@ public class CallListParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new CallListParams
         {
-            AgentID = "agent_id",Direction = "direction",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Mode = "mode",Number = "number",Status = "status",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            AgentID = "agent_id",
+            Direction = "direction",
+            From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Mode = "mode",
+            Number = "number",
+            Status = "status",
+            To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(parameters.Page);
-        Assert.False(parameters.RawQueryData.ContainsKey("page"));Assert.Null(parameters.PageSize);
-        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawQueryData.ContainsKey("page"));
+        Assert.Null(parameters.PageSize);
+        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new CallListParams
         {
-            AgentID = "agent_id",Direction = "direction",From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Mode = "mode",Number = "number",Status = "status",To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            AgentID = "agent_id",
+            Direction = "direction",
+            From = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Mode = "mode",
+            Number = "number",
+            Status = "status",
+            To = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
-            Page = null,PageSize = null,XProfileID = null,
+            Page = null,
+            PageSize = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Page);
-        Assert.False(parameters.RawQueryData.ContainsKey("page"));Assert.Null(parameters.PageSize);
-        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawQueryData.ContainsKey("page"));
+        Assert.Null(parameters.PageSize);
+        Assert.False(parameters.RawQueryData.ContainsKey("page_size"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new CallListParams
         {
-            Page = 1,PageSize = 1,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Page = 1,
+            PageSize = 1,
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.False(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.Direction);
-        Assert.False(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.From);
-        Assert.False(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Mode);
-        Assert.False(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Number);
-        Assert.False(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.Status);
-        Assert.False(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.To);
+        Assert.False(parameters.RawQueryData.ContainsKey("agent_id"));
+        Assert.Null(parameters.Direction);
+        Assert.False(parameters.RawQueryData.ContainsKey("direction"));
+        Assert.Null(parameters.From);
+        Assert.False(parameters.RawQueryData.ContainsKey("from"));
+        Assert.Null(parameters.Mode);
+        Assert.False(parameters.RawQueryData.ContainsKey("mode"));
+        Assert.Null(parameters.Number);
+        Assert.False(parameters.RawQueryData.ContainsKey("number"));
+        Assert.Null(parameters.Status);
+        Assert.False(parameters.RawQueryData.ContainsKey("status"));
+        Assert.Null(parameters.To);
         Assert.False(parameters.RawQueryData.ContainsKey("to"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new CallListParams
         {
-            Page = 1,PageSize = 1,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Page = 1,
+            PageSize = 1,
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            AgentID = null,Direction = null,From = null,Mode = null,Number = null,Status = null,To = null,
+            AgentID = null,
+            Direction = null,
+            From = null,
+            Mode = null,
+            Number = null,
+            Status = null,
+            To = null,
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.True(parameters.RawQueryData.ContainsKey("agent_id"));Assert.Null(parameters.Direction);
-        Assert.True(parameters.RawQueryData.ContainsKey("direction"));Assert.Null(parameters.From);
-        Assert.True(parameters.RawQueryData.ContainsKey("from"));Assert.Null(parameters.Mode);
-        Assert.True(parameters.RawQueryData.ContainsKey("mode"));Assert.Null(parameters.Number);
-        Assert.True(parameters.RawQueryData.ContainsKey("number"));Assert.Null(parameters.Status);
-        Assert.True(parameters.RawQueryData.ContainsKey("status"));Assert.Null(parameters.To);
+        Assert.True(parameters.RawQueryData.ContainsKey("agent_id"));
+        Assert.Null(parameters.Direction);
+        Assert.True(parameters.RawQueryData.ContainsKey("direction"));
+        Assert.Null(parameters.From);
+        Assert.True(parameters.RawQueryData.ContainsKey("from"));
+        Assert.Null(parameters.Mode);
+        Assert.True(parameters.RawQueryData.ContainsKey("mode"));
+        Assert.Null(parameters.Number);
+        Assert.True(parameters.RawQueryData.ContainsKey("number"));
+        Assert.Null(parameters.Status);
+        Assert.True(parameters.RawQueryData.ContainsKey("status"));
+        Assert.Null(parameters.To);
         Assert.True(parameters.RawQueryData.ContainsKey("to"));
-
     }
 
     [Fact]
@@ -136,34 +171,30 @@ public class CallListParamsTest : TestBase
             To = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
         };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/voice/calls?agent_id=agent_id&direction=direction&from=2019-12-27T18%3a11%3a19.117%2b00%3a00&mode=mode&number=number&page=1&page_size=1&status=status&to=2019-12-27T18%3a11%3a19.117%2b00%3a00"), url));
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://api.sent.dm/v3/voice/calls?agent_id=agent_id&direction=direction&from=2019-12-27T18%3a11%3a19.117%2b00%3a00&mode=mode&number=number&page=1&page_size=1&status=status&to=2019-12-27T18%3a11%3a19.117%2b00%3a00"
+                ),
+                url
+            )
+        );
     }
 
     [Fact]
     public void AddHeadersToRequest_Works()
     {
         HttpRequestMessage requestMessage = new();
-        CallListParams parameters = new()
-        {
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
-        };
+        CallListParams parameters = new() { XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e" };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
+
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
         );
-
-        Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
     }
 
     [Fact]

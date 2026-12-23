@@ -9,11 +9,15 @@ public class SenderProfileUpdateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new SenderProfileUpdateParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002",Description = null,Name = "Example Retail Renamed",Notifications = "ORGANIZATION",Sandbox = false,ShortName = "EXMPL",IdempotencyKey = "req_abc123_retry1",
+            ID = "770e8400-e29b-41d4-a716-446655440002",
+            Description = null,
+            Name = "Example Retail Renamed",
+            Notifications = "ORGANIZATION",
+            Sandbox = false,
+            ShortName = "EXMPL",
+            IdempotencyKey = "req_abc123_retry1",
         };
 
         string expectedID = "770e8400-e29b-41d4-a716-446655440002";
@@ -35,74 +39,86 @@ public class SenderProfileUpdateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileUpdateParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002",Description = null,Notifications = "ORGANIZATION",ShortName = "EXMPL",
+            ID = "770e8400-e29b-41d4-a716-446655440002",
+            Description = null,
+            Notifications = "ORGANIZATION",
+            ShortName = "EXMPL",
         };
 
         Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileUpdateParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002",Description = null,Notifications = "ORGANIZATION",ShortName = "EXMPL",
+            ID = "770e8400-e29b-41d4-a716-446655440002",
+            Description = null,
+            Notifications = "ORGANIZATION",
+            ShortName = "EXMPL",
 
             // Null should be interpreted as omitted for these properties
-            Name = null,Sandbox = null,IdempotencyKey = null,
+            Name = null,
+            Sandbox = null,
+            IdempotencyKey = null,
         };
 
         Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileUpdateParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002",Name = "Example Retail Renamed",Sandbox = false,IdempotencyKey = "req_abc123_retry1",
+            ID = "770e8400-e29b-41d4-a716-446655440002",
+            Name = "Example Retail Renamed",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
         };
 
         Assert.Null(parameters.Description);
-        Assert.False(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
-        Assert.False(parameters.RawBodyData.ContainsKey("notifications"));Assert.Null(parameters.ShortName);
+        Assert.False(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.Notifications);
+        Assert.False(parameters.RawBodyData.ContainsKey("notifications"));
+        Assert.Null(parameters.ShortName);
         Assert.False(parameters.RawBodyData.ContainsKey("short_name"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new SenderProfileUpdateParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002",Name = "Example Retail Renamed",Sandbox = false,IdempotencyKey = "req_abc123_retry1",
+            ID = "770e8400-e29b-41d4-a716-446655440002",
+            Name = "Example Retail Renamed",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
 
-            Description = null,Notifications = null,ShortName = null,
+            Description = null,
+            Notifications = null,
+            ShortName = null,
         };
 
         Assert.Null(parameters.Description);
-        Assert.True(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
-        Assert.True(parameters.RawBodyData.ContainsKey("notifications"));Assert.Null(parameters.ShortName);
+        Assert.True(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.Notifications);
+        Assert.True(parameters.RawBodyData.ContainsKey("notifications"));
+        Assert.Null(parameters.ShortName);
         Assert.True(parameters.RawBodyData.ContainsKey("short_name"));
-
     }
 
     [Fact]
@@ -110,17 +126,19 @@ public class SenderProfileUpdateParamsTest : TestBase
     {
         SenderProfileUpdateParams parameters = new()
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002"
+            ID = "770e8400-e29b-41d4-a716-446655440002",
         };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/sender-profiles/770e8400-e29b-41d4-a716-446655440002"), url));
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://api.sent.dm/v3/sender-profiles/770e8400-e29b-41d4-a716-446655440002"
+                ),
+                url
+            )
+        );
     }
 
     [Fact]
@@ -133,13 +151,7 @@ public class SenderProfileUpdateParamsTest : TestBase
             IdempotencyKey = "req_abc123_retry1",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
         Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
     }

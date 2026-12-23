@@ -16,15 +16,17 @@ namespace Sentdm.Models.Voice.Agents;
 [JsonConverter(typeof(JsonModelConverter<VoiceAgentsList, VoiceAgentsListFromRaw>))]
 public sealed record class VoiceAgentsList : JsonModel
 {
-    public IReadOnlyList<VoiceAgent>? Agents {
-        get {
+    public IReadOnlyList<VoiceAgent>? Agents
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<VoiceAgent>>(
-                "agents"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<VoiceAgent>>("agents");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -38,15 +40,17 @@ public sealed record class VoiceAgentsList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination {
-        get {
+    public PaginationMeta? Pagination
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>(
-                "pagination"
-            );
+            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -64,38 +68,37 @@ public sealed record class VoiceAgentsList : JsonModel
         this.Pagination?.Validate();
     }
 
-    public VoiceAgentsList ()
-    {  }
+    public VoiceAgentsList() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentsList (VoiceAgentsList voiceAgentsList) : base(
-        voiceAgentsList
-    )
-    {  }
-    #pragma warning restore CS8618
+    public VoiceAgentsList(VoiceAgentsList voiceAgentsList)
+        : base(voiceAgentsList) { }
+#pragma warning restore CS8618
 
-    public VoiceAgentsList (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceAgentsList(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentsList (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceAgentsList(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentsListFromRaw.FromRawUnchecked"/>
-    public static VoiceAgentsList FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static VoiceAgentsList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceAgentsListFromRaw : IFromRawJson<VoiceAgentsList>
 {
     /// <inheritdoc/>
-    public VoiceAgentsList FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceAgentsList.FromRawUnchecked(rawData);
+    public VoiceAgentsList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceAgentsList.FromRawUnchecked(rawData);
 }

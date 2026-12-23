@@ -21,18 +21,12 @@ public class WebhookEventTypesListTest : TestBase
                     EventType = "event_type",
                     IsActive = true,
                     Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
+                    SubTypes = [],
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -50,19 +44,12 @@ public class WebhookEventTypesListTest : TestBase
                 EventType = "event_type",
                 IsActive = true,
                 Name = "name",
-                SubTypes =
-                [
-
-                ],
+                SubTypes = [],
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -93,18 +80,12 @@ public class WebhookEventTypesListTest : TestBase
                     EventType = "event_type",
                     IsActive = true,
                     Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
+                    SubTypes = [],
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -114,7 +95,10 @@ public class WebhookEventTypesListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookEventTypesList>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookEventTypesList>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -133,18 +117,12 @@ public class WebhookEventTypesListTest : TestBase
                     EventType = "event_type",
                     IsActive = true,
                     Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
+                    SubTypes = [],
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -154,7 +132,10 @@ public class WebhookEventTypesListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookEventTypesList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookEventTypesList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<WebhookEventType> expectedEventTypes =
@@ -166,19 +147,12 @@ public class WebhookEventTypesListTest : TestBase
                 EventType = "event_type",
                 IsActive = true,
                 Name = "name",
-                SubTypes =
-                [
-
-                ],
+                SubTypes = [],
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -209,18 +183,12 @@ public class WebhookEventTypesListTest : TestBase
                     EventType = "event_type",
                     IsActive = true,
                     Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
+                    SubTypes = [],
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -235,24 +203,18 @@ public class WebhookEventTypesListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhookEventTypesList
-        {
-
-        };
+        var model = new WebhookEventTypesList { };
 
         Assert.Null(model.EventTypes);
-        Assert.False(model.RawData.ContainsKey("event_types"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("event_types"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhookEventTypesList
-        {
-
-        };
+        var model = new WebhookEventTypesList { };
 
         model.Validate();
     }
@@ -262,16 +224,15 @@ public class WebhookEventTypesListTest : TestBase
     {
         var model = new WebhookEventTypesList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            EventTypes = null,Pagination = null,
+            EventTypes = null,
+            Pagination = null,
         };
 
         Assert.Null(model.EventTypes);
-        Assert.False(model.RawData.ContainsKey("event_types"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("event_types"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
@@ -279,10 +240,9 @@ public class WebhookEventTypesListTest : TestBase
     {
         var model = new WebhookEventTypesList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            EventTypes = null,Pagination = null,
+            EventTypes = null,
+            Pagination = null,
         };
 
         model.Validate();
@@ -302,18 +262,12 @@ public class WebhookEventTypesListTest : TestBase
                     EventType = "event_type",
                     IsActive = true,
                     Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
+                    SubTypes = [],
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

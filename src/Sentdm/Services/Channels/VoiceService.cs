@@ -14,25 +14,24 @@ public sealed class VoiceService : IVoiceService
     readonly Lazy<IVoiceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IVoiceServiceWithRawResponse WithRawResponse {
+    public IVoiceServiceWithRawResponse WithRawResponse
+    {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public IVoiceService WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    { return new VoiceService(this._client.WithOptions(modifier)); }
-
-    public VoiceService (ISentClient client)
+    public IVoiceService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
-        _client =client ;
+        return new VoiceService(this._client.WithOptions(modifier));
+    }
 
-        _withRawResponse =new(
-            () => new VoiceServiceWithRawResponse(client.WithRawResponse)
-        ) ;
+    public VoiceService(ISentClient client)
+    {
+        _client = client;
+
+        _withRawResponse = new(() => new VoiceServiceWithRawResponse(client.WithRawResponse));
     }
 
     /// <inheritdoc/>
@@ -41,7 +40,9 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Create(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -51,9 +52,13 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Retrieve(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Retrieve(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfVoiceNumber> Retrieve(
         string number,
         VoiceRetrieveParams? parameters = null,
@@ -62,9 +67,7 @@ public sealed class VoiceService : IVoiceService
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Retrieve(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -73,9 +76,13 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Update(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfVoiceNumber> Update(
         string number,
         VoiceUpdateParams? parameters = null,
@@ -84,9 +91,7 @@ public sealed class VoiceService : IVoiceService
     {
         parameters ??= new();
 
-        return this.Update(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Update(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -95,7 +100,9 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.List(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -105,9 +112,13 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.RotateSecret(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.RotateSecret(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfVoiceSecret> RotateSecret(
         string number,
         VoiceRotateSecretParams? parameters = null,
@@ -116,9 +127,7 @@ public sealed class VoiceService : IVoiceService
     {
         parameters ??= new();
 
-        return this.RotateSecret(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.RotateSecret(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -127,9 +136,13 @@ public sealed class VoiceService : IVoiceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Test(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Test(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfVoiceCallbackTest> Test(
         string number,
         VoiceTestParams? parameters = null,
@@ -138,9 +151,7 @@ public sealed class VoiceService : IVoiceService
     {
         parameters ??= new();
 
-        return this.Test(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Test(parameters with { Number = number }, cancellationToken);
     }
 }
 
@@ -150,15 +161,15 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public IVoiceServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
+    public IVoiceServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new VoiceServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public VoiceServiceWithRawResponse (ISentClientWithRawResponse client)
-    { _client =client ; }
+    public VoiceServiceWithRawResponse(ISentClientWithRawResponse client)
+    {
+        _client = client;
+    }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfVoiceNumberCreated>> Create(
@@ -174,13 +185,20 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfVoiceNumberCreated = await response.Deserialize<ApiResponseOfVoiceNumberCreated>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfVoiceNumberCreated.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfVoiceNumberCreated = await response
+                    .Deserialize<ApiResponseOfVoiceNumberCreated>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfVoiceNumberCreated.Validate();
+                }
+                return apiResponseOfVoiceNumberCreated;
             }
-            return apiResponseOfVoiceNumberCreated;
-        });
+        );
     }
 
     /// <inheritdoc/>
@@ -191,9 +209,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         if (parameters.Number == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.Number' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.Number' cannot be null");
         }
 
         HttpRequest<VoiceRetrieveParams> request = new()
@@ -202,14 +218,23 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfVoiceNumber = await response.Deserialize<ApiResponseOfVoiceNumber>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfVoiceNumber.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfVoiceNumber = await response
+                    .Deserialize<ApiResponseOfVoiceNumber>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfVoiceNumber.Validate();
+                }
+                return apiResponseOfVoiceNumber;
             }
-            return apiResponseOfVoiceNumber;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfVoiceNumber>> Retrieve(
         string number,
         VoiceRetrieveParams? parameters = null,
@@ -218,9 +243,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Retrieve(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -231,9 +254,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         if (parameters.Number == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.Number' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.Number' cannot be null");
         }
 
         HttpRequest<VoiceUpdateParams> request = new()
@@ -242,14 +263,23 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfVoiceNumber = await response.Deserialize<ApiResponseOfVoiceNumber>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfVoiceNumber.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfVoiceNumber = await response
+                    .Deserialize<ApiResponseOfVoiceNumber>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfVoiceNumber.Validate();
+                }
+                return apiResponseOfVoiceNumber;
             }
-            return apiResponseOfVoiceNumber;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfVoiceNumber>> Update(
         string number,
         VoiceUpdateParams? parameters = null,
@@ -258,9 +288,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Update(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Update(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -277,13 +305,20 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfListOfVoiceNumber = await response.Deserialize<ApiResponseOfListOfVoiceNumber>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfListOfVoiceNumber.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfListOfVoiceNumber = await response
+                    .Deserialize<ApiResponseOfListOfVoiceNumber>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfListOfVoiceNumber.Validate();
+                }
+                return apiResponseOfListOfVoiceNumber;
             }
-            return apiResponseOfListOfVoiceNumber;
-        });
+        );
     }
 
     /// <inheritdoc/>
@@ -294,9 +329,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         if (parameters.Number == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.Number' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.Number' cannot be null");
         }
 
         HttpRequest<VoiceRotateSecretParams> request = new()
@@ -305,14 +338,23 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfVoiceSecret = await response.Deserialize<ApiResponseOfVoiceSecret>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfVoiceSecret.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfVoiceSecret = await response
+                    .Deserialize<ApiResponseOfVoiceSecret>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfVoiceSecret.Validate();
+                }
+                return apiResponseOfVoiceSecret;
             }
-            return apiResponseOfVoiceSecret;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfVoiceSecret>> RotateSecret(
         string number,
         VoiceRotateSecretParams? parameters = null,
@@ -321,9 +363,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.RotateSecret(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.RotateSecret(parameters with { Number = number }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -334,9 +374,7 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         if (parameters.Number == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.Number' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.Number' cannot be null");
         }
 
         HttpRequest<VoiceTestParams> request = new()
@@ -345,14 +383,23 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfVoiceCallbackTest = await response.Deserialize<ApiResponseOfVoiceCallbackTest>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfVoiceCallbackTest.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfVoiceCallbackTest = await response
+                    .Deserialize<ApiResponseOfVoiceCallbackTest>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfVoiceCallbackTest.Validate();
+                }
+                return apiResponseOfVoiceCallbackTest;
             }
-            return apiResponseOfVoiceCallbackTest;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfVoiceCallbackTest>> Test(
         string number,
         VoiceTestParams? parameters = null,
@@ -361,8 +408,6 @@ public sealed class VoiceServiceWithRawResponse : IVoiceServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Test(parameters with{
-            Number = number
-        }, cancellationToken);
+        return this.Test(parameters with { Number = number }, cancellationToken);
     }
 }

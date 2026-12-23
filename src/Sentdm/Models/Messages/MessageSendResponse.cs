@@ -26,12 +26,12 @@ public sealed record class MessageSendResponse : JsonModel
     /// the endpoint decides which of the two to answer with. From always returns
     /// this type.
     /// </summary>
-    public MessageSendResult? Data {
-        get {
+    public MessageSendResult? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MessageSendResult>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<MessageSendResult>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -39,12 +39,12 @@ public sealed record class MessageSendResponse : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -52,15 +52,17 @@ public sealed record class MessageSendResponse : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -71,15 +73,17 @@ public sealed record class MessageSendResponse : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -96,40 +100,39 @@ public sealed record class MessageSendResponse : JsonModel
         _ = this.Success;
     }
 
-    public MessageSendResponse ()
-    {  }
+    public MessageSendResponse() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageSendResponse (MessageSendResponse messageSendResponse) : base(
-        messageSendResponse
-    )
-    {  }
-    #pragma warning restore CS8618
+    public MessageSendResponse(MessageSendResponse messageSendResponse)
+        : base(messageSendResponse) { }
+#pragma warning restore CS8618
 
-    public MessageSendResponse (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public MessageSendResponse(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageSendResponse (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    MessageSendResponse(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageSendResponseFromRaw.FromRawUnchecked"/>
     public static MessageSendResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class MessageSendResponseFromRaw : IFromRawJson<MessageSendResponse>
 {
     /// <inheritdoc/>
-    public MessageSendResponse FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>MessageSendResponse.FromRawUnchecked(rawData);
+    public MessageSendResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        MessageSendResponse.FromRawUnchecked(rawData);
 }

@@ -11,19 +11,21 @@ namespace Sentdm.Models.Voice.Agents;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<ApiResponseOfVoiceAgentsList, ApiResponseOfVoiceAgentsListFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<ApiResponseOfVoiceAgentsList, ApiResponseOfVoiceAgentsListFromRaw>)
+)]
 public sealed record class ApiResponseOfVoiceAgentsList : JsonModel
 {
     /// <summary>
     /// A page of the account's agents. The agent itself is VoiceAgentResponse, shared
     /// with the admin API.
     /// </summary>
-    public VoiceAgentsList? Data {
-        get {
+    public VoiceAgentsList? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentsList>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentsList>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -31,12 +33,12 @@ public sealed record class ApiResponseOfVoiceAgentsList : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -44,15 +46,17 @@ public sealed record class ApiResponseOfVoiceAgentsList : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -63,15 +67,17 @@ public sealed record class ApiResponseOfVoiceAgentsList : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -88,33 +94,34 @@ public sealed record class ApiResponseOfVoiceAgentsList : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfVoiceAgentsList ()
-    {  }
+    public ApiResponseOfVoiceAgentsList() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfVoiceAgentsList (
-        ApiResponseOfVoiceAgentsList apiResponseOfVoiceAgentsList
-    ) : base(apiResponseOfVoiceAgentsList)
-    {  }
-    #pragma warning restore CS8618
+    public ApiResponseOfVoiceAgentsList(ApiResponseOfVoiceAgentsList apiResponseOfVoiceAgentsList)
+        : base(apiResponseOfVoiceAgentsList) { }
+#pragma warning restore CS8618
 
-    public ApiResponseOfVoiceAgentsList (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ApiResponseOfVoiceAgentsList(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfVoiceAgentsList (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ApiResponseOfVoiceAgentsList(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfVoiceAgentsListFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfVoiceAgentsList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ApiResponseOfVoiceAgentsListFromRaw : IFromRawJson<ApiResponseOfVoiceAgentsList>
@@ -122,6 +129,5 @@ class ApiResponseOfVoiceAgentsListFromRaw : IFromRawJson<ApiResponseOfVoiceAgent
     /// <inheritdoc/>
     public ApiResponseOfVoiceAgentsList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ApiResponseOfVoiceAgentsList.FromRawUnchecked(rawData);
+    ) => ApiResponseOfVoiceAgentsList.FromRawUnchecked(rawData);
 }

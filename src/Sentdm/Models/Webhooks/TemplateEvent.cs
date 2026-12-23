@@ -18,12 +18,12 @@ public sealed record class TemplateEvent : JsonModel
     /// The specific event within the family, for example message.delivered, message.received
     /// or contact.opt_out. Absent on events that have no subtype, so treat it as optional.
     /// </summary>
-    public string? Event {
-        get {
+    public string? Event
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "event"
-            );
+            return this._rawData.GetNullableClass<string>("event");
         }
         init { this._rawData.Set("event", value); }
     }
@@ -32,15 +32,17 @@ public sealed record class TemplateEvent : JsonModel
     /// The event family, for example message, templates or contact. Route on this
     /// first, then on event for the specific change.
     /// </summary>
-    public string? Field {
-        get {
+    public string? Field
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "field"
-            );
+            return this._rawData.GetNullableClass<string>("field");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -51,12 +53,12 @@ public sealed record class TemplateEvent : JsonModel
     /// <summary>
     /// Template review, category change, quality change or deletion.
     /// </summary>
-    public TemplateEventPayload? Payload {
-        get {
+    public TemplateEventPayload? Payload
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateEventPayload>(
-                "payload"
-            );
+            return this._rawData.GetNullableClass<TemplateEventPayload>("payload");
         }
         init { this._rawData.Set("payload", value); }
     }
@@ -66,12 +68,12 @@ public sealed record class TemplateEvent : JsonModel
     /// without the feed having to send an aggregate event that averages several states.
     /// Omitted on families that do not set it.
     /// </summary>
-    public string? RequestID {
-        get {
+    public string? RequestID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "request_id"
-            );
+            return this._rawData.GetNullableClass<string>("request_id");
         }
         init { this._rawData.Set("request_id", value); }
     }
@@ -81,15 +83,17 @@ public sealed record class TemplateEvent : JsonModel
     /// time, not the time the underlying change happened. Use the timestamp inside
     /// the payload for the latter.
     /// </summary>
-    public string? Timestamp {
-        get {
+    public string? Timestamp
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "timestamp"
-            );
+            return this._rawData.GetNullableClass<string>("timestamp");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -107,36 +111,37 @@ public sealed record class TemplateEvent : JsonModel
         _ = this.Timestamp;
     }
 
-    public TemplateEvent ()
-    {  }
+    public TemplateEvent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateEvent (TemplateEvent templateEvent) : base(templateEvent)
-    {  }
-    #pragma warning restore CS8618
+    public TemplateEvent(TemplateEvent templateEvent)
+        : base(templateEvent) { }
+#pragma warning restore CS8618
 
-    public TemplateEvent (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public TemplateEvent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateEvent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateEvent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateEventFromRaw.FromRawUnchecked"/>
-    public static TemplateEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static TemplateEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class TemplateEventFromRaw : IFromRawJson<TemplateEvent>
 {
     /// <inheritdoc/>
-    public TemplateEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateEvent.FromRawUnchecked(rawData);
+    public TemplateEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateEvent.FromRawUnchecked(rawData);
 }

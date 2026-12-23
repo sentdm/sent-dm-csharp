@@ -21,15 +21,17 @@ public sealed record class VoiceAgent : JsonModel
     /// The agent's id, agent_ and a UUID. It is also what the agent connects to the
     /// gateway as.
     /// </summary>
-    public string? ID {
-        get {
+    public string? ID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "id"
-            );
+            return this._rawData.GetNullableClass<string>("id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -40,25 +42,27 @@ public sealed record class VoiceAgent : JsonModel
     /// <summary>
     /// Audio sessions: the sample rate in use.
     /// </summary>
-    public VoiceAgentAudio? Audio {
-        get {
+    public VoiceAgentAudio? Audio
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentAudio>(
-                "audio"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentAudio>("audio");
         }
         init { this._rawData.Set("audio", value); }
     }
 
-    public DateTimeOffset? CreatedAt {
-        get {
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "created_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,35 +70,37 @@ public sealed record class VoiceAgent : JsonModel
         }
     }
 
-    public VoiceAgentParty? Fallback {
-        get {
+    public VoiceAgentParty? Fallback
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentParty>(
-                "fallback"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentParty>("fallback");
         }
         init { this._rawData.Set("fallback", value); }
     }
 
-    public string? Greeting {
-        get {
+    public string? Greeting
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "greeting"
-            );
+            return this._rawData.GetNullableClass<string>("greeting");
         }
         init { this._rawData.Set("greeting", value); }
     }
 
-    public VoiceAgentLimits? Limits {
-        get {
+    public VoiceAgentLimits? Limits
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentLimits>(
-                "limits"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentLimits>("limits");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -102,15 +108,17 @@ public sealed record class VoiceAgent : JsonModel
         }
     }
 
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawData.GetNullableClass<string>("name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -121,15 +129,17 @@ public sealed record class VoiceAgent : JsonModel
     /// <summary>
     /// text or audio.
     /// </summary>
-    public string? SessionType {
-        get {
+    public string? SessionType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "session_type"
-            );
+            return this._rawData.GetNullableClass<string>("session_type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -142,12 +152,12 @@ public sealed record class VoiceAgent : JsonModel
     /// on create, null on reads and updates. Rotation returns the new secret in a
     /// separate response. Store it immediately.
     /// </summary>
-    public string? SigningSecret {
-        get {
+    public string? SigningSecret
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "signing_secret"
-            );
+            return this._rawData.GetNullableClass<string>("signing_secret");
         }
         init { this._rawData.Set("signing_secret", value); }
     }
@@ -155,25 +165,27 @@ public sealed record class VoiceAgent : JsonModel
     /// <summary>
     /// Text sessions: the speech setting, voice and language in use.
     /// </summary>
-    public VoiceAgentSpeech? Speech {
-        get {
+    public VoiceAgentSpeech? Speech
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentSpeech>(
-                "speech"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentSpeech>("speech");
         }
         init { this._rawData.Set("speech", value); }
     }
 
-    public IReadOnlyList<string>? Tools {
-        get {
+    public IReadOnlyList<string>? Tools
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
-                "tools"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tools");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -184,15 +196,17 @@ public sealed record class VoiceAgent : JsonModel
         }
     }
 
-    public VoiceAgentTranscripts? Transcripts {
-        get {
+    public VoiceAgentTranscripts? Transcripts
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceAgentTranscripts>(
-                "transcripts"
-            );
+            return this._rawData.GetNullableClass<VoiceAgentTranscripts>("transcripts");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -200,15 +214,19 @@ public sealed record class VoiceAgent : JsonModel
         }
     }
 
-    public IReadOnlyList<VoiceAgentParty>? TransferTargets {
-        get {
+    public IReadOnlyList<VoiceAgentParty>? TransferTargets
+    {
+        get
+        {
             this._rawData.Freeze();
             return this._rawData.GetNullableStruct<ImmutableArray<VoiceAgentParty>>(
                 "transfer_targets"
             );
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -219,12 +237,12 @@ public sealed record class VoiceAgent : JsonModel
         }
     }
 
-    public DateTimeOffset? UpdatedAt {
-        get {
+    public DateTimeOffset? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
         }
         init { this._rawData.Set("updated_at", value); }
     }
@@ -233,12 +251,12 @@ public sealed record class VoiceAgent : JsonModel
     /// Where the gateway dials the agent; null when the agent dials in with your
     /// API key.
     /// </summary>
-    public string? WebsocketUrl {
-        get {
+    public string? WebsocketUrl
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "websocket_url"
-            );
+            return this._rawData.GetNullableClass<string>("websocket_url");
         }
         init { this._rawData.Set("websocket_url", value); }
     }
@@ -266,36 +284,37 @@ public sealed record class VoiceAgent : JsonModel
         _ = this.WebsocketUrl;
     }
 
-    public VoiceAgent ()
-    {  }
+    public VoiceAgent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgent (VoiceAgent voiceAgent) : base(voiceAgent)
-    {  }
-    #pragma warning restore CS8618
+    public VoiceAgent(VoiceAgent voiceAgent)
+        : base(voiceAgent) { }
+#pragma warning restore CS8618
 
-    public VoiceAgent (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceAgent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceAgent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentFromRaw.FromRawUnchecked"/>
-    public static VoiceAgent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static VoiceAgent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceAgentFromRaw : IFromRawJson<VoiceAgent>
 {
     /// <inheritdoc/>
-    public VoiceAgent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceAgent.FromRawUnchecked(rawData);
+    public VoiceAgent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceAgent.FromRawUnchecked(rawData);
 }

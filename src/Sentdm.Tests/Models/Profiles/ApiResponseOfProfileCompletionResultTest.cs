@@ -14,45 +14,28 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
-            },Meta = new()
+            },
+            Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
-        ProfileCompletionResult expectedData = new()
-        {
-            Message = "message",
-            Status = "status",
-        };
+        ProfileCompletionResult expectedData = new() { Message = "message", Status = "status" };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
+            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -75,32 +58,28 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
-            },Meta = new()
+            },
+            Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResult>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResult>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -110,49 +89,35 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
-            },Meta = new()
+            },
+            Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResult>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResult>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
-        ProfileCompletionResult expectedData = new()
-        {
-            Message = "message",
-            Status = "status",
-        };
+        ProfileCompletionResult expectedData = new() { Message = "message", Status = "status" };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
+            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -175,28 +140,21 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
-            },Meta = new()
+            },
+            Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         model.Validate();
@@ -207,29 +165,20 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));
+        Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
-
     }
 
     [Fact]
@@ -237,20 +186,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -264,32 +204,24 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,Success = null,
+            Meta = null,
+            Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));
+        Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
-
     }
 
     [Fact]
@@ -297,26 +229,18 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,Success = null,
+            Meta = null,
+            Success = null,
         };
 
         model.Validate();
@@ -332,13 +256,14 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));
+        Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
-
     }
 
     [Fact]
@@ -351,7 +276,8 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         model.Validate();
@@ -367,15 +293,17 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
 
-            Data = null,Error = null,
+            Data = null,
+            Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));
+        Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
-
     }
 
     [Fact]
@@ -388,9 +316,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
 
-            Data = null,Error = null,
+            Data = null,
+            Error = null,
         };
 
         model.Validate();
@@ -401,28 +331,21 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new()
-            {
-                Message = "message",
-                Status = "status",
-            },Error = new()
+            Data = new() { Message = "message", Status = "status" },
+            Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
                 DocUrl = "doc_url",
                 Message = "message",
-            },Meta = new()
+            },
+            Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },Success = true,
+            },
+            Success = true,
         };
 
         ApiResponseOfProfileCompletionResult copied = new(model);

@@ -16,15 +16,17 @@ public sealed record class CallLeg : JsonModel
     /// <summary>
     /// The whole minutes the leg was billed for
     /// </summary>
-    public int? BilledMinutes {
-        get {
+    public int? BilledMinutes
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "billed_minutes"
-            );
+            return this._rawData.GetNullableStruct<int>("billed_minutes");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -35,15 +37,17 @@ public sealed record class CallLeg : JsonModel
     /// <summary>
     /// What the leg cost, in the same unit as the call's price
     /// </summary>
-    public double? Cost {
-        get {
+    public double? Cost
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>(
-                "cost"
-            );
+            return this._rawData.GetNullableStruct<double>("cost");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -54,15 +58,17 @@ public sealed record class CallLeg : JsonModel
     /// <summary>
     /// The currency of the cost: USD
     /// </summary>
-    public string? Currency {
-        get {
+    public string? Currency
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "currency"
-            );
+            return this._rawData.GetNullableClass<string>("currency");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -74,15 +80,17 @@ public sealed record class CallLeg : JsonModel
     /// inbound for the caller's leg to your number, outbound for a leg placed on
     /// your behalf
     /// </summary>
-    public string? Direction {
-        get {
+    public string? Direction
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "direction"
-            );
+            return this._rawData.GetNullableClass<string>("direction");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -95,12 +103,12 @@ public sealed record class CallLeg : JsonModel
     /// leg, the number dialed for an outbound one. Null for a leg to one of your
     /// app users or a room
     /// </summary>
-    public string? Number {
-        get {
+    public string? Number
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "number"
-            );
+            return this._rawData.GetNullableClass<string>("number");
         }
         init { this._rawData.Set("number", value); }
     }
@@ -115,36 +123,37 @@ public sealed record class CallLeg : JsonModel
         _ = this.Number;
     }
 
-    public CallLeg ()
-    {  }
+    public CallLeg() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallLeg (CallLeg callLeg) : base(callLeg)
-    {  }
-    #pragma warning restore CS8618
+    public CallLeg(CallLeg callLeg)
+        : base(callLeg) { }
+#pragma warning restore CS8618
 
-    public CallLeg (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public CallLeg(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallLeg (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    CallLeg(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="CallLegFromRaw.FromRawUnchecked"/>
-    public static CallLeg FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static CallLeg FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class CallLegFromRaw : IFromRawJson<CallLeg>
 {
     /// <inheritdoc/>
-    public CallLeg FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>CallLeg.FromRawUnchecked(rawData);
+    public CallLeg FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CallLeg.FromRawUnchecked(rawData);
 }

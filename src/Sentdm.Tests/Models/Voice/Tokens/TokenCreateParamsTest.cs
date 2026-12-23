@@ -9,11 +9,14 @@ public class TokenCreateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new TokenCreateParams
         {
-            Identity = "agent-42",Number = "+12025550123",Sandbox = false,Ttl = 600,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Identity = "agent-42",
+            Number = "+12025550123",
+            Sandbox = false,
+            Ttl = 600,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedIdentity = "agent-42";
@@ -34,74 +37,78 @@ public class TokenCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
-        var parameters = new TokenCreateParams
-        {
-            Number = "+12025550123",Ttl = 600,
-        };
+        var parameters = new TokenCreateParams { Number = "+12025550123", Ttl = 600 };
 
         Assert.Null(parameters.Identity);
-        Assert.False(parameters.RawBodyData.ContainsKey("identity"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("identity"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new TokenCreateParams
         {
-            Number = "+12025550123",Ttl = 600,
+            Number = "+12025550123",
+            Ttl = 600,
 
             // Null should be interpreted as omitted for these properties
-            Identity = null,Sandbox = null,IdempotencyKey = null,XProfileID = null,
+            Identity = null,
+            Sandbox = null,
+            IdempotencyKey = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Identity);
-        Assert.False(parameters.RawBodyData.ContainsKey("identity"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("identity"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new TokenCreateParams
         {
-            Identity = "agent-42",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Identity = "agent-42",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.Number);
-        Assert.False(parameters.RawBodyData.ContainsKey("number"));Assert.Null(parameters.Ttl);
+        Assert.False(parameters.RawBodyData.ContainsKey("number"));
+        Assert.Null(parameters.Ttl);
         Assert.False(parameters.RawBodyData.ContainsKey("ttl"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new TokenCreateParams
         {
-            Identity = "agent-42",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Identity = "agent-42",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            Number = null,Ttl = null,
+            Number = null,
+            Ttl = null,
         };
 
         Assert.Null(parameters.Number);
-        Assert.True(parameters.RawBodyData.ContainsKey("number"));Assert.Null(parameters.Ttl);
+        Assert.True(parameters.RawBodyData.ContainsKey("number"));
+        Assert.Null(parameters.Ttl);
         Assert.True(parameters.RawBodyData.ContainsKey("ttl"));
-
     }
 
     [Fact]
@@ -109,12 +116,7 @@ public class TokenCreateParamsTest : TestBase
     {
         TokenCreateParams parameters = new();
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/voice/tokens"), url));
     }
@@ -129,15 +131,13 @@ public class TokenCreateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]

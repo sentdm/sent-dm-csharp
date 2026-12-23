@@ -11,7 +11,10 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            Body = "body",
+            Channel = "channel",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         string expectedBody = "body";
@@ -30,11 +33,17 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            Body = "body",
+            Channel = "channel",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageRecipient>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageRecipient>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -44,11 +53,17 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            Body = "body",
+            Channel = "channel",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageRecipient>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageRecipient>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedBody = "body";
@@ -67,7 +82,10 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            Body = "body",
+            Channel = "channel",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         model.Validate();
@@ -76,24 +94,18 @@ public class MessageRecipientTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageRecipient
-        {
-            Body = "body",Channel = "channel",
-        };
+        var model = new MessageRecipient { Body = "body", Channel = "channel" };
 
         Assert.Null(model.MessageID);
-        Assert.False(model.RawData.ContainsKey("message_id"));Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("message_id"));
+        Assert.Null(model.To);
         Assert.False(model.RawData.ContainsKey("to"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageRecipient
-        {
-            Body = "body",Channel = "channel",
-        };
+        var model = new MessageRecipient { Body = "body", Channel = "channel" };
 
         model.Validate();
     }
@@ -103,16 +115,18 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",
+            Body = "body",
+            Channel = "channel",
 
             // Null should be interpreted as omitted for these properties
-            MessageID = null,To = null,
+            MessageID = null,
+            To = null,
         };
 
         Assert.Null(model.MessageID);
-        Assert.False(model.RawData.ContainsKey("message_id"));Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("message_id"));
+        Assert.Null(model.To);
         Assert.False(model.RawData.ContainsKey("to"));
-
     }
 
     [Fact]
@@ -120,10 +134,12 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",
+            Body = "body",
+            Channel = "channel",
 
             // Null should be interpreted as omitted for these properties
-            MessageID = null,To = null,
+            MessageID = null,
+            To = null,
         };
 
         model.Validate();
@@ -134,13 +150,14 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         Assert.Null(model.Body);
-        Assert.False(model.RawData.ContainsKey("body"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("body"));
+        Assert.Null(model.Channel);
         Assert.False(model.RawData.ContainsKey("channel"));
-
     }
 
     [Fact]
@@ -148,7 +165,8 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         model.Validate();
@@ -159,15 +177,17 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
 
-            Body = null,Channel = null,
+            Body = null,
+            Channel = null,
         };
 
         Assert.Null(model.Body);
-        Assert.True(model.RawData.ContainsKey("body"));Assert.Null(model.Channel);
+        Assert.True(model.RawData.ContainsKey("body"));
+        Assert.Null(model.Channel);
         Assert.True(model.RawData.ContainsKey("channel"));
-
     }
 
     [Fact]
@@ -175,9 +195,11 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
 
-            Body = null,Channel = null,
+            Body = null,
+            Channel = null,
         };
 
         model.Validate();
@@ -188,7 +210,10 @@ public class MessageRecipientTest : TestBase
     {
         var model = new MessageRecipient
         {
-            Body = "body",Channel = "channel",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",To = "to",
+            Body = "body",
+            Channel = "channel",
+            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            To = "to",
         };
 
         MessageRecipient copied = new(model);

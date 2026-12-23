@@ -27,11 +27,7 @@ public class CallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    From = new() { Kind = "kind", Value = "value" },
                     Legs =
                     [
                         new()
@@ -57,19 +53,12 @@ public class CallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    To = new() { Kind = "kind", Value = "value" },
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -91,11 +80,7 @@ public class CallsListTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
+                From = new() { Kind = "kind", Value = "value" },
                 Legs =
                 [
                     new()
@@ -121,20 +106,12 @@ public class CallsListTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
+                To = new() { Kind = "kind", Value = "value" },
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -169,11 +146,7 @@ public class CallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    From = new() { Kind = "kind", Value = "value" },
                     Legs =
                     [
                         new()
@@ -199,19 +172,12 @@ public class CallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    To = new() { Kind = "kind", Value = "value" },
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -244,11 +210,7 @@ public class CallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    From = new() { Kind = "kind", Value = "value" },
                     Legs =
                     [
                         new()
@@ -274,19 +236,12 @@ public class CallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    To = new() { Kind = "kind", Value = "value" },
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -296,7 +251,10 @@ public class CallsListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallsList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallsList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<Call> expectedCalls =
@@ -312,11 +270,7 @@ public class CallsListTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
+                From = new() { Kind = "kind", Value = "value" },
                 Legs =
                 [
                     new()
@@ -342,20 +296,12 @@ public class CallsListTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
+                To = new() { Kind = "kind", Value = "value" },
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -390,11 +336,7 @@ public class CallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    From = new() { Kind = "kind", Value = "value" },
                     Legs =
                     [
                         new()
@@ -420,19 +362,12 @@ public class CallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    To = new() { Kind = "kind", Value = "value" },
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -447,24 +382,18 @@ public class CallsListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallsList
-        {
-
-        };
+        var model = new CallsList { };
 
         Assert.Null(model.Calls);
-        Assert.False(model.RawData.ContainsKey("calls"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("calls"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallsList
-        {
-
-        };
+        var model = new CallsList { };
 
         model.Validate();
     }
@@ -474,16 +403,15 @@ public class CallsListTest : TestBase
     {
         var model = new CallsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Calls = null,Pagination = null,
+            Calls = null,
+            Pagination = null,
         };
 
         Assert.Null(model.Calls);
-        Assert.False(model.RawData.ContainsKey("calls"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("calls"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
@@ -491,10 +419,9 @@ public class CallsListTest : TestBase
     {
         var model = new CallsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Calls = null,Pagination = null,
+            Calls = null,
+            Pagination = null,
         };
 
         model.Validate();
@@ -518,11 +445,7 @@ public class CallsListTest : TestBase
                     DurationSeconds = 0,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    From = new() { Kind = "kind", Value = "value" },
                     Legs =
                     [
                         new()
@@ -548,19 +471,12 @@ public class CallsListTest : TestBase
                             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
+                    To = new() { Kind = "kind", Value = "value" },
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

@@ -16,15 +16,17 @@ public sealed record class MessageHeaderMedia : JsonModel
     /// <summary>
     /// image, video, document, gif (legacy WhatsApp header) or animation (content template).
     /// </summary>
-    public string? Type {
-        get {
+    public string? Type
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "type"
-            );
+            return this._rawData.GetNullableClass<string>("type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -36,15 +38,17 @@ public sealed record class MessageHeaderMedia : JsonModel
     /// The https URL the caller supplied for this send. Never the template's stored
     /// props.sample, which is Meta's expiring header_handle rather than what was delivered.
     /// </summary>
-    public string? Url {
-        get {
+    public string? Url
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "url"
-            );
+            return this._rawData.GetNullableClass<string>("url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -59,38 +63,39 @@ public sealed record class MessageHeaderMedia : JsonModel
         _ = this.Url;
     }
 
-    public MessageHeaderMedia ()
-    {  }
+    public MessageHeaderMedia() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageHeaderMedia (MessageHeaderMedia messageHeaderMedia) : base(
-        messageHeaderMedia
-    )
-    {  }
-    #pragma warning restore CS8618
+    public MessageHeaderMedia(MessageHeaderMedia messageHeaderMedia)
+        : base(messageHeaderMedia) { }
+#pragma warning restore CS8618
 
-    public MessageHeaderMedia (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public MessageHeaderMedia(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageHeaderMedia (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    MessageHeaderMedia(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageHeaderMediaFromRaw.FromRawUnchecked"/>
     public static MessageHeaderMedia FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class MessageHeaderMediaFromRaw : IFromRawJson<MessageHeaderMedia>
 {
     /// <inheritdoc/>
-    public MessageHeaderMedia FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>MessageHeaderMedia.FromRawUnchecked(rawData);
+    public MessageHeaderMedia FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        MessageHeaderMedia.FromRawUnchecked(rawData);
 }

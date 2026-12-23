@@ -13,12 +13,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// City
     /// </summary>
-    public string? City {
-        get {
+    public string? City
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "city"
-            );
+            return this._rawData.GetNullableClass<string>("city");
         }
         init { this._rawData.Set("city", value); }
     }
@@ -26,12 +26,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Country code (e.g., US, CA)
     /// </summary>
-    public string? Country {
-        get {
+    public string? Country
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "country"
-            );
+            return this._rawData.GetNullableClass<string>("country");
         }
         init { this._rawData.Set("country", value); }
     }
@@ -39,12 +39,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Country where the business is registered
     /// </summary>
-    public string? CountryOfRegistration {
-        get {
+    public string? CountryOfRegistration
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "country_of_registration"
-            );
+            return this._rawData.GetNullableClass<string>("country_of_registration");
         }
         init { this._rawData.Set("country_of_registration", value); }
     }
@@ -52,12 +52,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Business entity type
     /// </summary>
-    public string? EntityType {
-        get {
+    public string? EntityType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "entity_type"
-            );
+            return this._rawData.GetNullableClass<string>("entity_type");
         }
         init { this._rawData.Set("entity_type", value); }
     }
@@ -65,12 +65,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Legal business name
     /// </summary>
-    public string? LegalName {
-        get {
+    public string? LegalName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "legal_name"
-            );
+            return this._rawData.GetNullableClass<string>("legal_name");
         }
         init { this._rawData.Set("legal_name", value); }
     }
@@ -78,12 +78,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Postal/ZIP code
     /// </summary>
-    public string? PostalCode {
-        get {
+    public string? PostalCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "postal_code"
-            );
+            return this._rawData.GetNullableClass<string>("postal_code");
         }
         init { this._rawData.Set("postal_code", value); }
     }
@@ -91,12 +91,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// State/province code
     /// </summary>
-    public string? State {
-        get {
+    public string? State
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "state"
-            );
+            return this._rawData.GetNullableClass<string>("state");
         }
         init { this._rawData.Set("state", value); }
     }
@@ -104,12 +104,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Street address
     /// </summary>
-    public string? Street {
-        get {
+    public string? Street
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "street"
-            );
+            return this._rawData.GetNullableClass<string>("street");
         }
         init { this._rawData.Set("street", value); }
     }
@@ -117,12 +117,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Tax ID/EIN number
     /// </summary>
-    public string? TaxID {
-        get {
+    public string? TaxID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "tax_id"
-            );
+            return this._rawData.GetNullableClass<string>("tax_id");
         }
         init { this._rawData.Set("tax_id", value); }
     }
@@ -130,12 +130,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Type of tax ID (e.g., us_ein, ca_bn)
     /// </summary>
-    public string? TaxIDType {
-        get {
+    public string? TaxIDType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "tax_id_type"
-            );
+            return this._rawData.GetNullableClass<string>("tax_id_type");
         }
         init { this._rawData.Set("tax_id_type", value); }
     }
@@ -143,12 +143,12 @@ public sealed record class BrandBusiness : JsonModel
     /// <summary>
     /// Business website URL
     /// </summary>
-    public string? Url {
-        get {
+    public string? Url
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "url"
-            );
+            return this._rawData.GetNullableClass<string>("url");
         }
         init { this._rawData.Set("url", value); }
     }
@@ -169,36 +169,37 @@ public sealed record class BrandBusiness : JsonModel
         _ = this.Url;
     }
 
-    public BrandBusiness ()
-    {  }
+    public BrandBusiness() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BrandBusiness (BrandBusiness brandBusiness) : base(brandBusiness)
-    {  }
-    #pragma warning restore CS8618
+    public BrandBusiness(BrandBusiness brandBusiness)
+        : base(brandBusiness) { }
+#pragma warning restore CS8618
 
-    public BrandBusiness (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public BrandBusiness(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    BrandBusiness (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    BrandBusiness(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="BrandBusinessFromRaw.FromRawUnchecked"/>
-    public static BrandBusiness FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static BrandBusiness FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class BrandBusinessFromRaw : IFromRawJson<BrandBusiness>
 {
     /// <inheritdoc/>
-    public BrandBusiness FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>BrandBusiness.FromRawUnchecked(rawData);
+    public BrandBusiness FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        BrandBusiness.FromRawUnchecked(rawData);
 }

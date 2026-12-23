@@ -17,15 +17,17 @@ public sealed record class VoiceSecret : JsonModel
     /// The new whsec_ secret. The previous one stopped signing the moment this was
     /// returned, so update your backend before the next call reaches it. Shown once.
     /// </summary>
-    public string? CallbackSecret {
-        get {
+    public string? CallbackSecret
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "callback_secret"
-            );
+            return this._rawData.GetNullableClass<string>("callback_secret");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -35,38 +37,41 @@ public sealed record class VoiceSecret : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.CallbackSecret; }
+    {
+        _ = this.CallbackSecret;
+    }
 
-    public VoiceSecret ()
-    {  }
+    public VoiceSecret() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceSecret (VoiceSecret voiceSecret) : base(voiceSecret)
-    {  }
-    #pragma warning restore CS8618
+    public VoiceSecret(VoiceSecret voiceSecret)
+        : base(voiceSecret) { }
+#pragma warning restore CS8618
 
-    public VoiceSecret (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceSecret(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceSecret (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceSecret(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceSecretFromRaw.FromRawUnchecked"/>
-    public static VoiceSecret FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static VoiceSecret FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceSecretFromRaw : IFromRawJson<VoiceSecret>
 {
     /// <inheritdoc/>
-    public VoiceSecret FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceSecret.FromRawUnchecked(rawData);
+    public VoiceSecret FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceSecret.FromRawUnchecked(rawData);
 }

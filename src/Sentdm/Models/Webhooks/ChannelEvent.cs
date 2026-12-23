@@ -18,12 +18,12 @@ public sealed record class ChannelEvent : JsonModel
     /// The specific event within the family, for example message.delivered, message.received
     /// or contact.opt_out. Absent on events that have no subtype, so treat it as optional.
     /// </summary>
-    public string? Event {
-        get {
+    public string? Event
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "event"
-            );
+            return this._rawData.GetNullableClass<string>("event");
         }
         init { this._rawData.Set("event", value); }
     }
@@ -32,15 +32,17 @@ public sealed record class ChannelEvent : JsonModel
     /// The event family, for example message, templates or contact. Route on this
     /// first, then on event for the specific change.
     /// </summary>
-    public string? Field {
-        get {
+    public string? Field
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "field"
-            );
+            return this._rawData.GetNullableClass<string>("field");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -67,12 +69,12 @@ public sealed record class ChannelEvent : JsonModel
     /// or a destination blocked by a routing rule, without either showing up here.
     /// Those are separate surfaces and deliberately not modelled on this payload.
     /// </summary>
-    public ChannelEventPayload? Payload {
-        get {
+    public ChannelEventPayload? Payload
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ChannelEventPayload>(
-                "payload"
-            );
+            return this._rawData.GetNullableClass<ChannelEventPayload>("payload");
         }
         init { this._rawData.Set("payload", value); }
     }
@@ -82,12 +84,12 @@ public sealed record class ChannelEvent : JsonModel
     /// without the feed having to send an aggregate event that averages several states.
     /// Omitted on families that do not set it.
     /// </summary>
-    public string? RequestID {
-        get {
+    public string? RequestID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "request_id"
-            );
+            return this._rawData.GetNullableClass<string>("request_id");
         }
         init { this._rawData.Set("request_id", value); }
     }
@@ -97,15 +99,17 @@ public sealed record class ChannelEvent : JsonModel
     /// time, not the time the underlying change happened. Use the timestamp inside
     /// the payload for the latter.
     /// </summary>
-    public string? Timestamp {
-        get {
+    public string? Timestamp
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "timestamp"
-            );
+            return this._rawData.GetNullableClass<string>("timestamp");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -123,36 +127,37 @@ public sealed record class ChannelEvent : JsonModel
         _ = this.Timestamp;
     }
 
-    public ChannelEvent ()
-    {  }
+    public ChannelEvent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ChannelEvent (ChannelEvent channelEvent) : base(channelEvent)
-    {  }
-    #pragma warning restore CS8618
+    public ChannelEvent(ChannelEvent channelEvent)
+        : base(channelEvent) { }
+#pragma warning restore CS8618
 
-    public ChannelEvent (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public ChannelEvent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ChannelEvent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ChannelEvent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ChannelEventFromRaw.FromRawUnchecked"/>
-    public static ChannelEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static ChannelEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ChannelEventFromRaw : IFromRawJson<ChannelEvent>
 {
     /// <inheritdoc/>
-    public ChannelEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ChannelEvent.FromRawUnchecked(rawData);
+    public ChannelEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ChannelEvent.FromRawUnchecked(rawData);
 }

@@ -11,7 +11,17 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-            City = "city",Country = "country",CountryOfRegistration = "country_of_registration",EntityType = "entity_type",LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "tax_id",TaxIDType = "tax_id_type",Url = "url",
+            City = "city",
+            Country = "country",
+            CountryOfRegistration = "country_of_registration",
+            EntityType = "entity_type",
+            LegalName = "legal_name",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+            TaxID = "tax_id",
+            TaxIDType = "tax_id_type",
+            Url = "url",
         };
 
         string expectedCity = "city";
@@ -44,11 +54,24 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-            City = "city",Country = "country",CountryOfRegistration = "country_of_registration",EntityType = "entity_type",LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "tax_id",TaxIDType = "tax_id_type",Url = "url",
+            City = "city",
+            Country = "country",
+            CountryOfRegistration = "country_of_registration",
+            EntityType = "entity_type",
+            LegalName = "legal_name",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+            TaxID = "tax_id",
+            TaxIDType = "tax_id_type",
+            Url = "url",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandBusiness>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BrandBusiness>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -58,11 +81,24 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-            City = "city",Country = "country",CountryOfRegistration = "country_of_registration",EntityType = "entity_type",LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "tax_id",TaxIDType = "tax_id_type",Url = "url",
+            City = "city",
+            Country = "country",
+            CountryOfRegistration = "country_of_registration",
+            EntityType = "entity_type",
+            LegalName = "legal_name",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+            TaxID = "tax_id",
+            TaxIDType = "tax_id_type",
+            Url = "url",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandBusiness>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BrandBusiness>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedCity = "city";
@@ -95,7 +131,17 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-            City = "city",Country = "country",CountryOfRegistration = "country_of_registration",EntityType = "entity_type",LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "tax_id",TaxIDType = "tax_id_type",Url = "url",
+            City = "city",
+            Country = "country",
+            CountryOfRegistration = "country_of_registration",
+            EntityType = "entity_type",
+            LegalName = "legal_name",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+            TaxID = "tax_id",
+            TaxIDType = "tax_id_type",
+            Url = "url",
         };
 
         model.Validate();
@@ -104,33 +150,36 @@ public class BrandBusinessTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BrandBusiness
-        {
-
-        };
+        var model = new BrandBusiness { };
 
         Assert.Null(model.City);
-        Assert.False(model.RawData.ContainsKey("city"));Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.CountryOfRegistration);
-        Assert.False(model.RawData.ContainsKey("country_of_registration"));Assert.Null(model.EntityType);
-        Assert.False(model.RawData.ContainsKey("entity_type"));Assert.Null(model.LegalName);
-        Assert.False(model.RawData.ContainsKey("legal_name"));Assert.Null(model.PostalCode);
-        Assert.False(model.RawData.ContainsKey("postal_code"));Assert.Null(model.State);
-        Assert.False(model.RawData.ContainsKey("state"));Assert.Null(model.Street);
-        Assert.False(model.RawData.ContainsKey("street"));Assert.Null(model.TaxID);
-        Assert.False(model.RawData.ContainsKey("tax_id"));Assert.Null(model.TaxIDType);
-        Assert.False(model.RawData.ContainsKey("tax_id_type"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("city"));
+        Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));
+        Assert.Null(model.CountryOfRegistration);
+        Assert.False(model.RawData.ContainsKey("country_of_registration"));
+        Assert.Null(model.EntityType);
+        Assert.False(model.RawData.ContainsKey("entity_type"));
+        Assert.Null(model.LegalName);
+        Assert.False(model.RawData.ContainsKey("legal_name"));
+        Assert.Null(model.PostalCode);
+        Assert.False(model.RawData.ContainsKey("postal_code"));
+        Assert.Null(model.State);
+        Assert.False(model.RawData.ContainsKey("state"));
+        Assert.Null(model.Street);
+        Assert.False(model.RawData.ContainsKey("street"));
+        Assert.Null(model.TaxID);
+        Assert.False(model.RawData.ContainsKey("tax_id"));
+        Assert.Null(model.TaxIDType);
+        Assert.False(model.RawData.ContainsKey("tax_id_type"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BrandBusiness
-        {
-
-        };
+        var model = new BrandBusiness { };
 
         model.Validate();
     }
@@ -140,24 +189,41 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-
-
-            City = null,Country = null,CountryOfRegistration = null,EntityType = null,LegalName = null,PostalCode = null,State = null,Street = null,TaxID = null,TaxIDType = null,Url = null,
+            City = null,
+            Country = null,
+            CountryOfRegistration = null,
+            EntityType = null,
+            LegalName = null,
+            PostalCode = null,
+            State = null,
+            Street = null,
+            TaxID = null,
+            TaxIDType = null,
+            Url = null,
         };
 
         Assert.Null(model.City);
-        Assert.True(model.RawData.ContainsKey("city"));Assert.Null(model.Country);
-        Assert.True(model.RawData.ContainsKey("country"));Assert.Null(model.CountryOfRegistration);
-        Assert.True(model.RawData.ContainsKey("country_of_registration"));Assert.Null(model.EntityType);
-        Assert.True(model.RawData.ContainsKey("entity_type"));Assert.Null(model.LegalName);
-        Assert.True(model.RawData.ContainsKey("legal_name"));Assert.Null(model.PostalCode);
-        Assert.True(model.RawData.ContainsKey("postal_code"));Assert.Null(model.State);
-        Assert.True(model.RawData.ContainsKey("state"));Assert.Null(model.Street);
-        Assert.True(model.RawData.ContainsKey("street"));Assert.Null(model.TaxID);
-        Assert.True(model.RawData.ContainsKey("tax_id"));Assert.Null(model.TaxIDType);
-        Assert.True(model.RawData.ContainsKey("tax_id_type"));Assert.Null(model.Url);
+        Assert.True(model.RawData.ContainsKey("city"));
+        Assert.Null(model.Country);
+        Assert.True(model.RawData.ContainsKey("country"));
+        Assert.Null(model.CountryOfRegistration);
+        Assert.True(model.RawData.ContainsKey("country_of_registration"));
+        Assert.Null(model.EntityType);
+        Assert.True(model.RawData.ContainsKey("entity_type"));
+        Assert.Null(model.LegalName);
+        Assert.True(model.RawData.ContainsKey("legal_name"));
+        Assert.Null(model.PostalCode);
+        Assert.True(model.RawData.ContainsKey("postal_code"));
+        Assert.Null(model.State);
+        Assert.True(model.RawData.ContainsKey("state"));
+        Assert.Null(model.Street);
+        Assert.True(model.RawData.ContainsKey("street"));
+        Assert.Null(model.TaxID);
+        Assert.True(model.RawData.ContainsKey("tax_id"));
+        Assert.Null(model.TaxIDType);
+        Assert.True(model.RawData.ContainsKey("tax_id_type"));
+        Assert.Null(model.Url);
         Assert.True(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
@@ -165,9 +231,17 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-
-
-            City = null,Country = null,CountryOfRegistration = null,EntityType = null,LegalName = null,PostalCode = null,State = null,Street = null,TaxID = null,TaxIDType = null,Url = null,
+            City = null,
+            Country = null,
+            CountryOfRegistration = null,
+            EntityType = null,
+            LegalName = null,
+            PostalCode = null,
+            State = null,
+            Street = null,
+            TaxID = null,
+            TaxIDType = null,
+            Url = null,
         };
 
         model.Validate();
@@ -178,7 +252,17 @@ public class BrandBusinessTest : TestBase
     {
         var model = new BrandBusiness
         {
-            City = "city",Country = "country",CountryOfRegistration = "country_of_registration",EntityType = "entity_type",LegalName = "legal_name",PostalCode = "postal_code",State = "state",Street = "street",TaxID = "tax_id",TaxIDType = "tax_id_type",Url = "url",
+            City = "city",
+            Country = "country",
+            CountryOfRegistration = "country_of_registration",
+            EntityType = "entity_type",
+            LegalName = "legal_name",
+            PostalCode = "postal_code",
+            State = "state",
+            Street = "street",
+            TaxID = "tax_id",
+            TaxIDType = "tax_id_type",
+            Url = "url",
         };
 
         BrandBusiness copied = new(model);

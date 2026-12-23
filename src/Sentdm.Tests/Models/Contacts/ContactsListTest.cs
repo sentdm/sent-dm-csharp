@@ -34,13 +34,10 @@ public class ContactsListTest : TestBase
                     RegionCode = "region_code",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -72,11 +69,7 @@ public class ContactsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -118,13 +111,10 @@ public class ContactsListTest : TestBase
                     RegionCode = "region_code",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -134,7 +124,10 @@ public class ContactsListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactsList>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ContactsList>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -164,13 +157,10 @@ public class ContactsListTest : TestBase
                     RegionCode = "region_code",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -180,7 +170,10 @@ public class ContactsListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactsList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ContactsList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<ContactResponse> expectedContacts =
@@ -206,11 +199,7 @@ public class ContactsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -252,13 +241,10 @@ public class ContactsListTest : TestBase
                     RegionCode = "region_code",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -273,24 +259,18 @@ public class ContactsListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ContactsList
-        {
-
-        };
+        var model = new ContactsList { };
 
         Assert.Null(model.Contacts);
-        Assert.False(model.RawData.ContainsKey("contacts"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("contacts"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ContactsList
-        {
-
-        };
+        var model = new ContactsList { };
 
         model.Validate();
     }
@@ -300,16 +280,15 @@ public class ContactsListTest : TestBase
     {
         var model = new ContactsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Contacts = null,Pagination = null,
+            Contacts = null,
+            Pagination = null,
         };
 
         Assert.Null(model.Contacts);
-        Assert.False(model.RawData.ContainsKey("contacts"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("contacts"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
@@ -317,10 +296,9 @@ public class ContactsListTest : TestBase
     {
         var model = new ContactsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Contacts = null,Pagination = null,
+            Contacts = null,
+            Pagination = null,
         };
 
         model.Validate();
@@ -351,13 +329,10 @@ public class ContactsListTest : TestBase
                     RegionCode = "region_code",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

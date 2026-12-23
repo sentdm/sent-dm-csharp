@@ -11,70 +11,61 @@ public class MessageSendParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new MessageSendParams
         {
-            AgentID = null,Channel =
-            [
-                "sms", "whatsapp"
-            ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-            )
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
-                { "foo",
-                [
-                    new()
-                    {
-                        Country = "country",
-                        From =
-                        [
-                            "string"
-                        ],
-                        Strategy = "strategy",
-                    },
-                ] },
-            },MediaUrls =
-            [
-                "string"
-            ],Sandbox = false,ScheduledAt = null,Subject = null,Template = new()
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["string"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            Sandbox = false,
+            ScheduledAt = null,
+            Subject = null,
+            Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
-                    { "name", "John Doe" }, { "order_id", "12345" }
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
                 },
                 Slug = "slug",
-            },Text = null,To =
-            [
-                "+14155551234", "+14155555678"
-            ],IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            Text = null,
+            To = ["+14155551234", "+14155555678"],
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        List<string> expectedChannel =
-        [
-            "sms", "whatsapp"
-        ];
+        List<string> expectedChannel = ["sms", "whatsapp"];
         Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
         {
-            { "foo",
-            [
-                new()
-                {
-                    Country = "country",
-                    From =
-                    [
-                        "string"
-                    ],
-                    Strategy = "strategy",
-                },
-            ] },
+            {
+                "foo",
+                [
+                    new()
+                    {
+                        Country = "country",
+                        From = ["string"],
+                        Strategy = "strategy",
+                    },
+                ]
+            },
         };
-        List<string> expectedMediaUrls =
-        [
-            "string"
-        ];
+        List<string> expectedMediaUrls = ["string"];
         bool expectedSandbox = false;
         TemplateRef expectedTemplate = new()
         {
@@ -82,14 +73,12 @@ public class MessageSendParamsTest : TestBase
             Name = "name",
             Parameters = new Dictionary<string, string>()
             {
-                { "name", "John Doe" }, { "order_id", "12345" }
+                { "name", "John Doe" },
+                { "order_id", "12345" },
             },
             Slug = "slug",
         };
-        List<string> expectedTo =
-        [
-            "+14155551234", "+14155555678"
-        ];
+        List<string> expectedTo = ["+14155551234", "+14155555678"];
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
@@ -136,154 +125,170 @@ public class MessageSendParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new MessageSendParams
         {
-            AgentID = null,Channel =
-            [
-                "sms", "whatsapp"
-            ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-            )
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
-                { "foo",
-                [
-                    new()
-                    {
-                        Country = "country",
-                        From =
-                        [
-                            "string"
-                        ],
-                        Strategy = "strategy",
-                    },
-                ] },
-            },MediaUrls =
-            [
-                "string"
-            ],ScheduledAt = null,Subject = null,Template = new()
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["string"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
-                    { "name", "John Doe" }, { "order_id", "12345" }
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
                 },
                 Slug = "slug",
-            },Text = null,
+            },
+            Text = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.To);
-        Assert.False(parameters.RawBodyData.ContainsKey("to"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.To);
+        Assert.False(parameters.RawBodyData.ContainsKey("to"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new MessageSendParams
         {
-            AgentID = null,Channel =
-            [
-                "sms", "whatsapp"
-            ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-            )
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
-                { "foo",
-                [
-                    new()
-                    {
-                        Country = "country",
-                        From =
-                        [
-                            "string"
-                        ],
-                        Strategy = "strategy",
-                    },
-                ] },
-            },MediaUrls =
-            [
-                "string"
-            ],ScheduledAt = null,Subject = null,Template = new()
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["string"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
-                    { "name", "John Doe" }, { "order_id", "12345" }
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
                 },
                 Slug = "slug",
-            },Text = null,
+            },
+            Text = null,
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,To = null,IdempotencyKey = null,XProfileID = null,
+            Sandbox = null,
+            To = null,
+            IdempotencyKey = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.To);
-        Assert.False(parameters.RawBodyData.ContainsKey("to"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.To);
+        Assert.False(parameters.RawBodyData.ContainsKey("to"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new MessageSendParams
         {
-            Sandbox = false,To =
-            [
-                "+14155551234", "+14155555678"
-            ],IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Sandbox = false,
+            To = ["+14155551234", "+14155555678"],
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.False(parameters.RawBodyData.ContainsKey("agent_id"));Assert.Null(parameters.Channel);
-        Assert.False(parameters.RawBodyData.ContainsKey("channel"));Assert.Null(parameters.Channels);
-        Assert.False(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.MediaUrls);
-        Assert.False(parameters.RawBodyData.ContainsKey("media_urls"));Assert.Null(parameters.ScheduledAt);
-        Assert.False(parameters.RawBodyData.ContainsKey("scheduled_at"));Assert.Null(parameters.Subject);
-        Assert.False(parameters.RawBodyData.ContainsKey("subject"));Assert.Null(parameters.Template);
-        Assert.False(parameters.RawBodyData.ContainsKey("template"));Assert.Null(parameters.Text);
+        Assert.False(parameters.RawBodyData.ContainsKey("agent_id"));
+        Assert.Null(parameters.Channel);
+        Assert.False(parameters.RawBodyData.ContainsKey("channel"));
+        Assert.Null(parameters.Channels);
+        Assert.False(parameters.RawBodyData.ContainsKey("channels"));
+        Assert.Null(parameters.MediaUrls);
+        Assert.False(parameters.RawBodyData.ContainsKey("media_urls"));
+        Assert.Null(parameters.ScheduledAt);
+        Assert.False(parameters.RawBodyData.ContainsKey("scheduled_at"));
+        Assert.Null(parameters.Subject);
+        Assert.False(parameters.RawBodyData.ContainsKey("subject"));
+        Assert.Null(parameters.Template);
+        Assert.False(parameters.RawBodyData.ContainsKey("template"));
+        Assert.Null(parameters.Text);
         Assert.False(parameters.RawBodyData.ContainsKey("text"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new MessageSendParams
         {
-            Sandbox = false,To =
-            [
-                "+14155551234", "+14155555678"
-            ],IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Sandbox = false,
+            To = ["+14155551234", "+14155555678"],
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            AgentID = null,Channel = null,Channels = null,MediaUrls = null,ScheduledAt = null,Subject = null,Template = null,Text = null,
+            AgentID = null,
+            Channel = null,
+            Channels = null,
+            MediaUrls = null,
+            ScheduledAt = null,
+            Subject = null,
+            Template = null,
+            Text = null,
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.True(parameters.RawBodyData.ContainsKey("agent_id"));Assert.Null(parameters.Channel);
-        Assert.True(parameters.RawBodyData.ContainsKey("channel"));Assert.Null(parameters.Channels);
-        Assert.True(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.MediaUrls);
-        Assert.True(parameters.RawBodyData.ContainsKey("media_urls"));Assert.Null(parameters.ScheduledAt);
-        Assert.True(parameters.RawBodyData.ContainsKey("scheduled_at"));Assert.Null(parameters.Subject);
-        Assert.True(parameters.RawBodyData.ContainsKey("subject"));Assert.Null(parameters.Template);
-        Assert.True(parameters.RawBodyData.ContainsKey("template"));Assert.Null(parameters.Text);
+        Assert.True(parameters.RawBodyData.ContainsKey("agent_id"));
+        Assert.Null(parameters.Channel);
+        Assert.True(parameters.RawBodyData.ContainsKey("channel"));
+        Assert.Null(parameters.Channels);
+        Assert.True(parameters.RawBodyData.ContainsKey("channels"));
+        Assert.Null(parameters.MediaUrls);
+        Assert.True(parameters.RawBodyData.ContainsKey("media_urls"));
+        Assert.Null(parameters.ScheduledAt);
+        Assert.True(parameters.RawBodyData.ContainsKey("scheduled_at"));
+        Assert.Null(parameters.Subject);
+        Assert.True(parameters.RawBodyData.ContainsKey("subject"));
+        Assert.Null(parameters.Template);
+        Assert.True(parameters.RawBodyData.ContainsKey("template"));
+        Assert.Null(parameters.Text);
         Assert.True(parameters.RawBodyData.ContainsKey("text"));
-
     }
 
     [Fact]
@@ -291,12 +296,7 @@ public class MessageSendParamsTest : TestBase
     {
         MessageSendParams parameters = new();
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/messages"), url));
     }
@@ -311,15 +311,13 @@ public class MessageSendParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]
@@ -328,31 +326,22 @@ public class MessageSendParamsTest : TestBase
         var parameters = new MessageSendParams
         {
             AgentID = null,
-            Channel =
-            [
-                "sms", "whatsapp"
-            ],
-            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-            )
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
-                { "foo",
-                [
-                    new()
-                    {
-                        Country = "country",
-                        From =
-                        [
-                            "string"
-                        ],
-                        Strategy = "strategy",
-                    },
-                ] },
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["string"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
             },
-            MediaUrls =
-            [
-                "string"
-            ],
+            MediaUrls = ["string"],
             Sandbox = false,
             ScheduledAt = null,
             Subject = null,
@@ -362,15 +351,13 @@ public class MessageSendParamsTest : TestBase
                 Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
-                    { "name", "John Doe" }, { "order_id", "12345" }
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
                 },
                 Slug = "slug",
             },
             Text = null,
-            To =
-            [
-                "+14155551234", "+14155555678"
-            ],
+            To = ["+14155551234", "+14155555678"],
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };

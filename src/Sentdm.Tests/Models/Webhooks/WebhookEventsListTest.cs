@@ -59,13 +59,10 @@ public class WebhookEventsListTest : TestBase
                     ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ResponseBody = "response_body",
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -123,11 +120,7 @@ public class WebhookEventsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -195,13 +188,10 @@ public class WebhookEventsListTest : TestBase
                     ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ResponseBody = "response_body",
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -211,7 +201,10 @@ public class WebhookEventsListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookEventsList>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookEventsList>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -267,13 +260,10 @@ public class WebhookEventsListTest : TestBase
                     ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ResponseBody = "response_body",
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -283,7 +273,10 @@ public class WebhookEventsListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookEventsList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookEventsList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<WebhookDelivery> expectedEvents =
@@ -335,11 +328,7 @@ public class WebhookEventsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -407,13 +396,10 @@ public class WebhookEventsListTest : TestBase
                     ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ResponseBody = "response_body",
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -428,24 +414,18 @@ public class WebhookEventsListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhookEventsList
-        {
-
-        };
+        var model = new WebhookEventsList { };
 
         Assert.Null(model.Events);
-        Assert.False(model.RawData.ContainsKey("events"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("events"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhookEventsList
-        {
-
-        };
+        var model = new WebhookEventsList { };
 
         model.Validate();
     }
@@ -455,16 +435,15 @@ public class WebhookEventsListTest : TestBase
     {
         var model = new WebhookEventsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Events = null,Pagination = null,
+            Events = null,
+            Pagination = null,
         };
 
         Assert.Null(model.Events);
-        Assert.False(model.RawData.ContainsKey("events"));Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("events"));
+        Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
-
     }
 
     [Fact]
@@ -472,10 +451,9 @@ public class WebhookEventsListTest : TestBase
     {
         var model = new WebhookEventsList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Events = null,Pagination = null,
+            Events = null,
+            Pagination = null,
         };
 
         model.Validate();
@@ -532,13 +510,10 @@ public class WebhookEventsListTest : TestBase
                     ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ResponseBody = "response_body",
                 },
-            ],Pagination = new()
+            ],
+            Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

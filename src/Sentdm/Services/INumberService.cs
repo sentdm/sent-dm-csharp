@@ -31,27 +31,26 @@ public interface INumberService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    INumberService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    INumberService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Looks up a normalized phone number. Available fields depend on the provider: a
-/// carrier name can be available without line type, porting or VoIP data. The
-/// internal fallback can create an index contact and seed channel records for a new
-/// number, returning 200 with number, validity, line type and country code when
-/// available.
-/// </summary>
+    /// Looks up a normalized phone number. Available fields depend on the provider: a
+    /// carrier name can be available without line type, porting or VoIP data. The
+    /// internal fallback can create an index contact and seed channel records for a new
+    /// number, returning 200 with number, validity, line type and country code when
+    /// available.
+    /// </summary>
     Task<ApiResponseOfNumberLookupResult> Lookup(
         NumberLookupParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Lookup(NumberLookupParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Lookup(NumberLookupParams, CancellationToken)"/>
     Task<ApiResponseOfNumberLookupResult> Lookup(
         string phoneNumber,
         NumberLookupParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -65,24 +64,21 @@ public interface INumberServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    INumberServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    INumberServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/numbers/lookup/{phoneNumber}</c>, but is otherwise the
-/// same as <see cref="INumberService.Lookup(NumberLookupParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/numbers/lookup/{phoneNumber}</c>, but is otherwise the
+    /// same as <see cref="INumberService.Lookup(NumberLookupParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfNumberLookupResult>> Lookup(
         NumberLookupParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Lookup(NumberLookupParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Lookup(NumberLookupParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfNumberLookupResult>> Lookup(
         string phoneNumber,
         NumberLookupParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

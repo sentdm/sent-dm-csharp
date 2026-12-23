@@ -20,21 +20,25 @@ namespace Sentdm.Models.SenderProfiles;
 /// than brand and campaign, where supplying data is the act of owning; it becomes
 /// ordinary the moment billing gains a contact or a payment method to carry.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<SenderProfileBillingRequest, SenderProfileBillingRequestFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<SenderProfileBillingRequest, SenderProfileBillingRequestFromRaw>)
+)]
 public sealed record class SenderProfileBillingRequest : JsonModel
 {
     /// <summary>
     /// Whether the parent organization pays. false is the profile paying for itself.
     /// </summary>
-    public bool? Inherit {
-        get {
+    public bool? Inherit
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "inherit"
-            );
+            return this._rawData.GetNullableStruct<bool>("inherit");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -44,35 +48,38 @@ public sealed record class SenderProfileBillingRequest : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.Inherit; }
+    {
+        _ = this.Inherit;
+    }
 
-    public SenderProfileBillingRequest ()
-    {  }
+    public SenderProfileBillingRequest() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileBillingRequest (
-        SenderProfileBillingRequest senderProfileBillingRequest
-    ) : base(senderProfileBillingRequest)
-    {  }
-    #pragma warning restore CS8618
+    public SenderProfileBillingRequest(SenderProfileBillingRequest senderProfileBillingRequest)
+        : base(senderProfileBillingRequest) { }
+#pragma warning restore CS8618
 
-    public SenderProfileBillingRequest (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public SenderProfileBillingRequest(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileBillingRequest (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SenderProfileBillingRequest(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileBillingRequestFromRaw.FromRawUnchecked"/>
     public static SenderProfileBillingRequest FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SenderProfileBillingRequestFromRaw : IFromRawJson<SenderProfileBillingRequest>
@@ -80,6 +87,5 @@ class SenderProfileBillingRequestFromRaw : IFromRawJson<SenderProfileBillingRequ
     /// <inheritdoc/>
     public SenderProfileBillingRequest FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SenderProfileBillingRequest.FromRawUnchecked(rawData);
+    ) => SenderProfileBillingRequest.FromRawUnchecked(rawData);
 }

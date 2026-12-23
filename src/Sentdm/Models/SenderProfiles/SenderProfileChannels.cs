@@ -28,12 +28,12 @@ public sealed record class SenderProfileChannels : JsonModel
     /// fields must be present; the agent is created alongside the profile in one
     /// call. Omitting opt_in_screenshot_url is allowed.
     /// </summary>
-    public SenderProfileRcs? Rcs {
-        get {
+    public SenderProfileRcs? Rcs
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SenderProfileRcs>(
-                "rcs"
-            );
+            return this._rawData.GetNullableClass<SenderProfileRcs>("rcs");
         }
         init { this._rawData.Set("rcs", value); }
     }
@@ -50,12 +50,12 @@ public sealed record class SenderProfileChannels : JsonModel
     /// is keyed on (country, number type), and that pair decides which fields brand
     /// accepts and what compliance is asked for.
     /// </summary>
-    public SenderProfileSms? Sms {
-        get {
+    public SenderProfileSms? Sms
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SenderProfileSms>(
-                "sms"
-            );
+            return this._rawData.GetNullableClass<SenderProfileSms>("sms");
         }
         init { this._rawData.Set("sms", value); }
     }
@@ -81,12 +81,12 @@ public sealed record class SenderProfileChannels : JsonModel
     /// Manager is skilled work in a console they were never meant to see, and it
     /// would say nothing about which solution the account came from or when it is revoked.
     /// </summary>
-    public SenderProfileWhatsapp? Whatsapp {
-        get {
+    public SenderProfileWhatsapp? Whatsapp
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SenderProfileWhatsapp>(
-                "whatsapp"
-            );
+            return this._rawData.GetNullableClass<SenderProfileWhatsapp>("whatsapp");
         }
         init { this._rawData.Set("whatsapp", value); }
     }
@@ -99,33 +99,34 @@ public sealed record class SenderProfileChannels : JsonModel
         this.Whatsapp?.Validate();
     }
 
-    public SenderProfileChannels ()
-    {  }
+    public SenderProfileChannels() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileChannels (
-        SenderProfileChannels senderProfileChannels
-    ) : base(senderProfileChannels)
-    {  }
-    #pragma warning restore CS8618
+    public SenderProfileChannels(SenderProfileChannels senderProfileChannels)
+        : base(senderProfileChannels) { }
+#pragma warning restore CS8618
 
-    public SenderProfileChannels (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public SenderProfileChannels(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileChannels (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SenderProfileChannels(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileChannelsFromRaw.FromRawUnchecked"/>
     public static SenderProfileChannels FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SenderProfileChannelsFromRaw : IFromRawJson<SenderProfileChannels>
@@ -133,6 +134,5 @@ class SenderProfileChannelsFromRaw : IFromRawJson<SenderProfileChannels>
     /// <inheritdoc/>
     public SenderProfileChannels FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SenderProfileChannels.FromRawUnchecked(rawData);
+    ) => SenderProfileChannels.FromRawUnchecked(rawData);
 }

@@ -16,15 +16,17 @@ public sealed record class AccountRcsChannel : JsonModel
     /// <summary>
     /// Whether RCS is configured for this account
     /// </summary>
-    public bool? Configured {
-        get {
+    public bool? Configured
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "configured"
-            );
+            return this._rawData.GetNullableStruct<bool>("configured");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -35,12 +37,12 @@ public sealed record class AccountRcsChannel : JsonModel
     /// <summary>
     /// RCS-enabled phone number in E.164 format
     /// </summary>
-    public string? PhoneNumber {
-        get {
+    public string? PhoneNumber
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "phone_number"
-            );
+            return this._rawData.GetNullableClass<string>("phone_number");
         }
         init { this._rawData.Set("phone_number", value); }
     }
@@ -52,38 +54,39 @@ public sealed record class AccountRcsChannel : JsonModel
         _ = this.PhoneNumber;
     }
 
-    public AccountRcsChannel ()
-    {  }
+    public AccountRcsChannel() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AccountRcsChannel (AccountRcsChannel accountRcsChannel) : base(
-        accountRcsChannel
-    )
-    {  }
-    #pragma warning restore CS8618
+    public AccountRcsChannel(AccountRcsChannel accountRcsChannel)
+        : base(accountRcsChannel) { }
+#pragma warning restore CS8618
 
-    public AccountRcsChannel (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public AccountRcsChannel(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    AccountRcsChannel (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    AccountRcsChannel(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="AccountRcsChannelFromRaw.FromRawUnchecked"/>
     public static AccountRcsChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class AccountRcsChannelFromRaw : IFromRawJson<AccountRcsChannel>
 {
     /// <inheritdoc/>
-    public AccountRcsChannel FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>AccountRcsChannel.FromRawUnchecked(rawData);
+    public AccountRcsChannel FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        AccountRcsChannel.FromRawUnchecked(rawData);
 }

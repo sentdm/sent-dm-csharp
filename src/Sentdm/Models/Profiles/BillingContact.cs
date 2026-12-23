@@ -13,42 +13,42 @@ namespace Sentdm.Models.Profiles;
 [JsonConverter(typeof(JsonModelConverter<BillingContact, BillingContactFromRaw>))]
 public sealed record class BillingContact : JsonModel
 {
-    public string? Address {
-        get {
+    public string? Address
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "address"
-            );
+            return this._rawData.GetNullableClass<string>("address");
         }
         init { this._rawData.Set("address", value); }
     }
 
-    public string? Email {
-        get {
+    public string? Email
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "email"
-            );
+            return this._rawData.GetNullableClass<string>("email");
         }
         init { this._rawData.Set("email", value); }
     }
 
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawData.GetNullableClass<string>("name");
         }
         init { this._rawData.Set("name", value); }
     }
 
-    public string? Phone {
-        get {
+    public string? Phone
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "phone"
-            );
+            return this._rawData.GetNullableClass<string>("phone");
         }
         init { this._rawData.Set("phone", value); }
     }
@@ -62,36 +62,37 @@ public sealed record class BillingContact : JsonModel
         _ = this.Phone;
     }
 
-    public BillingContact ()
-    {  }
+    public BillingContact() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BillingContact (BillingContact billingContact) : base(billingContact)
-    {  }
-    #pragma warning restore CS8618
+    public BillingContact(BillingContact billingContact)
+        : base(billingContact) { }
+#pragma warning restore CS8618
 
-    public BillingContact (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public BillingContact(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    BillingContact (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    BillingContact(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="BillingContactFromRaw.FromRawUnchecked"/>
-    public static BillingContact FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static BillingContact FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class BillingContactFromRaw : IFromRawJson<BillingContact>
 {
     /// <inheritdoc/>
-    public BillingContact FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>BillingContact.FromRawUnchecked(rawData);
+    public BillingContact FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        BillingContact.FromRawUnchecked(rawData);
 }

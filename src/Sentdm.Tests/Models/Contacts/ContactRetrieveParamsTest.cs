@@ -9,11 +9,10 @@ public class ContactRetrieveParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new ContactRetrieveParams
         {
-            ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
@@ -26,23 +25,15 @@ public class ContactRetrieveParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
-        var parameters = new ContactRetrieveParams
-        {
-            ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
-        };
+        var parameters = new ContactRetrieveParams { ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8" };
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new ContactRetrieveParams
         {
             ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
@@ -53,25 +44,21 @@ public class ContactRetrieveParamsTest : TestBase
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void Url_Works()
     {
-        ContactRetrieveParams parameters = new()
-        {
-            ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
-        };
+        ContactRetrieveParams parameters = new() { ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8" };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://api.sent.dm/v3/contacts/6ba7b810-9dad-11d1-80b4-00c04fd430c8"),
+                url
+            )
         );
-
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/contacts/6ba7b810-9dad-11d1-80b4-00c04fd430c8"), url));
     }
 
     [Fact]
@@ -84,15 +71,12 @@ public class ContactRetrieveParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]

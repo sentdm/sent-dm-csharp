@@ -11,7 +11,12 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-            MediaType = "mediaType",MimeType = "mimeType",SizeBytes = 0,SourceHashSha256 = "sourceHashSha256",ThumbnailUrl = "thumbnailUrl",Url = "url",
+            MediaType = "mediaType",
+            MimeType = "mimeType",
+            SizeBytes = 0,
+            SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
+            Url = "url",
         };
 
         string expectedMediaType = "mediaType";
@@ -34,11 +39,19 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-            MediaType = "mediaType",MimeType = "mimeType",SizeBytes = 0,SourceHashSha256 = "sourceHashSha256",ThumbnailUrl = "thumbnailUrl",Url = "url",
+            MediaType = "mediaType",
+            MimeType = "mimeType",
+            SizeBytes = 0,
+            SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
+            Url = "url",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageMedia>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageMedia>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -48,11 +61,19 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-            MediaType = "mediaType",MimeType = "mimeType",SizeBytes = 0,SourceHashSha256 = "sourceHashSha256",ThumbnailUrl = "thumbnailUrl",Url = "url",
+            MediaType = "mediaType",
+            MimeType = "mimeType",
+            SizeBytes = 0,
+            SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
+            Url = "url",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageMedia>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageMedia>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedMediaType = "mediaType";
@@ -75,7 +96,12 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-            MediaType = "mediaType",MimeType = "mimeType",SizeBytes = 0,SourceHashSha256 = "sourceHashSha256",ThumbnailUrl = "thumbnailUrl",Url = "url",
+            MediaType = "mediaType",
+            MimeType = "mimeType",
+            SizeBytes = 0,
+            SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
+            Url = "url",
         };
 
         model.Validate();
@@ -84,28 +110,26 @@ public class MessageMediaTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageMedia
-        {
-
-        };
+        var model = new MessageMedia { };
 
         Assert.Null(model.MediaType);
-        Assert.False(model.RawData.ContainsKey("mediaType"));Assert.Null(model.MimeType);
-        Assert.False(model.RawData.ContainsKey("mimeType"));Assert.Null(model.SizeBytes);
-        Assert.False(model.RawData.ContainsKey("sizeBytes"));Assert.Null(model.SourceHashSha256);
-        Assert.False(model.RawData.ContainsKey("sourceHashSha256"));Assert.Null(model.ThumbnailUrl);
-        Assert.False(model.RawData.ContainsKey("thumbnailUrl"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("mediaType"));
+        Assert.Null(model.MimeType);
+        Assert.False(model.RawData.ContainsKey("mimeType"));
+        Assert.Null(model.SizeBytes);
+        Assert.False(model.RawData.ContainsKey("sizeBytes"));
+        Assert.Null(model.SourceHashSha256);
+        Assert.False(model.RawData.ContainsKey("sourceHashSha256"));
+        Assert.Null(model.ThumbnailUrl);
+        Assert.False(model.RawData.ContainsKey("thumbnailUrl"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageMedia
-        {
-
-        };
+        var model = new MessageMedia { };
 
         model.Validate();
     }
@@ -115,19 +139,26 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-
-
-            MediaType = null,MimeType = null,SizeBytes = null,SourceHashSha256 = null,ThumbnailUrl = null,Url = null,
+            MediaType = null,
+            MimeType = null,
+            SizeBytes = null,
+            SourceHashSha256 = null,
+            ThumbnailUrl = null,
+            Url = null,
         };
 
         Assert.Null(model.MediaType);
-        Assert.True(model.RawData.ContainsKey("mediaType"));Assert.Null(model.MimeType);
-        Assert.True(model.RawData.ContainsKey("mimeType"));Assert.Null(model.SizeBytes);
-        Assert.True(model.RawData.ContainsKey("sizeBytes"));Assert.Null(model.SourceHashSha256);
-        Assert.True(model.RawData.ContainsKey("sourceHashSha256"));Assert.Null(model.ThumbnailUrl);
-        Assert.True(model.RawData.ContainsKey("thumbnailUrl"));Assert.Null(model.Url);
+        Assert.True(model.RawData.ContainsKey("mediaType"));
+        Assert.Null(model.MimeType);
+        Assert.True(model.RawData.ContainsKey("mimeType"));
+        Assert.Null(model.SizeBytes);
+        Assert.True(model.RawData.ContainsKey("sizeBytes"));
+        Assert.Null(model.SourceHashSha256);
+        Assert.True(model.RawData.ContainsKey("sourceHashSha256"));
+        Assert.Null(model.ThumbnailUrl);
+        Assert.True(model.RawData.ContainsKey("thumbnailUrl"));
+        Assert.Null(model.Url);
         Assert.True(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
@@ -135,9 +166,12 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-
-
-            MediaType = null,MimeType = null,SizeBytes = null,SourceHashSha256 = null,ThumbnailUrl = null,Url = null,
+            MediaType = null,
+            MimeType = null,
+            SizeBytes = null,
+            SourceHashSha256 = null,
+            ThumbnailUrl = null,
+            Url = null,
         };
 
         model.Validate();
@@ -148,7 +182,12 @@ public class MessageMediaTest : TestBase
     {
         var model = new MessageMedia
         {
-            MediaType = "mediaType",MimeType = "mimeType",SizeBytes = 0,SourceHashSha256 = "sourceHashSha256",ThumbnailUrl = "thumbnailUrl",Url = "url",
+            MediaType = "mediaType",
+            MimeType = "mimeType",
+            SizeBytes = 0,
+            SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
+            Url = "url",
         };
 
         MessageMedia copied = new(model);

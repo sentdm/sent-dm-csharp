@@ -9,11 +9,10 @@ public class NumberLookupParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new NumberLookupParams
         {
-            PhoneNumber = "+12025551234",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            PhoneNumber = "+12025551234",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedPhoneNumber = "+12025551234";
@@ -26,23 +25,15 @@ public class NumberLookupParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
-        var parameters = new NumberLookupParams
-        {
-            PhoneNumber = "+12025551234",
-        };
+        var parameters = new NumberLookupParams { PhoneNumber = "+12025551234" };
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new NumberLookupParams
         {
             PhoneNumber = "+12025551234",
@@ -53,7 +44,6 @@ public class NumberLookupParamsTest : TestBase
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
@@ -61,14 +51,11 @@ public class NumberLookupParamsTest : TestBase
     {
         NumberLookupParams parameters = new() { PhoneNumber = "+12025551234" };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/numbers/lookup/+12025551234"), url));
+        Assert.True(
+            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/numbers/lookup/+12025551234"), url)
+        );
     }
 
     [Fact]
@@ -81,15 +68,12 @@ public class NumberLookupParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]

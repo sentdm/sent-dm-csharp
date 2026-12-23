@@ -62,15 +62,17 @@ public record class MarketRetrieveParams : ParamsBase
 
     public string? Type { get; init; }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -78,22 +80,20 @@ public record class MarketRetrieveParams : ParamsBase
         }
     }
 
-    public MarketRetrieveParams ()
-    {  }
+    public MarketRetrieveParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MarketRetrieveParams (
-        MarketRetrieveParams marketRetrieveParams
-    ) : base(marketRetrieveParams)
+    public MarketRetrieveParams(MarketRetrieveParams marketRetrieveParams)
+        : base(marketRetrieveParams)
     {
         this.Channel = marketRetrieveParams.Channel;
         this.Country = marketRetrieveParams.Country;
         this.Type = marketRetrieveParams.Type;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public MarketRetrieveParams (
+    public MarketRetrieveParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -102,9 +102,9 @@ public record class MarketRetrieveParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MarketRetrieveParams (
+    MarketRetrieveParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         string channel,
@@ -118,7 +118,7 @@ public record class MarketRetrieveParams : ParamsBase
         this.Country = country;
         this.Type = type;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static MarketRetrieveParams FromRawUnchecked(
@@ -135,20 +135,27 @@ public record class MarketRetrieveParams : ParamsBase
             channel,
             country,
             type
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
-        ["Country"] = JsonSerializer.SerializeToElement(this.Country),
-        ["Type"] = JsonSerializer.SerializeToElement(this.Type),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
+                    ["Country"] = JsonSerializer.SerializeToElement(this.Country),
+                    ["Type"] = JsonSerializer.SerializeToElement(this.Type),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(MarketRetrieveParams? other)
     {
@@ -156,25 +163,25 @@ public record class MarketRetrieveParams : ParamsBase
         {
             return false;
         }
-        return this.Channel.Equals(other.Channel)&&this.Country.Equals(other.Country)&&(this.Type?.Equals(other.Type) ?? other.Type == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
+        return this.Channel.Equals(other.Channel)
+            && this.Country.Equals(other.Country)
+            && (this.Type?.Equals(other.Type) ?? other.Type == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}/{1}/{2}",
-            this.Channel,
-            this.Country,
-            this.Type)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/v3/channels/{0}/{1}/{2}", this.Channel, this.Country, this.Type)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -184,5 +191,7 @@ public record class MarketRetrieveParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

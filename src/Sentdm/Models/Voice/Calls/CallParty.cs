@@ -17,15 +17,17 @@ public sealed record class CallParty : JsonModel
     /// user for one of your app users, number for a phone number, conference for
     /// a room, anonymous for a caller who withheld their number
     /// </summary>
-    public string? Kind {
-        get {
+    public string? Kind
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "kind"
-            );
+            return this._rawData.GetNullableClass<string>("kind");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -37,12 +39,12 @@ public sealed record class CallParty : JsonModel
     /// The app user's identity, the phone number in E.164 format, or the room name.
     /// Null when the kind is anonymous
     /// </summary>
-    public string? Value {
-        get {
+    public string? Value
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "value"
-            );
+            return this._rawData.GetNullableClass<string>("value");
         }
         init { this._rawData.Set("value", value); }
     }
@@ -54,36 +56,37 @@ public sealed record class CallParty : JsonModel
         _ = this.Value;
     }
 
-    public CallParty ()
-    {  }
+    public CallParty() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallParty (CallParty callParty) : base(callParty)
-    {  }
-    #pragma warning restore CS8618
+    public CallParty(CallParty callParty)
+        : base(callParty) { }
+#pragma warning restore CS8618
 
-    public CallParty (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public CallParty(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallParty (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    CallParty(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="CallPartyFromRaw.FromRawUnchecked"/>
-    public static CallParty FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static CallParty FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class CallPartyFromRaw : IFromRawJson<CallParty>
 {
     /// <inheritdoc/>
-    public CallParty FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>CallParty.FromRawUnchecked(rawData);
+    public CallParty FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CallParty.FromRawUnchecked(rawData);
 }

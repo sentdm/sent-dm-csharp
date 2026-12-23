@@ -51,103 +51,95 @@ public interface ICallService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    ICallService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    ICallService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     IParticipantService Participants { get; }
 
     /// <summary>
-/// Retrieves one of your calls by id: the parties, the owning number, the phone
-/// number the call was connected to and the caller id it showed, the current status
-/// with its failure reason, duration, price with the billed legs and what each
-/// cost, recording availability, and a timeline of when the call entered each
-/// status.
-/// </summary>
+    /// Retrieves one of your calls by id: the parties, the owning number, the phone
+    /// number the call was connected to and the caller id it showed, the current status
+    /// with its failure reason, duration, price with the billed legs and what each
+    /// cost, recording availability, and a timeline of when the call entered each
+    /// status.
+    /// </summary>
     Task<ApiResponseOfCall> Retrieve(
         CallRetrieveParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Retrieve(CallRetrieveParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Retrieve(CallRetrieveParams, CancellationToken)"/>
     Task<ApiResponseOfCall> Retrieve(
         string id,
         CallRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Retrieves a paginated list of your calls, most recent first. Filter by
-/// direction, status, the owning number, the mode (inapp, or agent for calls your
-/// voice agents answered), the agent that answered, and the time the call started
-/// (from and to are inclusive). Each call carries the phone number it was connected
-/// to, the caller id it showed, and the billed legs with what each cost. Use the
-/// call webhooks for real-time updates; this list is for looking calls up
-/// afterwards.
-/// </summary>
+    /// Retrieves a paginated list of your calls, most recent first. Filter by
+    /// direction, status, the owning number, the mode (inapp, or agent for calls your
+    /// voice agents answered), the agent that answered, and the time the call started
+    /// (from and to are inclusive). Each call carries the phone number it was connected
+    /// to, the caller id it showed, and the billed legs with what each cost. Use the
+    /// call webhooks for real-time updates; this list is for looking calls up
+    /// afterwards.
+    /// </summary>
     Task<CallListPage> List(
         CallListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Ends one of your live calls. The call then ends the way any other call does once
-/// the disconnect is reported: an answered call as COMPLETED with call.completed, a
-/// call still ringing as NO_ANSWER, REJECTED or FAILED with call.failed. A call
-/// that has already ended answers 409, as do a call with no phone leg, such as one
-/// between two app users, and a call one of your voice agents answers.
-/// </summary>
-    Task Hangup(
-        CallHangupParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Hangup(CallHangupParams, CancellationToken)"/>
+    /// Ends one of your live calls. The call then ends the way any other call does once
+    /// the disconnect is reported: an answered call as COMPLETED with call.completed, a
+    /// call still ringing as NO_ANSWER, REJECTED or FAILED with call.failed. A call
+    /// that has already ended answers 409, as do a call with no phone leg, such as one
+    /// between two app users, and a call one of your voice agents answers.
+    /// </summary>
+    Task Hangup(CallHangupParams parameters, CancellationToken cancellationToken = default);
+
+    /// <inheritdoc cref="Hangup(CallHangupParams, CancellationToken)"/>
     Task Hangup(
         string id,
         CallHangupParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns pre-signed links to the recordings of one of your calls, each valid
-/// until its url_expires_at. A recording appears once the call was recorded, by a
-/// connect answer with record set, a startRecording instruction or the recordings
-/// command, and the call.recording_ready webhook has been sent; until then, and for
-/// a call that was never recorded, the list is empty. A call recorded more than
-/// once lists every recording, oldest first, each under the recording_id its
-/// call.recording_ready webhook carried.
-/// </summary>
+    /// Returns pre-signed links to the recordings of one of your calls, each valid
+    /// until its url_expires_at. A recording appears once the call was recorded, by a
+    /// connect answer with record set, a startRecording instruction or the recordings
+    /// command, and the call.recording_ready webhook has been sent; until then, and for
+    /// a call that was never recorded, the list is empty. A call recorded more than
+    /// once lists every recording, oldest first, each under the recording_id its
+    /// call.recording_ready webhook carried.
+    /// </summary>
     Task<ApiResponseOfCallRecordings> ListRecordings(
         CallListRecordingsParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="ListRecordings(CallListRecordingsParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="ListRecordings(CallListRecordingsParams, CancellationToken)"/>
     Task<ApiResponseOfCallRecordings> ListRecordings(
         string id,
         CallListRecordingsParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Starts or stops recording one of your live calls. Use start to begin recording
-/// mid-call, or stop to end a recording, whether it was started here or by a
-/// connect answer with record set. A call that has already ended answers 409, as do
-/// a call with no phone leg, such as one between two app users, and a call one of
-/// your voice agents answers, neither of which can be recorded this way.
-/// </summary>
-    Task Record(
-        CallRecordParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Record(CallRecordParams, CancellationToken)"/>
+    /// Starts or stops recording one of your live calls. Use start to begin recording
+    /// mid-call, or stop to end a recording, whether it was started here or by a
+    /// connect answer with record set. A call that has already ended answers 409, as do
+    /// a call with no phone leg, such as one between two app users, and a call one of
+    /// your voice agents answers, neither of which can be recorded this way.
+    /// </summary>
+    Task Record(CallRecordParams parameters, CancellationToken cancellationToken = default);
+
+    /// <inheritdoc cref="Record(CallRecordParams, CancellationToken)"/>
     Task Record(
         string id,
         CallRecordParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -161,84 +153,80 @@ public interface ICallServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    ICallServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    ICallServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     IParticipantServiceWithRawResponse Participants { get; }
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}</c>, but is otherwise the
-/// same as <see cref="ICallService.Retrieve(CallRetrieveParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}</c>, but is otherwise the
+    /// same as <see cref="ICallService.Retrieve(CallRetrieveParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfCall>> Retrieve(
         CallRetrieveParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Retrieve(CallRetrieveParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Retrieve(CallRetrieveParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfCall>> Retrieve(
         string id,
         CallRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/voice/calls</c>, but is otherwise the
-/// same as <see cref="ICallService.List(CallListParams?, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/voice/calls</c>, but is otherwise the
+    /// same as <see cref="ICallService.List(CallListParams?, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<CallListPage>> List(
         CallListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/hangup</c>, but is otherwise the
-/// same as <see cref="ICallService.Hangup(CallHangupParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/hangup</c>, but is otherwise the
+    /// same as <see cref="ICallService.Hangup(CallHangupParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse> Hangup(
         CallHangupParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Hangup(CallHangupParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Hangup(CallHangupParams, CancellationToken)"/>
     Task<HttpResponse> Hangup(
         string id,
         CallHangupParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}/recordings</c>, but is otherwise the
-/// same as <see cref="ICallService.ListRecordings(CallListRecordingsParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}/recordings</c>, but is otherwise the
+    /// same as <see cref="ICallService.ListRecordings(CallListRecordingsParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfCallRecordings>> ListRecordings(
         CallListRecordingsParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="ListRecordings(CallListRecordingsParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="ListRecordings(CallListRecordingsParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfCallRecordings>> ListRecordings(
         string id,
         CallListRecordingsParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/recordings</c>, but is otherwise the
-/// same as <see cref="ICallService.Record(CallRecordParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/recordings</c>, but is otherwise the
+    /// same as <see cref="ICallService.Record(CallRecordParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse> Record(
         CallRecordParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Record(CallRecordParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Record(CallRecordParams, CancellationToken)"/>
     Task<HttpResponse> Record(
         string id,
         CallRecordParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

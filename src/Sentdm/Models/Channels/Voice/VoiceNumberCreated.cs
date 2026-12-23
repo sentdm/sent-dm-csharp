@@ -19,12 +19,12 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// It wins over callback_url for calls to the number; calls your app places from
     /// the number still follow your app. Null when no agent answers the number.
     /// </summary>
-    public string? AgentID {
-        get {
+    public string? AgentID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "agent_id"
-            );
+            return this._rawData.GetNullableClass<string>("agent_id");
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -35,25 +35,27 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// decides the call. The signing secret is not on this read; it is shown when
     /// voice is turned on and by the rotate endpoint.
     /// </summary>
-    public string? CallbackUrl {
-        get {
+    public string? CallbackUrl
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "callback_url"
-            );
+            return this._rawData.GetNullableClass<string>("callback_url");
         }
         init { this._rawData.Set("callback_url", value); }
     }
 
-    public DateTimeOffset? CreatedAt {
-        get {
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "created_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,15 +68,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// token names no number. Exactly one active voice number carries it while the
     /// profile has any.
     /// </summary>
-    public bool? DefaultForAppCalls {
-        get {
+    public bool? DefaultForAppCalls
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "default_for_app_calls"
-            );
+            return this._rawData.GetNullableStruct<bool>("default_for_app_calls");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -85,15 +89,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// <summary>
     /// The number, in E.164.
     /// </summary>
-    public string? Number {
-        get {
+    public string? Number
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "number"
-            );
+            return this._rawData.GetNullableClass<string>("number");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -108,15 +114,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// calls possibly unanswered until then; callback, your callback_url; or none,
     /// in which case calls to it are declined.
     /// </summary>
-    public string? RoutesTo {
-        get {
+    public string? RoutesTo
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "routes_to"
-            );
+            return this._rawData.GetNullableClass<string>("routes_to");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -127,15 +135,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// <summary>
     /// The voice sender's UUID, usable in agent channels.sender_ids.
     /// </summary>
-    public string? SenderID {
-        get {
+    public string? SenderID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_id"
-            );
+            return this._rawData.GetNullableClass<string>("sender_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -148,15 +158,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// provisions: a number the customer holds can carry calls the moment voice is
     /// turned on for it.
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -164,15 +176,17 @@ public sealed record class VoiceNumberCreated : JsonModel
         }
     }
 
-    public DateTimeOffset? UpdatedAt {
-        get {
+    public DateTimeOffset? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -186,15 +200,17 @@ public sealed record class VoiceNumberCreated : JsonModel
     /// it now. Verify a question exactly as you verify a webhook, with X-Webhook-ID,
     /// X-Webhook-Timestamp and the body.
     /// </summary>
-    public string? CallbackSecret {
-        get {
+    public string? CallbackSecret
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "callback_secret"
-            );
+            return this._rawData.GetNullableClass<string>("callback_secret");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -202,19 +218,19 @@ public sealed record class VoiceNumberCreated : JsonModel
         }
     }
 
-    public static implicit operator VoiceNumber (
-        VoiceNumberCreated voiceNumberCreated
-    )=> new() {
-        AgentID = voiceNumberCreated.AgentID,
-        CallbackUrl = voiceNumberCreated.CallbackUrl,
-        CreatedAt = voiceNumberCreated.CreatedAt,
-        DefaultForAppCalls = voiceNumberCreated.DefaultForAppCalls,
-        Number = voiceNumberCreated.Number,
-        RoutesTo = voiceNumberCreated.RoutesTo,
-        SenderID = voiceNumberCreated.SenderID,
-        Status = voiceNumberCreated.Status,
-        UpdatedAt = voiceNumberCreated.UpdatedAt
-    } ;
+    public static implicit operator VoiceNumber(VoiceNumberCreated voiceNumberCreated) =>
+        new()
+        {
+            AgentID = voiceNumberCreated.AgentID,
+            CallbackUrl = voiceNumberCreated.CallbackUrl,
+            CreatedAt = voiceNumberCreated.CreatedAt,
+            DefaultForAppCalls = voiceNumberCreated.DefaultForAppCalls,
+            Number = voiceNumberCreated.Number,
+            RoutesTo = voiceNumberCreated.RoutesTo,
+            SenderID = voiceNumberCreated.SenderID,
+            Status = voiceNumberCreated.Status,
+            UpdatedAt = voiceNumberCreated.UpdatedAt,
+        };
 
     /// <inheritdoc/>
     public override void Validate()
@@ -231,48 +247,55 @@ public sealed record class VoiceNumberCreated : JsonModel
         _ = this.CallbackSecret;
     }
 
-    public VoiceNumberCreated ()
-    {  }
+    public VoiceNumberCreated() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceNumberCreated (VoiceNumberCreated voiceNumberCreated) : base(
-        voiceNumberCreated
-    )
-    {  }
-    #pragma warning restore CS8618
+    public VoiceNumberCreated(VoiceNumberCreated voiceNumberCreated)
+        : base(voiceNumberCreated) { }
+#pragma warning restore CS8618
 
-    public VoiceNumberCreated (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceNumberCreated(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceNumberCreated (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceNumberCreated(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceNumberCreatedFromRaw.FromRawUnchecked"/>
     public static VoiceNumberCreated FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceNumberCreatedFromRaw : IFromRawJson<VoiceNumberCreated>
 {
     /// <inheritdoc/>
-    public VoiceNumberCreated FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceNumberCreated.FromRawUnchecked(rawData);
+    public VoiceNumberCreated FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceNumberCreated.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// A voice number as it was just turned on: the same facts GET /v3/channels reports,
 /// plus the one it never shows, the signing secret.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties, SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponsePropertiesFromRaw>))]
-public sealed record class SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties,
+        SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponsePropertiesFromRaw
+    >)
+)]
+public sealed record class SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties
+    : JsonModel
 {
     /// <summary>
     /// The whsec_ secret every question to callback_url is signed with. Shown here
@@ -280,15 +303,17 @@ public sealed record class SentDmServicesEndpointsCustomerApIv3ChannelsResponses
     /// it now. Verify a question exactly as you verify a webhook, with X-Webhook-ID,
     /// X-Webhook-Timestamp and the body.
     /// </summary>
-    public string? CallbackSecret {
-        get {
+    public string? CallbackSecret
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "callback_secret"
-            );
+            return this._rawData.GetNullableClass<string>("callback_secret");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -298,46 +323,57 @@ public sealed record class SentDmServicesEndpointsCustomerApIv3ChannelsResponses
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.CallbackSecret; }
+    {
+        _ = this.CallbackSecret;
+    }
 
-    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties (
+    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties()
+    { }
 
-    )
-    {  }
-
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties (
+    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties(
         SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties sentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties
-    ) : base(
-        sentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties
     )
-    {  }
-    #pragma warning restore CS8618
+        : base(
+            sentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties
+        ) { }
+#pragma warning restore CS8618
 
-    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties (
+    public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { this._rawData = new(rawData); }
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties (
+    SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties(
         FrozenDictionary<string, JsonElement> rawData
     )
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponsePropertiesFromRaw.FromRawUnchecked"/>
     public static SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-}class SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponsePropertiesFromRaw : IFromRawJson<SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties>
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponsePropertiesFromRaw
+    : IFromRawJson<SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties>
 {
     /// <inheritdoc/>
     public SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties.FromRawUnchecked(rawData);
+    ) =>
+        SentDmServicesEndpointsCustomerApIv3ChannelsResponsesVoiceNumberCreatedResponseProperties.FromRawUnchecked(
+            rawData
+        );
 }

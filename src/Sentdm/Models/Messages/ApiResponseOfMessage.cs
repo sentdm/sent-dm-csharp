@@ -21,12 +21,12 @@ public sealed record class ApiResponseOfMessage : JsonModel
     /// ScheduledMessageResponse, and the endpoint decides which of the two to answer
     /// with. From always returns this type.
     /// </summary>
-    public Message? Data {
-        get {
+    public Message? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Message>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<Message>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -34,12 +34,12 @@ public sealed record class ApiResponseOfMessage : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -47,15 +47,17 @@ public sealed record class ApiResponseOfMessage : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,15 +68,17 @@ public sealed record class ApiResponseOfMessage : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -91,33 +95,34 @@ public sealed record class ApiResponseOfMessage : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfMessage ()
-    {  }
+    public ApiResponseOfMessage() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfMessage (
-        ApiResponseOfMessage apiResponseOfMessage
-    ) : base(apiResponseOfMessage)
-    {  }
-    #pragma warning restore CS8618
+    public ApiResponseOfMessage(ApiResponseOfMessage apiResponseOfMessage)
+        : base(apiResponseOfMessage) { }
+#pragma warning restore CS8618
 
-    public ApiResponseOfMessage (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ApiResponseOfMessage(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfMessage (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ApiResponseOfMessage(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfMessageFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfMessage FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ApiResponseOfMessageFromRaw : IFromRawJson<ApiResponseOfMessage>
@@ -125,6 +130,5 @@ class ApiResponseOfMessageFromRaw : IFromRawJson<ApiResponseOfMessage>
     /// <inheritdoc/>
     public ApiResponseOfMessage FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ApiResponseOfMessage.FromRawUnchecked(rawData);
+    ) => ApiResponseOfMessage.FromRawUnchecked(rawData);
 }

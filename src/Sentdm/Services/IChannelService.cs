@@ -51,8 +51,7 @@ public interface IChannelService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IChannelService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    IChannelService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     Channels::IMarketService Markets { get; }
 
@@ -65,31 +64,30 @@ public interface IChannelService
     Channels::IVoiceService Voice { get; }
 
     /// <summary>
-/// Every market you send SMS in, your WhatsApp account, your RCS agent and the
-/// numbers you carry phone calls on — with each one's status, and what each market
-/// has supplied.
-/// 
-/// <para>**Status lives on the channel, never on you or your brand.** An identity
-/// has no lifecycle; what has one is the registration of a sender in a market and
-/// the approval of a channel. So a customer live in one country and
-/// mid-registration in another reports exactly that, rather than one flattened
-/// answer.</para>
-/// 
-/// <para>`sms[n].compliance` carries what each market holds: `brand` and `campaign`
-/// for markets that register with a compliance regime such as US TEN_DLC, and
-/// `documents` for markets that pre-register an alphanumeric or similar sender.
-/// Absent means the market registers with nobody and nothing has been supplied.
-/// `GET /v3/compliance/requirements` says what a market demands of any new
-/// customer; this says what you gave it.</para>
-/// 
-/// <para>Send `x-profile-id` with an organization key to read one of your profiles'
-/// channels.</para>
-/// </summary>
+    /// Every market you send SMS in, your WhatsApp account, your RCS agent and the
+    /// numbers you carry phone calls on — with each one's status, and what each market
+    /// has supplied.
+    ///
+    /// <para>**Status lives on the channel, never on you or your brand.** An identity
+    /// has no lifecycle; what has one is the registration of a sender in a market and
+    /// the approval of a channel. So a customer live in one country and
+    /// mid-registration in another reports exactly that, rather than one flattened
+    /// answer.</para>
+    ///
+    /// <para>`sms[n].compliance` carries what each market holds: `brand` and `campaign`
+    /// for markets that register with a compliance regime such as US TEN_DLC, and
+    /// `documents` for markets that pre-register an alphanumeric or similar sender.
+    /// Absent means the market registers with nobody and nothing has been supplied.
+    /// `GET /v3/compliance/requirements` says what a market demands of any new
+    /// customer; this says what you gave it.</para>
+    ///
+    /// <para>Send `x-profile-id` with an organization key to read one of your profiles'
+    /// channels.</para>
+    /// </summary>
     Task<ApiResponseOfChannelsState> List(
         ChannelListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -103,10 +101,7 @@ public interface IChannelServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IChannelServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IChannelServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     Channels::IMarketServiceWithRawResponse Markets { get; }
 
@@ -119,12 +114,11 @@ public interface IChannelServiceWithRawResponse
     Channels::IVoiceServiceWithRawResponse Voice { get; }
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/channels</c>, but is otherwise the
-/// same as <see cref="IChannelService.List(ChannelListParams?, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/channels</c>, but is otherwise the
+    /// same as <see cref="IChannelService.List(ChannelListParams?, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfChannelsState>> List(
         ChannelListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

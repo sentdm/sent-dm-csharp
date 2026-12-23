@@ -88,7 +88,9 @@ namespace Sentdm.Models.Channels.Markets;
 /// </summary>
 public record class MarketUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -103,15 +105,17 @@ public record class MarketUpdateParams : ParamsBase
     /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
     /// Upload files separately.
     /// </summary>
-    public MarketCompliance? Compliance {
-        get {
+    public MarketCompliance? Compliance
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<MarketCompliance>(
-                "compliance"
-            );
+            return this._rawBodyData.GetNullableClass<MarketCompliance>("compliance");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -119,15 +123,17 @@ public record class MarketUpdateParams : ParamsBase
         }
     }
 
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -135,15 +141,17 @@ public record class MarketUpdateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -151,15 +159,17 @@ public record class MarketUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -167,14 +177,12 @@ public record class MarketUpdateParams : ParamsBase
         }
     }
 
-    public MarketUpdateParams ()
-    {  }
+    public MarketUpdateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MarketUpdateParams (MarketUpdateParams marketUpdateParams) : base(
-        marketUpdateParams
-    )
+    public MarketUpdateParams(MarketUpdateParams marketUpdateParams)
+        : base(marketUpdateParams)
     {
         this.Channel = marketUpdateParams.Channel;
         this.Country = marketUpdateParams.Country;
@@ -182,9 +190,9 @@ public record class MarketUpdateParams : ParamsBase
 
         this._rawBodyData = new(marketUpdateParams._rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public MarketUpdateParams (
+    public MarketUpdateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -195,9 +203,9 @@ public record class MarketUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MarketUpdateParams (
+    MarketUpdateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -213,7 +221,7 @@ public record class MarketUpdateParams : ParamsBase
         this.Country = country;
         this.Type = type;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static MarketUpdateParams FromRawUnchecked(
@@ -232,21 +240,28 @@ public record class MarketUpdateParams : ParamsBase
             channel,
             country,
             type
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
-        ["Country"] = JsonSerializer.SerializeToElement(this.Country),
-        ["Type"] = JsonSerializer.SerializeToElement(this.Type),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["Channel"] = JsonSerializer.SerializeToElement(this.Channel),
+                    ["Country"] = JsonSerializer.SerializeToElement(this.Country),
+                    ["Type"] = JsonSerializer.SerializeToElement(this.Type),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(MarketUpdateParams? other)
     {
@@ -254,22 +269,23 @@ public record class MarketUpdateParams : ParamsBase
         {
             return false;
         }
-        return this.Channel.Equals(other.Channel)&&this.Country.Equals(other.Country)&&(this.Type?.Equals(other.Type) ?? other.Type == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return this.Channel.Equals(other.Channel)
+            && this.Country.Equals(other.Country)
+            && (this.Type?.Equals(other.Type) ?? other.Type == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}/{1}/{2}",
-            this.Channel,
-            this.Country,
-            this.Type)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/v3/channels/{0}/{1}/{2}", this.Channel, this.Country, this.Type)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -278,12 +294,10 @@ public record class MarketUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -293,5 +307,7 @@ public record class MarketUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

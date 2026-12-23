@@ -18,15 +18,17 @@ namespace Sentdm.Models.Voice.Catalogue;
 /// </summary>
 public record class CatalogueListParams : ParamsBase
 {
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -34,18 +36,15 @@ public record class CatalogueListParams : ParamsBase
         }
     }
 
-    public CatalogueListParams ()
-    {  }
+    public CatalogueListParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CatalogueListParams (CatalogueListParams catalogueListParams) : base(
-        catalogueListParams
-    )
-    {  }
-    #pragma warning restore CS8618
+    public CatalogueListParams(CatalogueListParams catalogueListParams)
+        : base(catalogueListParams) { }
+#pragma warning restore CS8618
 
-    public CatalogueListParams (
+    public CatalogueListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -54,9 +53,9 @@ public record class CatalogueListParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    CatalogueListParams (
+    CatalogueListParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData
     )
@@ -64,7 +63,7 @@ public record class CatalogueListParams : ParamsBase
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static CatalogueListParams FromRawUnchecked(
@@ -75,17 +74,24 @@ public record class CatalogueListParams : ParamsBase
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData)
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(CatalogueListParams? other)
     {
@@ -93,22 +99,19 @@ public record class CatalogueListParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
+        return this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData);
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + "/v3/voice/voices"
-        )
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/voice/voices")
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -118,5 +121,7 @@ public record class CatalogueListParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

@@ -11,7 +11,9 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new()
+            Event = "event",
+            Field = "field",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -25,7 +27,9 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",Timestamp = "timestamp",
+            },
+            RequestID = "request_id",
+            Timestamp = "timestamp",
         };
 
         string expectedEvent = "event";
@@ -60,7 +64,9 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new()
+            Event = "event",
+            Field = "field",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -74,11 +80,16 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",Timestamp = "timestamp",
+            },
+            RequestID = "request_id",
+            Timestamp = "timestamp",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentEvent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AgentEvent>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -88,7 +99,9 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new()
+            Event = "event",
+            Field = "field",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -102,11 +115,16 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",Timestamp = "timestamp",
+            },
+            RequestID = "request_id",
+            Timestamp = "timestamp",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentEvent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AgentEvent>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedEvent = "event";
@@ -141,7 +159,9 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new()
+            Event = "event",
+            Field = "field",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -155,7 +175,9 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",Timestamp = "timestamp",
+            },
+            RequestID = "request_id",
+            Timestamp = "timestamp",
         };
 
         model.Validate();
@@ -166,7 +188,8 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new()
+            Event = "event",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -180,13 +203,14 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",
+            },
+            RequestID = "request_id",
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));
+        Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
-
     }
 
     [Fact]
@@ -194,7 +218,8 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new()
+            Event = "event",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -208,7 +233,8 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",
+            },
+            RequestID = "request_id",
         };
 
         model.Validate();
@@ -219,7 +245,8 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new()
+            Event = "event",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -233,16 +260,18 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",
+            },
+            RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,Timestamp = null,
+            Field = null,
+            Timestamp = null,
         };
 
         Assert.Null(model.Field);
-        Assert.False(model.RawData.ContainsKey("field"));Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("field"));
+        Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
-
     }
 
     [Fact]
@@ -250,7 +279,8 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new()
+            Event = "event",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -264,10 +294,12 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",
+            },
+            RequestID = "request_id",
 
             // Null should be interpreted as omitted for these properties
-            Field = null,Timestamp = null,
+            Field = null,
+            Timestamp = null,
         };
 
         model.Validate();
@@ -276,25 +308,20 @@ public class AgentEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new AgentEvent
-        {
-            Field = "field",Timestamp = "timestamp",
-        };
+        var model = new AgentEvent { Field = "field", Timestamp = "timestamp" };
 
         Assert.Null(model.Event);
-        Assert.False(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
-        Assert.False(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
+        Assert.False(model.RawData.ContainsKey("event"));
+        Assert.Null(model.Payload);
+        Assert.False(model.RawData.ContainsKey("payload"));
+        Assert.Null(model.RequestID);
         Assert.False(model.RawData.ContainsKey("request_id"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new AgentEvent
-        {
-            Field = "field",Timestamp = "timestamp",
-        };
+        var model = new AgentEvent { Field = "field", Timestamp = "timestamp" };
 
         model.Validate();
     }
@@ -304,16 +331,20 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Field = "field",Timestamp = "timestamp",
+            Field = "field",
+            Timestamp = "timestamp",
 
-            Event = null,Payload = null,RequestID = null,
+            Event = null,
+            Payload = null,
+            RequestID = null,
         };
 
         Assert.Null(model.Event);
-        Assert.True(model.RawData.ContainsKey("event"));Assert.Null(model.Payload);
-        Assert.True(model.RawData.ContainsKey("payload"));Assert.Null(model.RequestID);
+        Assert.True(model.RawData.ContainsKey("event"));
+        Assert.Null(model.Payload);
+        Assert.True(model.RawData.ContainsKey("payload"));
+        Assert.Null(model.RequestID);
         Assert.True(model.RawData.ContainsKey("request_id"));
-
     }
 
     [Fact]
@@ -321,9 +352,12 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Field = "field",Timestamp = "timestamp",
+            Field = "field",
+            Timestamp = "timestamp",
 
-            Event = null,Payload = null,RequestID = null,
+            Event = null,
+            Payload = null,
+            RequestID = null,
         };
 
         model.Validate();
@@ -334,7 +368,9 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new()
+            Event = "event",
+            Field = "field",
+            Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -348,7 +384,9 @@ public class AgentEventTest : TestBase
                 Data = JsonSerializer.Deserialize<JsonElement>("{}"),
                 InstanceID = "instance_id",
                 Sequence = 0,
-            },RequestID = "request_id",Timestamp = "timestamp",
+            },
+            RequestID = "request_id",
+            Timestamp = "timestamp",
         };
 
         AgentEvent copied = new(model);

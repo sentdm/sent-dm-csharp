@@ -9,10 +9,7 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new WebhookSecret
-        {
-            SigningSecret = "signing_secret",
-        };
+        var model = new WebhookSecret { SigningSecret = "signing_secret" };
 
         string expectedSigningSecret = "signing_secret";
 
@@ -22,13 +19,13 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new WebhookSecret
-        {
-            SigningSecret = "signing_secret",
-        };
+        var model = new WebhookSecret { SigningSecret = "signing_secret" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSecret>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookSecret>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -36,13 +33,13 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new WebhookSecret
-        {
-            SigningSecret = "signing_secret",
-        };
+        var model = new WebhookSecret { SigningSecret = "signing_secret" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSecret>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhookSecret>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedSigningSecret = "signing_secret";
@@ -53,10 +50,7 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new WebhookSecret
-        {
-            SigningSecret = "signing_secret",
-        };
+        var model = new WebhookSecret { SigningSecret = "signing_secret" };
 
         model.Validate();
     }
@@ -64,23 +58,16 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhookSecret
-        {
-
-        };
+        var model = new WebhookSecret { };
 
         Assert.Null(model.SigningSecret);
         Assert.False(model.RawData.ContainsKey("signing_secret"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhookSecret
-        {
-
-        };
+        var model = new WebhookSecret { };
 
         model.Validate();
     }
@@ -90,15 +77,12 @@ public class WebhookSecretTest : TestBase
     {
         var model = new WebhookSecret
         {
-
-
             // Null should be interpreted as omitted for these properties
             SigningSecret = null,
         };
 
         Assert.Null(model.SigningSecret);
         Assert.False(model.RawData.ContainsKey("signing_secret"));
-
     }
 
     [Fact]
@@ -106,8 +90,6 @@ public class WebhookSecretTest : TestBase
     {
         var model = new WebhookSecret
         {
-
-
             // Null should be interpreted as omitted for these properties
             SigningSecret = null,
         };
@@ -118,10 +100,7 @@ public class WebhookSecretTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new WebhookSecret
-        {
-            SigningSecret = "signing_secret",
-        };
+        var model = new WebhookSecret { SigningSecret = "signing_secret" };
 
         WebhookSecret copied = new(model);
 

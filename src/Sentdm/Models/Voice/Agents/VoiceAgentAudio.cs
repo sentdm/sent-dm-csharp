@@ -10,15 +10,17 @@ namespace Sentdm.Models.Voice.Agents;
 [JsonConverter(typeof(JsonModelConverter<VoiceAgentAudio, VoiceAgentAudioFromRaw>))]
 public sealed record class VoiceAgentAudio : JsonModel
 {
-    public int? SampleRate {
-        get {
+    public int? SampleRate
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "sample_rate"
-            );
+            return this._rawData.GetNullableStruct<int>("sample_rate");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -28,40 +30,41 @@ public sealed record class VoiceAgentAudio : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.SampleRate; }
+    {
+        _ = this.SampleRate;
+    }
 
-    public VoiceAgentAudio ()
-    {  }
+    public VoiceAgentAudio() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentAudio (VoiceAgentAudio voiceAgentAudio) : base(
-        voiceAgentAudio
-    )
-    {  }
-    #pragma warning restore CS8618
+    public VoiceAgentAudio(VoiceAgentAudio voiceAgentAudio)
+        : base(voiceAgentAudio) { }
+#pragma warning restore CS8618
 
-    public VoiceAgentAudio (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceAgentAudio(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentAudio (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceAgentAudio(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentAudioFromRaw.FromRawUnchecked"/>
-    public static VoiceAgentAudio FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static VoiceAgentAudio FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceAgentAudioFromRaw : IFromRawJson<VoiceAgentAudio>
 {
     /// <inheritdoc/>
-    public VoiceAgentAudio FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceAgentAudio.FromRawUnchecked(rawData);
+    public VoiceAgentAudio FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceAgentAudio.FromRawUnchecked(rawData);
 }

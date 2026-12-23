@@ -17,12 +17,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// Review outcome such as APPROVED or REJECTED, or CATEGORY_UPDATED, QUALITY_UPDATED
     /// or DELETED.
     /// </summary>
-    public required string Status {
-        get {
+    public required string Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "status"
-            );
+            return this._rawData.GetNotNullClass<string>("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -31,12 +31,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// The template's identifier with Meta, assigned when the template is submitted
     /// for review.
     /// </summary>
-    public required string WhatsappTemplateID {
-        get {
+    public required string WhatsappTemplateID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "whatsapp_template_id"
-            );
+            return this._rawData.GetNotNullClass<string>("whatsapp_template_id");
         }
         init { this._rawData.Set("whatsapp_template_id", value); }
     }
@@ -44,15 +44,17 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// The account the template belongs to.
     /// </summary>
-    public string? AccountID {
-        get {
+    public string? AccountID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "account_id"
-            );
+            return this._rawData.GetNullableClass<string>("account_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -74,12 +76,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// vocabulary. Two names for one concept, each consistent within its own surface,
     /// chosen over a rename that breaks MCP clients silently.
     /// </summary>
-    public string? AutoReplyAction {
-        get {
+    public string? AutoReplyAction
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "auto_reply_action"
-            );
+            return this._rawData.GetNullableClass<string>("auto_reply_action");
         }
         init { this._rawData.Set("auto_reply_action", value); }
     }
@@ -87,15 +89,17 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// The template's category, for example UTILITY, MARKETING, or AUTHENTICATION.
     /// </summary>
-    public string? Category {
-        get {
+    public string? Category
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "category"
-            );
+            return this._rawData.GetNullableClass<string>("category");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -111,12 +115,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// news: a template-wide rejection blocks every channel, whatever the individual
     /// legs say.
     /// </summary>
-    public string? Channel {
-        get {
+    public string? Channel
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "channel"
-            );
+            return this._rawData.GetNullableClass<string>("channel");
         }
         init { this._rawData.Set("channel", value); }
     }
@@ -124,15 +128,17 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// The template's language code, for example en_US.
     /// </summary>
-    public string? Language {
-        get {
+    public string? Language
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "language"
-            );
+            return this._rawData.GetNullableClass<string>("language");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -143,12 +149,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// Explanation when available, including rejection reasons and category or quality changes.
     /// </summary>
-    public string? Reason {
-        get {
+    public string? Reason
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason"
-            );
+            return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -156,15 +162,17 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// The template in Sent.
     /// </summary>
-    public string? TemplateID {
-        get {
+    public string? TemplateID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template_id"
-            );
+            return this._rawData.GetNullableClass<string>("template_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -175,15 +183,17 @@ public sealed record class TemplateEventPayload : JsonModel
     /// <summary>
     /// The template's display name.
     /// </summary>
-    public string? TemplateName {
-        get {
+    public string? TemplateName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template_name"
-            );
+            return this._rawData.GetNullableClass<string>("template_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -196,12 +206,12 @@ public sealed record class TemplateEventPayload : JsonModel
     /// an approved version keeps sending until each channel approves the edit. Omitted
     /// when the event is not about a version.
     /// </summary>
-    public int? Version {
-        get {
+    public int? Version
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "version"
-            );
+            return this._rawData.GetNullableStruct<int>("version");
         }
         init { this._rawData.Set("version", value); }
     }
@@ -222,33 +232,34 @@ public sealed record class TemplateEventPayload : JsonModel
         _ = this.Version;
     }
 
-    public TemplateEventPayload ()
-    {  }
+    public TemplateEventPayload() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateEventPayload (
-        TemplateEventPayload templateEventPayload
-    ) : base(templateEventPayload)
-    {  }
-    #pragma warning restore CS8618
+    public TemplateEventPayload(TemplateEventPayload templateEventPayload)
+        : base(templateEventPayload) { }
+#pragma warning restore CS8618
 
-    public TemplateEventPayload (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public TemplateEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateEventPayload (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateEventPayload(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateEventPayloadFromRaw.FromRawUnchecked"/>
     public static TemplateEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class TemplateEventPayloadFromRaw : IFromRawJson<TemplateEventPayload>
@@ -256,6 +267,5 @@ class TemplateEventPayloadFromRaw : IFromRawJson<TemplateEventPayload>
     /// <inheritdoc/>
     public TemplateEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateEventPayload.FromRawUnchecked(rawData);
+    ) => TemplateEventPayload.FromRawUnchecked(rawData);
 }

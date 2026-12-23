@@ -17,12 +17,12 @@ public sealed record class AccountWhatsappChannel : JsonModel
     /// <summary>
     /// WhatsApp Business display name
     /// </summary>
-    public string? BusinessName {
-        get {
+    public string? BusinessName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "business_name"
-            );
+            return this._rawData.GetNullableClass<string>("business_name");
         }
         init { this._rawData.Set("business_name", value); }
     }
@@ -30,15 +30,17 @@ public sealed record class AccountWhatsappChannel : JsonModel
     /// <summary>
     /// Whether WhatsApp is configured for this account
     /// </summary>
-    public bool? Configured {
-        get {
+    public bool? Configured
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "configured"
-            );
+            return this._rawData.GetNullableStruct<bool>("configured");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -49,12 +51,12 @@ public sealed record class AccountWhatsappChannel : JsonModel
     /// <summary>
     /// WhatsApp phone number in E.164 format
     /// </summary>
-    public string? PhoneNumber {
-        get {
+    public string? PhoneNumber
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "phone_number"
-            );
+            return this._rawData.GetNullableClass<string>("phone_number");
         }
         init { this._rawData.Set("phone_number", value); }
     }
@@ -67,33 +69,34 @@ public sealed record class AccountWhatsappChannel : JsonModel
         _ = this.PhoneNumber;
     }
 
-    public AccountWhatsappChannel ()
-    {  }
+    public AccountWhatsappChannel() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AccountWhatsappChannel (
-        AccountWhatsappChannel accountWhatsappChannel
-    ) : base(accountWhatsappChannel)
-    {  }
-    #pragma warning restore CS8618
+    public AccountWhatsappChannel(AccountWhatsappChannel accountWhatsappChannel)
+        : base(accountWhatsappChannel) { }
+#pragma warning restore CS8618
 
-    public AccountWhatsappChannel (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public AccountWhatsappChannel(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    AccountWhatsappChannel (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    AccountWhatsappChannel(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="AccountWhatsappChannelFromRaw.FromRawUnchecked"/>
     public static AccountWhatsappChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class AccountWhatsappChannelFromRaw : IFromRawJson<AccountWhatsappChannel>
@@ -101,6 +104,5 @@ class AccountWhatsappChannelFromRaw : IFromRawJson<AccountWhatsappChannel>
     /// <inheritdoc/>
     public AccountWhatsappChannel FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>AccountWhatsappChannel.FromRawUnchecked(rawData);
+    ) => AccountWhatsappChannel.FromRawUnchecked(rawData);
 }

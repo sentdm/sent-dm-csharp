@@ -18,12 +18,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The agent service's event id. The same event is never delivered under two ids.
     /// </summary>
-    public required string EventID {
-        get {
+    public required string EventID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "event_id"
-            );
+            return this._rawData.GetNotNullClass<string>("event_id");
         }
         init { this._rawData.Set("event_id", value); }
     }
@@ -31,12 +31,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// When the agent service recorded it, UTC, to the millisecond.
     /// </summary>
-    public required string OccurredAt {
-        get {
+    public required string OccurredAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "occurred_at"
-            );
+            return this._rawData.GetNotNullClass<string>("occurred_at");
         }
         init { this._rawData.Set("occurred_at", value); }
     }
@@ -44,15 +44,17 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The sender profile the agent runs on.
     /// </summary>
-    public string? AccountID {
-        get {
+    public string? AccountID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "account_id"
-            );
+            return this._rawData.GetNullableClass<string>("account_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -63,12 +65,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// Who caused it: system, the agent service's customer, or an approver.
     /// </summary>
-    public string? Actor {
-        get {
+    public string? Actor
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "actor"
-            );
+            return this._rawData.GetNullableClass<string>("actor");
         }
         init { this._rawData.Set("actor", value); }
     }
@@ -76,15 +78,17 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The agent.
     /// </summary>
-    public string? AgentID {
-        get {
+    public string? AgentID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "agent_id"
-            );
+            return this._rawData.GetNullableClass<string>("agent_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -95,12 +99,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The agent's name, as it is listed. Absent for an agent services no longer holds.
     /// </summary>
-    public string? AgentName {
-        get {
+    public string? AgentName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "agent_name"
-            );
+            return this._rawData.GetNullableClass<string>("agent_name");
         }
         init { this._rawData.Set("agent_name", value); }
     }
@@ -110,12 +114,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// or the active one for an event of the agent itself. Absent when the agent
     /// service does not say it.
     /// </summary>
-    public int? AgentVersion {
-        get {
+    public int? AgentVersion
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "agent_version"
-            );
+            return this._rawData.GetNullableStruct<int>("agent_version");
         }
         init { this._rawData.Set("agent_version", value); }
     }
@@ -123,12 +127,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The contact of that conversation; absent on agent-level events.
     /// </summary>
-    public string? ContactID {
-        get {
+    public string? ContactID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "contact_id"
-            );
+            return this._rawData.GetNullableClass<string>("contact_id");
         }
         init { this._rawData.Set("contact_id", value); }
     }
@@ -139,12 +143,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// the webhook is built: the agent service's own record names a contact by id
     /// only. Absent on agent-level events, and for a contact the account no longer holds.
     /// </summary>
-    public string? ContactPhoneNumber {
-        get {
+    public string? ContactPhoneNumber
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "contact_phone_number"
-            );
+            return this._rawData.GetNullableClass<string>("contact_phone_number");
         }
         init { this._rawData.Set("contact_phone_number", value); }
     }
@@ -152,15 +156,17 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// Event fields. For a pending plan decision with an ID, Sent can add the decision's reasoning.
     /// </summary>
-    public JsonElement? Data {
-        get {
+    public JsonElement? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<JsonElement>(
-                "data"
-            );
+            return this._rawData.GetNullableStruct<JsonElement>("data");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -171,12 +177,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// <summary>
     /// The conversation (agent × contact) the event belongs to; absent on agent-level events.
     /// </summary>
-    public string? InstanceID {
-        get {
+    public string? InstanceID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "instance_id"
-            );
+            return this._rawData.GetNullableClass<string>("instance_id");
         }
         init { this._rawData.Set("instance_id", value); }
     }
@@ -187,12 +193,12 @@ public sealed record class AgentEventPayload : JsonModel
     /// there are gaps between an agent's own. Absent from an agent service that does
     /// not say it.
     /// </summary>
-    public long? Sequence {
-        get {
+    public long? Sequence
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>(
-                "sequence"
-            );
+            return this._rawData.GetNullableStruct<long>("sequence");
         }
         init { this._rawData.Set("sequence", value); }
     }
@@ -214,38 +220,39 @@ public sealed record class AgentEventPayload : JsonModel
         _ = this.Sequence;
     }
 
-    public AgentEventPayload ()
-    {  }
+    public AgentEventPayload() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AgentEventPayload (AgentEventPayload agentEventPayload) : base(
-        agentEventPayload
-    )
-    {  }
-    #pragma warning restore CS8618
+    public AgentEventPayload(AgentEventPayload agentEventPayload)
+        : base(agentEventPayload) { }
+#pragma warning restore CS8618
 
-    public AgentEventPayload (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public AgentEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    AgentEventPayload (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    AgentEventPayload(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="AgentEventPayloadFromRaw.FromRawUnchecked"/>
     public static AgentEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class AgentEventPayloadFromRaw : IFromRawJson<AgentEventPayload>
 {
     /// <inheritdoc/>
-    public AgentEventPayload FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>AgentEventPayload.FromRawUnchecked(rawData);
+    public AgentEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        AgentEventPayload.FromRawUnchecked(rawData);
 }

@@ -14,32 +14,32 @@ namespace Sentdm.Models.Messages;
 [JsonConverter(typeof(JsonModelConverter<MessageStatusEvent, MessageStatusEventFromRaw>))]
 public sealed record class MessageStatusEvent : JsonModel
 {
-    public required string Status {
-        get {
+    public required string Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "status"
-            );
+            return this._rawData.GetNotNullClass<string>("status");
         }
         init { this._rawData.Set("status", value); }
     }
 
-    public required DateTimeOffset Timestamp {
-        get {
+    public required DateTimeOffset Timestamp
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<DateTimeOffset>(
-                "timestamp"
-            );
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("timestamp");
         }
         init { this._rawData.Set("timestamp", value); }
     }
 
-    public string? Description {
-        get {
+    public string? Description
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "description"
-            );
+            return this._rawData.GetNullableClass<string>("description");
         }
         init { this._rawData.Set("description", value); }
     }
@@ -47,12 +47,12 @@ public sealed record class MessageStatusEvent : JsonModel
     /// <summary>
     /// A human-readable sentence for reason_code. Omitted whenever reason_code is.
     /// </summary>
-    public string? Reason {
-        get {
+    public string? Reason
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason"
-            );
+            return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -63,12 +63,12 @@ public sealed record class MessageStatusEvent : JsonModel
     /// needs no explanation. Same wire name and vocabulary as on the activities
     /// list and the webhook.
     /// </summary>
-    public string? ReasonCode {
-        get {
+    public string? ReasonCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason_code"
-            );
+            return this._rawData.GetNullableClass<string>("reason_code");
         }
         init { this._rawData.Set("reason_code", value); }
     }
@@ -83,38 +83,39 @@ public sealed record class MessageStatusEvent : JsonModel
         _ = this.ReasonCode;
     }
 
-    public MessageStatusEvent ()
-    {  }
+    public MessageStatusEvent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageStatusEvent (MessageStatusEvent messageStatusEvent) : base(
-        messageStatusEvent
-    )
-    {  }
-    #pragma warning restore CS8618
+    public MessageStatusEvent(MessageStatusEvent messageStatusEvent)
+        : base(messageStatusEvent) { }
+#pragma warning restore CS8618
 
-    public MessageStatusEvent (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public MessageStatusEvent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageStatusEvent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    MessageStatusEvent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageStatusEventFromRaw.FromRawUnchecked"/>
     public static MessageStatusEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class MessageStatusEventFromRaw : IFromRawJson<MessageStatusEvent>
 {
     /// <inheritdoc/>
-    public MessageStatusEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>MessageStatusEvent.FromRawUnchecked(rawData);
+    public MessageStatusEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        MessageStatusEvent.FromRawUnchecked(rawData);
 }

@@ -18,15 +18,17 @@ public sealed record class ContactsList : JsonModel
     /// <summary>
     /// The contacts on this page.
     /// </summary>
-    public IReadOnlyList<ContactResponse>? Contacts {
-        get {
+    public IReadOnlyList<ContactResponse>? Contacts
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ContactResponse>>(
-                "contacts"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<ContactResponse>>("contacts");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -40,15 +42,17 @@ public sealed record class ContactsList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination {
-        get {
+    public PaginationMeta? Pagination
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>(
-                "pagination"
-            );
+            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,36 +70,37 @@ public sealed record class ContactsList : JsonModel
         this.Pagination?.Validate();
     }
 
-    public ContactsList ()
-    {  }
+    public ContactsList() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ContactsList (ContactsList contactsList) : base(contactsList)
-    {  }
-    #pragma warning restore CS8618
+    public ContactsList(ContactsList contactsList)
+        : base(contactsList) { }
+#pragma warning restore CS8618
 
-    public ContactsList (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public ContactsList(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ContactsList (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ContactsList(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ContactsListFromRaw.FromRawUnchecked"/>
-    public static ContactsList FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static ContactsList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ContactsListFromRaw : IFromRawJson<ContactsList>
 {
     /// <inheritdoc/>
-    public ContactsList FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ContactsList.FromRawUnchecked(rawData);
+    public ContactsList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ContactsList.FromRawUnchecked(rawData);
 }

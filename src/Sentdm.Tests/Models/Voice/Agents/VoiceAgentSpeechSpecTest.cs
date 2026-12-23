@@ -11,7 +11,9 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-            Language = "language",Setting = "setting",Voice = "voice",
+            Language = "language",
+            Setting = "setting",
+            Voice = "voice",
         };
 
         string expectedLanguage = "language";
@@ -28,11 +30,16 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-            Language = "language",Setting = "setting",Voice = "voice",
+            Language = "language",
+            Setting = "setting",
+            Voice = "voice",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeechSpec>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeechSpec>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -42,11 +49,16 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-            Language = "language",Setting = "setting",Voice = "voice",
+            Language = "language",
+            Setting = "setting",
+            Voice = "voice",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeechSpec>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeechSpec>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedLanguage = "language";
@@ -63,7 +75,9 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-            Language = "language",Setting = "setting",Voice = "voice",
+            Language = "language",
+            Setting = "setting",
+            Voice = "voice",
         };
 
         model.Validate();
@@ -72,25 +86,20 @@ public class VoiceAgentSpeechSpecTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentSpeechSpec
-        {
-
-        };
+        var model = new VoiceAgentSpeechSpec { };
 
         Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.Setting);
-        Assert.False(model.RawData.ContainsKey("setting"));Assert.Null(model.Voice);
+        Assert.False(model.RawData.ContainsKey("language"));
+        Assert.Null(model.Setting);
+        Assert.False(model.RawData.ContainsKey("setting"));
+        Assert.Null(model.Voice);
         Assert.False(model.RawData.ContainsKey("voice"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentSpeechSpec
-        {
-
-        };
+        var model = new VoiceAgentSpeechSpec { };
 
         model.Validate();
     }
@@ -100,16 +109,17 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-
-
-            Language = null,Setting = null,Voice = null,
+            Language = null,
+            Setting = null,
+            Voice = null,
         };
 
         Assert.Null(model.Language);
-        Assert.True(model.RawData.ContainsKey("language"));Assert.Null(model.Setting);
-        Assert.True(model.RawData.ContainsKey("setting"));Assert.Null(model.Voice);
+        Assert.True(model.RawData.ContainsKey("language"));
+        Assert.Null(model.Setting);
+        Assert.True(model.RawData.ContainsKey("setting"));
+        Assert.Null(model.Voice);
         Assert.True(model.RawData.ContainsKey("voice"));
-
     }
 
     [Fact]
@@ -117,9 +127,9 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-
-
-            Language = null,Setting = null,Voice = null,
+            Language = null,
+            Setting = null,
+            Voice = null,
         };
 
         model.Validate();
@@ -130,7 +140,9 @@ public class VoiceAgentSpeechSpecTest : TestBase
     {
         var model = new VoiceAgentSpeechSpec
         {
-            Language = "language",Setting = "setting",Voice = "voice",
+            Language = "language",
+            Setting = "setting",
+            Voice = "voice",
         };
 
         VoiceAgentSpeechSpec copied = new(model);

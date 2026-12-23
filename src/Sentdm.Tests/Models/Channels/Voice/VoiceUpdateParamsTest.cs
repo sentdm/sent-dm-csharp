@@ -12,11 +12,16 @@ public class VoiceUpdateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new VoiceUpdateParams
         {
-            Number = "number",AgentID = "agent_id",CallbackUrl = "https://example.com",DefaultForAppCalls = true,Sandbox = false,Status = Status.Active,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Number = "number",
+            AgentID = "agent_id",
+            CallbackUrl = "https://example.com",
+            DefaultForAppCalls = true,
+            Sandbox = false,
+            Status = Status.Active,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedNumber = "number";
@@ -41,76 +46,93 @@ public class VoiceUpdateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new VoiceUpdateParams
         {
-            Number = "number",AgentID = "agent_id",CallbackUrl = "https://example.com",DefaultForAppCalls = true,Status = Status.Active,
+            Number = "number",
+            AgentID = "agent_id",
+            CallbackUrl = "https://example.com",
+            DefaultForAppCalls = true,
+            Status = Status.Active,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new VoiceUpdateParams
         {
-            Number = "number",AgentID = "agent_id",CallbackUrl = "https://example.com",DefaultForAppCalls = true,Status = Status.Active,
+            Number = "number",
+            AgentID = "agent_id",
+            CallbackUrl = "https://example.com",
+            DefaultForAppCalls = true,
+            Status = Status.Active,
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,IdempotencyKey = null,XProfileID = null,
+            Sandbox = null,
+            IdempotencyKey = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new VoiceUpdateParams
         {
-            Number = "number",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Number = "number",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.False(parameters.RawBodyData.ContainsKey("agent_id"));Assert.Null(parameters.CallbackUrl);
-        Assert.False(parameters.RawBodyData.ContainsKey("callback_url"));Assert.Null(parameters.DefaultForAppCalls);
-        Assert.False(parameters.RawBodyData.ContainsKey("default_for_app_calls"));Assert.Null(parameters.Status);
+        Assert.False(parameters.RawBodyData.ContainsKey("agent_id"));
+        Assert.Null(parameters.CallbackUrl);
+        Assert.False(parameters.RawBodyData.ContainsKey("callback_url"));
+        Assert.Null(parameters.DefaultForAppCalls);
+        Assert.False(parameters.RawBodyData.ContainsKey("default_for_app_calls"));
+        Assert.Null(parameters.Status);
         Assert.False(parameters.RawBodyData.ContainsKey("status"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new VoiceUpdateParams
         {
-            Number = "number",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Number = "number",
+            Sandbox = false,
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            AgentID = null,CallbackUrl = null,DefaultForAppCalls = null,Status = null,
+            AgentID = null,
+            CallbackUrl = null,
+            DefaultForAppCalls = null,
+            Status = null,
         };
 
         Assert.Null(parameters.AgentID);
-        Assert.True(parameters.RawBodyData.ContainsKey("agent_id"));Assert.Null(parameters.CallbackUrl);
-        Assert.True(parameters.RawBodyData.ContainsKey("callback_url"));Assert.Null(parameters.DefaultForAppCalls);
-        Assert.True(parameters.RawBodyData.ContainsKey("default_for_app_calls"));Assert.Null(parameters.Status);
+        Assert.True(parameters.RawBodyData.ContainsKey("agent_id"));
+        Assert.Null(parameters.CallbackUrl);
+        Assert.True(parameters.RawBodyData.ContainsKey("callback_url"));
+        Assert.Null(parameters.DefaultForAppCalls);
+        Assert.True(parameters.RawBodyData.ContainsKey("default_for_app_calls"));
+        Assert.Null(parameters.Status);
         Assert.True(parameters.RawBodyData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -118,14 +140,11 @@ public class VoiceUpdateParamsTest : TestBase
     {
         VoiceUpdateParams parameters = new() { Number = "number" };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/voice/number"), url));
+        Assert.True(
+            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/voice/number"), url)
+        );
     }
 
     [Fact]
@@ -139,15 +158,13 @@ public class VoiceUpdateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]
@@ -173,7 +190,9 @@ public class VoiceUpdateParamsTest : TestBase
 
 public class StatusTest : TestBase
 {
-    [Theory][InlineData(Status.Active)][InlineData(Status.Inactive)]
+    [Theory]
+    [InlineData(Status.Active)]
+    [InlineData(Status.Inactive)]
     public void Validation_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -184,20 +203,28 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory][InlineData(Status.Active)][InlineData(Status.Inactive)]
+    [Theory]
+    [InlineData(Status.Active)]
+    [InlineData(Status.Inactive)]
     public void SerializationRoundtrip_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, Status> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -205,9 +232,15 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }

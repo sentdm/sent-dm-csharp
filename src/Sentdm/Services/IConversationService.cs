@@ -32,36 +32,32 @@ public interface IConversationService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IConversationService WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IConversationService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Lists messages across conversations, newest first. Recent messages can take a
-/// moment to appear. Excludes WhatsApp Business app echoes and imported history.
-/// </summary>
+    /// Lists messages across conversations, newest first. Recent messages can take a
+    /// moment to appear. Excludes WhatsApp Business app echoes and imported history.
+    /// </summary>
     Task<ConversationListPage> List(
         ConversationListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Lists the authenticated customer's messages in one conversation, newest first.
-/// Excludes WhatsApp Business app echoes and imported history.
-/// </summary>
+    /// Lists the authenticated customer's messages in one conversation, newest first.
+    /// Excludes WhatsApp Business app echoes and imported history.
+    /// </summary>
     Task<ConversationListMessagesPage> ListMessages(
         ConversationListMessagesParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="ListMessages(ConversationListMessagesParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="ListMessages(ConversationListMessagesParams, CancellationToken)"/>
     Task<ConversationListMessagesPage> ListMessages(
         string id,
         ConversationListMessagesParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -75,34 +71,30 @@ public interface IConversationServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IConversationServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IConversationServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/conversations</c>, but is otherwise the
-/// same as <see cref="IConversationService.List(ConversationListParams?, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/conversations</c>, but is otherwise the
+    /// same as <see cref="IConversationService.List(ConversationListParams?, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ConversationListPage>> List(
         ConversationListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/conversations/{id}</c>, but is otherwise the
-/// same as <see cref="IConversationService.ListMessages(ConversationListMessagesParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/conversations/{id}</c>, but is otherwise the
+    /// same as <see cref="IConversationService.ListMessages(ConversationListMessagesParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ConversationListMessagesPage>> ListMessages(
         ConversationListMessagesParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="ListMessages(ConversationListMessagesParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="ListMessages(ConversationListMessagesParams, CancellationToken)"/>
     Task<HttpResponse<ConversationListMessagesPage>> ListMessages(
         string id,
         ConversationListMessagesParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

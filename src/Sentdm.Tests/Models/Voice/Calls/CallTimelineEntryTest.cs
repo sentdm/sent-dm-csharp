@@ -12,7 +12,8 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedStatus = "status";
@@ -27,11 +28,15 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallTimelineEntry>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallTimelineEntry>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -41,11 +46,15 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallTimelineEntry>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallTimelineEntry>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedStatus = "status";
@@ -60,7 +69,8 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -69,24 +79,18 @@ public class CallTimelineEntryTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallTimelineEntry
-        {
-
-        };
+        var model = new CallTimelineEntry { };
 
         Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallTimelineEntry
-        {
-
-        };
+        var model = new CallTimelineEntry { };
 
         model.Validate();
     }
@@ -96,16 +100,15 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Status = null,Timestamp = null,
+            Status = null,
+            Timestamp = null,
         };
 
         Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Timestamp);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Timestamp);
         Assert.False(model.RawData.ContainsKey("timestamp"));
-
     }
 
     [Fact]
@@ -113,10 +116,9 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Status = null,Timestamp = null,
+            Status = null,
+            Timestamp = null,
         };
 
         model.Validate();
@@ -127,7 +129,8 @@ public class CallTimelineEntryTest : TestBase
     {
         var model = new CallTimelineEntry
         {
-            Status = "status",Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         CallTimelineEntry copied = new(model);

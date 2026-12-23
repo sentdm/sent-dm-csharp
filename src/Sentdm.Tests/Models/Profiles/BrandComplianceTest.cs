@@ -12,24 +12,20 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
-        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship = TcrBrandRelationship.BasicAccount;
+        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship =
+            TcrBrandRelationship.BasicAccount;
         List<DestinationCountry> expectedDestinationCountries =
         [
-            new()
-            {
-                ID = "id",
-                IsMain = true,
-            },
+            new() { ID = "id", IsMain = true },
         ];
         bool expectedIsTcrApplication = true;
         string expectedNotes = "notes";
@@ -56,18 +52,20 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandCompliance>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BrandCompliance>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -77,28 +75,27 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandCompliance>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BrandCompliance>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship = TcrBrandRelationship.BasicAccount;
+        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship =
+            TcrBrandRelationship.BasicAccount;
         List<DestinationCountry> expectedDestinationCountries =
         [
-            new()
-            {
-                ID = "id",
-                IsMain = true,
-            },
+            new() { ID = "id", IsMain = true },
         ];
         bool expectedIsTcrApplication = true;
         string expectedNotes = "notes";
@@ -125,14 +122,13 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         model.Validate();
@@ -143,13 +139,17 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         Assert.Null(model.DestinationCountries);
-        Assert.False(model.RawData.ContainsKey("destination_countries"));Assert.Null(model.IsTcrApplication);
+        Assert.False(model.RawData.ContainsKey("destination_countries"));
+        Assert.Null(model.IsTcrApplication);
         Assert.False(model.RawData.ContainsKey("is_tcr_application"));
-
     }
 
     [Fact]
@@ -157,7 +157,11 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         model.Validate();
@@ -168,16 +172,21 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
 
             // Null should be interpreted as omitted for these properties
-            DestinationCountries = null,IsTcrApplication = null,
+            DestinationCountries = null,
+            IsTcrApplication = null,
         };
 
         Assert.Null(model.DestinationCountries);
-        Assert.False(model.RawData.ContainsKey("destination_countries"));Assert.Null(model.IsTcrApplication);
+        Assert.False(model.RawData.ContainsKey("destination_countries"));
+        Assert.Null(model.IsTcrApplication);
         Assert.False(model.RawData.ContainsKey("is_tcr_application"));
-
     }
 
     [Fact]
@@ -185,10 +194,15 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
 
             // Null should be interpreted as omitted for these properties
-            DestinationCountries = null,IsTcrApplication = null,
+            DestinationCountries = null,
+            IsTcrApplication = null,
         };
 
         model.Validate();
@@ -199,23 +213,20 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
         };
 
         Assert.Null(model.BrandRelationship);
-        Assert.False(model.RawData.ContainsKey("brand_relationship"));Assert.Null(model.Notes);
-        Assert.False(model.RawData.ContainsKey("notes"));Assert.Null(model.PhoneNumberPrefix);
-        Assert.False(model.RawData.ContainsKey("phone_number_prefix"));Assert.Null(model.PrimaryUseCase);
-        Assert.False(model.RawData.ContainsKey("primary_use_case"));Assert.Null(model.Vertical);
+        Assert.False(model.RawData.ContainsKey("brand_relationship"));
+        Assert.Null(model.Notes);
+        Assert.False(model.RawData.ContainsKey("notes"));
+        Assert.Null(model.PhoneNumberPrefix);
+        Assert.False(model.RawData.ContainsKey("phone_number_prefix"));
+        Assert.Null(model.PrimaryUseCase);
+        Assert.False(model.RawData.ContainsKey("primary_use_case"));
+        Assert.Null(model.Vertical);
         Assert.False(model.RawData.ContainsKey("vertical"));
-
     }
 
     [Fact]
@@ -223,14 +234,8 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
         };
 
         model.Validate();
@@ -241,25 +246,26 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
 
-            BrandRelationship = null,Notes = null,PhoneNumberPrefix = null,PrimaryUseCase = null,Vertical = null,
+            BrandRelationship = null,
+            Notes = null,
+            PhoneNumberPrefix = null,
+            PrimaryUseCase = null,
+            Vertical = null,
         };
 
         Assert.Null(model.BrandRelationship);
-        Assert.True(model.RawData.ContainsKey("brand_relationship"));Assert.Null(model.Notes);
-        Assert.True(model.RawData.ContainsKey("notes"));Assert.Null(model.PhoneNumberPrefix);
-        Assert.True(model.RawData.ContainsKey("phone_number_prefix"));Assert.Null(model.PrimaryUseCase);
-        Assert.True(model.RawData.ContainsKey("primary_use_case"));Assert.Null(model.Vertical);
+        Assert.True(model.RawData.ContainsKey("brand_relationship"));
+        Assert.Null(model.Notes);
+        Assert.True(model.RawData.ContainsKey("notes"));
+        Assert.Null(model.PhoneNumberPrefix);
+        Assert.True(model.RawData.ContainsKey("phone_number_prefix"));
+        Assert.Null(model.PrimaryUseCase);
+        Assert.True(model.RawData.ContainsKey("primary_use_case"));
+        Assert.Null(model.Vertical);
         Assert.True(model.RawData.ContainsKey("vertical"));
-
     }
 
     [Fact]
@@ -267,16 +273,14 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
 
-            BrandRelationship = null,Notes = null,PhoneNumberPrefix = null,PrimaryUseCase = null,Vertical = null,
+            BrandRelationship = null,
+            Notes = null,
+            PhoneNumberPrefix = null,
+            PrimaryUseCase = null,
+            Vertical = null,
         };
 
         model.Validate();
@@ -287,14 +291,13 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
+            DestinationCountries = [new() { ID = "id", IsMain = true }],
+            IsTcrApplication = true,
+            Notes = "notes",
+            PhoneNumberPrefix = "phone_number_prefix",
+            PrimaryUseCase = "primary_use_case",
+            Vertical = TcrVertical.Professional,
         };
 
         BrandCompliance copied = new(model);

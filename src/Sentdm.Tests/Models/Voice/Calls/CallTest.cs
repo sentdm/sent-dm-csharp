@@ -13,13 +13,17 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",Direction = "direction",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",From = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },Legs =
+            ID = "id",
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            Direction = "direction",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            From = new() { Kind = "kind", Value = "value" },
+            Legs =
             [
                 new()
                 {
@@ -29,18 +33,22 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Mode = "mode",Number = "number",Price = 0,RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timeline =
+            ],
+            Mode = "mode",
+            Number = "number",
+            Price = 0,
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timeline =
             [
                 new()
                 {
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ],
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         string expectedID = "id";
@@ -52,11 +60,7 @@ public class CallTest : TestBase
         int expectedDurationSeconds = 0;
         DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedFailureReason = "failure_reason";
-        CallParty expectedFrom = new()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
+        CallParty expectedFrom = new() { Kind = "kind", Value = "value" };
         List<CallLeg> expectedLegs =
         [
             new()
@@ -82,11 +86,7 @@ public class CallTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
         ];
-        CallParty expectedTo = new()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
+        CallParty expectedTo = new() { Kind = "kind", Value = "value" };
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAgentID, model.AgentID);
@@ -124,13 +124,17 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",Direction = "direction",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",From = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },Legs =
+            ID = "id",
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            Direction = "direction",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            From = new() { Kind = "kind", Value = "value" },
+            Legs =
             [
                 new()
                 {
@@ -140,18 +144,22 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Mode = "mode",Number = "number",Price = 0,RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timeline =
+            ],
+            Mode = "mode",
+            Number = "number",
+            Price = 0,
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timeline =
             [
                 new()
                 {
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ],
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -165,13 +173,17 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",Direction = "direction",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",From = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },Legs =
+            ID = "id",
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            Direction = "direction",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            From = new() { Kind = "kind", Value = "value" },
+            Legs =
             [
                 new()
                 {
@@ -181,18 +193,22 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Mode = "mode",Number = "number",Price = 0,RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timeline =
+            ],
+            Mode = "mode",
+            Number = "number",
+            Price = 0,
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timeline =
             [
                 new()
                 {
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ],
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -208,11 +224,7 @@ public class CallTest : TestBase
         int expectedDurationSeconds = 0;
         DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedFailureReason = "failure_reason";
-        CallParty expectedFrom = new()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
+        CallParty expectedFrom = new() { Kind = "kind", Value = "value" };
         List<CallLeg> expectedLegs =
         [
             new()
@@ -238,11 +250,7 @@ public class CallTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
         ];
-        CallParty expectedTo = new()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
+        CallParty expectedTo = new() { Kind = "kind", Value = "value" };
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAgentID, deserialized.AgentID);
@@ -280,13 +288,17 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",Direction = "direction",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",From = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },Legs =
+            ID = "id",
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            Direction = "direction",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            From = new() { Kind = "kind", Value = "value" },
+            Legs =
             [
                 new()
                 {
@@ -296,18 +308,22 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Mode = "mode",Number = "number",Price = 0,RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timeline =
+            ],
+            Mode = "mode",
+            Number = "number",
+            Price = 0,
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timeline =
             [
                 new()
                 {
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ],
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         model.Validate();
@@ -318,7 +334,14 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",Legs =
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            Legs =
             [
                 new()
                 {
@@ -328,7 +351,9 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Price = 0,Timeline =
+            ],
+            Price = 0,
+            Timeline =
             [
                 new()
                 {
@@ -339,16 +364,23 @@ public class CallTest : TestBase
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.Direction);
-        Assert.False(model.RawData.ContainsKey("direction"));Assert.Null(model.From);
-        Assert.False(model.RawData.ContainsKey("from"));Assert.Null(model.Mode);
-        Assert.False(model.RawData.ContainsKey("mode"));Assert.Null(model.Number);
-        Assert.False(model.RawData.ContainsKey("number"));Assert.Null(model.RecordingAvailable);
-        Assert.False(model.RawData.ContainsKey("recording_available"));Assert.Null(model.StartedAt);
-        Assert.False(model.RawData.ContainsKey("started_at"));Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.Direction);
+        Assert.False(model.RawData.ContainsKey("direction"));
+        Assert.Null(model.From);
+        Assert.False(model.RawData.ContainsKey("from"));
+        Assert.Null(model.Mode);
+        Assert.False(model.RawData.ContainsKey("mode"));
+        Assert.Null(model.Number);
+        Assert.False(model.RawData.ContainsKey("number"));
+        Assert.Null(model.RecordingAvailable);
+        Assert.False(model.RawData.ContainsKey("recording_available"));
+        Assert.Null(model.StartedAt);
+        Assert.False(model.RawData.ContainsKey("started_at"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.To);
         Assert.False(model.RawData.ContainsKey("to"));
-
     }
 
     [Fact]
@@ -356,7 +388,14 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",Legs =
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            Legs =
             [
                 new()
                 {
@@ -366,7 +405,9 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Price = 0,Timeline =
+            ],
+            Price = 0,
+            Timeline =
             [
                 new()
                 {
@@ -384,7 +425,14 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",Legs =
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            Legs =
             [
                 new()
                 {
@@ -394,7 +442,9 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Price = 0,Timeline =
+            ],
+            Price = 0,
+            Timeline =
             [
                 new()
                 {
@@ -404,20 +454,35 @@ public class CallTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Direction = null,From = null,Mode = null,Number = null,RecordingAvailable = null,StartedAt = null,Status = null,To = null,
+            ID = null,
+            Direction = null,
+            From = null,
+            Mode = null,
+            Number = null,
+            RecordingAvailable = null,
+            StartedAt = null,
+            Status = null,
+            To = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.Direction);
-        Assert.False(model.RawData.ContainsKey("direction"));Assert.Null(model.From);
-        Assert.False(model.RawData.ContainsKey("from"));Assert.Null(model.Mode);
-        Assert.False(model.RawData.ContainsKey("mode"));Assert.Null(model.Number);
-        Assert.False(model.RawData.ContainsKey("number"));Assert.Null(model.RecordingAvailable);
-        Assert.False(model.RawData.ContainsKey("recording_available"));Assert.Null(model.StartedAt);
-        Assert.False(model.RawData.ContainsKey("started_at"));Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.Direction);
+        Assert.False(model.RawData.ContainsKey("direction"));
+        Assert.Null(model.From);
+        Assert.False(model.RawData.ContainsKey("from"));
+        Assert.Null(model.Mode);
+        Assert.False(model.RawData.ContainsKey("mode"));
+        Assert.Null(model.Number);
+        Assert.False(model.RawData.ContainsKey("number"));
+        Assert.Null(model.RecordingAvailable);
+        Assert.False(model.RawData.ContainsKey("recording_available"));
+        Assert.Null(model.StartedAt);
+        Assert.False(model.RawData.ContainsKey("started_at"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.To);
         Assert.False(model.RawData.ContainsKey("to"));
-
     }
 
     [Fact]
@@ -425,7 +490,14 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",Legs =
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            Legs =
             [
                 new()
                 {
@@ -435,7 +507,9 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Price = 0,Timeline =
+            ],
+            Price = 0,
+            Timeline =
             [
                 new()
                 {
@@ -445,7 +519,15 @@ public class CallTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Direction = null,From = null,Mode = null,Number = null,RecordingAvailable = null,StartedAt = null,Status = null,To = null,
+            ID = null,
+            Direction = null,
+            From = null,
+            Mode = null,
+            Number = null,
+            RecordingAvailable = null,
+            StartedAt = null,
+            Status = null,
+            To = null,
         };
 
         model.Validate();
@@ -456,31 +538,37 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",Direction = "direction",From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },Mode = "mode",Number = "number",RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",To = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ID = "id",
+            Direction = "direction",
+            From = new() { Kind = "kind", Value = "value" },
+            Mode = "mode",
+            Number = "number",
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         Assert.Null(model.AgentID);
-        Assert.False(model.RawData.ContainsKey("agent_id"));Assert.Null(model.AnsweredAt);
-        Assert.False(model.RawData.ContainsKey("answered_at"));Assert.Null(model.CallerIDUsed);
-        Assert.False(model.RawData.ContainsKey("caller_id_used"));Assert.Null(model.ConnectedNumber);
-        Assert.False(model.RawData.ContainsKey("connected_number"));Assert.Null(model.DurationSeconds);
-        Assert.False(model.RawData.ContainsKey("duration_seconds"));Assert.Null(model.EndedAt);
-        Assert.False(model.RawData.ContainsKey("ended_at"));Assert.Null(model.FailureReason);
-        Assert.False(model.RawData.ContainsKey("failure_reason"));Assert.Null(model.Legs);
-        Assert.False(model.RawData.ContainsKey("legs"));Assert.Null(model.Price);
-        Assert.False(model.RawData.ContainsKey("price"));Assert.Null(model.Timeline);
+        Assert.False(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.AnsweredAt);
+        Assert.False(model.RawData.ContainsKey("answered_at"));
+        Assert.Null(model.CallerIDUsed);
+        Assert.False(model.RawData.ContainsKey("caller_id_used"));
+        Assert.Null(model.ConnectedNumber);
+        Assert.False(model.RawData.ContainsKey("connected_number"));
+        Assert.Null(model.DurationSeconds);
+        Assert.False(model.RawData.ContainsKey("duration_seconds"));
+        Assert.Null(model.EndedAt);
+        Assert.False(model.RawData.ContainsKey("ended_at"));
+        Assert.Null(model.FailureReason);
+        Assert.False(model.RawData.ContainsKey("failure_reason"));
+        Assert.Null(model.Legs);
+        Assert.False(model.RawData.ContainsKey("legs"));
+        Assert.Null(model.Price);
+        Assert.False(model.RawData.ContainsKey("price"));
+        Assert.Null(model.Timeline);
         Assert.False(model.RawData.ContainsKey("timeline"));
-
     }
 
     [Fact]
@@ -488,17 +576,15 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",Direction = "direction",From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },Mode = "mode",Number = "number",RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",To = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ID = "id",
+            Direction = "direction",
+            From = new() { Kind = "kind", Value = "value" },
+            Mode = "mode",
+            Number = "number",
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         model.Validate();
@@ -509,33 +595,48 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",Direction = "direction",From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },Mode = "mode",Number = "number",RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",To = new(
+            ID = "id",
+            Direction = "direction",
+            From = new() { Kind = "kind", Value = "value" },
+            Mode = "mode",
+            Number = "number",
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            To = new() { Kind = "kind", Value = "value" },
 
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-
-            AgentID = null,AnsweredAt = null,CallerIDUsed = null,ConnectedNumber = null,DurationSeconds = null,EndedAt = null,FailureReason = null,Legs = null,Price = null,Timeline = null,
+            AgentID = null,
+            AnsweredAt = null,
+            CallerIDUsed = null,
+            ConnectedNumber = null,
+            DurationSeconds = null,
+            EndedAt = null,
+            FailureReason = null,
+            Legs = null,
+            Price = null,
+            Timeline = null,
         };
 
         Assert.Null(model.AgentID);
-        Assert.True(model.RawData.ContainsKey("agent_id"));Assert.Null(model.AnsweredAt);
-        Assert.True(model.RawData.ContainsKey("answered_at"));Assert.Null(model.CallerIDUsed);
-        Assert.True(model.RawData.ContainsKey("caller_id_used"));Assert.Null(model.ConnectedNumber);
-        Assert.True(model.RawData.ContainsKey("connected_number"));Assert.Null(model.DurationSeconds);
-        Assert.True(model.RawData.ContainsKey("duration_seconds"));Assert.Null(model.EndedAt);
-        Assert.True(model.RawData.ContainsKey("ended_at"));Assert.Null(model.FailureReason);
-        Assert.True(model.RawData.ContainsKey("failure_reason"));Assert.Null(model.Legs);
-        Assert.True(model.RawData.ContainsKey("legs"));Assert.Null(model.Price);
-        Assert.True(model.RawData.ContainsKey("price"));Assert.Null(model.Timeline);
+        Assert.True(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.AnsweredAt);
+        Assert.True(model.RawData.ContainsKey("answered_at"));
+        Assert.Null(model.CallerIDUsed);
+        Assert.True(model.RawData.ContainsKey("caller_id_used"));
+        Assert.Null(model.ConnectedNumber);
+        Assert.True(model.RawData.ContainsKey("connected_number"));
+        Assert.Null(model.DurationSeconds);
+        Assert.True(model.RawData.ContainsKey("duration_seconds"));
+        Assert.Null(model.EndedAt);
+        Assert.True(model.RawData.ContainsKey("ended_at"));
+        Assert.Null(model.FailureReason);
+        Assert.True(model.RawData.ContainsKey("failure_reason"));
+        Assert.Null(model.Legs);
+        Assert.True(model.RawData.ContainsKey("legs"));
+        Assert.Null(model.Price);
+        Assert.True(model.RawData.ContainsKey("price"));
+        Assert.Null(model.Timeline);
         Assert.True(model.RawData.ContainsKey("timeline"));
-
     }
 
     [Fact]
@@ -543,19 +644,26 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",Direction = "direction",From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },Mode = "mode",Number = "number",RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",To = new(
+            ID = "id",
+            Direction = "direction",
+            From = new() { Kind = "kind", Value = "value" },
+            Mode = "mode",
+            Number = "number",
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            To = new() { Kind = "kind", Value = "value" },
 
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-
-            AgentID = null,AnsweredAt = null,CallerIDUsed = null,ConnectedNumber = null,DurationSeconds = null,EndedAt = null,FailureReason = null,Legs = null,Price = null,Timeline = null,
+            AgentID = null,
+            AnsweredAt = null,
+            CallerIDUsed = null,
+            ConnectedNumber = null,
+            DurationSeconds = null,
+            EndedAt = null,
+            FailureReason = null,
+            Legs = null,
+            Price = null,
+            Timeline = null,
         };
 
         model.Validate();
@@ -566,13 +674,17 @@ public class CallTest : TestBase
     {
         var model = new Call
         {
-            ID = "id",AgentID = "agent_id",AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CallerIDUsed = "caller_id_used",ConnectedNumber = "connected_number",Direction = "direction",DurationSeconds = 0,EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),FailureReason = "failure_reason",From = new(
-
-            )
-            {
-                Kind = "kind",
-                Value = "value",
-            },Legs =
+            ID = "id",
+            AgentID = "agent_id",
+            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CallerIDUsed = "caller_id_used",
+            ConnectedNumber = "connected_number",
+            Direction = "direction",
+            DurationSeconds = 0,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            FailureReason = "failure_reason",
+            From = new() { Kind = "kind", Value = "value" },
+            Legs =
             [
                 new()
                 {
@@ -582,18 +694,22 @@ public class CallTest : TestBase
                     Direction = "direction",
                     Number = "number",
                 },
-            ],Mode = "mode",Number = "number",Price = 0,RecordingAvailable = true,StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",Timeline =
+            ],
+            Mode = "mode",
+            Number = "number",
+            Price = 0,
+            RecordingAvailable = true,
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            Timeline =
             [
                 new()
                 {
                     Status = "status",
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            ],
+            To = new() { Kind = "kind", Value = "value" },
         };
 
         Call copied = new(model);

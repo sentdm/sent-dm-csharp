@@ -11,7 +11,12 @@ namespace Sentdm.Models.Profiles;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<ApiResponseOfProfileCompletionAccepted, ApiResponseOfProfileCompletionAcceptedFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ApiResponseOfProfileCompletionAccepted,
+        ApiResponseOfProfileCompletionAcceptedFromRaw
+    >)
+)]
 public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
 {
     /// <summary>
@@ -19,12 +24,12 @@ public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
     /// in the background. Live setup attempts to report its outcome to the supplied
     /// webhook URL. Sandbox sends no callback.
     /// </summary>
-    public ProfileCompletionAccepted? Data {
-        get {
+    public ProfileCompletionAccepted? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProfileCompletionAccepted>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<ProfileCompletionAccepted>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -32,12 +37,12 @@ public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -45,15 +50,17 @@ public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -64,15 +71,17 @@ public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -89,42 +98,43 @@ public sealed record class ApiResponseOfProfileCompletionAccepted : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfProfileCompletionAccepted ()
-    {  }
+    public ApiResponseOfProfileCompletionAccepted() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfProfileCompletionAccepted (
+    public ApiResponseOfProfileCompletionAccepted(
         ApiResponseOfProfileCompletionAccepted apiResponseOfProfileCompletionAccepted
-    ) : base(apiResponseOfProfileCompletionAccepted)
-    {  }
-    #pragma warning restore CS8618
-
-    public ApiResponseOfProfileCompletionAccepted (
-        IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { this._rawData = new(rawData); }
+        : base(apiResponseOfProfileCompletionAccepted) { }
+#pragma warning restore CS8618
 
-    #pragma warning disable CS8618
+    public ApiResponseOfProfileCompletionAccepted(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfProfileCompletionAccepted (
-        FrozenDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ApiResponseOfProfileCompletionAccepted(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfProfileCompletionAcceptedFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfProfileCompletionAccepted FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
-class ApiResponseOfProfileCompletionAcceptedFromRaw : IFromRawJson<ApiResponseOfProfileCompletionAccepted>
+class ApiResponseOfProfileCompletionAcceptedFromRaw
+    : IFromRawJson<ApiResponseOfProfileCompletionAccepted>
 {
     /// <inheritdoc/>
     public ApiResponseOfProfileCompletionAccepted FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ApiResponseOfProfileCompletionAccepted.FromRawUnchecked(rawData);
+    ) => ApiResponseOfProfileCompletionAccepted.FromRawUnchecked(rawData);
 }

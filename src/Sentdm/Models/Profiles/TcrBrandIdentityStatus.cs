@@ -8,7 +8,10 @@ namespace Sentdm.Models.Profiles;
 [JsonConverter(typeof(TcrBrandIdentityStatusConverter))]
 public enum TcrBrandIdentityStatus
 {
-    SelfDeclared, Unverified, Verified, VettedVerified
+    SelfDeclared,
+    Unverified,
+    Verified,
+    VettedVerified,
 }
 
 sealed class TcrBrandIdentityStatusConverter : JsonConverter<TcrBrandIdentityStatus>
@@ -21,11 +24,11 @@ sealed class TcrBrandIdentityStatusConverter : JsonConverter<TcrBrandIdentitySta
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "SELF_DECLARED"=>TcrBrandIdentityStatus.SelfDeclared,
-            "UNVERIFIED"=>TcrBrandIdentityStatus.Unverified,
-            "VERIFIED"=>TcrBrandIdentityStatus.Verified,
-            "VETTED_VERIFIED"=>TcrBrandIdentityStatus.VettedVerified,
-            _ =>(TcrBrandIdentityStatus)(-1)
+            "SELF_DECLARED" => TcrBrandIdentityStatus.SelfDeclared,
+            "UNVERIFIED" => TcrBrandIdentityStatus.Unverified,
+            "VERIFIED" => TcrBrandIdentityStatus.Verified,
+            "VETTED_VERIFIED" => TcrBrandIdentityStatus.VettedVerified,
+            _ => (TcrBrandIdentityStatus)(-1),
         };
     }
 
@@ -35,15 +38,19 @@ sealed class TcrBrandIdentityStatusConverter : JsonConverter<TcrBrandIdentitySta
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            TcrBrandIdentityStatus.SelfDeclared=>"SELF_DECLARED",
-            TcrBrandIdentityStatus.Unverified=>"UNVERIFIED",
-            TcrBrandIdentityStatus.Verified=>"VERIFIED",
-            TcrBrandIdentityStatus.VettedVerified=>"VETTED_VERIFIED",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                TcrBrandIdentityStatus.SelfDeclared => "SELF_DECLARED",
+                TcrBrandIdentityStatus.Unverified => "UNVERIFIED",
+                TcrBrandIdentityStatus.Verified => "VERIFIED",
+                TcrBrandIdentityStatus.VettedVerified => "VETTED_VERIFIED",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

@@ -18,12 +18,12 @@ public sealed record class LinkEvent : JsonModel
     /// The specific event within the family, for example message.delivered, message.received
     /// or contact.opt_out. Absent on events that have no subtype, so treat it as optional.
     /// </summary>
-    public string? Event {
-        get {
+    public string? Event
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "event"
-            );
+            return this._rawData.GetNullableClass<string>("event");
         }
         init { this._rawData.Set("event", value); }
     }
@@ -32,15 +32,17 @@ public sealed record class LinkEvent : JsonModel
     /// The event family, for example message, templates or contact. Route on this
     /// first, then on event for the specific change.
     /// </summary>
-    public string? Field {
-        get {
+    public string? Field
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "field"
-            );
+            return this._rawData.GetNullableClass<string>("field");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -67,12 +69,12 @@ public sealed record class LinkEvent : JsonModel
     /// boundary. Country, Device and Browser are coarse buckets derived at the edge
     /// and are absent whenever the request did not supply enough to derive them.
     /// </summary>
-    public LinkEventPayload? Payload {
-        get {
+    public LinkEventPayload? Payload
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<LinkEventPayload>(
-                "payload"
-            );
+            return this._rawData.GetNullableClass<LinkEventPayload>("payload");
         }
         init { this._rawData.Set("payload", value); }
     }
@@ -82,12 +84,12 @@ public sealed record class LinkEvent : JsonModel
     /// without the feed having to send an aggregate event that averages several states.
     /// Omitted on families that do not set it.
     /// </summary>
-    public string? RequestID {
-        get {
+    public string? RequestID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "request_id"
-            );
+            return this._rawData.GetNullableClass<string>("request_id");
         }
         init { this._rawData.Set("request_id", value); }
     }
@@ -97,15 +99,17 @@ public sealed record class LinkEvent : JsonModel
     /// time, not the time the underlying change happened. Use the timestamp inside
     /// the payload for the latter.
     /// </summary>
-    public string? Timestamp {
-        get {
+    public string? Timestamp
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "timestamp"
-            );
+            return this._rawData.GetNullableClass<string>("timestamp");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -123,36 +127,37 @@ public sealed record class LinkEvent : JsonModel
         _ = this.Timestamp;
     }
 
-    public LinkEvent ()
-    {  }
+    public LinkEvent() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public LinkEvent (LinkEvent linkEvent) : base(linkEvent)
-    {  }
-    #pragma warning restore CS8618
+    public LinkEvent(LinkEvent linkEvent)
+        : base(linkEvent) { }
+#pragma warning restore CS8618
 
-    public LinkEvent (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public LinkEvent(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    LinkEvent (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    LinkEvent(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="LinkEventFromRaw.FromRawUnchecked"/>
-    public static LinkEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static LinkEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class LinkEventFromRaw : IFromRawJson<LinkEvent>
 {
     /// <inheritdoc/>
-    public LinkEvent FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>LinkEvent.FromRawUnchecked(rawData);
+    public LinkEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        LinkEvent.FromRawUnchecked(rawData);
 }

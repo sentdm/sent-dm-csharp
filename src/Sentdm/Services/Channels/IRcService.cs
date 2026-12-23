@@ -50,71 +50,69 @@ public interface IRcService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IRcService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    IRcService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Asks for an RCS agent and records the order form the carriers vet it against.
-/// Always `202`: an agent is approved by the carriers, not by this call, and
-/// nothing here can make that happen sooner.
-/// 
-/// <para>## What it asks for</para>
-/// 
-/// <para>The RCS Agent Order Form — the same one our team fills in on your behalf
-/// today, so nothing has to be collected from you twice. **All fields are
-/// required** and must be submitted together so the carrier review has everything
-/// it needs. The only exception is `opt_in_screenshot_url`.</para>
-/// 
-/// <para>**Agent identity:** `display_name`, `description`, `agent_use_case` (must
-/// be one of the accepted use cases; the error names the set), `brand_color`
-/// (six-digit hex, `#RRGGBB`).</para>
-/// 
-/// <para>**Brand identity:** `brand_name` — the brand this agent presents. Not
-/// taken from `compliance.brand`: a business may present a different brand on RCS
-/// than the one its 10DLC registration is filed against, and the carriers vet this
-/// one. `privacy_policy_url`, `terms_and_conditions_url`, `website_url`,
-/// `logo_url`, and `banner_url` must be absolute `http(s)` URLs that the carriers
-/// can fetch without authentication. The form specifies 224×224 px and 50 KB for
-/// the logo and 1440×448 px and 200 KB for the banner; these cannot be checked
-/// without the image bytes.</para>
-/// 
-/// <para>**Contact details:** `brand_phone_number`,
-/// `customer_support_phone_number`, `brand_email`, `customer_support_email`,
-/// `contact_name_and_title`.</para>
-/// 
-/// <para>**Company:** `company_ein`, `entity_type`, `official_address` (street,
-/// city, state, postal_code, country), `brief_company_description`.</para>
-/// 
-/// <para>**Consent and messages:** `opt_in_process_description`, `start_message`,
-/// `help_message`, `stop_message`, `sample_messages` (at least one example
-/// message).</para>
-/// 
-/// <para>**Optional:** `opt_in_screenshot_url` (validated as an http(s) URL if
-/// supplied).</para>
-/// 
-/// <para>Anything supplied is checked against accepted values rather than passed
-/// through: a value the provider rejects would otherwise surface days later, to
-/// somebody who cannot fix it without asking you.</para>
-/// 
-/// <para>**A customer has one agent.** Asking again while you have one is `409`.</para>
-/// 
-/// <para>## What comes back, and what does not</para>
-/// 
-/// <para>Returns **the agent** — the form as stored, plus `id` and `status`. Not
-/// your other channels, which this call cannot have changed.</para>
-/// 
-/// <para>The agent starts in `PROVISIONING`. It can appear in `GET /v3/channels` at
-/// carrier handoff, with `PENDING_REVIEW` during verification or launch. Wait for
-/// `ACTIVE` before sending.</para>
-/// 
-/// <para>Send `x-profile-id` with an organization key to ask for one of your
-/// profiles' agents.</para>
-/// </summary>
+    /// Asks for an RCS agent and records the order form the carriers vet it against.
+    /// Always `202`: an agent is approved by the carriers, not by this call, and
+    /// nothing here can make that happen sooner.
+    ///
+    /// <para>## What it asks for</para>
+    ///
+    /// <para>The RCS Agent Order Form — the same one our team fills in on your behalf
+    /// today, so nothing has to be collected from you twice. **All fields are
+    /// required** and must be submitted together so the carrier review has everything
+    /// it needs. The only exception is `opt_in_screenshot_url`.</para>
+    ///
+    /// <para>**Agent identity:** `display_name`, `description`, `agent_use_case` (must
+    /// be one of the accepted use cases; the error names the set), `brand_color`
+    /// (six-digit hex, `#RRGGBB`).</para>
+    ///
+    /// <para>**Brand identity:** `brand_name` — the brand this agent presents. Not
+    /// taken from `compliance.brand`: a business may present a different brand on RCS
+    /// than the one its 10DLC registration is filed against, and the carriers vet this
+    /// one. `privacy_policy_url`, `terms_and_conditions_url`, `website_url`,
+    /// `logo_url`, and `banner_url` must be absolute `http(s)` URLs that the carriers
+    /// can fetch without authentication. The form specifies 224×224 px and 50 KB for
+    /// the logo and 1440×448 px and 200 KB for the banner; these cannot be checked
+    /// without the image bytes.</para>
+    ///
+    /// <para>**Contact details:** `brand_phone_number`,
+    /// `customer_support_phone_number`, `brand_email`, `customer_support_email`,
+    /// `contact_name_and_title`.</para>
+    ///
+    /// <para>**Company:** `company_ein`, `entity_type`, `official_address` (street,
+    /// city, state, postal_code, country), `brief_company_description`.</para>
+    ///
+    /// <para>**Consent and messages:** `opt_in_process_description`, `start_message`,
+    /// `help_message`, `stop_message`, `sample_messages` (at least one example
+    /// message).</para>
+    ///
+    /// <para>**Optional:** `opt_in_screenshot_url` (validated as an http(s) URL if
+    /// supplied).</para>
+    ///
+    /// <para>Anything supplied is checked against accepted values rather than passed
+    /// through: a value the provider rejects would otherwise surface days later, to
+    /// somebody who cannot fix it without asking you.</para>
+    ///
+    /// <para>**A customer has one agent.** Asking again while you have one is `409`.</para>
+    ///
+    /// <para>## What comes back, and what does not</para>
+    ///
+    /// <para>Returns **the agent** — the form as stored, plus `id` and `status`. Not
+    /// your other channels, which this call cannot have changed.</para>
+    ///
+    /// <para>The agent starts in `PROVISIONING`. It can appear in `GET /v3/channels` at
+    /// carrier handoff, with `PENDING_REVIEW` during verification or launch. Wait for
+    /// `ACTIVE` before sending.</para>
+    ///
+    /// <para>Send `x-profile-id` with an organization key to ask for one of your
+    /// profiles' agents.</para>
+    /// </summary>
     Task<ApiResponseOfRcsAgent> Create(
         RcCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -128,18 +126,14 @@ public interface IRcServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IRcServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IRcServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Returns a raw HTTP response for <c>post /v3/channels/rcs</c>, but is otherwise the
-/// same as <see cref="IRcService.Create(RcCreateParams?, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>post /v3/channels/rcs</c>, but is otherwise the
+    /// same as <see cref="IRcService.Create(RcCreateParams?, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfRcsAgent>> Create(
         RcCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

@@ -18,15 +18,17 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Unique identifier for the brand
     /// </summary>
-    public string? ID {
-        get {
+    public string? ID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "id"
-            );
+            return this._rawData.GetNullableClass<string>("id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -37,12 +39,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Business details and address information
     /// </summary>
-    public BrandBusiness? Business {
-        get {
+    public BrandBusiness? Business
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BrandBusiness>(
-                "business"
-            );
+            return this._rawData.GetNullableClass<BrandBusiness>("business");
         }
         init { this._rawData.Set("business", value); }
     }
@@ -50,12 +52,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Compliance and TCR-related information
     /// </summary>
-    public BrandCompliance? Compliance {
-        get {
+    public BrandCompliance? Compliance
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BrandCompliance>(
-                "compliance"
-            );
+            return this._rawData.GetNullableClass<BrandCompliance>("compliance");
         }
         init { this._rawData.Set("compliance", value); }
     }
@@ -63,12 +65,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Contact information for the brand
     /// </summary>
-    public BrandContact? Contact {
-        get {
+    public BrandContact? Contact
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BrandContact>(
-                "contact"
-            );
+            return this._rawData.GetNullableClass<BrandContact>("contact");
         }
         init { this._rawData.Set("contact", value); }
     }
@@ -76,15 +78,17 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// When the brand was created
     /// </summary>
-    public DateTimeOffset? CreatedAt {
-        get {
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "created_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -99,18 +103,20 @@ public sealed record class BrandWithKyc : JsonModel
     /// no replacement. Stop reading it.
     /// </summary>
     [Obsolete("deprecated")]
-    public string? CspID {
-        get {
+    public string? CspID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "csp_id"
-            );
+            return this._rawData.GetNullableClass<string>("csp_id");
         }
         init { this._rawData.Set("csp_id", value); }
     }
 
-    public ApiEnum<string, TcrBrandIdentityStatus>? IdentityStatus {
-        get {
+    public ApiEnum<string, TcrBrandIdentityStatus>? IdentityStatus
+    {
+        get
+        {
             this._rawData.Freeze();
             return this._rawData.GetNullableClass<ApiEnum<string, TcrBrandIdentityStatus>>(
                 "identity_status"
@@ -122,15 +128,17 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Whether this brand is inherited from the parent organization
     /// </summary>
-    public bool? IsInherited {
-        get {
+    public bool? IsInherited
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "is_inherited"
-            );
+            return this._rawData.GetNullableStruct<bool>("is_inherited");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -138,12 +146,12 @@ public sealed record class BrandWithKyc : JsonModel
         }
     }
 
-    public ApiEnum<string, TcrBrandStatus>? Status {
-        get {
+    public ApiEnum<string, TcrBrandStatus>? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, TcrBrandStatus>>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<ApiEnum<string, TcrBrandStatus>>("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -151,12 +159,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// When the brand was submitted to TCR
     /// </summary>
-    public DateTimeOffset? SubmittedAt {
-        get {
+    public DateTimeOffset? SubmittedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "submitted_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("submitted_at");
         }
         init { this._rawData.Set("submitted_at", value); }
     }
@@ -164,15 +172,17 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Whether this brand has been submitted to TCR
     /// </summary>
-    public bool? SubmittedToTcr {
-        get {
+    public bool? SubmittedToTcr
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "submitted_to_tcr"
-            );
+            return this._rawData.GetNullableStruct<bool>("submitted_to_tcr");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -183,12 +193,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// TCR brand ID (populated after TCR submission)
     /// </summary>
-    public string? TcrBrandID {
-        get {
+    public string? TcrBrandID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "tcr_brand_id"
-            );
+            return this._rawData.GetNullableClass<string>("tcr_brand_id");
         }
         init { this._rawData.Set("tcr_brand_id", value); }
     }
@@ -196,12 +206,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// Universal EIN from TCR
     /// </summary>
-    public string? UniversalEin {
-        get {
+    public string? UniversalEin
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "universal_ein"
-            );
+            return this._rawData.GetNullableClass<string>("universal_ein");
         }
         init { this._rawData.Set("universal_ein", value); }
     }
@@ -209,12 +219,12 @@ public sealed record class BrandWithKyc : JsonModel
     /// <summary>
     /// When the brand was last updated
     /// </summary>
-    public DateTimeOffset? UpdatedAt {
-        get {
+    public DateTimeOffset? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
         }
         init { this._rawData.Set("updated_at", value); }
     }
@@ -238,36 +248,37 @@ public sealed record class BrandWithKyc : JsonModel
         _ = this.UpdatedAt;
     }
 
-    public BrandWithKyc ()
-    {  }
+    public BrandWithKyc() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BrandWithKyc (BrandWithKyc brandWithKyc) : base(brandWithKyc)
-    {  }
-    #pragma warning restore CS8618
+    public BrandWithKyc(BrandWithKyc brandWithKyc)
+        : base(brandWithKyc) { }
+#pragma warning restore CS8618
 
-    public BrandWithKyc (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public BrandWithKyc(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    BrandWithKyc (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    BrandWithKyc(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="BrandWithKycFromRaw.FromRawUnchecked"/>
-    public static BrandWithKyc FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static BrandWithKyc FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class BrandWithKycFromRaw : IFromRawJson<BrandWithKyc>
 {
     /// <inheritdoc/>
-    public BrandWithKyc FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>BrandWithKyc.FromRawUnchecked(rawData);
+    public BrandWithKyc FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        BrandWithKyc.FromRawUnchecked(rawData);
 }

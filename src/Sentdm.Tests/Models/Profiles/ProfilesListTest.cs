@@ -16,17 +16,14 @@ public class ProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Profiles =
+            },
+            Profiles =
             [
                 new()
                 {
@@ -62,14 +59,7 @@ public class ProfilesListTest : TestBase
                         Compliance = new()
                         {
                             BrandRelationship = TcrBrandRelationship.BasicAccount,
-                            DestinationCountries =
-                            [
-                                new()
-                                {
-                                    ID = "id",
-                                    IsMain = true,
-                                },
-                            ],
+                            DestinationCountries = [new() { ID = "id", IsMain = true }],
                             IsTcrApplication = true,
                             Notes = "notes",
                             PhoneNumberPrefix = "phone_number_prefix",
@@ -120,11 +110,7 @@ public class ProfilesListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -167,14 +153,7 @@ public class ProfilesListTest : TestBase
                     Compliance = new()
                     {
                         BrandRelationship = TcrBrandRelationship.BasicAccount,
-                        DestinationCountries =
-                        [
-                            new()
-                            {
-                                ID = "id",
-                                IsMain = true,
-                            },
-                        ],
+                        DestinationCountries = [new() { ID = "id", IsMain = true }],
                         IsTcrApplication = true,
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
@@ -238,17 +217,14 @@ public class ProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Profiles =
+            },
+            Profiles =
             [
                 new()
                 {
@@ -284,14 +260,7 @@ public class ProfilesListTest : TestBase
                         Compliance = new()
                         {
                             BrandRelationship = TcrBrandRelationship.BasicAccount,
-                            DestinationCountries =
-                            [
-                                new()
-                                {
-                                    ID = "id",
-                                    IsMain = true,
-                                },
-                            ],
+                            DestinationCountries = [new() { ID = "id", IsMain = true }],
                             IsTcrApplication = true,
                             Notes = "notes",
                             PhoneNumberPrefix = "phone_number_prefix",
@@ -341,7 +310,10 @@ public class ProfilesListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfilesList>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProfilesList>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -353,17 +325,14 @@ public class ProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Profiles =
+            },
+            Profiles =
             [
                 new()
                 {
@@ -399,14 +368,7 @@ public class ProfilesListTest : TestBase
                         Compliance = new()
                         {
                             BrandRelationship = TcrBrandRelationship.BasicAccount,
-                            DestinationCountries =
-                            [
-                                new()
-                                {
-                                    ID = "id",
-                                    IsMain = true,
-                                },
-                            ],
+                            DestinationCountries = [new() { ID = "id", IsMain = true }],
                             IsTcrApplication = true,
                             Notes = "notes",
                             PhoneNumberPrefix = "phone_number_prefix",
@@ -456,16 +418,15 @@ public class ProfilesListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfilesList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProfilesList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -508,14 +469,7 @@ public class ProfilesListTest : TestBase
                     Compliance = new()
                     {
                         BrandRelationship = TcrBrandRelationship.BasicAccount,
-                        DestinationCountries =
-                        [
-                            new()
-                            {
-                                ID = "id",
-                                IsMain = true,
-                            },
-                        ],
+                        DestinationCountries = [new() { ID = "id", IsMain = true }],
                         IsTcrApplication = true,
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
@@ -579,17 +533,14 @@ public class ProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Profiles =
+            },
+            Profiles =
             [
                 new()
                 {
@@ -625,14 +576,7 @@ public class ProfilesListTest : TestBase
                         Compliance = new()
                         {
                             BrandRelationship = TcrBrandRelationship.BasicAccount,
-                            DestinationCountries =
-                            [
-                                new()
-                                {
-                                    ID = "id",
-                                    IsMain = true,
-                                },
-                            ],
+                            DestinationCountries = [new() { ID = "id", IsMain = true }],
                             IsTcrApplication = true,
                             Notes = "notes",
                             PhoneNumberPrefix = "phone_number_prefix",
@@ -687,24 +631,18 @@ public class ProfilesListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ProfilesList
-        {
-
-        };
+        var model = new ProfilesList { };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Profiles);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Profiles);
         Assert.False(model.RawData.ContainsKey("profiles"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ProfilesList
-        {
-
-        };
+        var model = new ProfilesList { };
 
         model.Validate();
     }
@@ -714,16 +652,15 @@ public class ProfilesListTest : TestBase
     {
         var model = new ProfilesList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Profiles = null,
+            Pagination = null,
+            Profiles = null,
         };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Profiles);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Profiles);
         Assert.False(model.RawData.ContainsKey("profiles"));
-
     }
 
     [Fact]
@@ -731,10 +668,9 @@ public class ProfilesListTest : TestBase
     {
         var model = new ProfilesList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Profiles = null,
+            Pagination = null,
+            Profiles = null,
         };
 
         model.Validate();
@@ -747,17 +683,14 @@ public class ProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Profiles =
+            },
+            Profiles =
             [
                 new()
                 {
@@ -793,14 +726,7 @@ public class ProfilesListTest : TestBase
                         Compliance = new()
                         {
                             BrandRelationship = TcrBrandRelationship.BasicAccount,
-                            DestinationCountries =
-                            [
-                                new()
-                                {
-                                    ID = "id",
-                                    IsMain = true,
-                                },
-                            ],
+                            DestinationCountries = [new() { ID = "id", IsMain = true }],
                             IsTcrApplication = true,
                             Notes = "notes",
                             PhoneNumberPrefix = "phone_number_prefix",

@@ -13,7 +13,8 @@ public sealed class RcService : IRcService
     readonly Lazy<IRcServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IRcServiceWithRawResponse WithRawResponse {
+    public IRcServiceWithRawResponse WithRawResponse
+    {
         get { return _withRawResponse.Value; }
     }
 
@@ -21,15 +22,15 @@ public sealed class RcService : IRcService
 
     /// <inheritdoc/>
     public IRcService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    { return new RcService(this._client.WithOptions(modifier)); }
-
-    public RcService (ISentClient client)
     {
-        _client =client ;
+        return new RcService(this._client.WithOptions(modifier));
+    }
 
-        _withRawResponse =new(
-            () => new RcServiceWithRawResponse(client.WithRawResponse)
-        ) ;
+    public RcService(ISentClient client)
+    {
+        _client = client;
+
+        _withRawResponse = new(() => new RcServiceWithRawResponse(client.WithRawResponse));
     }
 
     /// <inheritdoc/>
@@ -38,7 +39,9 @@ public sealed class RcService : IRcService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Create(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -49,13 +52,15 @@ public sealed class RcServiceWithRawResponse : IRcServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public IRcServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    { return new RcServiceWithRawResponse(this._client.WithOptions(modifier)); }
+    public IRcServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new RcServiceWithRawResponse(this._client.WithOptions(modifier));
+    }
 
-    public RcServiceWithRawResponse (ISentClientWithRawResponse client)
-    { _client =client ; }
+    public RcServiceWithRawResponse(ISentClientWithRawResponse client)
+    {
+        _client = client;
+    }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfRcsAgent>> Create(
@@ -71,12 +76,19 @@ public sealed class RcServiceWithRawResponse : IRcServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfRcsAgent = await response.Deserialize<ApiResponseOfRcsAgent>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfRcsAgent.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfRcsAgent = await response
+                    .Deserialize<ApiResponseOfRcsAgent>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfRcsAgent.Validate();
+                }
+                return apiResponseOfRcsAgent;
             }
-            return apiResponseOfRcsAgent;
-        });
+        );
     }
 }

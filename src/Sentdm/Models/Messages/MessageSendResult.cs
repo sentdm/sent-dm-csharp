@@ -23,15 +23,17 @@ namespace Sentdm.Models.Messages;
 [JsonConverter(typeof(JsonModelConverter<MessageSendResult, MessageSendResultFromRaw>))]
 public sealed record class MessageSendResult : JsonModel
 {
-    public IReadOnlyList<MessageRecipient>? Recipients {
-        get {
+    public IReadOnlyList<MessageRecipient>? Recipients
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<MessageRecipient>>(
-                "recipients"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<MessageRecipient>>("recipients");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -45,15 +47,17 @@ public sealed record class MessageSendResult : JsonModel
     /// <summary>
     /// UTC release time when the message was scheduled. Omitted for immediate sends.
     /// </summary>
-    public DateTimeOffset? ScheduledAt {
-        get {
+    public DateTimeOffset? ScheduledAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "scheduled_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("scheduled_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,15 +70,17 @@ public sealed record class MessageSendResult : JsonModel
     ///             here too; each message moves to SCHEDULED once it is held, as
     /// GET /v3/messages/{id} and the             message.scheduled webhook report.
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -82,15 +88,17 @@ public sealed record class MessageSendResult : JsonModel
         }
     }
 
-    public string? TemplateID {
-        get {
+    public string? TemplateID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template_id"
-            );
+            return this._rawData.GetNullableClass<string>("template_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -98,15 +106,17 @@ public sealed record class MessageSendResult : JsonModel
         }
     }
 
-    public string? TemplateName {
-        get {
+    public string? TemplateName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template_name"
-            );
+            return this._rawData.GetNullableClass<string>("template_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -127,38 +137,39 @@ public sealed record class MessageSendResult : JsonModel
         _ = this.TemplateName;
     }
 
-    public MessageSendResult ()
-    {  }
+    public MessageSendResult() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageSendResult (MessageSendResult messageSendResult) : base(
-        messageSendResult
-    )
-    {  }
-    #pragma warning restore CS8618
+    public MessageSendResult(MessageSendResult messageSendResult)
+        : base(messageSendResult) { }
+#pragma warning restore CS8618
 
-    public MessageSendResult (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public MessageSendResult(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageSendResult (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    MessageSendResult(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageSendResultFromRaw.FromRawUnchecked"/>
     public static MessageSendResult FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class MessageSendResultFromRaw : IFromRawJson<MessageSendResult>
 {
     /// <inheritdoc/>
-    public MessageSendResult FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>MessageSendResult.FromRawUnchecked(rawData);
+    public MessageSendResult FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        MessageSendResult.FromRawUnchecked(rawData);
 }

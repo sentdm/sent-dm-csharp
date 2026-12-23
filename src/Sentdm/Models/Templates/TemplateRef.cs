@@ -17,12 +17,12 @@ public sealed record class TemplateRef : JsonModel
     /// <summary>
     /// Template ID (mutually exclusive with slug and name)
     /// </summary>
-    public string? ID {
-        get {
+    public string? ID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "id"
-            );
+            return this._rawData.GetNullableClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
     }
@@ -30,12 +30,12 @@ public sealed record class TemplateRef : JsonModel
     /// <summary>
     /// Template name (mutually exclusive with id and slug)
     /// </summary>
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawData.GetNullableClass<string>("name");
         }
         init { this._rawData.Set("name", value); }
     }
@@ -44,14 +44,15 @@ public sealed record class TemplateRef : JsonModel
     /// Values by variable name. Omit or leave blank to use a configured default.
     /// Missing media slots are required only when all resolved channels are WhatsApp.
     /// </summary>
-    public IReadOnlyDictionary<string, string>? Parameters {
-        get {
+    public IReadOnlyDictionary<string, string>? Parameters
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<FrozenDictionary<string, string>>(
-                "parameters"
-            );
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string>>("parameters");
         }
-        init {
+        init
+        {
             this._rawData.Set<FrozenDictionary<string, string>?>(
                 "parameters",
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
@@ -62,12 +63,12 @@ public sealed record class TemplateRef : JsonModel
     /// <summary>
     /// Up to 100 characters after normalization. A UUID must be supplied as id.
     /// </summary>
-    public string? Slug {
-        get {
+    public string? Slug
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "slug"
-            );
+            return this._rawData.GetNullableClass<string>("slug");
         }
         init { this._rawData.Set("slug", value); }
     }
@@ -81,36 +82,37 @@ public sealed record class TemplateRef : JsonModel
         _ = this.Slug;
     }
 
-    public TemplateRef ()
-    {  }
+    public TemplateRef() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateRef (TemplateRef templateRef) : base(templateRef)
-    {  }
-    #pragma warning restore CS8618
+    public TemplateRef(TemplateRef templateRef)
+        : base(templateRef) { }
+#pragma warning restore CS8618
 
-    public TemplateRef (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public TemplateRef(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateRef (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateRef(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateRefFromRaw.FromRawUnchecked"/>
-    public static TemplateRef FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static TemplateRef FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class TemplateRefFromRaw : IFromRawJson<TemplateRef>
 {
     /// <inheritdoc/>
-    public TemplateRef FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateRef.FromRawUnchecked(rawData);
+    public TemplateRef FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateRef.FromRawUnchecked(rawData);
 }

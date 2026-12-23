@@ -18,15 +18,17 @@ public sealed record class SenderProfileBilling : JsonModel
     /// <summary>
     /// Whether the organization pays, rather than the profile.
     /// </summary>
-    public bool? Inherit {
-        get {
+    public bool? Inherit
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "inherit"
-            );
+            return this._rawData.GetNullableStruct<bool>("inherit");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -36,35 +38,38 @@ public sealed record class SenderProfileBilling : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.Inherit; }
+    {
+        _ = this.Inherit;
+    }
 
-    public SenderProfileBilling ()
-    {  }
+    public SenderProfileBilling() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileBilling (
-        SenderProfileBilling senderProfileBilling
-    ) : base(senderProfileBilling)
-    {  }
-    #pragma warning restore CS8618
+    public SenderProfileBilling(SenderProfileBilling senderProfileBilling)
+        : base(senderProfileBilling) { }
+#pragma warning restore CS8618
 
-    public SenderProfileBilling (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public SenderProfileBilling(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileBilling (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SenderProfileBilling(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileBillingFromRaw.FromRawUnchecked"/>
     public static SenderProfileBilling FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SenderProfileBillingFromRaw : IFromRawJson<SenderProfileBilling>
@@ -72,6 +77,5 @@ class SenderProfileBillingFromRaw : IFromRawJson<SenderProfileBilling>
     /// <inheritdoc/>
     public SenderProfileBilling FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SenderProfileBilling.FromRawUnchecked(rawData);
+    ) => SenderProfileBilling.FromRawUnchecked(rawData);
 }

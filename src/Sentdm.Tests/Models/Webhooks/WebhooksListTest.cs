@@ -15,17 +15,14 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Webhooks =
+            },
+            Webhooks =
             [
                 new()
                 {
@@ -36,19 +33,11 @@ public class WebhooksListTest : TestBase
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     DisplayName = "display_name",
                     EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                     IsActive = true,
                     IsInheritable = true,
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -56,19 +45,11 @@ public class WebhooksListTest : TestBase
                     RetryCount = 0,
                     SenderProfile = new()
                     {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                         {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
+                            { "foo", ["string"] },
                         },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
+                        EventTypes = ["string"],
                     },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
@@ -80,11 +61,7 @@ public class WebhooksListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -104,15 +81,9 @@ public class WebhooksListTest : TestBase
                 EndpointUrl = "endpoint_url",
                 EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                 {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
+                    { "foo", ["string"] },
                 },
-                EventTypes =
-                [
-                    "string"
-                ],
+                EventTypes = ["string"],
                 IsActive = true,
                 IsInheritable = true,
                 LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -120,19 +91,11 @@ public class WebhooksListTest : TestBase
                 RetryCount = 0,
                 SenderProfile = new()
                 {
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                 },
                 SigningSecret = "signing_secret",
                 TimeoutSeconds = 0,
@@ -157,17 +120,14 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Webhooks =
+            },
+            Webhooks =
             [
                 new()
                 {
@@ -178,19 +138,11 @@ public class WebhooksListTest : TestBase
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     DisplayName = "display_name",
                     EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                     IsActive = true,
                     IsInheritable = true,
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -198,19 +150,11 @@ public class WebhooksListTest : TestBase
                     RetryCount = 0,
                     SenderProfile = new()
                     {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                         {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
+                            { "foo", ["string"] },
                         },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
+                        EventTypes = ["string"],
                     },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
@@ -221,7 +165,10 @@ public class WebhooksListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhooksList>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhooksList>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -233,17 +180,14 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Webhooks =
+            },
+            Webhooks =
             [
                 new()
                 {
@@ -254,19 +198,11 @@ public class WebhooksListTest : TestBase
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     DisplayName = "display_name",
                     EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                     IsActive = true,
                     IsInheritable = true,
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -274,19 +210,11 @@ public class WebhooksListTest : TestBase
                     RetryCount = 0,
                     SenderProfile = new()
                     {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                         {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
+                            { "foo", ["string"] },
                         },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
+                        EventTypes = ["string"],
                     },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
@@ -297,16 +225,15 @@ public class WebhooksListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhooksList>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WebhooksList>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -326,15 +253,9 @@ public class WebhooksListTest : TestBase
                 EndpointUrl = "endpoint_url",
                 EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                 {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
+                    { "foo", ["string"] },
                 },
-                EventTypes =
-                [
-                    "string"
-                ],
+                EventTypes = ["string"],
                 IsActive = true,
                 IsInheritable = true,
                 LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -342,19 +263,11 @@ public class WebhooksListTest : TestBase
                 RetryCount = 0,
                 SenderProfile = new()
                 {
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                 },
                 SigningSecret = "signing_secret",
                 TimeoutSeconds = 0,
@@ -379,17 +292,14 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Webhooks =
+            },
+            Webhooks =
             [
                 new()
                 {
@@ -400,19 +310,11 @@ public class WebhooksListTest : TestBase
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     DisplayName = "display_name",
                     EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                     IsActive = true,
                     IsInheritable = true,
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -420,19 +322,11 @@ public class WebhooksListTest : TestBase
                     RetryCount = 0,
                     SenderProfile = new()
                     {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                         {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
+                            { "foo", ["string"] },
                         },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
+                        EventTypes = ["string"],
                     },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,
@@ -448,24 +342,18 @@ public class WebhooksListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhooksList
-        {
-
-        };
+        var model = new WebhooksList { };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Webhooks);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Webhooks);
         Assert.False(model.RawData.ContainsKey("webhooks"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhooksList
-        {
-
-        };
+        var model = new WebhooksList { };
 
         model.Validate();
     }
@@ -475,16 +363,15 @@ public class WebhooksListTest : TestBase
     {
         var model = new WebhooksList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Webhooks = null,
+            Pagination = null,
+            Webhooks = null,
         };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.Webhooks);
+        Assert.False(model.RawData.ContainsKey("pagination"));
+        Assert.Null(model.Webhooks);
         Assert.False(model.RawData.ContainsKey("webhooks"));
-
     }
 
     [Fact]
@@ -492,10 +379,9 @@ public class WebhooksListTest : TestBase
     {
         var model = new WebhooksList
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Pagination = null,Webhooks = null,
+            Pagination = null,
+            Webhooks = null,
         };
 
         model.Validate();
@@ -508,17 +394,14 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new()
-                {
-                    After = "after",
-                    Before = "before",
-                },
+                Cursors = new() { After = "after", Before = "before" },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },Webhooks =
+            },
+            Webhooks =
             [
                 new()
                 {
@@ -529,19 +412,11 @@ public class WebhooksListTest : TestBase
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     DisplayName = "display_name",
                     EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
+                    EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                     {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
+                        { "foo", ["string"] },
                     },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
+                    EventTypes = ["string"],
                     IsActive = true,
                     IsInheritable = true,
                     LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -549,19 +424,11 @@ public class WebhooksListTest : TestBase
                     RetryCount = 0,
                     SenderProfile = new()
                     {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
+                        EventFilters = new Dictionary<string, IReadOnlyList<string>>()
                         {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
+                            { "foo", ["string"] },
                         },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
+                        EventTypes = ["string"],
                     },
                     SigningSecret = "signing_secret",
                     TimeoutSeconds = 0,

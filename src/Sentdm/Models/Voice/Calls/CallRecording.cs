@@ -18,15 +18,17 @@ public sealed record class CallRecording : JsonModel
     /// A pre-signed link that downloads the recording as an MP3 file. Anyone holding
     /// it can download the recording until it expires
     /// </summary>
-    public string? DownloadUrl {
-        get {
+    public string? DownloadUrl
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "download_url"
-            );
+            return this._rawData.GetNullableClass<string>("download_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -37,15 +39,17 @@ public sealed record class CallRecording : JsonModel
     /// <summary>
     /// The recording's id, the one the call.recording_ready webhook announced it under
     /// </summary>
-    public string? RecordingID {
-        get {
+    public string? RecordingID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "recording_id"
-            );
+            return this._rawData.GetNullableClass<string>("recording_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -56,15 +60,17 @@ public sealed record class CallRecording : JsonModel
     /// <summary>
     /// When the link stops working (UTC). Request the recordings again for a fresh link
     /// </summary>
-    public DateTimeOffset? UrlExpiresAt {
-        get {
+    public DateTimeOffset? UrlExpiresAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "url_expires_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("url_expires_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -80,36 +86,37 @@ public sealed record class CallRecording : JsonModel
         _ = this.UrlExpiresAt;
     }
 
-    public CallRecording ()
-    {  }
+    public CallRecording() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallRecording (CallRecording callRecording) : base(callRecording)
-    {  }
-    #pragma warning restore CS8618
+    public CallRecording(CallRecording callRecording)
+        : base(callRecording) { }
+#pragma warning restore CS8618
 
-    public CallRecording (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public CallRecording(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallRecording (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    CallRecording(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="CallRecordingFromRaw.FromRawUnchecked"/>
-    public static CallRecording FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static CallRecording FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class CallRecordingFromRaw : IFromRawJson<CallRecording>
 {
     /// <inheritdoc/>
-    public CallRecording FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>CallRecording.FromRawUnchecked(rawData);
+    public CallRecording FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CallRecording.FromRawUnchecked(rawData);
 }

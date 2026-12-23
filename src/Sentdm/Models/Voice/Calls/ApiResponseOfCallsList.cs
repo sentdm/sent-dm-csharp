@@ -17,12 +17,12 @@ public sealed record class ApiResponseOfCallsList : JsonModel
     /// <summary>
     /// Paginated list of calls
     /// </summary>
-    public CallsList? Data {
-        get {
+    public CallsList? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<CallsList>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<CallsList>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -30,12 +30,12 @@ public sealed record class ApiResponseOfCallsList : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -43,15 +43,17 @@ public sealed record class ApiResponseOfCallsList : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -62,15 +64,17 @@ public sealed record class ApiResponseOfCallsList : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -87,33 +91,34 @@ public sealed record class ApiResponseOfCallsList : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfCallsList ()
-    {  }
+    public ApiResponseOfCallsList() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfCallsList (
-        ApiResponseOfCallsList apiResponseOfCallsList
-    ) : base(apiResponseOfCallsList)
-    {  }
-    #pragma warning restore CS8618
+    public ApiResponseOfCallsList(ApiResponseOfCallsList apiResponseOfCallsList)
+        : base(apiResponseOfCallsList) { }
+#pragma warning restore CS8618
 
-    public ApiResponseOfCallsList (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ApiResponseOfCallsList(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfCallsList (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ApiResponseOfCallsList(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfCallsListFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfCallsList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ApiResponseOfCallsListFromRaw : IFromRawJson<ApiResponseOfCallsList>
@@ -121,6 +126,5 @@ class ApiResponseOfCallsListFromRaw : IFromRawJson<ApiResponseOfCallsList>
     /// <inheritdoc/>
     public ApiResponseOfCallsList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ApiResponseOfCallsList.FromRawUnchecked(rawData);
+    ) => ApiResponseOfCallsList.FromRawUnchecked(rawData);
 }

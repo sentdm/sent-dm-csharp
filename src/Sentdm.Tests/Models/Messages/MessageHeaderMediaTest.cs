@@ -9,10 +9,7 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-            Type = "type",Url = "url",
-        };
+        var model = new MessageHeaderMedia { Type = "type", Url = "url" };
 
         string expectedType = "type";
         string expectedUrl = "url";
@@ -24,13 +21,13 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-            Type = "type",Url = "url",
-        };
+        var model = new MessageHeaderMedia { Type = "type", Url = "url" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageHeaderMedia>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageHeaderMedia>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -38,13 +35,13 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-            Type = "type",Url = "url",
-        };
+        var model = new MessageHeaderMedia { Type = "type", Url = "url" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageHeaderMedia>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageHeaderMedia>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedType = "type";
@@ -57,10 +54,7 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-            Type = "type",Url = "url",
-        };
+        var model = new MessageHeaderMedia { Type = "type", Url = "url" };
 
         model.Validate();
     }
@@ -68,24 +62,18 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-
-        };
+        var model = new MessageHeaderMedia { };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("type"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-
-        };
+        var model = new MessageHeaderMedia { };
 
         model.Validate();
     }
@@ -95,16 +83,15 @@ public class MessageHeaderMediaTest : TestBase
     {
         var model = new MessageHeaderMedia
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Type = null,Url = null,
+            Type = null,
+            Url = null,
         };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("type"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
@@ -112,10 +99,9 @@ public class MessageHeaderMediaTest : TestBase
     {
         var model = new MessageHeaderMedia
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Type = null,Url = null,
+            Type = null,
+            Url = null,
         };
 
         model.Validate();
@@ -124,10 +110,7 @@ public class MessageHeaderMediaTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MessageHeaderMedia
-        {
-            Type = "type",Url = "url",
-        };
+        var model = new MessageHeaderMedia { Type = "type", Url = "url" };
 
         MessageHeaderMedia copied = new(model);
 

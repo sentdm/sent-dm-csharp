@@ -12,9 +12,13 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Icon = "icon",Name = "name",Role = "role",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Icon = "icon",
+            Name = "name",
+            Role = "role",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -23,7 +27,9 @@ public class AccountProfileTest : TestBase
                 InheritTcrBrand = true,
                 InheritTcrCampaign = true,
                 InheritTemplates = true,
-            },ShortName = "short_name",Status = "status",
+            },
+            ShortName = "short_name",
+            Status = "status",
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -61,9 +67,13 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Icon = "icon",Name = "name",Role = "role",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Icon = "icon",
+            Name = "name",
+            Role = "role",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -72,11 +82,16 @@ public class AccountProfileTest : TestBase
                 InheritTcrBrand = true,
                 InheritTcrCampaign = true,
                 InheritTemplates = true,
-            },ShortName = "short_name",Status = "status",
+            },
+            ShortName = "short_name",
+            Status = "status",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountProfile>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AccountProfile>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -86,9 +101,13 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Icon = "icon",Name = "name",Role = "role",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Icon = "icon",
+            Name = "name",
+            Role = "role",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -97,11 +116,16 @@ public class AccountProfileTest : TestBase
                 InheritTcrBrand = true,
                 InheritTcrCampaign = true,
                 InheritTemplates = true,
-            },ShortName = "short_name",Status = "status",
+            },
+            ShortName = "short_name",
+            Status = "status",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountProfile>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AccountProfile>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -139,9 +163,13 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Icon = "icon",Name = "name",Role = "role",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Icon = "icon",
+            Name = "name",
+            Role = "role",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -150,7 +178,9 @@ public class AccountProfileTest : TestBase
                 InheritTcrBrand = true,
                 InheritTcrCampaign = true,
                 InheritTemplates = true,
-            },ShortName = "short_name",Status = "status",
+            },
+            ShortName = "short_name",
+            Status = "status",
         };
 
         model.Validate();
@@ -161,15 +191,21 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            Description = "description",Icon = "icon",Role = "role",ShortName = "short_name",Status = "status",
+            Description = "description",
+            Icon = "icon",
+            Role = "role",
+            ShortName = "short_name",
+            Status = "status",
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Settings);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Settings);
         Assert.False(model.RawData.ContainsKey("settings"));
-
     }
 
     [Fact]
@@ -177,7 +213,11 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            Description = "description",Icon = "icon",Role = "role",ShortName = "short_name",Status = "status",
+            Description = "description",
+            Icon = "icon",
+            Role = "role",
+            ShortName = "short_name",
+            Status = "status",
         };
 
         model.Validate();
@@ -188,18 +228,27 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            Description = "description",Icon = "icon",Role = "role",ShortName = "short_name",Status = "status",
+            Description = "description",
+            Icon = "icon",
+            Role = "role",
+            ShortName = "short_name",
+            Status = "status",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,CreatedAt = null,Name = null,Settings = null,
+            ID = null,
+            CreatedAt = null,
+            Name = null,
+            Settings = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Settings);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Settings);
         Assert.False(model.RawData.ContainsKey("settings"));
-
     }
 
     [Fact]
@@ -207,10 +256,17 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            Description = "description",Icon = "icon",Role = "role",ShortName = "short_name",Status = "status",
+            Description = "description",
+            Icon = "icon",
+            Role = "role",
+            ShortName = "short_name",
+            Status = "status",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,CreatedAt = null,Name = null,Settings = null,
+            ID = null,
+            CreatedAt = null,
+            Name = null,
+            Settings = null,
         };
 
         model.Validate();
@@ -221,9 +277,10 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -236,12 +293,15 @@ public class AccountProfileTest : TestBase
         };
 
         Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));Assert.Null(model.Icon);
-        Assert.False(model.RawData.ContainsKey("icon"));Assert.Null(model.Role);
-        Assert.False(model.RawData.ContainsKey("role"));Assert.Null(model.ShortName);
-        Assert.False(model.RawData.ContainsKey("short_name"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("description"));
+        Assert.Null(model.Icon);
+        Assert.False(model.RawData.ContainsKey("icon"));
+        Assert.Null(model.Role);
+        Assert.False(model.RawData.ContainsKey("role"));
+        Assert.Null(model.ShortName);
+        Assert.False(model.RawData.ContainsKey("short_name"));
+        Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -249,9 +309,10 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -271,9 +332,10 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -284,16 +346,23 @@ public class AccountProfileTest : TestBase
                 InheritTemplates = true,
             },
 
-            Description = null,Icon = null,Role = null,ShortName = null,Status = null,
+            Description = null,
+            Icon = null,
+            Role = null,
+            ShortName = null,
+            Status = null,
         };
 
         Assert.Null(model.Description);
-        Assert.True(model.RawData.ContainsKey("description"));Assert.Null(model.Icon);
-        Assert.True(model.RawData.ContainsKey("icon"));Assert.Null(model.Role);
-        Assert.True(model.RawData.ContainsKey("role"));Assert.Null(model.ShortName);
-        Assert.True(model.RawData.ContainsKey("short_name"));Assert.Null(model.Status);
+        Assert.True(model.RawData.ContainsKey("description"));
+        Assert.Null(model.Icon);
+        Assert.True(model.RawData.ContainsKey("icon"));
+        Assert.Null(model.Role);
+        Assert.True(model.RawData.ContainsKey("role"));
+        Assert.Null(model.ShortName);
+        Assert.True(model.RawData.ContainsKey("short_name"));
+        Assert.Null(model.Status);
         Assert.True(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -301,9 +370,10 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Name = "name",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -314,7 +384,11 @@ public class AccountProfileTest : TestBase
                 InheritTemplates = true,
             },
 
-            Description = null,Icon = null,Role = null,ShortName = null,Status = null,
+            Description = null,
+            Icon = null,
+            Role = null,
+            ShortName = null,
+            Status = null,
         };
 
         model.Validate();
@@ -325,9 +399,13 @@ public class AccountProfileTest : TestBase
     {
         var model = new AccountProfile
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",Icon = "icon",Name = "name",Role = "role",Settings = new(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Description = "description",
+            Icon = "icon",
+            Name = "name",
+            Role = "role",
+            Settings = new()
             {
                 AllowContactSharing = true,
                 AllowTemplateSharing = true,
@@ -336,7 +414,9 @@ public class AccountProfileTest : TestBase
                 InheritTcrBrand = true,
                 InheritTcrCampaign = true,
                 InheritTemplates = true,
-            },ShortName = "short_name",Status = "status",
+            },
+            ShortName = "short_name",
+            Status = "status",
         };
 
         AccountProfile copied = new(model);

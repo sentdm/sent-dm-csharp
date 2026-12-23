@@ -21,21 +21,25 @@ namespace Sentdm.Models.Webhooks;
 /// </summary>
 public record class WebhookUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
     public string? ID { get; init; }
 
-    public string? DisplayName {
-        get {
+    public string? DisplayName
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "display_name"
-            );
+            return this._rawBodyData.GetNullableClass<string>("display_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -43,15 +47,17 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
-    public string? EndpointUrl {
-        get {
+    public string? EndpointUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "endpoint_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("endpoint_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -62,35 +68,51 @@ public record class WebhookUpdateParams : ParamsBase
     /// <summary>
     /// Keys must be recognized customer event parents. Values are subtype lists.
     /// </summary>
-    public IReadOnlyDictionary<string, IReadOnlyList<string>>? EventFilters {
-        get {
+    public IReadOnlyDictionary<string, IReadOnlyList<string>>? EventFilters
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            var value = this._rawBodyData.GetNullableClass<FrozenDictionary<string, ImmutableArray<string>>>(
-                "event_filters"
-            );
-            if (value == null) {
+            var value = this._rawBodyData.GetNullableClass<
+                FrozenDictionary<string, ImmutableArray<string>>
+            >("event_filters");
+            if (value == null)
+            {
                 return null;
             }
 
-            return FrozenDictionary.ToFrozenDictionary(value, entry => entry.Key, ( entry )=>(IReadOnlyList<string>)entry.Value);
+            return FrozenDictionary.ToFrozenDictionary(
+                value,
+                entry => entry.Key,
+                (entry) => (IReadOnlyList<string>)entry.Value
+            );
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<FrozenDictionary<string, ImmutableArray<string>>?>(
                 "event_filters",
-                value == null ? null : FrozenDictionary.ToFrozenDictionary(value, entry => entry.Key, ( entry )=>ImmutableArray.ToImmutableArray(entry.Value))
+                value == null
+                    ? null
+                    : FrozenDictionary.ToFrozenDictionary(
+                        value,
+                        entry => entry.Key,
+                        (entry) => ImmutableArray.ToImmutableArray(entry.Value)
+                    )
             );
         }
     }
 
-    public IReadOnlyList<string>? EventTypes {
-        get {
+    public IReadOnlyList<string>? EventTypes
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
-                "event_types"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("event_types");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -106,25 +128,27 @@ public record class WebhookUpdateParams : ParamsBase
     /// create), or stops it being inheritable. Omit or pass null to keep it as it
     /// is. Only a version 2 webhook can be inheritable, and never an agent's.
     /// </summary>
-    public bool? IsInheritable {
-        get {
+    public bool? IsInheritable
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "is_inheritable"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("is_inheritable");
         }
         init { this._rawBodyData.Set("is_inheritable", value); }
     }
 
-    public int? RetryCount {
-        get {
+    public int? RetryCount
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<int>(
-                "retry_count"
-            );
+            return this._rawBodyData.GetNullableStruct<int>("retry_count");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -136,15 +160,17 @@ public record class WebhookUpdateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -156,25 +182,27 @@ public record class WebhookUpdateParams : ParamsBase
     /// Request-only, accepted and ignored: the selection sender profile copies of
     /// a webhook once received.
     /// </summary>
-    public WebhookSenderProfileConfig? SenderProfile {
-        get {
+    public WebhookSenderProfileConfig? SenderProfile
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<WebhookSenderProfileConfig>(
-                "sender_profile"
-            );
+            return this._rawBodyData.GetNullableClass<WebhookSenderProfileConfig>("sender_profile");
         }
         init { this._rawBodyData.Set("sender_profile", value); }
     }
 
-    public int? TimeoutSeconds {
-        get {
+    public int? TimeoutSeconds
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<int>(
-                "timeout_seconds"
-            );
+            return this._rawBodyData.GetNullableStruct<int>("timeout_seconds");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -182,15 +210,17 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -198,15 +228,17 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -214,22 +246,20 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
-    public WebhookUpdateParams ()
-    {  }
+    public WebhookUpdateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WebhookUpdateParams (WebhookUpdateParams webhookUpdateParams) : base(
-        webhookUpdateParams
-    )
+    public WebhookUpdateParams(WebhookUpdateParams webhookUpdateParams)
+        : base(webhookUpdateParams)
     {
         this.ID = webhookUpdateParams.ID;
 
         this._rawBodyData = new(webhookUpdateParams._rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public WebhookUpdateParams (
+    public WebhookUpdateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -240,9 +270,9 @@ public record class WebhookUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    WebhookUpdateParams (
+    WebhookUpdateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -254,7 +284,7 @@ public record class WebhookUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static WebhookUpdateParams FromRawUnchecked(
@@ -269,19 +299,26 @@ public record class WebhookUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(WebhookUpdateParams? other)
     {
@@ -289,20 +326,20 @@ public record class WebhookUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/webhooks/{0}",
-            this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/webhooks/{0}", this.ID)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -311,12 +348,10 @@ public record class WebhookUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -326,5 +361,7 @@ public record class WebhookUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

@@ -14,25 +14,24 @@ public sealed class NumberService : INumberService
     readonly Lazy<INumberServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public INumberServiceWithRawResponse WithRawResponse {
+    public INumberServiceWithRawResponse WithRawResponse
+    {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public INumberService WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    { return new NumberService(this._client.WithOptions(modifier)); }
-
-    public NumberService (ISentClient client)
+    public INumberService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
-        _client =client ;
+        return new NumberService(this._client.WithOptions(modifier));
+    }
 
-        _withRawResponse =new(
-            () => new NumberServiceWithRawResponse(client.WithRawResponse)
-        ) ;
+    public NumberService(ISentClient client)
+    {
+        _client = client;
+
+        _withRawResponse = new(() => new NumberServiceWithRawResponse(client.WithRawResponse));
     }
 
     /// <inheritdoc/>
@@ -41,9 +40,13 @@ public sealed class NumberService : INumberService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Lookup(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Lookup(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfNumberLookupResult> Lookup(
         string phoneNumber,
         NumberLookupParams? parameters = null,
@@ -52,9 +55,7 @@ public sealed class NumberService : INumberService
     {
         parameters ??= new();
 
-        return this.Lookup(parameters with{
-            PhoneNumber = phoneNumber
-        }, cancellationToken);
+        return this.Lookup(parameters with { PhoneNumber = phoneNumber }, cancellationToken);
     }
 }
 
@@ -64,15 +65,15 @@ public sealed class NumberServiceWithRawResponse : INumberServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public INumberServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
+    public INumberServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new NumberServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public NumberServiceWithRawResponse (ISentClientWithRawResponse client)
-    { _client =client ; }
+    public NumberServiceWithRawResponse(ISentClientWithRawResponse client)
+    {
+        _client = client;
+    }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfNumberLookupResult>> Lookup(
@@ -82,9 +83,7 @@ public sealed class NumberServiceWithRawResponse : INumberServiceWithRawResponse
     {
         if (parameters.PhoneNumber == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.PhoneNumber' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.PhoneNumber' cannot be null");
         }
 
         HttpRequest<NumberLookupParams> request = new()
@@ -93,14 +92,23 @@ public sealed class NumberServiceWithRawResponse : INumberServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfNumberLookupResult = await response.Deserialize<ApiResponseOfNumberLookupResult>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfNumberLookupResult.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfNumberLookupResult = await response
+                    .Deserialize<ApiResponseOfNumberLookupResult>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfNumberLookupResult.Validate();
+                }
+                return apiResponseOfNumberLookupResult;
             }
-            return apiResponseOfNumberLookupResult;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfNumberLookupResult>> Lookup(
         string phoneNumber,
         NumberLookupParams? parameters = null,
@@ -109,8 +117,6 @@ public sealed class NumberServiceWithRawResponse : INumberServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Lookup(parameters with{
-            PhoneNumber = phoneNumber
-        }, cancellationToken);
+        return this.Lookup(parameters with { PhoneNumber = phoneNumber }, cancellationToken);
     }
 }

@@ -13,21 +13,25 @@ namespace Sentdm.Models.Compliance;
 /// multipart, and each file is named after the key it satisfies. Listing documents
 /// among the JSON entries would describe a request nobody could send.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<ComplianceAttachmentTemplate, ComplianceAttachmentTemplateFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<ComplianceAttachmentTemplate, ComplianceAttachmentTemplateFromRaw>)
+)]
 public sealed record class ComplianceAttachmentTemplate : JsonModel
 {
     /// <summary>
     /// The multipart field name to attach the file under.
     /// </summary>
-    public string? FieldName {
-        get {
+    public string? FieldName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "field_name"
-            );
+            return this._rawData.GetNullableClass<string>("field_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -35,25 +39,27 @@ public sealed record class ComplianceAttachmentTemplate : JsonModel
         }
     }
 
-    public string? Label {
-        get {
+    public string? Label
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "label"
-            );
+            return this._rawData.GetNullableClass<string>("label");
         }
         init { this._rawData.Set("label", value); }
     }
 
-    public bool? Required {
-        get {
+    public bool? Required
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "required"
-            );
+            return this._rawData.GetNullableStruct<bool>("required");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -69,33 +75,34 @@ public sealed record class ComplianceAttachmentTemplate : JsonModel
         _ = this.Required;
     }
 
-    public ComplianceAttachmentTemplate ()
-    {  }
+    public ComplianceAttachmentTemplate() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ComplianceAttachmentTemplate (
-        ComplianceAttachmentTemplate complianceAttachmentTemplate
-    ) : base(complianceAttachmentTemplate)
-    {  }
-    #pragma warning restore CS8618
+    public ComplianceAttachmentTemplate(ComplianceAttachmentTemplate complianceAttachmentTemplate)
+        : base(complianceAttachmentTemplate) { }
+#pragma warning restore CS8618
 
-    public ComplianceAttachmentTemplate (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ComplianceAttachmentTemplate(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ComplianceAttachmentTemplate (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ComplianceAttachmentTemplate(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ComplianceAttachmentTemplateFromRaw.FromRawUnchecked"/>
     public static ComplianceAttachmentTemplate FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ComplianceAttachmentTemplateFromRaw : IFromRawJson<ComplianceAttachmentTemplate>
@@ -103,6 +110,5 @@ class ComplianceAttachmentTemplateFromRaw : IFromRawJson<ComplianceAttachmentTem
     /// <inheritdoc/>
     public ComplianceAttachmentTemplate FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ComplianceAttachmentTemplate.FromRawUnchecked(rawData);
+    ) => ComplianceAttachmentTemplate.FromRawUnchecked(rawData);
 }

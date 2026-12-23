@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels;
-using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
+using Markets = Sentdm.Models.Channels.Markets;
 using Voice = Sentdm.Models.Channels.Voice;
 using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 
@@ -17,7 +17,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Mms =
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Mms =
             [
                 new()
                 {
@@ -26,7 +27,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new()
+            ],
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -57,16 +59,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Sms =
+            },
+            Sms =
             [
                 new()
                 {
@@ -74,11 +74,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -114,7 +114,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -128,7 +129,8 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new()
+            ],
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -182,10 +184,7 @@ public class ChannelsStateTest : TestBase
             PrivacyPolicyUrl = "privacy_policy_url",
             Reason = "reason",
             ReasonCode = "reason_code",
-            SampleMessages =
-            [
-                "string"
-            ],
+            SampleMessages = ["string"],
             StartMessage = "start_message",
             Status = Status.Provisioning,
             StopMessage = "stop_message",
@@ -200,17 +199,17 @@ public class ChannelsStateTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     ],
                     Documents =
@@ -295,7 +294,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Mms =
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Mms =
             [
                 new()
                 {
@@ -304,7 +304,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new()
+            ],
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -335,16 +336,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Sms =
+            },
+            Sms =
             [
                 new()
                 {
@@ -352,11 +351,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -392,7 +391,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -406,7 +406,8 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new()
+            ],
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -419,7 +420,10 @@ public class ChannelsStateTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsState>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ChannelsState>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -429,7 +433,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Mms =
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Mms =
             [
                 new()
                 {
@@ -438,7 +443,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new()
+            ],
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -469,16 +475,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Sms =
+            },
+            Sms =
             [
                 new()
                 {
@@ -486,11 +490,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -526,7 +530,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -540,7 +545,8 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new()
+            ],
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -553,7 +559,10 @@ public class ChannelsStateTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsState>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ChannelsState>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -598,10 +607,7 @@ public class ChannelsStateTest : TestBase
             PrivacyPolicyUrl = "privacy_policy_url",
             Reason = "reason",
             ReasonCode = "reason_code",
-            SampleMessages =
-            [
-                "string"
-            ],
+            SampleMessages = ["string"],
             StartMessage = "start_message",
             Status = Status.Provisioning,
             StopMessage = "stop_message",
@@ -616,17 +622,17 @@ public class ChannelsStateTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     ],
                     Documents =
@@ -711,7 +717,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Mms =
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Mms =
             [
                 new()
                 {
@@ -720,7 +727,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new()
+            ],
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -751,16 +759,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Sms =
+            },
+            Sms =
             [
                 new()
                 {
@@ -768,11 +774,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -808,7 +814,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -822,7 +829,8 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new()
+            ],
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -842,7 +850,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -873,16 +882,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new()
+            },
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -895,10 +902,11 @@ public class ChannelsStateTest : TestBase
         };
 
         Assert.Null(model.Mms);
-        Assert.False(model.RawData.ContainsKey("mms"));Assert.Null(model.Sms);
-        Assert.False(model.RawData.ContainsKey("sms"));Assert.Null(model.Voice);
+        Assert.False(model.RawData.ContainsKey("mms"));
+        Assert.Null(model.Sms);
+        Assert.False(model.RawData.ContainsKey("sms"));
+        Assert.Null(model.Voice);
         Assert.False(model.RawData.ContainsKey("voice"));
-
     }
 
     [Fact]
@@ -906,7 +914,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -937,16 +946,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new()
+            },
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -966,7 +973,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -997,16 +1005,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new()
+            },
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -1018,14 +1024,17 @@ public class ChannelsStateTest : TestBase
             },
 
             // Null should be interpreted as omitted for these properties
-            Mms = null,Sms = null,Voice = null,
+            Mms = null,
+            Sms = null,
+            Voice = null,
         };
 
         Assert.Null(model.Mms);
-        Assert.False(model.RawData.ContainsKey("mms"));Assert.Null(model.Sms);
-        Assert.False(model.RawData.ContainsKey("sms"));Assert.Null(model.Voice);
+        Assert.False(model.RawData.ContainsKey("mms"));
+        Assert.Null(model.Sms);
+        Assert.False(model.RawData.ContainsKey("sms"));
+        Assert.Null(model.Voice);
         Assert.False(model.RawData.ContainsKey("voice"));
-
     }
 
     [Fact]
@@ -1033,7 +1042,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -1064,16 +1074,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new()
+            },
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -1085,7 +1093,9 @@ public class ChannelsStateTest : TestBase
             },
 
             // Null should be interpreted as omitted for these properties
-            Mms = null,Sms = null,Voice = null,
+            Mms = null,
+            Sms = null,
+            Voice = null,
         };
 
         model.Validate();
@@ -1105,7 +1115,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Sms =
+            ],
+            Sms =
             [
                 new()
                 {
@@ -1113,11 +1124,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -1153,7 +1164,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -1171,10 +1183,11 @@ public class ChannelsStateTest : TestBase
         };
 
         Assert.Null(model.CustomerID);
-        Assert.False(model.RawData.ContainsKey("customer_id"));Assert.Null(model.Rcs);
-        Assert.False(model.RawData.ContainsKey("rcs"));Assert.Null(model.Whatsapp);
+        Assert.False(model.RawData.ContainsKey("customer_id"));
+        Assert.Null(model.Rcs);
+        Assert.False(model.RawData.ContainsKey("rcs"));
+        Assert.Null(model.Whatsapp);
         Assert.False(model.RawData.ContainsKey("whatsapp"));
-
     }
 
     [Fact]
@@ -1191,7 +1204,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Sms =
+            ],
+            Sms =
             [
                 new()
                 {
@@ -1199,11 +1213,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -1239,7 +1253,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -1273,7 +1288,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Sms =
+            ],
+            Sms =
             [
                 new()
                 {
@@ -1281,11 +1297,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -1321,7 +1337,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -1337,14 +1354,17 @@ public class ChannelsStateTest : TestBase
                 },
             ],
 
-            CustomerID = null,Rcs = null,Whatsapp = null,
+            CustomerID = null,
+            Rcs = null,
+            Whatsapp = null,
         };
 
         Assert.Null(model.CustomerID);
-        Assert.True(model.RawData.ContainsKey("customer_id"));Assert.Null(model.Rcs);
-        Assert.True(model.RawData.ContainsKey("rcs"));Assert.Null(model.Whatsapp);
+        Assert.True(model.RawData.ContainsKey("customer_id"));
+        Assert.Null(model.Rcs);
+        Assert.True(model.RawData.ContainsKey("rcs"));
+        Assert.Null(model.Whatsapp);
         Assert.True(model.RawData.ContainsKey("whatsapp"));
-
     }
 
     [Fact]
@@ -1361,7 +1381,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Sms =
+            ],
+            Sms =
             [
                 new()
                 {
@@ -1369,11 +1390,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -1409,7 +1430,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -1425,7 +1447,9 @@ public class ChannelsStateTest : TestBase
                 },
             ],
 
-            CustomerID = null,Rcs = null,Whatsapp = null,
+            CustomerID = null,
+            Rcs = null,
+            Whatsapp = null,
         };
 
         model.Validate();
@@ -1436,7 +1460,8 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Mms =
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Mms =
             [
                 new()
                 {
@@ -1445,7 +1470,8 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new()
+            ],
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -1476,16 +1502,14 @@ public class ChannelsStateTest : TestBase
                 PrivacyPolicyUrl = "privacy_policy_url",
                 Reason = "reason",
                 ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "start_message",
                 Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Sms =
+            },
+            Sms =
             [
                 new()
                 {
@@ -1493,11 +1517,11 @@ public class ChannelsStateTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                         Campaigns =
                         [
@@ -1533,7 +1557,8 @@ public class ChannelsStateTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Markets::Status.Provisioning,
                 },
-            ],Voice =
+            ],
+            Voice =
             [
                 new()
                 {
@@ -1547,7 +1572,8 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new()
+            ],
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",

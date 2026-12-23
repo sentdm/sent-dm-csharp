@@ -11,7 +11,11 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,Value = "value",
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
+            Value = "value",
         };
 
         string expectedID = "id";
@@ -32,11 +36,18 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,Value = "value",
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
+            Value = "value",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallParticipant>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallParticipant>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -46,11 +57,18 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,Value = "value",
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
+            Value = "value",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallParticipant>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CallParticipant>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
@@ -71,7 +89,11 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,Value = "value",
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
+            Value = "value",
         };
 
         model.Validate();
@@ -80,26 +102,22 @@ public class CallParticipantTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallParticipant
-        {
-            Value = "value",
-        };
+        var model = new CallParticipant { Value = "value" };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.DurationSeconds);
-        Assert.False(model.RawData.ContainsKey("duration_seconds"));Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Muted);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.DurationSeconds);
+        Assert.False(model.RawData.ContainsKey("duration_seconds"));
+        Assert.Null(model.Kind);
+        Assert.False(model.RawData.ContainsKey("kind"));
+        Assert.Null(model.Muted);
         Assert.False(model.RawData.ContainsKey("muted"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallParticipant
-        {
-            Value = "value",
-        };
+        var model = new CallParticipant { Value = "value" };
 
         model.Validate();
     }
@@ -112,15 +130,20 @@ public class CallParticipantTest : TestBase
             Value = "value",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,DurationSeconds = null,Kind = null,Muted = null,
+            ID = null,
+            DurationSeconds = null,
+            Kind = null,
+            Muted = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.DurationSeconds);
-        Assert.False(model.RawData.ContainsKey("duration_seconds"));Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Muted);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.DurationSeconds);
+        Assert.False(model.RawData.ContainsKey("duration_seconds"));
+        Assert.Null(model.Kind);
+        Assert.False(model.RawData.ContainsKey("kind"));
+        Assert.Null(model.Muted);
         Assert.False(model.RawData.ContainsKey("muted"));
-
     }
 
     [Fact]
@@ -131,7 +154,10 @@ public class CallParticipantTest : TestBase
             Value = "value",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,DurationSeconds = null,Kind = null,Muted = null,
+            ID = null,
+            DurationSeconds = null,
+            Kind = null,
+            Muted = null,
         };
 
         model.Validate();
@@ -142,12 +168,14 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
         };
 
         Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
@@ -155,7 +183,10 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
         };
 
         model.Validate();
@@ -166,14 +197,16 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
 
             Value = null,
         };
 
         Assert.Null(model.Value);
         Assert.True(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
@@ -181,7 +214,10 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
 
             Value = null,
         };
@@ -194,7 +230,11 @@ public class CallParticipantTest : TestBase
     {
         var model = new CallParticipant
         {
-            ID = "id",DurationSeconds = 0,Kind = "kind",Muted = true,Value = "value",
+            ID = "id",
+            DurationSeconds = 0,
+            Kind = "kind",
+            Muted = true,
+            Value = "value",
         };
 
         CallParticipant copied = new(model);

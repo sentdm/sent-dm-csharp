@@ -24,7 +24,9 @@ namespace Sentdm.Models.Channels.Voice;
 /// </summary>
 public record class VoiceRotateSecretParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -34,15 +36,17 @@ public record class VoiceRotateSecretParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -50,15 +54,17 @@ public record class VoiceRotateSecretParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -66,15 +72,17 @@ public record class VoiceRotateSecretParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -82,22 +90,20 @@ public record class VoiceRotateSecretParams : ParamsBase
         }
     }
 
-    public VoiceRotateSecretParams ()
-    {  }
+    public VoiceRotateSecretParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceRotateSecretParams (
-        VoiceRotateSecretParams voiceRotateSecretParams
-    ) : base(voiceRotateSecretParams)
+    public VoiceRotateSecretParams(VoiceRotateSecretParams voiceRotateSecretParams)
+        : base(voiceRotateSecretParams)
     {
         this.Number = voiceRotateSecretParams.Number;
 
         this._rawBodyData = new(voiceRotateSecretParams._rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public VoiceRotateSecretParams (
+    public VoiceRotateSecretParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -108,9 +114,9 @@ public record class VoiceRotateSecretParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceRotateSecretParams (
+    VoiceRotateSecretParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -122,7 +128,7 @@ public record class VoiceRotateSecretParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.Number = number;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static VoiceRotateSecretParams FromRawUnchecked(
@@ -137,19 +143,26 @@ public record class VoiceRotateSecretParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             number
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["Number"] = JsonSerializer.SerializeToElement(this.Number),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["Number"] = JsonSerializer.SerializeToElement(this.Number),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(VoiceRotateSecretParams? other)
     {
@@ -157,20 +170,21 @@ public record class VoiceRotateSecretParams : ParamsBase
         {
             return false;
         }
-        return (this.Number?.Equals(other.Number) ?? other.Number == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return (this.Number?.Equals(other.Number) ?? other.Number == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/voice/{0}/rotate-secret",
-            this.Number)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/v3/channels/voice/{0}/rotate-secret", this.Number)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -179,12 +193,10 @@ public record class VoiceRotateSecretParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -194,5 +206,7 @@ public record class VoiceRotateSecretParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

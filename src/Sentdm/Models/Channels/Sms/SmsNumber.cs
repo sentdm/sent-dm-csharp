@@ -17,12 +17,12 @@ public sealed record class SmsNumber : JsonModel
     /// The number's area code, e.g. 212. While the number is still to be assigned,
     /// the area code it was asked for, or null when it was asked for in any area code.
     /// </summary>
-    public string? AreaCode {
-        get {
+    public string? AreaCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "area_code"
-            );
+            return this._rawData.GetNullableClass<string>("area_code");
         }
         init { this._rawData.Set("area_code", value); }
     }
@@ -33,12 +33,12 @@ public sealed record class SmsNumber : JsonModel
     /// not known — a number recorded without one, or one owed on a campaign inherited
     /// from the organization.
     /// </summary>
-    public string? CampaignID {
-        get {
+    public string? CampaignID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "campaign_id"
-            );
+            return this._rawData.GetNullableClass<string>("campaign_id");
         }
         init { this._rawData.Set("campaign_id", value); }
     }
@@ -47,12 +47,12 @@ public sealed record class SmsNumber : JsonModel
     /// The sender row's UUID, usable in channels.sender_ids; null while the number
     /// is still owed.
     /// </summary>
-    public string? SenderID {
-        get {
+    public string? SenderID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_id"
-            );
+            return this._rawData.GetNullableClass<string>("sender_id");
         }
         init { this._rawData.Set("sender_id", value); }
     }
@@ -60,12 +60,12 @@ public sealed record class SmsNumber : JsonModel
     /// <summary>
     /// The number, or null while it is still to be assigned.
     /// </summary>
-    public string? SenderValue {
-        get {
+    public string? SenderValue
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_value"
-            );
+            return this._rawData.GetNullableClass<string>("sender_value");
         }
         init { this._rawData.Set("sender_value", value); }
     }
@@ -74,12 +74,12 @@ public sealed record class SmsNumber : JsonModel
     /// ACTIVE once the number can send; PROVISIONING while it is still to be assigned;
     /// INACTIVE once it could send and no longer can.
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -94,36 +94,37 @@ public sealed record class SmsNumber : JsonModel
         _ = this.Status;
     }
 
-    public SmsNumber ()
-    {  }
+    public SmsNumber() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SmsNumber (SmsNumber smsNumber) : base(smsNumber)
-    {  }
-    #pragma warning restore CS8618
+    public SmsNumber(SmsNumber smsNumber)
+        : base(smsNumber) { }
+#pragma warning restore CS8618
 
-    public SmsNumber (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public SmsNumber(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SmsNumber (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SmsNumber(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SmsNumberFromRaw.FromRawUnchecked"/>
-    public static SmsNumber FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static SmsNumber FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SmsNumberFromRaw : IFromRawJson<SmsNumber>
 {
     /// <inheritdoc/>
-    public SmsNumber FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SmsNumber.FromRawUnchecked(rawData);
+    public SmsNumber FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        SmsNumber.FromRawUnchecked(rawData);
 }

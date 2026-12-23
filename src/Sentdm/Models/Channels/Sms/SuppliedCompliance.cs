@@ -41,14 +41,15 @@ public sealed record class SuppliedCompliance : JsonModel
     /// pair here would be a second definition of what a market wants, free to drift
     /// from the one that validates.
     /// </summary>
-    public IReadOnlyDictionary<string, JsonElement>? Brand {
-        get {
+    public IReadOnlyDictionary<string, JsonElement>? Brand
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<FrozenDictionary<string, JsonElement>>(
-                "brand"
-            );
+            return this._rawData.GetNullableClass<FrozenDictionary<string, JsonElement>>("brand");
         }
-        init {
+        init
+        {
             this._rawData.Set<FrozenDictionary<string, JsonElement>?>(
                 "brand",
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
@@ -68,14 +69,17 @@ public sealed record class SuppliedCompliance : JsonModel
     /// no id. Nothing addresses a campaign, and an undeclared key would be refused
     /// if the caller sent this object back — which it is meant to be able to do.</para>
     /// </summary>
-    public IReadOnlyDictionary<string, JsonElement>? Campaign {
-        get {
+    public IReadOnlyDictionary<string, JsonElement>? Campaign
+    {
+        get
+        {
             this._rawData.Freeze();
             return this._rawData.GetNullableClass<FrozenDictionary<string, JsonElement>>(
                 "campaign"
             );
         }
-        init {
+        init
+        {
             this._rawData.Set<FrozenDictionary<string, JsonElement>?>(
                 "campaign",
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
@@ -102,17 +106,27 @@ public sealed record class SuppliedCompliance : JsonModel
     ///     Absent for a market that registers with nobody; empty for one that registers
     /// and has no campaign yet.
     /// </summary>
-    public IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>? Campaigns {
-        get {
+    public IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>? Campaigns
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<FrozenDictionary<string, JsonElement>>>(
-                "campaigns"
-            );
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<FrozenDictionary<string, JsonElement>>
+            >("campaigns");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<FrozenDictionary<string, JsonElement>>?>(
                 "campaigns",
-                value == null ? null : ImmutableArray.ToImmutableArray(Enumerable.Select(value, ( item )=>FrozenDictionary.ToFrozenDictionary(item)))
+                value == null
+                    ? null
+                    : ImmutableArray.ToImmutableArray(
+                        Enumerable.Select(
+                            value,
+                            (item) => FrozenDictionary.ToFrozenDictionary(item)
+                        )
+                    )
             );
         }
     }
@@ -125,14 +139,15 @@ public sealed record class SuppliedCompliance : JsonModel
     /// compliance documents per market. Absent and empty mean different things: absent
     /// says the documents were not fetched; empty says the market has been given none.
     /// </summary>
-    public IReadOnlyList<SuppliedDocument>? Documents {
-        get {
+    public IReadOnlyList<SuppliedDocument>? Documents
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<SuppliedDocument>>(
-                "documents"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<SuppliedDocument>>("documents");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<SuppliedDocument>?>(
                 "documents",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -152,38 +167,39 @@ public sealed record class SuppliedCompliance : JsonModel
         }
     }
 
-    public SuppliedCompliance ()
-    {  }
+    public SuppliedCompliance() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SuppliedCompliance (SuppliedCompliance suppliedCompliance) : base(
-        suppliedCompliance
-    )
-    {  }
-    #pragma warning restore CS8618
+    public SuppliedCompliance(SuppliedCompliance suppliedCompliance)
+        : base(suppliedCompliance) { }
+#pragma warning restore CS8618
 
-    public SuppliedCompliance (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public SuppliedCompliance(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SuppliedCompliance (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SuppliedCompliance(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SuppliedComplianceFromRaw.FromRawUnchecked"/>
     public static SuppliedCompliance FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SuppliedComplianceFromRaw : IFromRawJson<SuppliedCompliance>
 {
     /// <inheritdoc/>
-    public SuppliedCompliance FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SuppliedCompliance.FromRawUnchecked(rawData);
+    public SuppliedCompliance FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        SuppliedCompliance.FromRawUnchecked(rawData);
 }

@@ -18,12 +18,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// Refinement of type where the market demands a specific shape, e.g. e164,
     /// url, email, iso3166_alpha2, csv_keywords.
     /// </summary>
-    public string? Format {
-        get {
+    public string? Format
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "format"
-            );
+            return this._rawData.GetNullableClass<string>("format");
         }
         init { this._rawData.Set("format", value); }
     }
@@ -36,14 +36,17 @@ public sealed record class ComplianceRequirement : JsonModel
     /// be sent as it stands. So the shape is described here instead, and each entry
     /// the caller composes has these keys.
     /// </summary>
-    public IReadOnlyList<ComplianceRequirement>? ItemFields {
-        get {
+    public IReadOnlyList<ComplianceRequirement>? ItemFields
+    {
+        get
+        {
             this._rawData.Freeze();
             return this._rawData.GetNullableStruct<ImmutableArray<ComplianceRequirement>>(
                 "item_fields"
             );
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<ComplianceRequirement>?>(
                 "item_fields",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -54,15 +57,17 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Key to use in the compliance map.
     /// </summary>
-    public string? Key {
-        get {
+    public string? Key
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "key"
-            );
+            return this._rawData.GetNullableClass<string>("key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -73,12 +78,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Human label, suitable for a form field.
     /// </summary>
-    public string? Label {
-        get {
+    public string? Label
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "label"
-            );
+            return this._rawData.GetNullableClass<string>("label");
         }
         init { this._rawData.Set("label", value); }
     }
@@ -86,12 +91,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Most entries this value accepts, where the market caps it.
     /// </summary>
-    public int? MaxItems {
-        get {
+    public int? MaxItems
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "max_items"
-            );
+            return this._rawData.GetNullableStruct<int>("max_items");
         }
         init { this._rawData.Set("max_items", value); }
     }
@@ -100,12 +105,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// Longest acceptable value, where the market caps it. On a list of strings,
     /// each item's.
     /// </summary>
-    public int? MaxLength {
-        get {
+    public int? MaxLength
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "max_length"
-            );
+            return this._rawData.GetNullableStruct<int>("max_length");
         }
         init { this._rawData.Set("max_length", value); }
     }
@@ -113,12 +118,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Fewest entries this value accepts, where the market sets a minimum.
     /// </summary>
-    public int? MinItems {
-        get {
+    public int? MinItems
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "min_items"
-            );
+            return this._rawData.GetNullableStruct<int>("min_items");
         }
         init { this._rawData.Set("min_items", value); }
     }
@@ -128,12 +133,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// narrative under 40 characters, and finding that out at submission time is
     /// the round trip this exists to save.
     /// </summary>
-    public int? MinLength {
-        get {
+    public int? MinLength
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "min_length"
-            );
+            return this._rawData.GetNullableStruct<int>("min_length");
         }
         init { this._rawData.Set("min_length", value); }
     }
@@ -141,12 +146,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Why the market asks for this.
     /// </summary>
-    public string? Notes {
-        get {
+    public string? Notes
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "notes"
-            );
+            return this._rawData.GetNullableClass<string>("notes");
         }
         init { this._rawData.Set("notes", value); }
     }
@@ -154,14 +159,15 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Accepted values, when the type is an enum or a constrained array.
     /// </summary>
-    public IReadOnlyList<string>? Options {
-        get {
+    public IReadOnlyList<string>? Options
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
-                "options"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("options");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<string>?>(
                 "options",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -173,12 +179,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// Regular expression the value must match, where the market sets one. Matched
     /// against the trimmed value; a number is matched as written.
     /// </summary>
-    public string? Pattern {
-        get {
+    public string? Pattern
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "pattern"
-            );
+            return this._rawData.GetNullableClass<string>("pattern");
         }
         init { this._rawData.Set("pattern", value); }
     }
@@ -187,12 +193,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// What a value that does not match pattern is refused with, where the market
     /// words it.
     /// </summary>
-    public string? PatternMessage {
-        get {
+    public string? PatternMessage
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "pattern_message"
-            );
+            return this._rawData.GetNullableClass<string>("pattern_message");
         }
         init { this._rawData.Set("pattern_message", value); }
     }
@@ -200,15 +206,17 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Whether the market always demands this value.
     /// </summary>
-    public bool? Required {
-        get {
+    public bool? Required
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "required"
-            );
+            return this._rawData.GetNullableStruct<bool>("required");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -221,12 +229,12 @@ public sealed record class ComplianceRequirement : JsonModel
     /// cases — e.g. brand.entity_type == PUBLIC_PROFIT. Evaluate it against your
     /// own payload to know whether to collect the field.
     /// </summary>
-    public string? RequiredWhen {
-        get {
+    public string? RequiredWhen
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "required_when"
-            );
+            return this._rawData.GetNullableClass<string>("required_when");
         }
         init { this._rawData.Set("required_when", value); }
     }
@@ -234,15 +242,17 @@ public sealed record class ComplianceRequirement : JsonModel
     /// <summary>
     /// Value type: string, number, boolean, date, enum, object, array or document.
     /// </summary>
-    public string? Type {
-        get {
+    public string? Type
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "type"
-            );
+            return this._rawData.GetNullableClass<string>("type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -273,33 +283,34 @@ public sealed record class ComplianceRequirement : JsonModel
         _ = this.Type;
     }
 
-    public ComplianceRequirement ()
-    {  }
+    public ComplianceRequirement() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ComplianceRequirement (
-        ComplianceRequirement complianceRequirement
-    ) : base(complianceRequirement)
-    {  }
-    #pragma warning restore CS8618
+    public ComplianceRequirement(ComplianceRequirement complianceRequirement)
+        : base(complianceRequirement) { }
+#pragma warning restore CS8618
 
-    public ComplianceRequirement (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ComplianceRequirement(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ComplianceRequirement (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ComplianceRequirement(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ComplianceRequirementFromRaw.FromRawUnchecked"/>
     public static ComplianceRequirement FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ComplianceRequirementFromRaw : IFromRawJson<ComplianceRequirement>
@@ -307,6 +318,5 @@ class ComplianceRequirementFromRaw : IFromRawJson<ComplianceRequirement>
     /// <inheritdoc/>
     public ComplianceRequirement FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ComplianceRequirement.FromRawUnchecked(rawData);
+    ) => ComplianceRequirement.FromRawUnchecked(rawData);
 }

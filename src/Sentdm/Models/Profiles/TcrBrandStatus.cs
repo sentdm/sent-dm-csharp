@@ -8,7 +8,9 @@ namespace Sentdm.Models.Profiles;
 [JsonConverter(typeof(TcrBrandStatusConverter))]
 public enum TcrBrandStatus
 {
-    Active, Inactive, Suspended
+    Active,
+    Inactive,
+    Suspended,
 }
 
 sealed class TcrBrandStatusConverter : JsonConverter<TcrBrandStatus>
@@ -21,10 +23,10 @@ sealed class TcrBrandStatusConverter : JsonConverter<TcrBrandStatus>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "ACTIVE"=>TcrBrandStatus.Active,
-            "INACTIVE"=>TcrBrandStatus.Inactive,
-            "SUSPENDED"=>TcrBrandStatus.Suspended,
-            _ =>(TcrBrandStatus)(-1)
+            "ACTIVE" => TcrBrandStatus.Active,
+            "INACTIVE" => TcrBrandStatus.Inactive,
+            "SUSPENDED" => TcrBrandStatus.Suspended,
+            _ => (TcrBrandStatus)(-1),
         };
     }
 
@@ -34,14 +36,18 @@ sealed class TcrBrandStatusConverter : JsonConverter<TcrBrandStatus>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            TcrBrandStatus.Active=>"ACTIVE",
-            TcrBrandStatus.Inactive=>"INACTIVE",
-            TcrBrandStatus.Suspended=>"SUSPENDED",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                TcrBrandStatus.Active => "ACTIVE",
+                TcrBrandStatus.Inactive => "INACTIVE",
+                TcrBrandStatus.Suspended => "SUSPENDED",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

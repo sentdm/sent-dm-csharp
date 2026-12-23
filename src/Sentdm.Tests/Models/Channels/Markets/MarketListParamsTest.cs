@@ -9,11 +9,10 @@ public class MarketListParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new MarketListParams
         {
-            Channel = "channel",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Channel = "channel",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "channel";
@@ -26,23 +25,15 @@ public class MarketListParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
-        var parameters = new MarketListParams
-        {
-            Channel = "channel",
-        };
+        var parameters = new MarketListParams { Channel = "channel" };
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new MarketListParams
         {
             Channel = "channel",
@@ -53,7 +44,6 @@ public class MarketListParamsTest : TestBase
 
         Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
@@ -61,12 +51,7 @@ public class MarketListParamsTest : TestBase
     {
         MarketListParams parameters = new() { Channel = "channel" };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/channel"), url));
     }
@@ -81,15 +66,12 @@ public class MarketListParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]

@@ -9,10 +9,7 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body", StatusCode = 0 };
 
         string expectedBody = "body";
         int expectedStatusCode = 0;
@@ -24,13 +21,13 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body", StatusCode = 0 };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestResponseInfo>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestResponseInfo>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -38,13 +35,13 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body", StatusCode = 0 };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestResponseInfo>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestResponseInfo>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedBody = "body";
@@ -57,10 +54,7 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body", StatusCode = 0 };
 
         model.Validate();
     }
@@ -68,23 +62,16 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body" };
 
         Assert.Null(model.StatusCode);
         Assert.False(model.RawData.ContainsKey("status_code"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body" };
 
         model.Validate();
     }
@@ -102,7 +89,6 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
 
         Assert.Null(model.StatusCode);
         Assert.False(model.RawData.ContainsKey("status_code"));
-
     }
 
     [Fact]
@@ -122,23 +108,16 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { StatusCode = 0 };
 
         Assert.Null(model.Body);
         Assert.False(model.RawData.ContainsKey("body"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { StatusCode = 0 };
 
         model.Validate();
     }
@@ -155,7 +134,6 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
 
         Assert.Null(model.Body);
         Assert.True(model.RawData.ContainsKey("body"));
-
     }
 
     [Fact]
@@ -174,10 +152,7 @@ public class VoiceCallbackTestResponseInfoTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceCallbackTestResponseInfo
-        {
-            Body = "body",StatusCode = 0,
-        };
+        var model = new VoiceCallbackTestResponseInfo { Body = "body", StatusCode = 0 };
 
         VoiceCallbackTestResponseInfo copied = new(model);
 

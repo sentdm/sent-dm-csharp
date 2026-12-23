@@ -17,12 +17,18 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Type = "type",
+            Value = "value",
+            Webview = "webview",
         };
 
         Event expectedEvent = new()
@@ -64,16 +70,25 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Type = "type",
+            Value = "value",
+            Webview = "webview",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageButton>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageButton>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -89,16 +104,25 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Type = "type",
+            Value = "value",
+            Webview = "webview",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageButton>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageButton>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         Event expectedEvent = new()
@@ -140,12 +164,18 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Type = "type",
+            Value = "value",
+            Webview = "webview",
         };
 
         model.Validate();
@@ -162,18 +192,22 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Webview = "webview",
         };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("type"));
+        Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
@@ -187,12 +221,16 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Webview = "webview",
         };
 
         model.Validate();
@@ -209,21 +247,26 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Webview = "webview",
 
             // Null should be interpreted as omitted for these properties
-            Type = null,Value = null,
+            Type = null,
+            Value = null,
         };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("type"));
+        Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
@@ -237,15 +280,20 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Webview = "webview",
 
             // Null should be interpreted as omitted for these properties
-            Type = null,Value = null,
+            Type = null,
+            Value = null,
         };
 
         model.Validate();
@@ -254,27 +302,24 @@ public class MessageButtonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageButton
-        {
-            Type = "type",Value = "value",
-        };
+        var model = new MessageButton { Type = "type", Value = "value" };
 
         Assert.Null(model.Event);
-        Assert.False(model.RawData.ContainsKey("event"));Assert.Null(model.Location);
-        Assert.False(model.RawData.ContainsKey("location"));Assert.Null(model.PostbackData);
-        Assert.False(model.RawData.ContainsKey("postbackData"));Assert.Null(model.Text);
-        Assert.False(model.RawData.ContainsKey("text"));Assert.Null(model.Webview);
+        Assert.False(model.RawData.ContainsKey("event"));
+        Assert.Null(model.Location);
+        Assert.False(model.RawData.ContainsKey("location"));
+        Assert.Null(model.PostbackData);
+        Assert.False(model.RawData.ContainsKey("postbackData"));
+        Assert.Null(model.Text);
+        Assert.False(model.RawData.ContainsKey("text"));
+        Assert.Null(model.Webview);
         Assert.False(model.RawData.ContainsKey("webview"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageButton
-        {
-            Type = "type",Value = "value",
-        };
+        var model = new MessageButton { Type = "type", Value = "value" };
 
         model.Validate();
     }
@@ -284,18 +329,26 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Type = "type",Value = "value",
+            Type = "type",
+            Value = "value",
 
-            Event = null,Location = null,PostbackData = null,Text = null,Webview = null,
+            Event = null,
+            Location = null,
+            PostbackData = null,
+            Text = null,
+            Webview = null,
         };
 
         Assert.Null(model.Event);
-        Assert.True(model.RawData.ContainsKey("event"));Assert.Null(model.Location);
-        Assert.True(model.RawData.ContainsKey("location"));Assert.Null(model.PostbackData);
-        Assert.True(model.RawData.ContainsKey("postbackData"));Assert.Null(model.Text);
-        Assert.True(model.RawData.ContainsKey("text"));Assert.Null(model.Webview);
+        Assert.True(model.RawData.ContainsKey("event"));
+        Assert.Null(model.Location);
+        Assert.True(model.RawData.ContainsKey("location"));
+        Assert.Null(model.PostbackData);
+        Assert.True(model.RawData.ContainsKey("postbackData"));
+        Assert.Null(model.Text);
+        Assert.True(model.RawData.ContainsKey("text"));
+        Assert.Null(model.Webview);
         Assert.True(model.RawData.ContainsKey("webview"));
-
     }
 
     [Fact]
@@ -303,9 +356,14 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Type = "type",Value = "value",
+            Type = "type",
+            Value = "value",
 
-            Event = null,Location = null,PostbackData = null,Text = null,Webview = null,
+            Event = null,
+            Location = null,
+            PostbackData = null,
+            Text = null,
+            Webview = null,
         };
 
         model.Validate();
@@ -322,12 +380,18 @@ public class MessageButtonTest : TestBase
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new()
+            },
+            Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
                 Longitude = "longitude",
-            },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
+            },
+            PostbackData = "postbackData",
+            Text = "text",
+            Type = "type",
+            Value = "value",
+            Webview = "webview",
         };
 
         MessageButton copied = new(model);
@@ -343,7 +407,10 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            Description = "description",End = "end",Start = "start",Title = "title",
+            Description = "description",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         string expectedDescription = "description";
@@ -362,7 +429,10 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            Description = "description",End = "end",Start = "start",Title = "title",
+            Description = "description",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -376,7 +446,10 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            Description = "description",End = "end",Start = "start",Title = "title",
+            Description = "description",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -399,7 +472,10 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            Description = "description",End = "end",Start = "start",Title = "title",
+            Description = "description",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         model.Validate();
@@ -408,25 +484,20 @@ public class EventTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Event
-        {
-            Description = "description",
-        };
+        var model = new Event { Description = "description" };
 
         Assert.Null(model.End);
-        Assert.False(model.RawData.ContainsKey("end"));Assert.Null(model.Start);
-        Assert.False(model.RawData.ContainsKey("start"));Assert.Null(model.Title);
+        Assert.False(model.RawData.ContainsKey("end"));
+        Assert.Null(model.Start);
+        Assert.False(model.RawData.ContainsKey("start"));
+        Assert.Null(model.Title);
         Assert.False(model.RawData.ContainsKey("title"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Event
-        {
-            Description = "description",
-        };
+        var model = new Event { Description = "description" };
 
         model.Validate();
     }
@@ -439,14 +510,17 @@ public class EventTest : TestBase
             Description = "description",
 
             // Null should be interpreted as omitted for these properties
-            End = null,Start = null,Title = null,
+            End = null,
+            Start = null,
+            Title = null,
         };
 
         Assert.Null(model.End);
-        Assert.False(model.RawData.ContainsKey("end"));Assert.Null(model.Start);
-        Assert.False(model.RawData.ContainsKey("start"));Assert.Null(model.Title);
+        Assert.False(model.RawData.ContainsKey("end"));
+        Assert.Null(model.Start);
+        Assert.False(model.RawData.ContainsKey("start"));
+        Assert.Null(model.Title);
         Assert.False(model.RawData.ContainsKey("title"));
-
     }
 
     [Fact]
@@ -457,7 +531,9 @@ public class EventTest : TestBase
             Description = "description",
 
             // Null should be interpreted as omitted for these properties
-            End = null,Start = null,Title = null,
+            End = null,
+            Start = null,
+            Title = null,
         };
 
         model.Validate();
@@ -468,12 +544,13 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            End = "end",Start = "start",Title = "title",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
-
     }
 
     [Fact]
@@ -481,7 +558,9 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            End = "end",Start = "start",Title = "title",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         model.Validate();
@@ -492,14 +571,15 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            End = "end",Start = "start",Title = "title",
+            End = "end",
+            Start = "start",
+            Title = "title",
 
             Description = null,
         };
 
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
-
     }
 
     [Fact]
@@ -507,7 +587,9 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            End = "end",Start = "start",Title = "title",
+            End = "end",
+            Start = "start",
+            Title = "title",
 
             Description = null,
         };
@@ -520,7 +602,10 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            Description = "description",End = "end",Start = "start",Title = "title",
+            Description = "description",
+            End = "end",
+            Start = "start",
+            Title = "title",
         };
 
         Event copied = new(model);
@@ -536,7 +621,9 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Label = "label",Latitude = "latitude",Longitude = "longitude",
+            Label = "label",
+            Latitude = "latitude",
+            Longitude = "longitude",
         };
 
         string expectedLabel = "label";
@@ -553,7 +640,9 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Label = "label",Latitude = "latitude",Longitude = "longitude",
+            Label = "label",
+            Latitude = "latitude",
+            Longitude = "longitude",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -567,11 +656,16 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Label = "label",Latitude = "latitude",Longitude = "longitude",
+            Label = "label",
+            Latitude = "latitude",
+            Longitude = "longitude",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Location>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedLabel = "label";
@@ -588,7 +682,9 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Label = "label",Latitude = "latitude",Longitude = "longitude",
+            Label = "label",
+            Latitude = "latitude",
+            Longitude = "longitude",
         };
 
         model.Validate();
@@ -597,24 +693,18 @@ public class LocationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Location
-        {
-            Label = "label",
-        };
+        var model = new Location { Label = "label" };
 
         Assert.Null(model.Latitude);
-        Assert.False(model.RawData.ContainsKey("latitude"));Assert.Null(model.Longitude);
+        Assert.False(model.RawData.ContainsKey("latitude"));
+        Assert.Null(model.Longitude);
         Assert.False(model.RawData.ContainsKey("longitude"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Location
-        {
-            Label = "label",
-        };
+        var model = new Location { Label = "label" };
 
         model.Validate();
     }
@@ -627,13 +717,14 @@ public class LocationTest : TestBase
             Label = "label",
 
             // Null should be interpreted as omitted for these properties
-            Latitude = null,Longitude = null,
+            Latitude = null,
+            Longitude = null,
         };
 
         Assert.Null(model.Latitude);
-        Assert.False(model.RawData.ContainsKey("latitude"));Assert.Null(model.Longitude);
+        Assert.False(model.RawData.ContainsKey("latitude"));
+        Assert.Null(model.Longitude);
         Assert.False(model.RawData.ContainsKey("longitude"));
-
     }
 
     [Fact]
@@ -644,7 +735,8 @@ public class LocationTest : TestBase
             Label = "label",
 
             // Null should be interpreted as omitted for these properties
-            Latitude = null,Longitude = null,
+            Latitude = null,
+            Longitude = null,
         };
 
         model.Validate();
@@ -653,23 +745,16 @@ public class LocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Location
-        {
-            Latitude = "latitude",Longitude = "longitude",
-        };
+        var model = new Location { Latitude = "latitude", Longitude = "longitude" };
 
         Assert.Null(model.Label);
         Assert.False(model.RawData.ContainsKey("label"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Location
-        {
-            Latitude = "latitude",Longitude = "longitude",
-        };
+        var model = new Location { Latitude = "latitude", Longitude = "longitude" };
 
         model.Validate();
     }
@@ -679,14 +764,14 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Latitude = "latitude",Longitude = "longitude",
+            Latitude = "latitude",
+            Longitude = "longitude",
 
             Label = null,
         };
 
         Assert.Null(model.Label);
         Assert.True(model.RawData.ContainsKey("label"));
-
     }
 
     [Fact]
@@ -694,7 +779,8 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Latitude = "latitude",Longitude = "longitude",
+            Latitude = "latitude",
+            Longitude = "longitude",
 
             Label = null,
         };
@@ -707,7 +793,9 @@ public class LocationTest : TestBase
     {
         var model = new Location
         {
-            Label = "label",Latitude = "latitude",Longitude = "longitude",
+            Label = "label",
+            Latitude = "latitude",
+            Longitude = "longitude",
         };
 
         Location copied = new(model);

@@ -120,7 +120,9 @@ namespace Sentdm.Models.Channels.Sms;
 /// </summary>
 public record class SmsCreateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -133,12 +135,12 @@ public record class SmsCreateParams : ParamsBase
     /// from our OpenAPI therefore sent what the document called sufficient and was
     /// answered 400.
     /// </summary>
-    public required ApiEnum<string, NumberType> NumberType {
-        get {
+    public required ApiEnum<string, NumberType> NumberType
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<ApiEnum<string, NumberType>>(
-                "number_type"
-            );
+            return this._rawBodyData.GetNotNullClass<ApiEnum<string, NumberType>>("number_type");
         }
         init { this._rawBodyData.Set("number_type", value); }
     }
@@ -165,14 +167,15 @@ public record class SmsCreateParams : ParamsBase
     /// or business documents before a local number can be bought, which can delay
     /// or prevent the fill.
     /// </summary>
-    public IReadOnlyList<string>? AreaCodes {
-        get {
+    public IReadOnlyList<string>? AreaCodes
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
-                "area_codes"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("area_codes");
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<string>?>(
                 "area_codes",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -185,15 +188,17 @@ public record class SmsCreateParams : ParamsBase
     /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
     /// Upload files separately.
     /// </summary>
-    public MarketCompliance? Compliance {
-        get {
+    public MarketCompliance? Compliance
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<MarketCompliance>(
-                "compliance"
-            );
+            return this._rawBodyData.GetNullableClass<MarketCompliance>("compliance");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -204,15 +209,17 @@ public record class SmsCreateParams : ParamsBase
     /// <summary>
     /// ISO 3166-1 alpha-2 country.
     /// </summary>
-    public string? Country {
-        get {
+    public string? Country
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "country"
-            );
+            return this._rawBodyData.GetNullableClass<string>("country");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -233,14 +240,15 @@ public record class SmsCreateParams : ParamsBase
     /// when the profile inherits the organization's campaign. The sum of all quantities
     /// must not exceed 49.
     /// </summary>
-    public IReadOnlyList<SmsNumberRequest>? Numbers {
-        get {
+    public IReadOnlyList<SmsNumberRequest>? Numbers
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<SmsNumberRequest>>(
-                "numbers"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<SmsNumberRequest>>("numbers");
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<SmsNumberRequest>?>(
                 "numbers",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -252,15 +260,17 @@ public record class SmsCreateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -272,25 +282,27 @@ public record class SmsCreateParams : ParamsBase
     /// The sender's identity where the caller chooses it. Required when number_type
     /// is ALPHANUMERIC; optional for carrier-assigned types, which are procured afterwards.
     /// </summary>
-    public string? SenderValue {
-        get {
+    public string? SenderValue
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "sender_value"
-            );
+            return this._rawBodyData.GetNullableClass<string>("sender_value");
         }
         init { this._rawBodyData.Set("sender_value", value); }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -298,15 +310,17 @@ public record class SmsCreateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -314,18 +328,18 @@ public record class SmsCreateParams : ParamsBase
         }
     }
 
-    public SmsCreateParams ()
-    {  }
+    public SmsCreateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SmsCreateParams (SmsCreateParams smsCreateParams) : base(
-        smsCreateParams
-    )
-    { this._rawBodyData = new(smsCreateParams._rawBodyData); }
-    #pragma warning restore CS8618
+    public SmsCreateParams(SmsCreateParams smsCreateParams)
+        : base(smsCreateParams)
+    {
+        this._rawBodyData = new(smsCreateParams._rawBodyData);
+    }
+#pragma warning restore CS8618
 
-    public SmsCreateParams (
+    public SmsCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -336,9 +350,9 @@ public record class SmsCreateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SmsCreateParams (
+    SmsCreateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -348,7 +362,7 @@ public record class SmsCreateParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static SmsCreateParams FromRawUnchecked(
@@ -361,18 +375,25 @@ public record class SmsCreateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(SmsCreateParams? other)
     {
@@ -380,19 +401,17 @@ public record class SmsCreateParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/sms"
-        )
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/sms")
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -401,12 +420,10 @@ public record class SmsCreateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -416,7 +433,9 @@ public record class SmsCreateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }
 
 /// <summary>
@@ -435,38 +454,44 @@ public enum NumberType
     /// recipients, and available almost everywhere.
     /// </summary>
     Local,
+
     /// <summary>
     /// A toll-free number. High throughput and no per-country registration, but
     /// US toll-free traffic goes through its own verification.
     /// </summary>
     TollFree,
+
     /// <summary>
     /// A short code — five or six digits, leased rather than provisioned. Highest
     /// throughput, longest lead time, and the most expensive.
     /// </summary>
     ShortCode,
+
     /// <summary>
     /// A sender name rather than a number, up to 11 characters. Recipients cannot
     /// reply. Not available in every country, and several require it to be pre-registered
     /// with documents.
     /// </summary>
     Alphanumeric,
+
     /// <summary>
     /// A US 10-digit long code registered with The Campaign Registry. The only sender
     /// type that registers with a compliance regime, so it is the only one whose
     /// market declares `compliance.brand` and `compliance.campaign`.
     /// </summary>
     TenDlc,
+
     /// <summary>
     /// A mobile number. Where a country distinguishes it from a landline, some carriers
     /// treat mobile traffic differently.
     /// </summary>
     Mobile,
+
     /// <summary>
     /// The industry's spelling of `TEN_DLC`, accepted so an integrator can send the
     /// term it knows. Resolves to the same market.
     /// </summary>
-    V10Dlc
+    V10Dlc,
 }
 
 sealed class NumberTypeConverter : JsonConverter<NumberType>
@@ -479,33 +504,39 @@ sealed class NumberTypeConverter : JsonConverter<NumberType>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "LOCAL"=>NumberType.Local,
-            "TOLL_FREE"=>NumberType.TollFree,
-            "SHORT_CODE"=>NumberType.ShortCode,
-            "ALPHANUMERIC"=>NumberType.Alphanumeric,
-            "TEN_DLC"=>NumberType.TenDlc,
-            "MOBILE"=>NumberType.Mobile,
-            "10DLC"=>NumberType.V10Dlc,
-            _ =>(NumberType)(-1)
+            "LOCAL" => NumberType.Local,
+            "TOLL_FREE" => NumberType.TollFree,
+            "SHORT_CODE" => NumberType.ShortCode,
+            "ALPHANUMERIC" => NumberType.Alphanumeric,
+            "TEN_DLC" => NumberType.TenDlc,
+            "MOBILE" => NumberType.Mobile,
+            "10DLC" => NumberType.V10Dlc,
+            _ => (NumberType)(-1),
         };
     }
 
     public override void Write(
-        Utf8JsonWriter writer, NumberType value, JsonSerializerOptions options
+        Utf8JsonWriter writer,
+        NumberType value,
+        JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            NumberType.Local=>"LOCAL",
-            NumberType.TollFree=>"TOLL_FREE",
-            NumberType.ShortCode=>"SHORT_CODE",
-            NumberType.Alphanumeric=>"ALPHANUMERIC",
-            NumberType.TenDlc=>"TEN_DLC",
-            NumberType.Mobile=>"MOBILE",
-            NumberType.V10Dlc=>"10DLC",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                NumberType.Local => "LOCAL",
+                NumberType.TollFree => "TOLL_FREE",
+                NumberType.ShortCode => "SHORT_CODE",
+                NumberType.Alphanumeric => "ALPHANUMERIC",
+                NumberType.TenDlc => "TEN_DLC",
+                NumberType.Mobile => "MOBILE",
+                NumberType.V10Dlc => "10DLC",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

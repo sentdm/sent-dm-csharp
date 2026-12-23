@@ -18,12 +18,12 @@ public sealed record class SmsNumberRequest : JsonModel
     /// The area code, e.g. 212, validated against the request's country. Omit it
     /// for numbers in any area code.
     /// </summary>
-    public string? AreaCode {
-        get {
+    public string? AreaCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "area_code"
-            );
+            return this._rawData.GetNullableClass<string>("area_code");
         }
         init { this._rawData.Set("area_code", value); }
     }
@@ -31,12 +31,12 @@ public sealed record class SmsNumberRequest : JsonModel
     /// <summary>
     /// How many numbers. At least 1; omitted means 1.
     /// </summary>
-    public int? Quantity {
-        get {
+    public int? Quantity
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "quantity"
-            );
+            return this._rawData.GetNullableStruct<int>("quantity");
         }
         init { this._rawData.Set("quantity", value); }
     }
@@ -48,38 +48,39 @@ public sealed record class SmsNumberRequest : JsonModel
         _ = this.Quantity;
     }
 
-    public SmsNumberRequest ()
-    {  }
+    public SmsNumberRequest() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SmsNumberRequest (SmsNumberRequest smsNumberRequest) : base(
-        smsNumberRequest
-    )
-    {  }
-    #pragma warning restore CS8618
+    public SmsNumberRequest(SmsNumberRequest smsNumberRequest)
+        : base(smsNumberRequest) { }
+#pragma warning restore CS8618
 
-    public SmsNumberRequest (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public SmsNumberRequest(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SmsNumberRequest (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SmsNumberRequest(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SmsNumberRequestFromRaw.FromRawUnchecked"/>
     public static SmsNumberRequest FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class SmsNumberRequestFromRaw : IFromRawJson<SmsNumberRequest>
 {
     /// <inheritdoc/>
-    public SmsNumberRequest FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SmsNumberRequest.FromRawUnchecked(rawData);
+    public SmsNumberRequest FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        SmsNumberRequest.FromRawUnchecked(rawData);
 }

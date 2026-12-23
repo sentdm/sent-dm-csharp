@@ -32,7 +32,9 @@ namespace Sentdm.Models.Voice.Agents;
 /// </summary>
 public record class AgentUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -41,12 +43,12 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// Audio sessions: { sample_rate }; null restores the default.
     /// </summary>
-    public VoiceAgentAudioSpec? Audio {
-        get {
+    public VoiceAgentAudioSpec? Audio
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentAudioSpec>(
-                "audio"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentAudioSpec>("audio");
         }
         init { this._rawBodyData.Set("audio", value); }
     }
@@ -54,12 +56,12 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// A new fallback party, or null for none.
     /// </summary>
-    public VoiceAgentPartySpec? Fallback {
-        get {
+    public VoiceAgentPartySpec? Fallback
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentPartySpec>(
-                "fallback"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentPartySpec>("fallback");
         }
         init { this._rawBodyData.Set("fallback", value); }
     }
@@ -67,12 +69,12 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// A new greeting, or null for none.
     /// </summary>
-    public string? Greeting {
-        get {
+    public string? Greeting
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "greeting"
-            );
+            return this._rawBodyData.GetNullableClass<string>("greeting");
         }
         init { this._rawBodyData.Set("greeting", value); }
     }
@@ -80,12 +82,12 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// The whole limits object; null restores the defaults.
     /// </summary>
-    public VoiceAgentLimitsSpec? Limits {
-        get {
+    public VoiceAgentLimitsSpec? Limits
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentLimitsSpec>(
-                "limits"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentLimitsSpec>("limits");
         }
         init { this._rawBodyData.Set("limits", value); }
     }
@@ -93,15 +95,17 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// A new name, 1 to 100 characters.
     /// </summary>
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawBodyData.GetNullableClass<string>("name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -113,15 +117,17 @@ public record class AgentUpdateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -133,15 +139,17 @@ public record class AgentUpdateParams : ParamsBase
     /// text or audio. Changing it drops the settings the other type cannot have (speech,
     /// audio, greeting) unless the body sends them.
     /// </summary>
-    public string? SessionType {
-        get {
+    public string? SessionType
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "session_type"
-            );
+            return this._rawBodyData.GetNullableClass<string>("session_type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -153,12 +161,12 @@ public record class AgentUpdateParams : ParamsBase
     /// Text sessions: { setting, voice, language }, replaced whole; null restores
     /// the defaults.
     /// </summary>
-    public VoiceAgentSpeechSpec? Speech {
-        get {
+    public VoiceAgentSpeechSpec? Speech
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentSpeechSpec>(
-                "speech"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentSpeechSpec>("speech");
         }
         init { this._rawBodyData.Set("speech", value); }
     }
@@ -166,14 +174,15 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// The whole list of tools; null restores the default.
     /// </summary>
-    public IReadOnlyList<string>? Tools {
-        get {
+    public IReadOnlyList<string>? Tools
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
-                "tools"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("tools");
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<string>?>(
                 "tools",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -184,12 +193,12 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// The whole transcripts object; null restores the defaults.
     /// </summary>
-    public VoiceAgentTranscriptsSpec? Transcripts {
-        get {
+    public VoiceAgentTranscriptsSpec? Transcripts
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentTranscriptsSpec>(
-                "transcripts"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentTranscriptsSpec>("transcripts");
         }
         init { this._rawBodyData.Set("transcripts", value); }
     }
@@ -197,14 +206,17 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// The whole list of parties; null clears it.
     /// </summary>
-    public IReadOnlyList<VoiceAgentPartySpec>? TransferTargets {
-        get {
+    public IReadOnlyList<VoiceAgentPartySpec>? TransferTargets
+    {
+        get
+        {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNullableStruct<ImmutableArray<VoiceAgentPartySpec>>(
                 "transfer_targets"
             );
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<VoiceAgentPartySpec>?>(
                 "transfer_targets",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -215,25 +227,27 @@ public record class AgentUpdateParams : ParamsBase
     /// <summary>
     /// A new wss:// URL, or null for an agent that dials in.
     /// </summary>
-    public string? WebsocketUrl {
-        get {
+    public string? WebsocketUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "websocket_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("websocket_url");
         }
         init { this._rawBodyData.Set("websocket_url", value); }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -241,15 +255,17 @@ public record class AgentUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -257,22 +273,20 @@ public record class AgentUpdateParams : ParamsBase
         }
     }
 
-    public AgentUpdateParams ()
-    {  }
+    public AgentUpdateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AgentUpdateParams (AgentUpdateParams agentUpdateParams) : base(
-        agentUpdateParams
-    )
+    public AgentUpdateParams(AgentUpdateParams agentUpdateParams)
+        : base(agentUpdateParams)
     {
         this.ID = agentUpdateParams.ID;
 
         this._rawBodyData = new(agentUpdateParams._rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public AgentUpdateParams (
+    public AgentUpdateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -283,9 +297,9 @@ public record class AgentUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    AgentUpdateParams (
+    AgentUpdateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -297,7 +311,7 @@ public record class AgentUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static AgentUpdateParams FromRawUnchecked(
@@ -312,19 +326,26 @@ public record class AgentUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(AgentUpdateParams? other)
     {
@@ -332,20 +353,20 @@ public record class AgentUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/voice/agents/{0}",
-            this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/voice/agents/{0}", this.ID)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -354,12 +375,10 @@ public record class AgentUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -369,5 +388,7 @@ public record class AgentUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

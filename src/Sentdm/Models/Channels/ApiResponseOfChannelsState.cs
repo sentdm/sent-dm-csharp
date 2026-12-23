@@ -11,7 +11,9 @@ namespace Sentdm.Models.Channels;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<ApiResponseOfChannelsState, ApiResponseOfChannelsStateFromRaw>))]
+[JsonConverter(
+    typeof(JsonModelConverter<ApiResponseOfChannelsState, ApiResponseOfChannelsStateFromRaw>)
+)]
 public sealed record class ApiResponseOfChannelsState : JsonModel
 {
     /// <summary>
@@ -19,12 +21,12 @@ public sealed record class ApiResponseOfChannelsState : JsonModel
     /// in several markets; WhatsApp and RCS are single, because a profile has one
     /// business account and one agent.
     /// </summary>
-    public ChannelsState? Data {
-        get {
+    public ChannelsState? Data
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ChannelsState>(
-                "data"
-            );
+            return this._rawData.GetNullableClass<ChannelsState>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -32,12 +34,12 @@ public sealed record class ApiResponseOfChannelsState : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error {
-        get {
+    public ErrorDetail? Error
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>(
-                "error"
-            );
+            return this._rawData.GetNullableClass<ErrorDetail>("error");
         }
         init { this._rawData.Set("error", value); }
     }
@@ -45,15 +47,17 @@ public sealed record class ApiResponseOfChannelsState : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta {
-        get {
+    public ApiMeta? Meta
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>(
-                "meta"
-            );
+            return this._rawData.GetNullableClass<ApiMeta>("meta");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -64,15 +68,17 @@ public sealed record class ApiResponseOfChannelsState : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success {
-        get {
+    public bool? Success
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "success"
-            );
+            return this._rawData.GetNullableStruct<bool>("success");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -89,33 +95,34 @@ public sealed record class ApiResponseOfChannelsState : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfChannelsState ()
-    {  }
+    public ApiResponseOfChannelsState() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfChannelsState (
-        ApiResponseOfChannelsState apiResponseOfChannelsState
-    ) : base(apiResponseOfChannelsState)
-    {  }
-    #pragma warning restore CS8618
+    public ApiResponseOfChannelsState(ApiResponseOfChannelsState apiResponseOfChannelsState)
+        : base(apiResponseOfChannelsState) { }
+#pragma warning restore CS8618
 
-    public ApiResponseOfChannelsState (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ApiResponseOfChannelsState(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfChannelsState (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ApiResponseOfChannelsState(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfChannelsStateFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfChannelsState FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class ApiResponseOfChannelsStateFromRaw : IFromRawJson<ApiResponseOfChannelsState>
@@ -123,6 +130,5 @@ class ApiResponseOfChannelsStateFromRaw : IFromRawJson<ApiResponseOfChannelsStat
     /// <inheritdoc/>
     public ApiResponseOfChannelsState FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ApiResponseOfChannelsState.FromRawUnchecked(rawData);
+    ) => ApiResponseOfChannelsState.FromRawUnchecked(rawData);
 }

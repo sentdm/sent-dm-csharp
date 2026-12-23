@@ -9,11 +9,12 @@ public class ParticipantRemoveParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new ParticipantRemoveParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",Sandbox = false,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",
+            ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
+            Sandbox = false,
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "call_9f2ab000-0000-4000-8000-000000000001";
@@ -30,36 +31,35 @@ public class ParticipantRemoveParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new ParticipantRemoveParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",
+            ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new ParticipantRemoveParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",
+            ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,XProfileID = null,
+            Sandbox = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
@@ -71,14 +71,16 @@ public class ParticipantRemoveParamsTest : TestBase
             ParticipantID = "call_9f2ab000-0000-4000-8000-000000000002",
         };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/voice/calls/call_9f2ab000-0000-4000-8000-000000000001/participants/call_9f2ab000-0000-4000-8000-000000000002"), url));
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://api.sent.dm/v3/voice/calls/call_9f2ab000-0000-4000-8000-000000000001/participants/call_9f2ab000-0000-4000-8000-000000000002"
+                ),
+                url
+            )
+        );
     }
 
     [Fact]
@@ -92,15 +94,12 @@ public class ParticipantRemoveParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]

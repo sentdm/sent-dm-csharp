@@ -71,7 +71,9 @@ namespace Sentdm.Models.Channels.Voice;
 /// </summary>
 public record class VoiceUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -83,12 +85,12 @@ public record class VoiceUpdateParams : ParamsBase
     /// them again. The agent wins over callback_url for calls to the number; calls
     /// your app places from it still follow your app.
     /// </summary>
-    public string? AgentID {
-        get {
+    public string? AgentID
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "agent_id"
-            );
+            return this._rawBodyData.GetNullableClass<string>("agent_id");
         }
         init { this._rawBodyData.Set("agent_id", value); }
     }
@@ -98,12 +100,12 @@ public record class VoiceUpdateParams : ParamsBase
     /// URL on a public host, where Sent asks what to do with each call. The signing
     /// secret is kept.
     /// </summary>
-    public string? CallbackUrl {
-        get {
+    public string? CallbackUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "callback_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("callback_url");
         }
         init { this._rawBodyData.Set("callback_url", value); }
     }
@@ -113,12 +115,12 @@ public record class VoiceUpdateParams : ParamsBase
     /// token names no number. false is refused: an account with active voice numbers
     /// always has exactly one default, so the default moves by giving it to another number.
     /// </summary>
-    public bool? DefaultForAppCalls {
-        get {
+    public bool? DefaultForAppCalls
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "default_for_app_calls"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("default_for_app_calls");
         }
         init { this._rawBodyData.Set("default_for_app_calls", value); }
     }
@@ -127,15 +129,17 @@ public record class VoiceUpdateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -148,25 +152,27 @@ public record class VoiceUpdateParams : ParamsBase
     /// ignoring case. Turning the default line off is refused while other active
     /// voice numbers remain.
     /// </summary>
-    public ApiEnum<string, Status>? Status {
-        get {
+    public ApiEnum<string, Status>? Status
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, Status>>(
-                "status"
-            );
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Status>>("status");
         }
         init { this._rawBodyData.Set("status", value); }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -174,15 +180,17 @@ public record class VoiceUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -190,22 +198,20 @@ public record class VoiceUpdateParams : ParamsBase
         }
     }
 
-    public VoiceUpdateParams ()
-    {  }
+    public VoiceUpdateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceUpdateParams (VoiceUpdateParams voiceUpdateParams) : base(
-        voiceUpdateParams
-    )
+    public VoiceUpdateParams(VoiceUpdateParams voiceUpdateParams)
+        : base(voiceUpdateParams)
     {
         this.Number = voiceUpdateParams.Number;
 
         this._rawBodyData = new(voiceUpdateParams._rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
-    public VoiceUpdateParams (
+    public VoiceUpdateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -216,9 +222,9 @@ public record class VoiceUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceUpdateParams (
+    VoiceUpdateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -230,7 +236,7 @@ public record class VoiceUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.Number = number;
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static VoiceUpdateParams FromRawUnchecked(
@@ -245,19 +251,26 @@ public record class VoiceUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             number
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["Number"] = JsonSerializer.SerializeToElement(this.Number),
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["Number"] = JsonSerializer.SerializeToElement(this.Number),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(VoiceUpdateParams? other)
     {
@@ -265,20 +278,21 @@ public record class VoiceUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.Number?.Equals(other.Number) ?? other.Number == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return (this.Number?.Equals(other.Number) ?? other.Number == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/voice/{0}",
-            this.Number)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/v3/channels/voice/{0}", this.Number)
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -287,12 +301,10 @@ public record class VoiceUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -302,7 +314,9 @@ public record class VoiceUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }
 
 /// <summary>
@@ -317,12 +331,13 @@ public enum Status
     /// it had are kept; send `callback_url` in the same call to replace the URL.
     /// </summary>
     Active,
+
     /// <summary>
     /// Turns calls off for the number. Refused while the number is the default line
     /// for app calls and other active voice numbers remain; move the default first.
     /// The callback URL and the secret stay on the number.
     /// </summary>
-    Inactive
+    Inactive,
 }
 
 sealed class StatusConverter : JsonConverter<Status>
@@ -335,23 +350,25 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "ACTIVE"=>Status.Active,
-            "INACTIVE"=>Status.Inactive,
-            _ =>(Status)(-1)
+            "ACTIVE" => Status.Active,
+            "INACTIVE" => Status.Inactive,
+            _ => (Status)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer, Status value, JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Status.Active=>"ACTIVE",
-            Status.Inactive=>"INACTIVE",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Status.Active => "ACTIVE",
+                Status.Inactive => "INACTIVE",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

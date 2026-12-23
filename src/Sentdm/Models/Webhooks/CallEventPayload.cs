@@ -27,12 +27,12 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// Sent's call id, the same one the customer saw on the first question.
     /// </summary>
-    public required string CallID {
-        get {
+    public required string CallID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "call_id"
-            );
+            return this._rawData.GetNotNullClass<string>("call_id");
         }
         init { this._rawData.Set("call_id", value); }
     }
@@ -41,15 +41,17 @@ public sealed record class CallEventPayload : JsonModel
     /// The account the call belongs to: the key's own customer, or the sender profile
     /// it acted as.
     /// </summary>
-    public string? AccountID {
-        get {
+    public string? AccountID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "account_id"
-            );
+            return this._rawData.GetNullableClass<string>("account_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -60,12 +62,12 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// The voice agent that answers the call, agent_…. Only on an agent call.
     /// </summary>
-    public string? AgentID {
-        get {
+    public string? AgentID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "agent_id"
-            );
+            return this._rawData.GetNullableClass<string>("agent_id");
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -73,15 +75,17 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// Always voice.
     /// </summary>
-    public string? Channel {
-        get {
+    public string? Channel
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "channel"
-            );
+            return this._rawData.GetNullableClass<string>("channel");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -92,12 +96,12 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// The currency of price: always USD. Sent with price and omitted without it.
     /// </summary>
-    public string? Currency {
-        get {
+    public string? Currency
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "currency"
-            );
+            return this._rawData.GetNullableClass<string>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -105,12 +109,12 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// How long the call lasted. Only on call.completed.
     /// </summary>
-    public int? DurationSeconds {
-        get {
+    public int? DurationSeconds
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "duration_seconds"
-            );
+            return this._rawData.GetNullableStruct<int>("duration_seconds");
         }
         init { this._rawData.Set("duration_seconds", value); }
     }
@@ -119,15 +123,17 @@ public sealed record class CallEventPayload : JsonModel
     /// inapp, a call routed by the number's callback URL, or agent, a call one of
     /// the account's voice agents answers. The same value GET /v3/voice/calls returns.
     /// </summary>
-    public string? Mode {
-        get {
+    public string? Mode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "mode"
-            );
+            return this._rawData.GetNullableClass<string>("mode");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -138,15 +144,17 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// The customer number that owns the call, in E.164 format.
     /// </summary>
-    public string? Number {
-        get {
+    public string? Number
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "number"
-            );
+            return this._rawData.GetNullableClass<string>("number");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -158,12 +166,12 @@ public sealed record class CallEventPayload : JsonModel
     /// What the call was charged. Only on call.completed, and omitted there until
     /// billing has recorded the charge.
     /// </summary>
-    public double? Price {
-        get {
+    public double? Price
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>(
-                "price"
-            );
+            return this._rawData.GetNullableStruct<double>("price");
         }
         init { this._rawData.Set("price", value); }
     }
@@ -172,12 +180,12 @@ public sealed record class CallEventPayload : JsonModel
     /// The machine-readable reason the call did not complete. Only on call.failed,
     /// and omitted when no reason was recorded.
     /// </summary>
-    public string? Reason {
-        get {
+    public string? Reason
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason"
-            );
+            return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -186,12 +194,12 @@ public sealed record class CallEventPayload : JsonModel
     /// The recording that became available, the same id GET /v3/voice/calls/{id}/recordings
     /// lists it under. Only on call.recording_ready, which is sent once per recording.
     /// </summary>
-    public string? RecordingID {
-        get {
+    public string? RecordingID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "recording_id"
-            );
+            return this._rawData.GetNullableClass<string>("recording_id");
         }
         init { this._rawData.Set("recording_id", value); }
     }
@@ -199,15 +207,17 @@ public sealed record class CallEventPayload : JsonModel
     /// <summary>
     /// When the change happened on the call, as opposed to when the event was emitted.
     /// </summary>
-    public string? UpdatedAt {
-        get {
+    public string? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableClass<string>("updated_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -232,42 +242,46 @@ public sealed record class CallEventPayload : JsonModel
         _ = this.UpdatedAt;
     }
 
-    public CallEventPayload ()
-    {  }
+    public CallEventPayload() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallEventPayload (CallEventPayload callEventPayload) : base(
-        callEventPayload
-    )
-    {  }
-    #pragma warning restore CS8618
+    public CallEventPayload(CallEventPayload callEventPayload)
+        : base(callEventPayload) { }
+#pragma warning restore CS8618
 
-    public CallEventPayload (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public CallEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallEventPayload (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    CallEventPayload(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="CallEventPayloadFromRaw.FromRawUnchecked"/>
     public static CallEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 
     [SetsRequiredMembers]
-    public CallEventPayload (string callID) : this()
-    { this.CallID = callID; }
+    public CallEventPayload(string callID)
+        : this()
+    {
+        this.CallID = callID;
+    }
 }
 
 class CallEventPayloadFromRaw : IFromRawJson<CallEventPayload>
 {
     /// <inheritdoc/>
-    public CallEventPayload FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>CallEventPayload.FromRawUnchecked(rawData);
+    public CallEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CallEventPayload.FromRawUnchecked(rawData);
 }

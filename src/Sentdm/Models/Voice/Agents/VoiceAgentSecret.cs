@@ -17,15 +17,17 @@ public sealed record class VoiceAgentSecret : JsonModel
     /// The new whsec_ secret. The previous one stopped signing the moment this was
     /// returned. Shown once.
     /// </summary>
-    public string? SigningSecret {
-        get {
+    public string? SigningSecret
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "signing_secret"
-            );
+            return this._rawData.GetNullableClass<string>("signing_secret");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -35,40 +37,43 @@ public sealed record class VoiceAgentSecret : JsonModel
 
     /// <inheritdoc/>
     public override void Validate()
-    { _ = this.SigningSecret; }
+    {
+        _ = this.SigningSecret;
+    }
 
-    public VoiceAgentSecret ()
-    {  }
+    public VoiceAgentSecret() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentSecret (VoiceAgentSecret voiceAgentSecret) : base(
-        voiceAgentSecret
-    )
-    {  }
-    #pragma warning restore CS8618
+    public VoiceAgentSecret(VoiceAgentSecret voiceAgentSecret)
+        : base(voiceAgentSecret) { }
+#pragma warning restore CS8618
 
-    public VoiceAgentSecret (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public VoiceAgentSecret(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentSecret (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceAgentSecret(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentSecretFromRaw.FromRawUnchecked"/>
     public static VoiceAgentSecret FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceAgentSecretFromRaw : IFromRawJson<VoiceAgentSecret>
 {
     /// <inheritdoc/>
-    public VoiceAgentSecret FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceAgentSecret.FromRawUnchecked(rawData);
+    public VoiceAgentSecret FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceAgentSecret.FromRawUnchecked(rawData);
 }

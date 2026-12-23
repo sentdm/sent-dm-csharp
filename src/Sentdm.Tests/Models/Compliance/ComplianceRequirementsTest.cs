@@ -12,15 +12,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -28,17 +28,16 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],SenderIDPattern = "sender_id_pattern",Setup =
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
             [
                 new()
                 {
@@ -58,7 +57,8 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         string expectedChannel = "channel";
@@ -69,10 +69,7 @@ public class ComplianceRequirementsTest : TestBase
             new()
             {
                 Format = "format",
-                ItemFields =
-                [
-
-                ],
+                ItemFields = [],
                 Key = "key",
                 Label = "label",
                 MaxItems = 0,
@@ -80,10 +77,7 @@ public class ComplianceRequirementsTest : TestBase
                 MinItems = 0,
                 MinLength = 0,
                 Notes = "notes",
-                Options =
-                [
-                    "string"
-                ],
+                Options = ["string"],
                 Pattern = "pattern",
                 PatternMessage = "pattern_message",
                 Required = true,
@@ -139,15 +133,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -155,17 +149,16 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],SenderIDPattern = "sender_id_pattern",Setup =
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
             [
                 new()
                 {
@@ -185,11 +178,15 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceRequirements>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ComplianceRequirements>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -199,15 +196,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -215,17 +212,16 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],SenderIDPattern = "sender_id_pattern",Setup =
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
             [
                 new()
                 {
@@ -245,11 +241,15 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceRequirements>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ComplianceRequirements>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedChannel = "channel";
@@ -260,10 +260,7 @@ public class ComplianceRequirementsTest : TestBase
             new()
             {
                 Format = "format",
-                ItemFields =
-                [
-
-                ],
+                ItemFields = [],
                 Key = "key",
                 Label = "label",
                 MaxItems = 0,
@@ -271,10 +268,7 @@ public class ComplianceRequirementsTest : TestBase
                 MinItems = 0,
                 MinLength = 0,
                 Notes = "notes",
-                Options =
-                [
-                    "string"
-                ],
+                Options = ["string"],
                 Pattern = "pattern",
                 PatternMessage = "pattern_message",
                 Required = true,
@@ -330,15 +324,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -346,17 +340,16 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],SenderIDPattern = "sender_id_pattern",Setup =
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
             [
                 new()
                 {
@@ -376,7 +369,8 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         model.Validate();
@@ -385,28 +379,26 @@ public class ComplianceRequirementsTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ComplianceRequirements
-        {
-            SenderIDPattern = "sender_id_pattern",
-        };
+        var model = new ComplianceRequirements { SenderIDPattern = "sender_id_pattern" };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.Required);
-        Assert.False(model.RawData.ContainsKey("required"));Assert.Null(model.Requirements);
-        Assert.False(model.RawData.ContainsKey("requirements"));Assert.Null(model.Setup);
-        Assert.False(model.RawData.ContainsKey("setup"));Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));
+        Assert.Null(model.Required);
+        Assert.False(model.RawData.ContainsKey("required"));
+        Assert.Null(model.Requirements);
+        Assert.False(model.RawData.ContainsKey("requirements"));
+        Assert.Null(model.Setup);
+        Assert.False(model.RawData.ContainsKey("setup"));
+        Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ComplianceRequirements
-        {
-            SenderIDPattern = "sender_id_pattern",
-        };
+        var model = new ComplianceRequirements { SenderIDPattern = "sender_id_pattern" };
 
         model.Validate();
     }
@@ -419,17 +411,26 @@ public class ComplianceRequirementsTest : TestBase
             SenderIDPattern = "sender_id_pattern",
 
             // Null should be interpreted as omitted for these properties
-            Channel = null,Country = null,Required = null,Requirements = null,Setup = null,Type = null,
+            Channel = null,
+            Country = null,
+            Required = null,
+            Requirements = null,
+            Setup = null,
+            Type = null,
         };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.Required);
-        Assert.False(model.RawData.ContainsKey("required"));Assert.Null(model.Requirements);
-        Assert.False(model.RawData.ContainsKey("requirements"));Assert.Null(model.Setup);
-        Assert.False(model.RawData.ContainsKey("setup"));Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));
+        Assert.Null(model.Required);
+        Assert.False(model.RawData.ContainsKey("required"));
+        Assert.Null(model.Requirements);
+        Assert.False(model.RawData.ContainsKey("requirements"));
+        Assert.Null(model.Setup);
+        Assert.False(model.RawData.ContainsKey("setup"));
+        Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
-
     }
 
     [Fact]
@@ -440,7 +441,12 @@ public class ComplianceRequirementsTest : TestBase
             SenderIDPattern = "sender_id_pattern",
 
             // Null should be interpreted as omitted for these properties
-            Channel = null,Country = null,Required = null,Requirements = null,Setup = null,Type = null,
+            Channel = null,
+            Country = null,
+            Required = null,
+            Requirements = null,
+            Setup = null,
+            Type = null,
         };
 
         model.Validate();
@@ -451,15 +457,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -467,17 +473,15 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],Setup =
+            ],
+            Setup =
             [
                 new()
                 {
@@ -497,12 +501,12 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         Assert.Null(model.SenderIDPattern);
         Assert.False(model.RawData.ContainsKey("sender_id_pattern"));
-
     }
 
     [Fact]
@@ -510,15 +514,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -526,17 +530,15 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],Setup =
+            ],
+            Setup =
             [
                 new()
                 {
@@ -556,7 +558,8 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         model.Validate();
@@ -567,15 +570,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -583,17 +586,15 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],Setup =
+            ],
+            Setup =
             [
                 new()
                 {
@@ -613,14 +614,14 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
 
             SenderIDPattern = null,
         };
 
         Assert.Null(model.SenderIDPattern);
         Assert.True(model.RawData.ContainsKey("sender_id_pattern"));
-
     }
 
     [Fact]
@@ -628,15 +629,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -644,17 +645,15 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],Setup =
+            ],
+            Setup =
             [
                 new()
                 {
@@ -674,7 +673,8 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
 
             SenderIDPattern = null,
         };
@@ -687,15 +687,15 @@ public class ComplianceRequirementsTest : TestBase
     {
         var model = new ComplianceRequirements
         {
-            Channel = "channel",Country = "country",Required = true,Requirements =
+            Channel = "channel",
+            Country = "country",
+            Required = true,
+            Requirements =
             [
                 new()
                 {
                     Format = "format",
-                    ItemFields =
-                    [
-
-                    ],
+                    ItemFields = [],
                     Key = "key",
                     Label = "label",
                     MaxItems = 0,
@@ -703,17 +703,16 @@ public class ComplianceRequirementsTest : TestBase
                     MinItems = 0,
                     MinLength = 0,
                     Notes = "notes",
-                    Options =
-                    [
-                        "string"
-                    ],
+                    Options = ["string"],
                     Pattern = "pattern",
                     PatternMessage = "pattern_message",
                     Required = true,
                     RequiredWhen = "required_when",
                     Type = "type",
                 },
-            ],SenderIDPattern = "sender_id_pattern",Setup =
+            ],
+            SenderIDPattern = "sender_id_pattern",
+            Setup =
             [
                 new()
                 {
@@ -733,7 +732,8 @@ public class ComplianceRequirementsTest : TestBase
                     Step = 0,
                     Why = "why",
                 },
-            ],Type = "type",
+            ],
+            Type = "type",
         };
 
         ComplianceRequirements copied = new(model);

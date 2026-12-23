@@ -19,12 +19,12 @@ public sealed record class Template : JsonModel
     /// Which customer owns this — the key's own, or the profile named in x-profile-id.
     /// Says whose resource this is, which the resource's own id does not.
     /// </summary>
-    public required string CustomerID {
-        get {
+    public required string CustomerID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "customer_id"
-            );
+            return this._rawData.GetNotNullClass<string>("customer_id");
         }
         init { this._rawData.Set("customer_id", value); }
     }
@@ -32,15 +32,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Unique template identifier
     /// </summary>
-    public string? ID {
-        get {
+    public string? ID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "id"
-            );
+            return this._rawData.GetNullableClass<string>("id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -61,12 +63,12 @@ public sealed record class Template : JsonModel
     /// site sets it explicitly, and TemplateResponseSchemaTests pins the field as
     /// optional so it cannot be reintroduced.
     /// </summary>
-    public string? AutoReplyAction {
-        get {
+    public string? AutoReplyAction
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "auto_reply_action"
-            );
+            return this._rawData.GetNullableClass<string>("auto_reply_action");
         }
         init { this._rawData.Set("auto_reply_action", value); }
     }
@@ -77,32 +79,32 @@ public sealed record class Template : JsonModel
     /// of the account's own numbers. All absent: the whole account. Read-only here;
     /// set in the dashboard.
     /// </summary>
-    public string? AutoReplyChannel {
-        get {
+    public string? AutoReplyChannel
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "auto_reply_channel"
-            );
+            return this._rawData.GetNullableClass<string>("auto_reply_channel");
         }
         init { this._rawData.Set("auto_reply_channel", value); }
     }
 
-    public string? AutoReplyNumberType {
-        get {
+    public string? AutoReplyNumberType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "auto_reply_number_type"
-            );
+            return this._rawData.GetNullableClass<string>("auto_reply_number_type");
         }
         init { this._rawData.Set("auto_reply_number_type", value); }
     }
 
-    public string? AutoReplySender {
-        get {
+    public string? AutoReplySender
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "auto_reply_sender"
-            );
+            return this._rawData.GetNullableClass<string>("auto_reply_sender");
         }
         init { this._rawData.Set("auto_reply_sender", value); }
     }
@@ -110,15 +112,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template category: MARKETING, UTILITY, AUTHENTICATION
     /// </summary>
-    public string? Category {
-        get {
+    public string? Category
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "category"
-            );
+            return this._rawData.GetNullableClass<string>("category");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -138,14 +142,15 @@ public sealed record class Template : JsonModel
     /// may be sent: sending also needs the template approved for that channel, and
     /// MMS needs an attachment, from media_urls or the template's mms body.
     /// </summary>
-    public IReadOnlyList<string>? Channels {
-        get {
+    public IReadOnlyList<string>? Channels
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
-                "channels"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("channels");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<string>?>(
                 "channels",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -156,15 +161,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// legacy for a template with a definition, or content for one written as content (STL)
     /// </summary>
-    public string? ContentFormat {
-        get {
+    public string? ContentFormat
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "content_format"
-            );
+            return this._rawData.GetNullableClass<string>("content_format");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -175,15 +182,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// When the template was created
     /// </summary>
-    public DateTimeOffset? CreatedAt {
-        get {
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "created_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -195,12 +204,12 @@ public sealed record class Template : JsonModel
     /// Complete definition of a message template including header, body, footer,
     /// and buttons
     /// </summary>
-    public TemplateDefinition? Definition {
-        get {
+    public TemplateDefinition? Definition
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateDefinition>(
-                "definition"
-            );
+            return this._rawData.GetNullableClass<TemplateDefinition>("definition");
         }
         init { this._rawData.Set("definition", value); }
     }
@@ -208,15 +217,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Whether the template is published and active
     /// </summary>
-    public bool? IsPublished {
-        get {
+    public bool? IsPublished
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>(
-                "is_published"
-            );
+            return this._rawData.GetNullableStruct<bool>("is_published");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -227,15 +238,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template language code (e.g., en_US)
     /// </summary>
-    public string? Language {
-        get {
+    public string? Language
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "language"
-            );
+            return this._rawData.GetNullableClass<string>("language");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -246,15 +259,17 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template display name
     /// </summary>
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawData.GetNullableClass<string>("name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -265,12 +280,12 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// An edit of a template that is not what the template sends yet.
     /// </summary>
-    public Pending? Pending {
-        get {
+    public Pending? Pending
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Pending>(
-                "pending"
-            );
+            return this._rawData.GetNullableClass<Pending>("pending");
         }
         init { this._rawData.Set("pending", value); }
     }
@@ -280,12 +295,12 @@ public sealed record class Template : JsonModel
     /// id (template.slug on POST /v3/messages). Given at creation from the name
     /// and never changed.
     /// </summary>
-    public string? Slug {
-        get {
+    public string? Slug
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "slug"
-            );
+            return this._rawData.GetNullableClass<string>("slug");
         }
         init { this._rawData.Set("slug", value); }
     }
@@ -298,15 +313,17 @@ public sealed record class Template : JsonModel
     /// review, or after it was rejected, the template stays APPROVED and keeps sending
     /// its approved content, and the edit is described by pending.
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -317,12 +334,12 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// When the template was last updated
     /// </summary>
-    public DateTimeOffset? UpdatedAt {
-        get {
+    public DateTimeOffset? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
         }
         init { this._rawData.Set("updated_at", value); }
     }
@@ -330,14 +347,15 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template variables for personalization
     /// </summary>
-    public IReadOnlyList<string>? Variables {
-        get {
+    public IReadOnlyList<string>? Variables
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
-                "variables"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("variables");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<string>?>(
                 "variables",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -369,42 +387,46 @@ public sealed record class Template : JsonModel
         _ = this.Variables;
     }
 
-    public Template ()
-    {  }
+    public Template() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Template (Template template) : base(template)
-    {  }
-    #pragma warning restore CS8618
+    public Template(Template template)
+        : base(template) { }
+#pragma warning restore CS8618
 
-    public Template (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public Template(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    Template (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    Template(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateFromRaw.FromRawUnchecked"/>
-    public static Template FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 
     [SetsRequiredMembers]
-    public Template (string customerID) : this()
-    { this.CustomerID = customerID; }
+    public Template(string customerID)
+        : this()
+    {
+        this.CustomerID = customerID;
+    }
 }
 
 class TemplateFromRaw : IFromRawJson<Template>
 {
     /// <inheritdoc/>
-    public Template FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>Template.FromRawUnchecked(rawData);
+    public Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Template.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -416,12 +438,12 @@ public sealed record class Pending : JsonModel
     /// <summary>
     /// Why it was rejected
     /// </summary>
-    public string? Reason {
-        get {
+    public string? Reason
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason"
-            );
+            return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -429,15 +451,17 @@ public sealed record class Pending : JsonModel
     /// <summary>
     /// PENDING while it is in review, REJECTED once it was rejected
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -448,15 +472,17 @@ public sealed record class Pending : JsonModel
     /// <summary>
     /// The edit's version number
     /// </summary>
-    public int? Version {
-        get {
+    public int? Version
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>(
-                "version"
-            );
+            return this._rawData.GetNullableStruct<int>("version");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -472,34 +498,37 @@ public sealed record class Pending : JsonModel
         _ = this.Version;
     }
 
-    public Pending ()
-    {  }
+    public Pending() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Pending (Pending pending) : base(pending)
-    {  }
-    #pragma warning restore CS8618
+    public Pending(Pending pending)
+        : base(pending) { }
+#pragma warning restore CS8618
 
-    public Pending (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public Pending(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    Pending (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    Pending(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="PendingFromRaw.FromRawUnchecked"/>
-    public static Pending FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-}class PendingFromRaw : IFromRawJson<Pending>
+    public static Pending FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class PendingFromRaw : IFromRawJson<Pending>
 {
     /// <inheritdoc/>
-    public Pending FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>Pending.FromRawUnchecked(rawData);
+    public Pending FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Pending.FromRawUnchecked(rawData);
 }

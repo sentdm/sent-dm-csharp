@@ -85,12 +85,12 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
     /// Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
     /// return 501.
     /// </summary>
-    public string? Channel {
-        get {
+    public string? Channel
+    {
+        get
+        {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<string>(
-                "channel"
-            );
+            return this._rawQueryData.GetNullableClass<string>("channel");
         }
         init { this._rawQueryData.Set("channel", value); }
     }
@@ -98,12 +98,12 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
     /// <summary>
     /// ISO 3166-1 alpha-2 country code, e.g. US, XK, IN
     /// </summary>
-    public string? Country {
-        get {
+    public string? Country
+    {
+        get
+        {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<string>(
-                "country"
-            );
+            return this._rawQueryData.GetNullableClass<string>("country");
         }
         init { this._rawQueryData.Set("country", value); }
     }
@@ -113,25 +113,27 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
     /// 10DLC is accepted as a synonym of TEN_DLC, the same as on POST /v3/sender-profiles.
     /// Applies to channel=sms, the only channel whose senders have a type.
     /// </summary>
-    public string? Type {
-        get {
+    public string? Type
+    {
+        get
+        {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<string>(
-                "type"
-            );
+            return this._rawQueryData.GetNullableClass<string>("type");
         }
         init { this._rawQueryData.Set("type", value); }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -139,18 +141,17 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
         }
     }
 
-    public ComplianceRetrieveRequirementsParams ()
-    {  }
+    public ComplianceRetrieveRequirementsParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ComplianceRetrieveRequirementsParams (
+    public ComplianceRetrieveRequirementsParams(
         ComplianceRetrieveRequirementsParams complianceRetrieveRequirementsParams
-    ) : base(complianceRetrieveRequirementsParams)
-    {  }
-    #pragma warning restore CS8618
+    )
+        : base(complianceRetrieveRequirementsParams) { }
+#pragma warning restore CS8618
 
-    public ComplianceRetrieveRequirementsParams (
+    public ComplianceRetrieveRequirementsParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -159,9 +160,9 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ComplianceRetrieveRequirementsParams (
+    ComplianceRetrieveRequirementsParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData
     )
@@ -169,7 +170,7 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static ComplianceRetrieveRequirementsParams FromRawUnchecked(
@@ -180,17 +181,24 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData)
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(ComplianceRetrieveRequirementsParams? other)
     {
@@ -198,7 +206,8 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
+        return this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData);
     }
 
     public override Uri Url(ClientOptions options)
@@ -207,13 +216,11 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/') + "/v3/compliance/requirements"
         )
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -223,5 +230,7 @@ public record class ComplianceRetrieveRequirementsParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

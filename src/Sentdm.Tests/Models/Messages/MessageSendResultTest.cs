@@ -22,7 +22,11 @@ public class MessageSendResultTest : TestBase
                     MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     To = "to",
                 },
-            ],ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
         };
 
         List<MessageRecipient> expectedRecipients =
@@ -66,11 +70,18 @@ public class MessageSendResultTest : TestBase
                     MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     To = "to",
                 },
-            ],ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResult>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageSendResult>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -89,11 +100,18 @@ public class MessageSendResultTest : TestBase
                     MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     To = "to",
                 },
-            ],ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResult>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageSendResult>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<MessageRecipient> expectedRecipients =
@@ -137,7 +155,11 @@ public class MessageSendResultTest : TestBase
                     MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     To = "to",
                 },
-            ],ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
         };
 
         model.Validate();
@@ -146,27 +168,24 @@ public class MessageSendResultTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageSendResult
-        {
-
-        };
+        var model = new MessageSendResult { };
 
         Assert.Null(model.Recipients);
-        Assert.False(model.RawData.ContainsKey("recipients"));Assert.Null(model.ScheduledAt);
-        Assert.False(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.TemplateID);
-        Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
+        Assert.False(model.RawData.ContainsKey("recipients"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));
+        Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageSendResult
-        {
-
-        };
+        var model = new MessageSendResult { };
 
         model.Validate();
     }
@@ -176,19 +195,24 @@ public class MessageSendResultTest : TestBase
     {
         var model = new MessageSendResult
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Recipients = null,ScheduledAt = null,Status = null,TemplateID = null,TemplateName = null,
+            Recipients = null,
+            ScheduledAt = null,
+            Status = null,
+            TemplateID = null,
+            TemplateName = null,
         };
 
         Assert.Null(model.Recipients);
-        Assert.False(model.RawData.ContainsKey("recipients"));Assert.Null(model.ScheduledAt);
-        Assert.False(model.RawData.ContainsKey("scheduled_at"));Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.TemplateID);
-        Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.TemplateName);
+        Assert.False(model.RawData.ContainsKey("recipients"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));
+        Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
-
     }
 
     [Fact]
@@ -196,10 +220,12 @@ public class MessageSendResultTest : TestBase
     {
         var model = new MessageSendResult
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Recipients = null,ScheduledAt = null,Status = null,TemplateID = null,TemplateName = null,
+            Recipients = null,
+            ScheduledAt = null,
+            Status = null,
+            TemplateID = null,
+            TemplateName = null,
         };
 
         model.Validate();
@@ -219,7 +245,11 @@ public class MessageSendResultTest : TestBase
                     MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     To = "to",
                 },
-            ],ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Status = "status",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateName = "template_name",
+            ],
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Status = "status",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateName = "template_name",
         };
 
         MessageSendResult copied = new(model);

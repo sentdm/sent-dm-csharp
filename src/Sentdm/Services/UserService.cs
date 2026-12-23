@@ -14,7 +14,8 @@ public sealed class UserService : IUserService
     readonly Lazy<IUserServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IUserServiceWithRawResponse WithRawResponse {
+    public IUserServiceWithRawResponse WithRawResponse
+    {
         get { return _withRawResponse.Value; }
     }
 
@@ -22,15 +23,15 @@ public sealed class UserService : IUserService
 
     /// <inheritdoc/>
     public IUserService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    { return new UserService(this._client.WithOptions(modifier)); }
-
-    public UserService (ISentClient client)
     {
-        _client =client ;
+        return new UserService(this._client.WithOptions(modifier));
+    }
 
-        _withRawResponse =new(
-            () => new UserServiceWithRawResponse(client.WithRawResponse)
-        ) ;
+    public UserService(ISentClient client)
+    {
+        _client = client;
+
+        _withRawResponse = new(() => new UserServiceWithRawResponse(client.WithRawResponse));
     }
 
     /// <inheritdoc/>
@@ -39,9 +40,13 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Retrieve(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Retrieve(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfUser> Retrieve(
         string userID,
         UserRetrieveParams? parameters = null,
@@ -50,9 +55,7 @@ public sealed class UserService : IUserService
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with{
-            UserID = userID
-        }, cancellationToken);
+        return this.Retrieve(parameters with { UserID = userID }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -61,7 +64,9 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.List(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -71,18 +76,19 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.Invite(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.Invite(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
-    public Task Remove(
-        UserRemoveParams parameters,
-        CancellationToken cancellationToken = default
-    )
+    public Task Remove(UserRemoveParams parameters, CancellationToken cancellationToken = default)
     {
         return this.WithRawResponse.Remove(parameters, cancellationToken);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public async Task Remove(
         string userID,
         UserRemoveParams? parameters = null,
@@ -91,9 +97,8 @@ public sealed class UserService : IUserService
     {
         parameters ??= new();
 
-        await this.Remove(parameters with{
-            UserID = userID
-        }, cancellationToken).ConfigureAwait(false);
+        await this.Remove(parameters with { UserID = userID }, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -102,9 +107,13 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this.WithRawResponse.UpdateRole(parameters, cancellationToken).ConfigureAwait(false);
+        using var response = await this
+            .WithRawResponse.UpdateRole(parameters, cancellationToken)
+            .ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponseOfUser> UpdateRole(
         string userID,
         UserUpdateRoleParams? parameters = null,
@@ -113,9 +122,7 @@ public sealed class UserService : IUserService
     {
         parameters ??= new();
 
-        return this.UpdateRole(parameters with{
-            UserID = userID
-        }, cancellationToken);
+        return this.UpdateRole(parameters with { UserID = userID }, cancellationToken);
     }
 }
 
@@ -125,15 +132,15 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public IUserServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
+    public IUserServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new UserServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public UserServiceWithRawResponse (ISentClientWithRawResponse client)
-    { _client =client ; }
+    public UserServiceWithRawResponse(ISentClientWithRawResponse client)
+    {
+        _client = client;
+    }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfUser>> Retrieve(
@@ -143,9 +150,7 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         if (parameters.UserID == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.UserID' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.UserID' cannot be null");
         }
 
         HttpRequest<UserRetrieveParams> request = new()
@@ -154,14 +159,23 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfUser = await response.Deserialize<ApiResponseOfUser>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfUser.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfUser = await response
+                    .Deserialize<ApiResponseOfUser>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfUser.Validate();
+                }
+                return apiResponseOfUser;
             }
-            return apiResponseOfUser;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfUser>> Retrieve(
         string userID,
         UserRetrieveParams? parameters = null,
@@ -170,9 +184,7 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Retrieve(parameters with{
-            UserID = userID
-        }, cancellationToken);
+        return this.Retrieve(parameters with { UserID = userID }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -189,13 +201,20 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfUsersList = await response.Deserialize<ApiResponseOfUsersList>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfUsersList.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfUsersList = await response
+                    .Deserialize<ApiResponseOfUsersList>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfUsersList.Validate();
+                }
+                return apiResponseOfUsersList;
             }
-            return apiResponseOfUsersList;
-        });
+        );
     }
 
     /// <inheritdoc/>
@@ -212,13 +231,20 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfUser = await response.Deserialize<ApiResponseOfUser>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfUser.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfUser = await response
+                    .Deserialize<ApiResponseOfUser>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfUser.Validate();
+                }
+                return apiResponseOfUser;
             }
-            return apiResponseOfUser;
-        });
+        );
     }
 
     /// <inheritdoc/>
@@ -229,9 +255,7 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         if (parameters.UserID == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.UserID' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.UserID' cannot be null");
         }
 
         HttpRequest<UserRemoveParams> request = new()
@@ -240,7 +264,9 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }/// <inheritdoc/>
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse> Remove(
         string userID,
         UserRemoveParams? parameters = null,
@@ -249,9 +275,7 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.Remove(parameters with{
-            UserID = userID
-        }, cancellationToken);
+        return this.Remove(parameters with { UserID = userID }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -262,9 +286,7 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         if (parameters.UserID == null)
         {
-            throw new SentInvalidDataException(
-                "'parameters.UserID' cannot be null"
-            );
+            throw new SentInvalidDataException("'parameters.UserID' cannot be null");
         }
 
         HttpRequest<UserUpdateRoleParams> request = new()
@@ -273,14 +295,23 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(response, async ( token )=>{
-            var apiResponseOfUser = await response.Deserialize<ApiResponseOfUser>(token).ConfigureAwait(false);
-            if (this._client.ResponseValidation) {
-                apiResponseOfUser.Validate();
+        return new(
+            response,
+            async (token) =>
+            {
+                var apiResponseOfUser = await response
+                    .Deserialize<ApiResponseOfUser>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    apiResponseOfUser.Validate();
+                }
+                return apiResponseOfUser;
             }
-            return apiResponseOfUser;
-        });
-    }/// <inheritdoc/>
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfUser>> UpdateRole(
         string userID,
         UserUpdateRoleParams? parameters = null,
@@ -289,8 +320,6 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.UpdateRole(parameters with{
-            UserID = userID
-        }, cancellationToken);
+        return this.UpdateRole(parameters with { UserID = userID }, cancellationToken);
     }
 }

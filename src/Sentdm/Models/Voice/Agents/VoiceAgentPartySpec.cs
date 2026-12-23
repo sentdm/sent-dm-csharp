@@ -13,12 +13,12 @@ public sealed record class VoiceAgentPartySpec : JsonModel
     /// <summary>
     /// number, user or agent.
     /// </summary>
-    public string? Kind {
-        get {
+    public string? Kind
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "kind"
-            );
+            return this._rawData.GetNullableClass<string>("kind");
         }
         init { this._rawData.Set("kind", value); }
     }
@@ -26,12 +26,12 @@ public sealed record class VoiceAgentPartySpec : JsonModel
     /// <summary>
     /// The E.164 number, the app user's identity, or the agent id (agent_…).
     /// </summary>
-    public string? Value {
-        get {
+    public string? Value
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "value"
-            );
+            return this._rawData.GetNullableClass<string>("value");
         }
         init { this._rawData.Set("value", value); }
     }
@@ -43,40 +43,39 @@ public sealed record class VoiceAgentPartySpec : JsonModel
         _ = this.Value;
     }
 
-    public VoiceAgentPartySpec ()
-    {  }
+    public VoiceAgentPartySpec() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentPartySpec (VoiceAgentPartySpec voiceAgentPartySpec) : base(
-        voiceAgentPartySpec
-    )
-    {  }
-    #pragma warning restore CS8618
+    public VoiceAgentPartySpec(VoiceAgentPartySpec voiceAgentPartySpec)
+        : base(voiceAgentPartySpec) { }
+#pragma warning restore CS8618
 
-    public VoiceAgentPartySpec (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public VoiceAgentPartySpec(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentPartySpec (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    VoiceAgentPartySpec(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentPartySpecFromRaw.FromRawUnchecked"/>
     public static VoiceAgentPartySpec FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class VoiceAgentPartySpecFromRaw : IFromRawJson<VoiceAgentPartySpec>
 {
     /// <inheritdoc/>
-    public VoiceAgentPartySpec FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>VoiceAgentPartySpec.FromRawUnchecked(rawData);
+    public VoiceAgentPartySpec FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        VoiceAgentPartySpec.FromRawUnchecked(rawData);
 }

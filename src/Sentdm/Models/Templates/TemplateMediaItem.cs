@@ -16,12 +16,12 @@ public sealed record class TemplateMediaItem : JsonModel
     /// <summary>
     /// Optional, case-insensitive: image, video, document or contact.
     /// </summary>
-    public string? MediaType {
-        get {
+    public string? MediaType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "mediaType"
-            );
+            return this._rawData.GetNullableClass<string>("mediaType");
         }
         init { this._rawData.Set("mediaType", value); }
     }
@@ -29,15 +29,17 @@ public sealed record class TemplateMediaItem : JsonModel
     /// <summary>
     /// Public HTTPS URL with a DNS hostname. IP literals are refused.
     /// </summary>
-    public string? Url {
-        get {
+    public string? Url
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "url"
-            );
+            return this._rawData.GetNullableClass<string>("url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -52,38 +54,39 @@ public sealed record class TemplateMediaItem : JsonModel
         _ = this.Url;
     }
 
-    public TemplateMediaItem ()
-    {  }
+    public TemplateMediaItem() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateMediaItem (TemplateMediaItem templateMediaItem) : base(
-        templateMediaItem
-    )
-    {  }
-    #pragma warning restore CS8618
+    public TemplateMediaItem(TemplateMediaItem templateMediaItem)
+        : base(templateMediaItem) { }
+#pragma warning restore CS8618
 
-    public TemplateMediaItem (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public TemplateMediaItem(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateMediaItem (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    TemplateMediaItem(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateMediaItemFromRaw.FromRawUnchecked"/>
     public static TemplateMediaItem FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class TemplateMediaItemFromRaw : IFromRawJson<TemplateMediaItem>
 {
     /// <inheritdoc/>
-    public TemplateMediaItem FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>TemplateMediaItem.FromRawUnchecked(rawData);
+    public TemplateMediaItem FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateMediaItem.FromRawUnchecked(rawData);
 }

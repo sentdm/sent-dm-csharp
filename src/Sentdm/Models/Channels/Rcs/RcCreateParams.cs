@@ -70,7 +70,9 @@ namespace Sentdm.Models.Channels.Rcs;
 /// </summary>
 public record class RcCreateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -78,15 +80,19 @@ public record class RcCreateParams : ParamsBase
     /// Which kind of traffic the agent carries. One of the accepted use cases; the
     /// error names the set.
     /// </summary>
-    public ApiEnum<string, AgentUseCase>? AgentUseCase {
-        get {
+    public ApiEnum<string, AgentUseCase>? AgentUseCase
+    {
+        get
+        {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNullableClass<ApiEnum<string, AgentUseCase>>(
                 "agent_use_case"
             );
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -94,15 +100,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? BannerUrl {
-        get {
+    public string? BannerUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "banner_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("banner_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -115,15 +123,17 @@ public record class RcCreateParams : ParamsBase
     /// is submitted verbatim, so two spellings of one colour is only a way for the
     /// stored value to disagree with the form.
     /// </summary>
-    public string? BrandColor {
-        get {
+    public string? BrandColor
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "brand_color"
-            );
+            return this._rawBodyData.GetNullableClass<string>("brand_color");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -131,15 +141,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? BrandEmail {
-        get {
+    public string? BrandEmail
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "brand_email"
-            );
+            return this._rawBodyData.GetNullableClass<string>("brand_email");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -152,15 +164,17 @@ public record class RcCreateParams : ParamsBase
     /// a business may present a different brand on RCS than the one its 10DLC registration
     /// is filed against, and the carriers vet this one.
     /// </summary>
-    public string? BrandName {
-        get {
+    public string? BrandName
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "brand_name"
-            );
+            return this._rawBodyData.GetNullableClass<string>("brand_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -172,15 +186,17 @@ public record class RcCreateParams : ParamsBase
     /// Brand number with surrounding whitespace trimmed. The routing phone_number
     /// also gets a leading plus when missing. Embedded spaces and punctuation are preserved.
     /// </summary>
-    public string? BrandPhoneNumber {
-        get {
+    public string? BrandPhoneNumber
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "brand_phone_number"
-            );
+            return this._rawBodyData.GetNullableClass<string>("brand_phone_number");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -188,15 +204,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? BriefCompanyDescription {
-        get {
+    public string? BriefCompanyDescription
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "brief_company_description"
-            );
+            return this._rawBodyData.GetNullableClass<string>("brief_company_description");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -204,15 +222,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? CompanyEin {
-        get {
+    public string? CompanyEin
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "company_ein"
-            );
+            return this._rawBodyData.GetNullableClass<string>("company_ein");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -220,15 +240,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? ContactNameAndTitle {
-        get {
+    public string? ContactNameAndTitle
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "contact_name_and_title"
-            );
+            return this._rawBodyData.GetNullableClass<string>("contact_name_and_title");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -236,15 +258,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? CustomerSupportEmail {
-        get {
+    public string? CustomerSupportEmail
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "customer_support_email"
-            );
+            return this._rawBodyData.GetNullableClass<string>("customer_support_email");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -252,15 +276,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? CustomerSupportPhoneNumber {
-        get {
+    public string? CustomerSupportPhoneNumber
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "customer_support_phone_number"
-            );
+            return this._rawBodyData.GetNullableClass<string>("customer_support_phone_number");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -271,15 +297,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// What the agent is for, shown to recipients. Capped by the carriers, not by us.
     /// </summary>
-    public string? Description {
-        get {
+    public string? Description
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "description"
-            );
+            return this._rawBodyData.GetNullableClass<string>("description");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -290,15 +318,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// The name the agent shows in the messaging client.
     /// </summary>
-    public string? DisplayName {
-        get {
+    public string? DisplayName
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "display_name"
-            );
+            return this._rawBodyData.GetNullableClass<string>("display_name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -306,15 +336,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? EntityType {
-        get {
+    public string? EntityType
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "entity_type"
-            );
+            return this._rawBodyData.GetNullableClass<string>("entity_type");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -322,15 +354,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? HelpMessage {
-        get {
+    public string? HelpMessage
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "help_message"
-            );
+            return this._rawBodyData.GetNullableClass<string>("help_message");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -342,15 +376,17 @@ public record class RcCreateParams : ParamsBase
     /// Publicly reachable logo. It has to be fetchable without authentication at
     /// review time, so a URL behind a login passes this call and fails the review.
     /// </summary>
-    public string? LogoUrl {
-        get {
+    public string? LogoUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "logo_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("logo_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -361,15 +397,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// The registered address of the company behind the agent.
     /// </summary>
-    public RcsAddress? OfficialAddress {
-        get {
+    public RcsAddress? OfficialAddress
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<RcsAddress>(
-                "official_address"
-            );
+            return this._rawBodyData.GetNullableClass<RcsAddress>("official_address");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -380,15 +418,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// How recipients opt in, in prose. The carriers read this one.
     /// </summary>
-    public string? OptInProcessDescription {
-        get {
+    public string? OptInProcessDescription
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "opt_in_process_description"
-            );
+            return this._rawBodyData.GetNullableClass<string>("opt_in_process_description");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -399,12 +439,12 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// A screenshot of the opt-in, as a publicly fetchable URL.
     /// </summary>
-    public string? OptInScreenshotUrl {
-        get {
+    public string? OptInScreenshotUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "opt_in_screenshot_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("opt_in_screenshot_url");
         }
         init { this._rawBodyData.Set("opt_in_screenshot_url", value); }
     }
@@ -412,15 +452,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// Required by US carriers. Must be an absolute http(s) URL they can fetch.
     /// </summary>
-    public string? PrivacyPolicyUrl {
-        get {
+    public string? PrivacyPolicyUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "privacy_policy_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("privacy_policy_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -431,15 +473,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// Examples of what the agent will send, for the review.
     /// </summary>
-    public IReadOnlyList<string>? SampleMessages {
-        get {
+    public IReadOnlyList<string>? SampleMessages
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
-                "sample_messages"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("sample_messages");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -454,15 +498,17 @@ public record class RcCreateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -470,15 +516,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? StartMessage {
-        get {
+    public string? StartMessage
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "start_message"
-            );
+            return this._rawBodyData.GetNullableClass<string>("start_message");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -486,15 +534,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? StopMessage {
-        get {
+    public string? StopMessage
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "stop_message"
-            );
+            return this._rawBodyData.GetNullableClass<string>("stop_message");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -502,15 +552,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? TermsAndConditionsUrl {
-        get {
+    public string? TermsAndConditionsUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "terms_and_conditions_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("terms_and_conditions_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -521,15 +573,17 @@ public record class RcCreateParams : ParamsBase
     /// <summary>
     /// The brand's own site.
     /// </summary>
-    public string? WebsiteUrl {
-        get {
+    public string? WebsiteUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "website_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("website_url");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -537,15 +591,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -553,15 +609,17 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -569,16 +627,18 @@ public record class RcCreateParams : ParamsBase
         }
     }
 
-    public RcCreateParams ()
-    {  }
+    public RcCreateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public RcCreateParams (RcCreateParams rcCreateParams) : base(rcCreateParams)
-    { this._rawBodyData = new(rcCreateParams._rawBodyData); }
-    #pragma warning restore CS8618
+    public RcCreateParams(RcCreateParams rcCreateParams)
+        : base(rcCreateParams)
+    {
+        this._rawBodyData = new(rcCreateParams._rawBodyData);
+    }
+#pragma warning restore CS8618
 
-    public RcCreateParams (
+    public RcCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -589,9 +649,9 @@ public record class RcCreateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    RcCreateParams (
+    RcCreateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -601,7 +661,7 @@ public record class RcCreateParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static RcCreateParams FromRawUnchecked(
@@ -614,18 +674,25 @@ public record class RcCreateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(RcCreateParams? other)
     {
@@ -633,19 +700,17 @@ public record class RcCreateParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/rcs"
-        )
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/channels/rcs")
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -654,12 +719,10 @@ public record class RcCreateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -669,7 +732,9 @@ public record class RcCreateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }
 
 /// <summary>
@@ -684,22 +749,25 @@ public enum AgentUseCase
     /// the strictest delivery review.
     /// </summary>
     Verification,
+
     /// <summary>
     /// Transactional updates the recipient asked for — orders, deliveries, appointments,
     /// account activity.
     /// </summary>
     Notifications,
+
     /// <summary>
     /// Promotional content. Requires the clearest opt-in evidence of the four, because
     /// the carriers review consent hardest here.
     /// </summary>
     Marketing,
+
     /// <summary>
     /// More than one of the above from a single agent. Vetted against the strictest
     /// use case it covers, so declare it only if you genuinely need one agent to
     /// do several jobs.
     /// </summary>
-    MultiUse
+    MultiUse,
 }
 
 sealed class AgentUseCaseConverter : JsonConverter<AgentUseCase>
@@ -712,27 +780,33 @@ sealed class AgentUseCaseConverter : JsonConverter<AgentUseCase>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "VERIFICATION"=>AgentUseCase.Verification,
-            "NOTIFICATIONS"=>AgentUseCase.Notifications,
-            "MARKETING"=>AgentUseCase.Marketing,
-            "MULTI_USE"=>AgentUseCase.MultiUse,
-            _ =>(AgentUseCase)(-1)
+            "VERIFICATION" => AgentUseCase.Verification,
+            "NOTIFICATIONS" => AgentUseCase.Notifications,
+            "MARKETING" => AgentUseCase.Marketing,
+            "MULTI_USE" => AgentUseCase.MultiUse,
+            _ => (AgentUseCase)(-1),
         };
     }
 
     public override void Write(
-        Utf8JsonWriter writer, AgentUseCase value, JsonSerializerOptions options
+        Utf8JsonWriter writer,
+        AgentUseCase value,
+        JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            AgentUseCase.Verification=>"VERIFICATION",
-            AgentUseCase.Notifications=>"NOTIFICATIONS",
-            AgentUseCase.Marketing=>"MARKETING",
-            AgentUseCase.MultiUse=>"MULTI_USE",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                AgentUseCase.Verification => "VERIFICATION",
+                AgentUseCase.Notifications => "NOTIFICATIONS",
+                AgentUseCase.Marketing => "MARKETING",
+                AgentUseCase.MultiUse => "MULTI_USE",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

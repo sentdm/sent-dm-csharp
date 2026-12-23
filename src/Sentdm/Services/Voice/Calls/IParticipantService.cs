@@ -51,108 +51,101 @@ public interface IParticipantService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IParticipantService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    IParticipantService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Mutes or unmutes one participant of the conference room a live call is in, named
-/// by the participant's own call id from the participants list: send muted true to
-/// silence them, muted false to let them be heard again. Muting a participant who
-/// is already muted succeeds, as does unmuting one who is not. A participant who is
-/// not in this call's room answers 404. A call that has ended answers 409, as does
-/// a call that is not in a conference.
-/// </summary>
-    Task Update(
-        ParticipantUpdateParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Update(ParticipantUpdateParams, CancellationToken)"/>
+    /// Mutes or unmutes one participant of the conference room a live call is in, named
+    /// by the participant's own call id from the participants list: send muted true to
+    /// silence them, muted false to let them be heard again. Muting a participant who
+    /// is already muted succeeds, as does unmuting one who is not. A participant who is
+    /// not in this call's room answers 404. A call that has ended answers 409, as does
+    /// a call that is not in a conference.
+    /// </summary>
+    Task Update(ParticipantUpdateParams parameters, CancellationToken cancellationToken = default);
+
+    /// <inheritdoc cref="Update(ParticipantUpdateParams, CancellationToken)"/>
     Task Update(
         string participantID,
         ParticipantUpdateParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Lists who is in the conference room one of your live calls is in: each
-/// participant's own call id, who they are, whether the room mutes them, and how
-/// long they have been connected. The call itself is one of the participants. Use a
-/// participant's id to mute or remove them; it is also a call id, so GET
-/// /v3/voice/calls/{id} accepts it. A call that has ended answers 409, as does a
-/// call that is not in a conference.
-/// </summary>
+    /// Lists who is in the conference room one of your live calls is in: each
+    /// participant's own call id, who they are, whether the room mutes them, and how
+    /// long they have been connected. The call itself is one of the participants. Use a
+    /// participant's id to mute or remove them; it is also a call id, so GET
+    /// /v3/voice/calls/{id} accepts it. A call that has ended answers 409, as does a
+    /// call that is not in a conference.
+    /// </summary>
     Task<ApiResponseOfListOfCallParticipant> List(
         ParticipantListParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="List(ParticipantListParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="List(ParticipantListParams, CancellationToken)"/>
     Task<ApiResponseOfListOfCallParticipant> List(
         string id,
         ParticipantListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Dials one of your app users or a phone number into a call that is in a
-/// conference room, and answers with the participant's own call record. Use `DELETE
-/// /v3/voice/calls/{id}/participants/{participantId}` to remove an app user. Hangup
-/// returns 409 for a participant without a phone leg. Every participant needs a
-/// payment method on file and a positive balance. A phone participant is called
-/// from caller_id, which must be one of your numbers, or from the call's owning
-/// number when omitted, and needs a destination you may call. Only a call your
-/// answer connected to a conference can take participants: a call connected to a
-/// user or a number answers 409.
-/// </summary>
+    /// Dials one of your app users or a phone number into a call that is in a
+    /// conference room, and answers with the participant's own call record. Use `DELETE
+    /// /v3/voice/calls/{id}/participants/{participantId}` to remove an app user. Hangup
+    /// returns 409 for a participant without a phone leg. Every participant needs a
+    /// payment method on file and a positive balance. A phone participant is called
+    /// from caller_id, which must be one of your numbers, or from the call's owning
+    /// number when omitted, and needs a destination you may call. Only a call your
+    /// answer connected to a conference can take participants: a call connected to a
+    /// user or a number answers 409.
+    /// </summary>
     Task<ApiResponseOfCall> Add(
         ParticipantAddParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Add(ParticipantAddParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Add(ParticipantAddParams, CancellationToken)"/>
     Task<ApiResponseOfCall> Add(
         string id,
         ParticipantAddParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Removes one participant from the conference room a live call is in, named by the
-/// participant's own call id from the participants list. Their leg ends and is
-/// reported through call.completed like any other call; everyone else stays
-/// connected. A participant who is not in this call's room answers 404. A call that
-/// has ended answers 409, as does a call that is not in a conference.
-/// </summary>
-    Task Remove(
-        ParticipantRemoveParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Remove(ParticipantRemoveParams, CancellationToken)"/>
+    /// Removes one participant from the conference room a live call is in, named by the
+    /// participant's own call id from the participants list. Their leg ends and is
+    /// reported through call.completed like any other call; everyone else stays
+    /// connected. A participant who is not in this call's room answers 404. A call that
+    /// has ended answers 409, as does a call that is not in a conference.
+    /// </summary>
+    Task Remove(ParticipantRemoveParams parameters, CancellationToken cancellationToken = default);
+
+    /// <inheritdoc cref="Remove(ParticipantRemoveParams, CancellationToken)"/>
     Task Remove(
         string participantID,
         ParticipantRemoveParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Removes every participant from the conference room a live call is in, the call
-/// itself included. Every leg ends and is reported through call.completed like any
-/// other call. A room that is already empty answers 204 as well. A call that has
-/// ended answers 409, as does a call that is not in a conference.
-/// </summary>
+    /// Removes every participant from the conference room a live call is in, the call
+    /// itself included. Every leg ends and is reported through call.completed like any
+    /// other call. A room that is already empty answers 204 as well. A call that has
+    /// ended answers 409, as does a call that is not in a conference.
+    /// </summary>
     Task RemoveAll(
         ParticipantRemoveAllParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>
     Task RemoveAll(
         string id,
         ParticipantRemoveAllParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }
 
 /// <summary>
@@ -166,88 +159,85 @@ public interface IParticipantServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IParticipantServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IParticipantServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-/// Returns a raw HTTP response for <c>patch /v3/voice/calls/{id}/participants/{participantId}</c>, but is otherwise the
-/// same as <see cref="IParticipantService.Update(ParticipantUpdateParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>patch /v3/voice/calls/{id}/participants/{participantId}</c>, but is otherwise the
+    /// same as <see cref="IParticipantService.Update(ParticipantUpdateParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse> Update(
         ParticipantUpdateParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Update(ParticipantUpdateParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Update(ParticipantUpdateParams, CancellationToken)"/>
     Task<HttpResponse> Update(
         string participantID,
         ParticipantUpdateParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}/participants</c>, but is otherwise the
-/// same as <see cref="IParticipantService.List(ParticipantListParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>get /v3/voice/calls/{id}/participants</c>, but is otherwise the
+    /// same as <see cref="IParticipantService.List(ParticipantListParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfListOfCallParticipant>> List(
         ParticipantListParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="List(ParticipantListParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="List(ParticipantListParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfListOfCallParticipant>> List(
         string id,
         ParticipantListParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/participants</c>, but is otherwise the
-/// same as <see cref="IParticipantService.Add(ParticipantAddParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>post /v3/voice/calls/{id}/participants</c>, but is otherwise the
+    /// same as <see cref="IParticipantService.Add(ParticipantAddParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse<ApiResponseOfCall>> Add(
         ParticipantAddParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Add(ParticipantAddParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Add(ParticipantAddParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfCall>> Add(
         string id,
         ParticipantAddParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>delete /v3/voice/calls/{id}/participants/{participantId}</c>, but is otherwise the
-/// same as <see cref="IParticipantService.Remove(ParticipantRemoveParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>delete /v3/voice/calls/{id}/participants/{participantId}</c>, but is otherwise the
+    /// same as <see cref="IParticipantService.Remove(ParticipantRemoveParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse> Remove(
         ParticipantRemoveParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="Remove(ParticipantRemoveParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="Remove(ParticipantRemoveParams, CancellationToken)"/>
     Task<HttpResponse> Remove(
         string participantID,
         ParticipantRemoveParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 
     /// <summary>
-/// Returns a raw HTTP response for <c>delete /v3/voice/calls/{id}/participants</c>, but is otherwise the
-/// same as <see cref="IParticipantService.RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>.
-/// </summary>
+    /// Returns a raw HTTP response for <c>delete /v3/voice/calls/{id}/participants</c>, but is otherwise the
+    /// same as <see cref="IParticipantService.RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>.
+    /// </summary>
     Task<HttpResponse> RemoveAll(
         ParticipantRemoveAllParams parameters,
         CancellationToken cancellationToken = default
-    )
-    ;/// <inheritdoc cref="RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>
+    );
+
+    /// <inheritdoc cref="RemoveAll(ParticipantRemoveAllParams, CancellationToken)"/>
     Task<HttpResponse> RemoveAll(
         string id,
         ParticipantRemoveAllParams? parameters = null,
         CancellationToken cancellationToken = default
-    )
-    ;
+    );
 }

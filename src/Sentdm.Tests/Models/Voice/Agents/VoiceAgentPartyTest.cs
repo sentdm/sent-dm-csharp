@@ -9,10 +9,7 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceAgentParty
-        {
-            Kind = "kind",Value = "value",
-        };
+        var model = new VoiceAgentParty { Kind = "kind", Value = "value" };
 
         string expectedKind = "kind";
         string expectedValue = "value";
@@ -24,13 +21,13 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceAgentParty
-        {
-            Kind = "kind",Value = "value",
-        };
+        var model = new VoiceAgentParty { Kind = "kind", Value = "value" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentParty>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentParty>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -38,13 +35,13 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceAgentParty
-        {
-            Kind = "kind",Value = "value",
-        };
+        var model = new VoiceAgentParty { Kind = "kind", Value = "value" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentParty>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentParty>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedKind = "kind";
@@ -57,10 +54,7 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceAgentParty
-        {
-            Kind = "kind",Value = "value",
-        };
+        var model = new VoiceAgentParty { Kind = "kind", Value = "value" };
 
         model.Validate();
     }
@@ -68,24 +62,18 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentParty
-        {
-
-        };
+        var model = new VoiceAgentParty { };
 
         Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("kind"));
+        Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentParty
-        {
-
-        };
+        var model = new VoiceAgentParty { };
 
         model.Validate();
     }
@@ -95,16 +83,15 @@ public class VoiceAgentPartyTest : TestBase
     {
         var model = new VoiceAgentParty
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Kind = null,Value = null,
+            Kind = null,
+            Value = null,
         };
 
         Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("kind"));
+        Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
-
     }
 
     [Fact]
@@ -112,10 +99,9 @@ public class VoiceAgentPartyTest : TestBase
     {
         var model = new VoiceAgentParty
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Kind = null,Value = null,
+            Kind = null,
+            Value = null,
         };
 
         model.Validate();
@@ -124,10 +110,7 @@ public class VoiceAgentPartyTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceAgentParty
-        {
-            Kind = "kind",Value = "value",
-        };
+        var model = new VoiceAgentParty { Kind = "kind", Value = "value" };
 
         VoiceAgentParty copied = new(model);
 

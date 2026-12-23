@@ -14,17 +14,20 @@ public class SuppliedComplianceTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaign = new Dictionary<string, JsonElement>()
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaigns =
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-            ],Documents =
+            ],
+            Documents =
             [
                 new()
                 {
@@ -37,17 +40,17 @@ public class SuppliedComplianceTest : TestBase
 
         Dictionary<string, JsonElement> expectedBrand = new()
         {
-            { "foo", JsonSerializer.SerializeToElement("bar") }
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         Dictionary<string, JsonElement> expectedCampaign = new()
         {
-            { "foo", JsonSerializer.SerializeToElement("bar") }
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         List<Dictionary<string, JsonElement>> expectedCampaigns =
         [
             new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         ];
         List<SuppliedDocument> expectedDocuments =
@@ -103,17 +106,20 @@ public class SuppliedComplianceTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaign = new Dictionary<string, JsonElement>()
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaigns =
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-            ],Documents =
+            ],
+            Documents =
             [
                 new()
                 {
@@ -125,7 +131,10 @@ public class SuppliedComplianceTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SuppliedCompliance>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SuppliedCompliance>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -137,17 +146,20 @@ public class SuppliedComplianceTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaign = new Dictionary<string, JsonElement>()
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaigns =
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-            ],Documents =
+            ],
+            Documents =
             [
                 new()
                 {
@@ -159,22 +171,25 @@ public class SuppliedComplianceTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SuppliedCompliance>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SuppliedCompliance>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         Dictionary<string, JsonElement> expectedBrand = new()
         {
-            { "foo", JsonSerializer.SerializeToElement("bar") }
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         Dictionary<string, JsonElement> expectedCampaign = new()
         {
-            { "foo", JsonSerializer.SerializeToElement("bar") }
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         List<Dictionary<string, JsonElement>> expectedCampaigns =
         [
             new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         ];
         List<SuppliedDocument> expectedDocuments =
@@ -230,17 +245,20 @@ public class SuppliedComplianceTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaign = new Dictionary<string, JsonElement>()
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaigns =
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-            ],Documents =
+            ],
+            Documents =
             [
                 new()
                 {
@@ -257,26 +275,22 @@ public class SuppliedComplianceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SuppliedCompliance
-        {
-
-        };
+        var model = new SuppliedCompliance { };
 
         Assert.Null(model.Brand);
-        Assert.False(model.RawData.ContainsKey("brand"));Assert.Null(model.Campaign);
-        Assert.False(model.RawData.ContainsKey("campaign"));Assert.Null(model.Campaigns);
-        Assert.False(model.RawData.ContainsKey("campaigns"));Assert.Null(model.Documents);
+        Assert.False(model.RawData.ContainsKey("brand"));
+        Assert.Null(model.Campaign);
+        Assert.False(model.RawData.ContainsKey("campaign"));
+        Assert.Null(model.Campaigns);
+        Assert.False(model.RawData.ContainsKey("campaigns"));
+        Assert.Null(model.Documents);
         Assert.False(model.RawData.ContainsKey("documents"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SuppliedCompliance
-        {
-
-        };
+        var model = new SuppliedCompliance { };
 
         model.Validate();
     }
@@ -286,17 +300,20 @@ public class SuppliedComplianceTest : TestBase
     {
         var model = new SuppliedCompliance
         {
-
-
-            Brand = null,Campaign = null,Campaigns = null,Documents = null,
+            Brand = null,
+            Campaign = null,
+            Campaigns = null,
+            Documents = null,
         };
 
         Assert.Null(model.Brand);
-        Assert.True(model.RawData.ContainsKey("brand"));Assert.Null(model.Campaign);
-        Assert.True(model.RawData.ContainsKey("campaign"));Assert.Null(model.Campaigns);
-        Assert.True(model.RawData.ContainsKey("campaigns"));Assert.Null(model.Documents);
+        Assert.True(model.RawData.ContainsKey("brand"));
+        Assert.Null(model.Campaign);
+        Assert.True(model.RawData.ContainsKey("campaign"));
+        Assert.Null(model.Campaigns);
+        Assert.True(model.RawData.ContainsKey("campaigns"));
+        Assert.Null(model.Documents);
         Assert.True(model.RawData.ContainsKey("documents"));
-
     }
 
     [Fact]
@@ -304,9 +321,10 @@ public class SuppliedComplianceTest : TestBase
     {
         var model = new SuppliedCompliance
         {
-
-
-            Brand = null,Campaign = null,Campaigns = null,Documents = null,
+            Brand = null,
+            Campaign = null,
+            Campaigns = null,
+            Documents = null,
         };
 
         model.Validate();
@@ -319,17 +337,20 @@ public class SuppliedComplianceTest : TestBase
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaign = new Dictionary<string, JsonElement>()
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },Campaigns =
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-            ],Documents =
+            ],
+            Documents =
             [
                 new()
                 {

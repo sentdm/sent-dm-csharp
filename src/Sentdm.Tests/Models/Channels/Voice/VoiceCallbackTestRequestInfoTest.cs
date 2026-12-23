@@ -12,17 +12,13 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-            Body = "body",Headers = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },Url = "url",
+            Body = "body",
+            Headers = new Dictionary<string, string>() { { "foo", "string" } },
+            Url = "url",
         };
 
         string expectedBody = "body";
-        Dictionary<string, string> expectedHeaders = new()
-        {
-            { "foo", "string" }
-        };
+        Dictionary<string, string> expectedHeaders = new() { { "foo", "string" } };
         string expectedUrl = "url";
 
         Assert.Equal(expectedBody, model.Body);
@@ -42,14 +38,16 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-            Body = "body",Headers = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },Url = "url",
+            Body = "body",
+            Headers = new Dictionary<string, string>() { { "foo", "string" } },
+            Url = "url",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestRequestInfo>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestRequestInfo>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -59,21 +57,20 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-            Body = "body",Headers = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },Url = "url",
+            Body = "body",
+            Headers = new Dictionary<string, string>() { { "foo", "string" } },
+            Url = "url",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestRequestInfo>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTestRequestInfo>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedBody = "body";
-        Dictionary<string, string> expectedHeaders = new()
-        {
-            { "foo", "string" }
-        };
+        Dictionary<string, string> expectedHeaders = new() { { "foo", "string" } };
         string expectedUrl = "url";
 
         Assert.Equal(expectedBody, deserialized.Body);
@@ -93,10 +90,9 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-            Body = "body",Headers = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },Url = "url",
+            Body = "body",
+            Headers = new Dictionary<string, string>() { { "foo", "string" } },
+            Url = "url",
         };
 
         model.Validate();
@@ -105,25 +101,20 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTestRequestInfo
-        {
-
-        };
+        var model = new VoiceCallbackTestRequestInfo { };
 
         Assert.Null(model.Body);
-        Assert.False(model.RawData.ContainsKey("body"));Assert.Null(model.Headers);
-        Assert.False(model.RawData.ContainsKey("headers"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("body"));
+        Assert.Null(model.Headers);
+        Assert.False(model.RawData.ContainsKey("headers"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTestRequestInfo
-        {
-
-        };
+        var model = new VoiceCallbackTestRequestInfo { };
 
         model.Validate();
     }
@@ -133,17 +124,18 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Body = null,Headers = null,Url = null,
+            Body = null,
+            Headers = null,
+            Url = null,
         };
 
         Assert.Null(model.Body);
-        Assert.False(model.RawData.ContainsKey("body"));Assert.Null(model.Headers);
-        Assert.False(model.RawData.ContainsKey("headers"));Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("body"));
+        Assert.Null(model.Headers);
+        Assert.False(model.RawData.ContainsKey("headers"));
+        Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
-
     }
 
     [Fact]
@@ -151,10 +143,10 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-
-
             // Null should be interpreted as omitted for these properties
-            Body = null,Headers = null,Url = null,
+            Body = null,
+            Headers = null,
+            Url = null,
         };
 
         model.Validate();
@@ -165,10 +157,9 @@ public class VoiceCallbackTestRequestInfoTest : TestBase
     {
         var model = new VoiceCallbackTestRequestInfo
         {
-            Body = "body",Headers = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },Url = "url",
+            Body = "body",
+            Headers = new Dictionary<string, string>() { { "foo", "string" } },
+            Url = "url",
         };
 
         VoiceCallbackTestRequestInfo copied = new(model);

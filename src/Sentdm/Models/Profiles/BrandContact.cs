@@ -13,12 +13,12 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Business/brand name
     /// </summary>
-    public string? BusinessName {
-        get {
+    public string? BusinessName
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "business_name"
-            );
+            return this._rawData.GetNullableClass<string>("business_name");
         }
         init { this._rawData.Set("business_name", value); }
     }
@@ -26,12 +26,12 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Contact email address
     /// </summary>
-    public string? Email {
-        get {
+    public string? Email
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "email"
-            );
+            return this._rawData.GetNullableClass<string>("email");
         }
         init { this._rawData.Set("email", value); }
     }
@@ -39,15 +39,17 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Primary contact name
     /// </summary>
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawData.GetNullableClass<string>("name");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -58,12 +60,12 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Contact phone as submitted. No specific format is enforced.
     /// </summary>
-    public string? Phone {
-        get {
+    public string? Phone
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "phone"
-            );
+            return this._rawData.GetNullableClass<string>("phone");
         }
         init { this._rawData.Set("phone", value); }
     }
@@ -71,12 +73,12 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Contact phone country code (e.g., "1" for US)
     /// </summary>
-    public string? PhoneCountryCode {
-        get {
+    public string? PhoneCountryCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "phone_country_code"
-            );
+            return this._rawData.GetNullableClass<string>("phone_country_code");
         }
         init { this._rawData.Set("phone_country_code", value); }
     }
@@ -84,12 +86,12 @@ public sealed record class BrandContact : JsonModel
     /// <summary>
     /// Contact's role in the business
     /// </summary>
-    public string? Role {
-        get {
+    public string? Role
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "role"
-            );
+            return this._rawData.GetNullableClass<string>("role");
         }
         init { this._rawData.Set("role", value); }
     }
@@ -105,36 +107,37 @@ public sealed record class BrandContact : JsonModel
         _ = this.Role;
     }
 
-    public BrandContact ()
-    {  }
+    public BrandContact() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BrandContact (BrandContact brandContact) : base(brandContact)
-    {  }
-    #pragma warning restore CS8618
+    public BrandContact(BrandContact brandContact)
+        : base(brandContact) { }
+#pragma warning restore CS8618
 
-    public BrandContact (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public BrandContact(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    BrandContact (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    BrandContact(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="BrandContactFromRaw.FromRawUnchecked"/>
-    public static BrandContact FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    public static BrandContact FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 }
 
 class BrandContactFromRaw : IFromRawJson<BrandContact>
 {
     /// <inheritdoc/>
-    public BrandContact FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>BrandContact.FromRawUnchecked(rawData);
+    public BrandContact FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        BrandContact.FromRawUnchecked(rawData);
 }

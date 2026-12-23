@@ -26,12 +26,12 @@ public sealed record class SenderProfileSms : JsonModel
     /// <summary>
     /// Two-letter country code after trimming.
     /// </summary>
-    public required string Country {
-        get {
+    public required string Country
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "country"
-            );
+            return this._rawData.GetNotNullClass<string>("country");
         }
         init { this._rawData.Set("country", value); }
     }
@@ -58,14 +58,15 @@ public sealed record class SenderProfileSms : JsonModel
     /// or business documents before a local number can be bought, which can delay
     /// or prevent the fill.
     /// </summary>
-    public IReadOnlyList<string>? AreaCodes {
-        get {
+    public IReadOnlyList<string>? AreaCodes
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
-                "area_codes"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("area_codes");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<string>?>(
                 "area_codes",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -77,12 +78,12 @@ public sealed record class SenderProfileSms : JsonModel
     /// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject
     /// to country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
     /// </summary>
-    public string? NumberType {
-        get {
+    public string? NumberType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "number_type"
-            );
+            return this._rawData.GetNullableClass<string>("number_type");
         }
         init { this._rawData.Set("number_type", value); }
     }
@@ -99,14 +100,15 @@ public sealed record class SenderProfileSms : JsonModel
     /// when the profile inherits the organization's campaign. The sum of all quantities
     /// must not exceed 49.
     /// </summary>
-    public IReadOnlyList<SmsNumberRequest>? Numbers {
-        get {
+    public IReadOnlyList<SmsNumberRequest>? Numbers
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<SmsNumberRequest>>(
-                "numbers"
-            );
+            return this._rawData.GetNullableStruct<ImmutableArray<SmsNumberRequest>>("numbers");
         }
-        init {
+        init
+        {
             this._rawData.Set<ImmutableArray<SmsNumberRequest>?>(
                 "numbers",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -119,12 +121,12 @@ public sealed record class SenderProfileSms : JsonModel
     /// assigning it. Required when number_type is ALPHANUMERIC; omit for carrier-assigned
     /// types and one is provisioned.
     /// </summary>
-    public string? SenderValue {
-        get {
+    public string? SenderValue
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_value"
-            );
+            return this._rawData.GetNullableClass<string>("sender_value");
         }
         init { this._rawData.Set("sender_value", value); }
     }
@@ -142,42 +144,46 @@ public sealed record class SenderProfileSms : JsonModel
         _ = this.SenderValue;
     }
 
-    public SenderProfileSms ()
-    {  }
+    public SenderProfileSms() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileSms (SenderProfileSms senderProfileSms) : base(
-        senderProfileSms
-    )
-    {  }
-    #pragma warning restore CS8618
+    public SenderProfileSms(SenderProfileSms senderProfileSms)
+        : base(senderProfileSms) { }
+#pragma warning restore CS8618
 
-    public SenderProfileSms (IReadOnlyDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
+    public SenderProfileSms(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileSms (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    SenderProfileSms(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="SenderProfileSmsFromRaw.FromRawUnchecked"/>
     public static SenderProfileSms FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 
     [SetsRequiredMembers]
-    public SenderProfileSms (string country) : this()
-    { this.Country = country; }
+    public SenderProfileSms(string country)
+        : this()
+    {
+        this.Country = country;
+    }
 }
 
 class SenderProfileSmsFromRaw : IFromRawJson<SenderProfileSms>
 {
     /// <inheritdoc/>
-    public SenderProfileSms FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>SenderProfileSms.FromRawUnchecked(rawData);
+    public SenderProfileSms FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        SenderProfileSms.FromRawUnchecked(rawData);
 }

@@ -11,7 +11,10 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-            Country = "country",NumberType = "number_type",SenderValue = "sender_value",Status = "status",
+            Country = "country",
+            NumberType = "number_type",
+            SenderValue = "sender_value",
+            Status = "status",
         };
 
         string expectedCountry = "country";
@@ -30,7 +33,10 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-            Country = "country",NumberType = "number_type",SenderValue = "sender_value",Status = "status",
+            Country = "country",
+            NumberType = "number_type",
+            SenderValue = "sender_value",
+            Status = "status",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -44,11 +50,17 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-            Country = "country",NumberType = "number_type",SenderValue = "sender_value",Status = "status",
+            Country = "country",
+            NumberType = "number_type",
+            SenderValue = "sender_value",
+            Status = "status",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MmsMarket>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MmsMarket>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedCountry = "country";
@@ -67,7 +79,10 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-            Country = "country",NumberType = "number_type",SenderValue = "sender_value",Status = "status",
+            Country = "country",
+            NumberType = "number_type",
+            SenderValue = "sender_value",
+            Status = "status",
         };
 
         model.Validate();
@@ -76,26 +91,22 @@ public class MmsMarketTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MmsMarket
-        {
-
-        };
+        var model = new MmsMarket { };
 
         Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.NumberType);
-        Assert.False(model.RawData.ContainsKey("number_type"));Assert.Null(model.SenderValue);
-        Assert.False(model.RawData.ContainsKey("sender_value"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("country"));
+        Assert.Null(model.NumberType);
+        Assert.False(model.RawData.ContainsKey("number_type"));
+        Assert.Null(model.SenderValue);
+        Assert.False(model.RawData.ContainsKey("sender_value"));
+        Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MmsMarket
-        {
-
-        };
+        var model = new MmsMarket { };
 
         model.Validate();
     }
@@ -105,17 +116,20 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-
-
-            Country = null,NumberType = null,SenderValue = null,Status = null,
+            Country = null,
+            NumberType = null,
+            SenderValue = null,
+            Status = null,
         };
 
         Assert.Null(model.Country);
-        Assert.True(model.RawData.ContainsKey("country"));Assert.Null(model.NumberType);
-        Assert.True(model.RawData.ContainsKey("number_type"));Assert.Null(model.SenderValue);
-        Assert.True(model.RawData.ContainsKey("sender_value"));Assert.Null(model.Status);
+        Assert.True(model.RawData.ContainsKey("country"));
+        Assert.Null(model.NumberType);
+        Assert.True(model.RawData.ContainsKey("number_type"));
+        Assert.Null(model.SenderValue);
+        Assert.True(model.RawData.ContainsKey("sender_value"));
+        Assert.Null(model.Status);
         Assert.True(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -123,9 +137,10 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-
-
-            Country = null,NumberType = null,SenderValue = null,Status = null,
+            Country = null,
+            NumberType = null,
+            SenderValue = null,
+            Status = null,
         };
 
         model.Validate();
@@ -136,7 +151,10 @@ public class MmsMarketTest : TestBase
     {
         var model = new MmsMarket
         {
-            Country = "country",NumberType = "number_type",SenderValue = "sender_value",Status = "status",
+            Country = "country",
+            NumberType = "number_type",
+            SenderValue = "sender_value",
+            Status = "status",
         };
 
         MmsMarket copied = new(model);

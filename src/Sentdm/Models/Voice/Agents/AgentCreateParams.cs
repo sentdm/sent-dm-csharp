@@ -32,19 +32,21 @@ namespace Sentdm.Models.Voice.Agents;
 /// </summary>
 public record class AgentCreateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
         get { return this._rawBodyData.Freeze(); }
     }
 
     /// <summary>
     /// Audio sessions only: the sound format.
     /// </summary>
-    public VoiceAgentAudioSpec? Audio {
-        get {
+    public VoiceAgentAudioSpec? Audio
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentAudioSpec>(
-                "audio"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentAudioSpec>("audio");
         }
         init { this._rawBodyData.Set("audio", value); }
     }
@@ -53,12 +55,12 @@ public record class AgentCreateParams : ParamsBase
     /// Who takes the call when the agent cannot: a phone number (kind: number). Omit
     /// it and such a call hangs up.
     /// </summary>
-    public VoiceAgentPartySpec? Fallback {
-        get {
+    public VoiceAgentPartySpec? Fallback
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentPartySpec>(
-                "fallback"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentPartySpec>("fallback");
         }
         init { this._rawBodyData.Set("fallback", value); }
     }
@@ -68,22 +70,22 @@ public record class AgentCreateParams : ParamsBase
     /// before the agent's first turn. 1 to 4,096 characters. Omit it and the agent
     /// speaks first.
     /// </summary>
-    public string? Greeting {
-        get {
+    public string? Greeting
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "greeting"
-            );
+            return this._rawBodyData.GetNullableClass<string>("greeting");
         }
         init { this._rawBodyData.Set("greeting", value); }
     }
 
-    public VoiceAgentLimitsSpec? Limits {
-        get {
+    public VoiceAgentLimitsSpec? Limits
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentLimitsSpec>(
-                "limits"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentLimitsSpec>("limits");
         }
         init { this._rawBodyData.Set("limits", value); }
     }
@@ -91,12 +93,12 @@ public record class AgentCreateParams : ParamsBase
     /// <summary>
     /// A name for your own reference, 1 to 100 characters.
     /// </summary>
-    public string? Name {
-        get {
+    public string? Name
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "name"
-            );
+            return this._rawBodyData.GetNullableClass<string>("name");
         }
         init { this._rawBodyData.Set("name", value); }
     }
@@ -105,15 +107,17 @@ public record class AgentCreateParams : ParamsBase
     /// Set to true to simulate this change. Validation can read live data. Rate limits
     /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox {
-        get {
+    public bool? Sandbox
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
+            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -126,12 +130,12 @@ public record class AgentCreateParams : ParamsBase
     /// so the agent exchanges text frames. audio: the agent receives and sends the
     /// sound itself.
     /// </summary>
-    public string? SessionType {
-        get {
+    public string? SessionType
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "session_type"
-            );
+            return this._rawBodyData.GetNullableClass<string>("session_type");
         }
         init { this._rawBodyData.Set("session_type", value); }
     }
@@ -139,12 +143,12 @@ public record class AgentCreateParams : ParamsBase
     /// <summary>
     /// Text sessions only: how the caller is spoken to and listened to.
     /// </summary>
-    public VoiceAgentSpeechSpec? Speech {
-        get {
+    public VoiceAgentSpeechSpec? Speech
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentSpeechSpec>(
-                "speech"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentSpeechSpec>("speech");
         }
         init { this._rawBodyData.Set("speech", value); }
     }
@@ -154,14 +158,15 @@ public record class AgentCreateParams : ParamsBase
     /// hold. Defaults to hangup and send_dtmf, plus transfer when transfer_targets
     /// has entries.
     /// </summary>
-    public IReadOnlyList<string>? Tools {
-        get {
+    public IReadOnlyList<string>? Tools
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
-                "tools"
-            );
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>("tools");
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<string>?>(
                 "tools",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -169,12 +174,12 @@ public record class AgentCreateParams : ParamsBase
         }
     }
 
-    public VoiceAgentTranscriptsSpec? Transcripts {
-        get {
+    public VoiceAgentTranscriptsSpec? Transcripts
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<VoiceAgentTranscriptsSpec>(
-                "transcripts"
-            );
+            return this._rawBodyData.GetNullableClass<VoiceAgentTranscriptsSpec>("transcripts");
         }
         init { this._rawBodyData.Set("transcripts", value); }
     }
@@ -185,14 +190,17 @@ public record class AgentCreateParams : ParamsBase
     /// of your agents (kind: agent, its id). The agent can only transfer to a party
     /// listed here.
     /// </summary>
-    public IReadOnlyList<VoiceAgentPartySpec>? TransferTargets {
-        get {
+    public IReadOnlyList<VoiceAgentPartySpec>? TransferTargets
+    {
+        get
+        {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNullableStruct<ImmutableArray<VoiceAgentPartySpec>>(
                 "transfer_targets"
             );
         }
-        init {
+        init
+        {
             this._rawBodyData.Set<ImmutableArray<VoiceAgentPartySpec>?>(
                 "transfer_targets",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -207,25 +215,27 @@ public record class AgentCreateParams : ParamsBase
     /// signed with the agent's signing_secret. Leave it out and the agent dials
     /// in instead, connecting to the gateway with your API key.
     /// </summary>
-    public string? WebsocketUrl {
-        get {
+    public string? WebsocketUrl
+    {
+        get
+        {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>(
-                "websocket_url"
-            );
+            return this._rawBodyData.GetNullableClass<string>("websocket_url");
         }
         init { this._rawBodyData.Set("websocket_url", value); }
     }
 
-    public string? IdempotencyKey {
-        get {
+    public string? IdempotencyKey
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "Idempotency-Key"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -233,15 +243,17 @@ public record class AgentCreateParams : ParamsBase
         }
     }
 
-    public string? XProfileID {
-        get {
+    public string? XProfileID
+    {
+        get
+        {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>(
-                "x-profile-id"
-            );
+            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -249,18 +261,18 @@ public record class AgentCreateParams : ParamsBase
         }
     }
 
-    public AgentCreateParams ()
-    {  }
+    public AgentCreateParams() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AgentCreateParams (AgentCreateParams agentCreateParams) : base(
-        agentCreateParams
-    )
-    { this._rawBodyData = new(agentCreateParams._rawBodyData); }
-    #pragma warning restore CS8618
+    public AgentCreateParams(AgentCreateParams agentCreateParams)
+        : base(agentCreateParams)
+    {
+        this._rawBodyData = new(agentCreateParams._rawBodyData);
+    }
+#pragma warning restore CS8618
 
-    public AgentCreateParams (
+    public AgentCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -271,9 +283,9 @@ public record class AgentCreateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    AgentCreateParams (
+    AgentCreateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData
@@ -283,7 +295,7 @@ public record class AgentCreateParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
     }
-    #pragma warning restore CS8618
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static AgentCreateParams FromRawUnchecked(
@@ -296,18 +308,25 @@ public record class AgentCreateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData)
-        ) ;
+        );
     }
 
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
-
-    )
-    {
-        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
-        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-    }), ModelBase.ToStringSerializerOptions);
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
 
     public virtual bool Equals(AgentCreateParams? other)
     {
@@ -315,19 +334,17 @@ public record class AgentCreateParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + "/v3/voice/agents"
-        )
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/voice/agents")
         {
-            Query = this.QueryString(options)
-        }.Uri ;
+            Query = this.QueryString(options),
+        }.Uri;
     }
 
     internal override HttpContent? BodyContent()
@@ -336,12 +353,10 @@ public record class AgentCreateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        ) ;
+        );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request, ClientOptions options
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -351,5 +366,7 @@ public record class AgentCreateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    { return 0; }
+    {
+        return 0;
+    }
 }

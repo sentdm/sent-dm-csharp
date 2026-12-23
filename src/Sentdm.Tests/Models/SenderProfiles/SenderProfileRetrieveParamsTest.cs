@@ -8,8 +8,6 @@ public class SenderProfileRetrieveParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new SenderProfileRetrieveParams
         {
             ID = "770e8400-e29b-41d4-a716-446655440002",
@@ -25,17 +23,19 @@ public class SenderProfileRetrieveParamsTest : TestBase
     {
         SenderProfileRetrieveParams parameters = new()
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002"
+            ID = "770e8400-e29b-41d4-a716-446655440002",
         };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/sender-profiles/770e8400-e29b-41d4-a716-446655440002"), url));
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://api.sent.dm/v3/sender-profiles/770e8400-e29b-41d4-a716-446655440002"
+                ),
+                url
+            )
+        );
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public class SenderProfileRetrieveParamsTest : TestBase
     {
         var parameters = new SenderProfileRetrieveParams
         {
-            ID = "770e8400-e29b-41d4-a716-446655440002"
+            ID = "770e8400-e29b-41d4-a716-446655440002",
         };
 
         SenderProfileRetrieveParams copied = new(parameters);

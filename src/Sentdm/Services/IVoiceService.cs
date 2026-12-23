@@ -22,8 +22,7 @@ public interface IVoiceService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IVoiceService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    ;
+    IVoiceService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     ICallService Calls { get; }
 
@@ -45,10 +44,7 @@ public interface IVoiceServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IVoiceServiceWithRawResponse WithOptions(
-        Func<ClientOptions, ClientOptions> modifier
-    )
-    ;
+    IVoiceServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     ICallServiceWithRawResponse Calls { get; }
 

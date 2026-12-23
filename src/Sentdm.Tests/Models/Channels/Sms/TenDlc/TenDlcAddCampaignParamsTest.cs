@@ -11,29 +11,48 @@ public class TenDlcAddCampaignParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new TenDlcAddCampaignParams
         {
-            Description = "Appointment reminders for patients who opted in when booking.",HelpKeywords = "HELP",HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",MessageFlow = "Patients opt in on the booking form by checking a consent box.",OptInKeywords = "START",OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",OptOutKeywords = "STOP",OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",PrivacyPolicyLink = "https://example.com/privacy",TermsAndConditionsLink = "https://example.com/terms",UseCases =
+            Description = "Appointment reminders for patients who opted in when booking.",
+            HelpKeywords = "HELP",
+            HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
+            MessageFlow = "Patients opt in on the booking form by checking a consent box.",
+            OptInKeywords = "START",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptOutKeywords = "STOP",
+            OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
+            PrivacyPolicyLink = "https://example.com/privacy",
+            TermsAndConditionsLink = "https://example.com/terms",
+            UseCases =
             [
                 new()
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
-            ],Volume = "1000",IdempotencyKey = "req_abc123_retry1",Sandbox = false,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ],
+            Volume = "1000",
+            IdempotencyKey = "req_abc123_retry1",
+            Sandbox = false,
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        string expectedDescription = "Appointment reminders for patients who opted in when booking.";
+        string expectedDescription =
+            "Appointment reminders for patients who opted in when booking.";
         string expectedHelpKeywords = "HELP";
-        string expectedHelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.";
-        string expectedMessageFlow = "Patients opt in on the booking form by checking a consent box.";
+        string expectedHelpMessage =
+            "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.";
+        string expectedMessageFlow =
+            "Patients opt in on the booking form by checking a consent box.";
         string expectedOptInKeywords = "START";
-        string expectedOptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.";
+        string expectedOptInMessage =
+            "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.";
         string expectedOptOutKeywords = "STOP";
         string expectedOptOutMessage = "Example Clinic: You have unsubscribed from reminders.";
         string expectedPrivacyPolicyLink = "https://example.com/privacy";
@@ -44,7 +63,9 @@ public class TenDlcAddCampaignParamsTest : TestBase
             {
                 SampleMessages =
                 [
-                    JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                    JsonSerializer.SerializeToElement(
+                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                    ),
                 ],
                 UseCase = UseCase.AccountNotification,
             },
@@ -78,56 +99,83 @@ public class TenDlcAddCampaignParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new TenDlcAddCampaignParams
         {
-            Description = "Appointment reminders for patients who opted in when booking.",HelpKeywords = "HELP",HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",MessageFlow = "Patients opt in on the booking form by checking a consent box.",OptInKeywords = "START",OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",OptOutKeywords = "STOP",OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",PrivacyPolicyLink = "https://example.com/privacy",TermsAndConditionsLink = "https://example.com/terms",UseCases =
+            Description = "Appointment reminders for patients who opted in when booking.",
+            HelpKeywords = "HELP",
+            HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
+            MessageFlow = "Patients opt in on the booking form by checking a consent box.",
+            OptInKeywords = "START",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptOutKeywords = "STOP",
+            OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
+            PrivacyPolicyLink = "https://example.com/privacy",
+            TermsAndConditionsLink = "https://example.com/terms",
+            UseCases =
             [
                 new()
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
-            ],Volume = "1000",IdempotencyKey = "req_abc123_retry1",
+            ],
+            Volume = "1000",
+            IdempotencyKey = "req_abc123_retry1",
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new TenDlcAddCampaignParams
         {
-            Description = "Appointment reminders for patients who opted in when booking.",HelpKeywords = "HELP",HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",MessageFlow = "Patients opt in on the booking form by checking a consent box.",OptInKeywords = "START",OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",OptOutKeywords = "STOP",OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",PrivacyPolicyLink = "https://example.com/privacy",TermsAndConditionsLink = "https://example.com/terms",UseCases =
+            Description = "Appointment reminders for patients who opted in when booking.",
+            HelpKeywords = "HELP",
+            HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
+            MessageFlow = "Patients opt in on the booking form by checking a consent box.",
+            OptInKeywords = "START",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptOutKeywords = "STOP",
+            OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
+            PrivacyPolicyLink = "https://example.com/privacy",
+            TermsAndConditionsLink = "https://example.com/terms",
+            UseCases =
             [
                 new()
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
-            ],Volume = "1000",IdempotencyKey = "req_abc123_retry1",
+            ],
+            Volume = "1000",
+            IdempotencyKey = "req_abc123_retry1",
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,XProfileID = null,
+            Sandbox = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
@@ -140,7 +188,8 @@ public class TenDlcAddCampaignParamsTest : TestBase
             HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
             MessageFlow = "Patients opt in on the booking form by checking a consent box.",
             OptInKeywords = "START",
-            OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
             OptOutKeywords = "STOP",
             OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
             PrivacyPolicyLink = "https://example.com/privacy",
@@ -151,7 +200,9 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -160,14 +211,14 @@ public class TenDlcAddCampaignParamsTest : TestBase
             IdempotencyKey = "req_abc123_retry1",
         };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC/campaigns"), url));
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC/campaigns"),
+                url
+            )
+        );
     }
 
     [Fact]
@@ -181,7 +232,8 @@ public class TenDlcAddCampaignParamsTest : TestBase
             HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
             MessageFlow = "Patients opt in on the booking form by checking a consent box.",
             OptInKeywords = "START",
-            OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
             OptOutKeywords = "STOP",
             OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
             PrivacyPolicyLink = "https://example.com/privacy",
@@ -192,7 +244,9 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -202,15 +256,13 @@ public class TenDlcAddCampaignParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]
@@ -223,7 +275,8 @@ public class TenDlcAddCampaignParamsTest : TestBase
             HelpMessage = "Example Clinic: Call +12125550100 for help. Reply STOP to opt out.",
             MessageFlow = "Patients opt in on the booking form by checking a consent box.",
             OptInKeywords = "START",
-            OptInMessage = "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
+            OptInMessage =
+                "Example Clinic: You are subscribed to reminders. Reply STOP to opt out.",
             OptOutKeywords = "STOP",
             OptOutMessage = "Example Clinic: You have unsubscribed from reminders.",
             PrivacyPolicyLink = "https://example.com/privacy",
@@ -234,7 +287,9 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
+                        JsonSerializer.SerializeToElement(
+                            "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                        ),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },

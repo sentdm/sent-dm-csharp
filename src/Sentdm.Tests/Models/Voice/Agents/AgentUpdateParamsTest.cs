@@ -10,60 +10,42 @@ public class AgentUpdateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
+            ID = "id",
+            Audio = new() { SampleRate = 0 },
+            Fallback = new() { Kind = "kind", Value = "value" },
+            Greeting = "greeting",
+            Limits = new()
             {
-                Kind = "kind",
-                Value = "value",
-            },Greeting = "greeting",Limits = new()
-            {
-                AllowedCountries =
-                [
-                    "string"
-                ],
+                AllowedCountries = ["string"],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Name = "P",Sandbox = false,SessionType = "session_type",Speech = new(
-
-            )
+            },
+            Name = "P",
+            Sandbox = false,
+            SessionType = "session_type",
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },Tools =
-            [
-                "string"
-            ],Transcripts = new()
-            {
-                RetentionDays = 1,
-                Store = true,
-            },TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],WebsocketUrl = "websocket_url",IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            Tools = ["string"],
+            Transcripts = new() { RetentionDays = 1, Store = true },
+            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            WebsocketUrl = "websocket_url",
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "id";
         VoiceAgentAudioSpec expectedAudio = new() { SampleRate = 0 };
-        VoiceAgentPartySpec expectedFallback = new()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
+        VoiceAgentPartySpec expectedFallback = new() { Kind = "kind", Value = "value" };
         string expectedGreeting = "greeting";
         VoiceAgentLimitsSpec expectedLimits = new()
         {
-            AllowedCountries =
-            [
-                "string"
-            ],
+            AllowedCountries = ["string"],
             MaxCallSeconds = 60,
             MaxConcurrentCalls = 1,
         };
@@ -76,22 +58,11 @@ public class AgentUpdateParamsTest : TestBase
             Setting = "setting",
             Voice = "voice",
         };
-        List<string> expectedTools =
-        [
-            "string"
-        ];
-        VoiceAgentTranscriptsSpec expectedTranscripts = new()
-        {
-            RetentionDays = 1,
-            Store = true,
-        };
+        List<string> expectedTools = ["string"];
+        VoiceAgentTranscriptsSpec expectedTranscripts = new() { RetentionDays = 1, Store = true };
         List<VoiceAgentPartySpec> expectedTransferTargets =
         [
-            new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            new() { Kind = "kind", Value = "value" },
         ];
         string expectedWebsocketUrl = "websocket_url";
         string expectedIdempotencyKey = "req_abc123_retry1";
@@ -127,152 +98,162 @@ public class AgentUpdateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
+            ID = "id",
+            Audio = new() { SampleRate = 0 },
+            Fallback = new() { Kind = "kind", Value = "value" },
+            Greeting = "greeting",
+            Limits = new()
             {
-                Kind = "kind",
-                Value = "value",
-            },Greeting = "greeting",Limits = new()
-            {
-                AllowedCountries =
-                [
-                    "string"
-                ],
+                AllowedCountries = ["string"],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Speech = new()
+            },
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },Tools =
-            [
-                "string"
-            ],Transcripts = new()
-            {
-                RetentionDays = 1,
-                Store = true,
-            },TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],WebsocketUrl = "websocket_url",
+            },
+            Tools = ["string"],
+            Transcripts = new() { RetentionDays = 1, Store = true },
+            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            WebsocketUrl = "websocket_url",
         };
 
         Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.SessionType);
-        Assert.False(parameters.RawBodyData.ContainsKey("session_type"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.SessionType);
+        Assert.False(parameters.RawBodyData.ContainsKey("session_type"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
+            ID = "id",
+            Audio = new() { SampleRate = 0 },
+            Fallback = new() { Kind = "kind", Value = "value" },
+            Greeting = "greeting",
+            Limits = new()
             {
-                Kind = "kind",
-                Value = "value",
-            },Greeting = "greeting",Limits = new()
-            {
-                AllowedCountries =
-                [
-                    "string"
-                ],
+                AllowedCountries = ["string"],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Speech = new()
+            },
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },Tools =
-            [
-                "string"
-            ],Transcripts = new()
-            {
-                RetentionDays = 1,
-                Store = true,
-            },TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],WebsocketUrl = "websocket_url",
+            },
+            Tools = ["string"],
+            Transcripts = new() { RetentionDays = 1, Store = true },
+            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            WebsocketUrl = "websocket_url",
 
             // Null should be interpreted as omitted for these properties
-            Name = null,Sandbox = null,SessionType = null,IdempotencyKey = null,XProfileID = null,
+            Name = null,
+            Sandbox = null,
+            SessionType = null,
+            IdempotencyKey = null,
+            XProfileID = null,
         };
 
         Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.SessionType);
-        Assert.False(parameters.RawBodyData.ContainsKey("session_type"));Assert.Null(parameters.IdempotencyKey);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.SessionType);
+        Assert.False(parameters.RawBodyData.ContainsKey("session_type"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+        Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Name = "P",Sandbox = false,SessionType = "session_type",IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "id",
+            Name = "P",
+            Sandbox = false,
+            SessionType = "session_type",
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.Audio);
-        Assert.False(parameters.RawBodyData.ContainsKey("audio"));Assert.Null(parameters.Fallback);
-        Assert.False(parameters.RawBodyData.ContainsKey("fallback"));Assert.Null(parameters.Greeting);
-        Assert.False(parameters.RawBodyData.ContainsKey("greeting"));Assert.Null(parameters.Limits);
-        Assert.False(parameters.RawBodyData.ContainsKey("limits"));Assert.Null(parameters.Speech);
-        Assert.False(parameters.RawBodyData.ContainsKey("speech"));Assert.Null(parameters.Tools);
-        Assert.False(parameters.RawBodyData.ContainsKey("tools"));Assert.Null(parameters.Transcripts);
-        Assert.False(parameters.RawBodyData.ContainsKey("transcripts"));Assert.Null(parameters.TransferTargets);
-        Assert.False(parameters.RawBodyData.ContainsKey("transfer_targets"));Assert.Null(parameters.WebsocketUrl);
+        Assert.False(parameters.RawBodyData.ContainsKey("audio"));
+        Assert.Null(parameters.Fallback);
+        Assert.False(parameters.RawBodyData.ContainsKey("fallback"));
+        Assert.Null(parameters.Greeting);
+        Assert.False(parameters.RawBodyData.ContainsKey("greeting"));
+        Assert.Null(parameters.Limits);
+        Assert.False(parameters.RawBodyData.ContainsKey("limits"));
+        Assert.Null(parameters.Speech);
+        Assert.False(parameters.RawBodyData.ContainsKey("speech"));
+        Assert.Null(parameters.Tools);
+        Assert.False(parameters.RawBodyData.ContainsKey("tools"));
+        Assert.Null(parameters.Transcripts);
+        Assert.False(parameters.RawBodyData.ContainsKey("transcripts"));
+        Assert.Null(parameters.TransferTargets);
+        Assert.False(parameters.RawBodyData.ContainsKey("transfer_targets"));
+        Assert.Null(parameters.WebsocketUrl);
         Assert.False(parameters.RawBodyData.ContainsKey("websocket_url"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Name = "P",Sandbox = false,SessionType = "session_type",IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "id",
+            Name = "P",
+            Sandbox = false,
+            SessionType = "session_type",
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
-            Audio = null,Fallback = null,Greeting = null,Limits = null,Speech = null,Tools = null,Transcripts = null,TransferTargets = null,WebsocketUrl = null,
+            Audio = null,
+            Fallback = null,
+            Greeting = null,
+            Limits = null,
+            Speech = null,
+            Tools = null,
+            Transcripts = null,
+            TransferTargets = null,
+            WebsocketUrl = null,
         };
 
         Assert.Null(parameters.Audio);
-        Assert.True(parameters.RawBodyData.ContainsKey("audio"));Assert.Null(parameters.Fallback);
-        Assert.True(parameters.RawBodyData.ContainsKey("fallback"));Assert.Null(parameters.Greeting);
-        Assert.True(parameters.RawBodyData.ContainsKey("greeting"));Assert.Null(parameters.Limits);
-        Assert.True(parameters.RawBodyData.ContainsKey("limits"));Assert.Null(parameters.Speech);
-        Assert.True(parameters.RawBodyData.ContainsKey("speech"));Assert.Null(parameters.Tools);
-        Assert.True(parameters.RawBodyData.ContainsKey("tools"));Assert.Null(parameters.Transcripts);
-        Assert.True(parameters.RawBodyData.ContainsKey("transcripts"));Assert.Null(parameters.TransferTargets);
-        Assert.True(parameters.RawBodyData.ContainsKey("transfer_targets"));Assert.Null(parameters.WebsocketUrl);
+        Assert.True(parameters.RawBodyData.ContainsKey("audio"));
+        Assert.Null(parameters.Fallback);
+        Assert.True(parameters.RawBodyData.ContainsKey("fallback"));
+        Assert.Null(parameters.Greeting);
+        Assert.True(parameters.RawBodyData.ContainsKey("greeting"));
+        Assert.Null(parameters.Limits);
+        Assert.True(parameters.RawBodyData.ContainsKey("limits"));
+        Assert.Null(parameters.Speech);
+        Assert.True(parameters.RawBodyData.ContainsKey("speech"));
+        Assert.Null(parameters.Tools);
+        Assert.True(parameters.RawBodyData.ContainsKey("tools"));
+        Assert.Null(parameters.Transcripts);
+        Assert.True(parameters.RawBodyData.ContainsKey("transcripts"));
+        Assert.Null(parameters.TransferTargets);
+        Assert.True(parameters.RawBodyData.ContainsKey("transfer_targets"));
+        Assert.Null(parameters.WebsocketUrl);
         Assert.True(parameters.RawBodyData.ContainsKey("websocket_url"));
-
     }
 
     [Fact]
@@ -280,12 +261,7 @@ public class AgentUpdateParamsTest : TestBase
     {
         AgentUpdateParams parameters = new() { ID = "id" };
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/voice/agents/id"), url));
     }
@@ -301,15 +277,13 @@ public class AgentUpdateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));Assert.Equal(["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"], requestMessage.Headers.GetValues("x-profile-id"));
+        Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
+        Assert.Equal(
+            ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            requestMessage.Headers.GetValues("x-profile-id")
+        );
     }
 
     [Fact]
@@ -319,18 +293,11 @@ public class AgentUpdateParamsTest : TestBase
         {
             ID = "id",
             Audio = new() { SampleRate = 0 },
-            Fallback = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
+            Fallback = new() { Kind = "kind", Value = "value" },
             Greeting = "greeting",
             Limits = new()
             {
-                AllowedCountries =
-                [
-                    "string"
-                ],
+                AllowedCountries = ["string"],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
             },
@@ -343,23 +310,9 @@ public class AgentUpdateParamsTest : TestBase
                 Setting = "setting",
                 Voice = "voice",
             },
-            Tools =
-            [
-                "string"
-            ],
-            Transcripts = new()
-            {
-                RetentionDays = 1,
-                Store = true,
-            },
-            TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],
+            Tools = ["string"],
+            Transcripts = new() { RetentionDays = 1, Store = true },
+            TransferTargets = [new() { Kind = "kind", Value = "value" }],
             WebsocketUrl = "websocket_url",
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

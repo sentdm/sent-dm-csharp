@@ -11,14 +11,11 @@ public class SenderProfileCreateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-
-
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = new()
-            {
-                Inherit = true
-            },Channels = new()
+            AgentTemplateID = null,
+            Billing = new() { Inherit = true },
+            Channels = new()
             {
                 Rcs = new()
                 {
@@ -51,10 +48,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
                     PrivacyPolicyUrl = "https://",
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
+                    SampleMessages = ["string"],
                     StartMessage = "P",
                     StopMessage = "P",
                     TermsAndConditionsUrl = "https://",
@@ -63,27 +57,14 @@ public class SenderProfileCreateParamsTest : TestBase
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes =
-                    [
-                        "string"
-                    ],
+                    AreaCodes = ["string"],
                     NumberType = "TEN_DLC",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            Quantity = 1,
-                        },
-                    ],
+                    Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new()
-                {
-                    PhoneNumberID = "x",
-                    WabaID = "P",
-                },
-            },Compliance = new()
+                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            },
+            Compliance = new()
             {
                 Brand = new()
                 {
@@ -121,16 +102,19 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages =
-                            [
-                                JsonSerializer.Deserialize<JsonElement>("{}")
-                            ],
+                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Description = null,Name = "Example Retail",Notifications = null,Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
+            },
+            Description = null,
+            Name = "Example Retail",
+            Notifications = null,
+            Sandbox = false,
+            ShortName = "Example",
+            IdempotencyKey = "req_abc123_retry1",
         };
 
         SenderProfileBillingRequest expectedBilling = new() { Inherit = true };
@@ -167,10 +151,7 @@ public class SenderProfileCreateParamsTest : TestBase
                 OptInProcessDescription = "P",
                 OptInScreenshotUrl = "opt_in_screenshot_url",
                 PrivacyPolicyUrl = "https://",
-                SampleMessages =
-                [
-                    "string"
-                ],
+                SampleMessages = ["string"],
                 StartMessage = "P",
                 StopMessage = "P",
                 TermsAndConditionsUrl = "https://",
@@ -179,26 +160,12 @@ public class SenderProfileCreateParamsTest : TestBase
             Sms = new()
             {
                 Country = "US",
-                AreaCodes =
-                [
-                    "string"
-                ],
+                AreaCodes = ["string"],
                 NumberType = "TEN_DLC",
-                Numbers =
-                [
-                    new()
-                    {
-                        AreaCode = "area_code",
-                        Quantity = 1,
-                    },
-                ],
+                Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new()
-            {
-                PhoneNumberID = "x",
-                WabaID = "P",
-            },
+            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
         };
         MarketCompliance expectedCompliance = new()
         {
@@ -238,10 +205,7 @@ public class SenderProfileCreateParamsTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages =
-                        [
-                            JsonSerializer.Deserialize<JsonElement>("{}")
-                        ],
+                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -268,14 +232,11 @@ public class SenderProfileCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = new()
-            {
-                Inherit = true
-            },Channels = new()
+            AgentTemplateID = null,
+            Billing = new() { Inherit = true },
+            Channels = new()
             {
                 Rcs = new()
                 {
@@ -308,10 +269,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
                     PrivacyPolicyUrl = "https://",
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
+                    SampleMessages = ["string"],
                     StartMessage = "P",
                     StopMessage = "P",
                     TermsAndConditionsUrl = "https://",
@@ -320,49 +278,37 @@ public class SenderProfileCreateParamsTest : TestBase
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes =
-                    [
-                        "string"
-                    ],
+                    AreaCodes = ["string"],
                     NumberType = "TEN_DLC",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            Quantity = 1,
-                        },
-                    ],
+                    Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new()
-                {
-                    PhoneNumberID = "x",
-                    WabaID = "P",
-                },
-            },Description = null,Notifications = null,
+                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            },
+            Description = null,
+            Notifications = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.ShortName);
-        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
+        Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.ShortName);
+        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));
+        Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = new()
-            {
-                Inherit = true
-            },Channels = new()
+            AgentTemplateID = null,
+            Billing = new() { Inherit = true },
+            Channels = new()
             {
                 Rcs = new()
                 {
@@ -395,10 +341,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
                     PrivacyPolicyUrl = "https://",
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
+                    SampleMessages = ["string"],
                     StartMessage = "P",
                     StopMessage = "P",
                     TermsAndConditionsUrl = "https://",
@@ -407,46 +350,39 @@ public class SenderProfileCreateParamsTest : TestBase
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes =
-                    [
-                        "string"
-                    ],
+                    AreaCodes = ["string"],
                     NumberType = "TEN_DLC",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            Quantity = 1,
-                        },
-                    ],
+                    Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new()
-                {
-                    PhoneNumberID = "x",
-                    WabaID = "P",
-                },
-            },Description = null,Notifications = null,
+                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            },
+            Description = null,
+            Notifications = null,
 
             // Null should be interpreted as omitted for these properties
-            Compliance = null,Name = null,Sandbox = null,ShortName = null,IdempotencyKey = null,
+            Compliance = null,
+            Name = null,
+            Sandbox = null,
+            ShortName = null,
+            IdempotencyKey = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.ShortName);
-        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
+        Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
+        Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
+        Assert.Null(parameters.ShortName);
+        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));
+        Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-
-
         var parameters = new SenderProfileCreateParams
         {
             Compliance = new()
@@ -487,32 +423,34 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages =
-                            [
-                                JsonSerializer.Deserialize<JsonElement>("{}")
-                            ],
+                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Name = "Example Retail",Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
+            },
+            Name = "Example Retail",
+            Sandbox = false,
+            ShortName = "Example",
+            IdempotencyKey = "req_abc123_retry1",
         };
 
         Assert.Null(parameters.AgentTemplateID);
-        Assert.False(parameters.RawBodyData.ContainsKey("agent_template_id"));Assert.Null(parameters.Billing);
-        Assert.False(parameters.RawBodyData.ContainsKey("billing"));Assert.Null(parameters.Channels);
-        Assert.False(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.Description);
-        Assert.False(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
+        Assert.False(parameters.RawBodyData.ContainsKey("agent_template_id"));
+        Assert.Null(parameters.Billing);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing"));
+        Assert.Null(parameters.Channels);
+        Assert.False(parameters.RawBodyData.ContainsKey("channels"));
+        Assert.Null(parameters.Description);
+        Assert.False(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.Notifications);
         Assert.False(parameters.RawBodyData.ContainsKey("notifications"));
-
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-
-
         var parameters = new SenderProfileCreateParams
         {
             Compliance = new()
@@ -553,27 +491,35 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages =
-                            [
-                                JsonSerializer.Deserialize<JsonElement>("{}")
-                            ],
+                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Name = "Example Retail",Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
+            },
+            Name = "Example Retail",
+            Sandbox = false,
+            ShortName = "Example",
+            IdempotencyKey = "req_abc123_retry1",
 
-            AgentTemplateID = null,Billing = null,Channels = null,Description = null,Notifications = null,
+            AgentTemplateID = null,
+            Billing = null,
+            Channels = null,
+            Description = null,
+            Notifications = null,
         };
 
         Assert.Null(parameters.AgentTemplateID);
-        Assert.True(parameters.RawBodyData.ContainsKey("agent_template_id"));Assert.Null(parameters.Billing);
-        Assert.True(parameters.RawBodyData.ContainsKey("billing"));Assert.Null(parameters.Channels);
-        Assert.True(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.Description);
-        Assert.True(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
+        Assert.True(parameters.RawBodyData.ContainsKey("agent_template_id"));
+        Assert.Null(parameters.Billing);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing"));
+        Assert.Null(parameters.Channels);
+        Assert.True(parameters.RawBodyData.ContainsKey("channels"));
+        Assert.Null(parameters.Description);
+        Assert.True(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.Notifications);
         Assert.True(parameters.RawBodyData.ContainsKey("notifications"));
-
     }
 
     [Fact]
@@ -581,12 +527,7 @@ public class SenderProfileCreateParamsTest : TestBase
     {
         SenderProfileCreateParams parameters = new();
 
-        var url = parameters.Url(
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/sender-profiles"), url));
     }
@@ -595,18 +536,9 @@ public class SenderProfileCreateParamsTest : TestBase
     public void AddHeadersToRequest_Works()
     {
         HttpRequestMessage requestMessage = new();
-        SenderProfileCreateParams parameters = new()
-        {
-            IdempotencyKey = "req_abc123_retry1"
-        };
+        SenderProfileCreateParams parameters = new() { IdempotencyKey = "req_abc123_retry1" };
 
-        parameters.AddHeadersToRequest(
-            requestMessage,
-            new()
-            {
-                ApiKey = "My API Key"
-            }
-        );
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
         Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
     }
@@ -651,10 +583,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
                     PrivacyPolicyUrl = "https://",
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
+                    SampleMessages = ["string"],
                     StartMessage = "P",
                     StopMessage = "P",
                     TermsAndConditionsUrl = "https://",
@@ -663,26 +592,12 @@ public class SenderProfileCreateParamsTest : TestBase
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes =
-                    [
-                        "string"
-                    ],
+                    AreaCodes = ["string"],
                     NumberType = "TEN_DLC",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            Quantity = 1,
-                        },
-                    ],
+                    Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new()
-                {
-                    PhoneNumberID = "x",
-                    WabaID = "P",
-                },
+                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
             },
             Compliance = new()
             {
@@ -722,10 +637,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages =
-                            [
-                                JsonSerializer.Deserialize<JsonElement>("{}")
-                            ],
+                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],

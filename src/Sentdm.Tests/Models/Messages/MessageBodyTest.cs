@@ -35,7 +35,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -46,17 +48,19 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new()
+            ],
+            Content = "content",
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -67,7 +71,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         List<MessageButton> expectedButtons =
@@ -117,11 +122,7 @@ public class MessageBodyTest : TestBase
         };
         string expectedFooter = "footer";
         string expectedHeader = "header";
-        MessageHeaderMedia expectedHeaderMedia = new()
-        {
-            Type = "type",
-            Url = "url",
-        };
+        MessageHeaderMedia expectedHeaderMedia = new() { Type = "type", Url = "url" };
         List<MessageMedia> expectedMedia =
         [
             new()
@@ -191,7 +192,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -202,17 +205,19 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new()
+            ],
+            Content = "content",
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -223,11 +228,15 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageBody>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageBody>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -260,7 +269,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -271,17 +282,19 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new()
+            ],
+            Content = "content",
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -292,11 +305,15 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageBody>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MessageBody>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         List<MessageButton> expectedButtons =
@@ -346,11 +363,7 @@ public class MessageBodyTest : TestBase
         };
         string expectedFooter = "footer";
         string expectedHeader = "header";
-        MessageHeaderMedia expectedHeaderMedia = new()
-        {
-            Type = "type",
-            Url = "url",
-        };
+        MessageHeaderMedia expectedHeaderMedia = new() { Type = "type", Url = "url" };
         List<MessageMedia> expectedMedia =
         [
             new()
@@ -420,7 +433,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -431,17 +446,19 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new()
+            ],
+            Content = "content",
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -452,7 +469,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         model.Validate();
@@ -486,7 +504,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -497,17 +517,18 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new()
+            ],
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -518,12 +539,12 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         Assert.Null(model.Content);
         Assert.False(model.RawData.ContainsKey("content"));
-
     }
 
     [Fact]
@@ -554,7 +575,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -565,17 +588,18 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new()
+            ],
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -586,7 +610,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         model.Validate();
@@ -620,7 +645,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -631,17 +658,18 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new()
+            ],
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -652,7 +680,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
 
             // Null should be interpreted as omitted for these properties
             Content = null,
@@ -660,7 +689,6 @@ public class MessageBodyTest : TestBase
 
         Assert.Null(model.Content);
         Assert.False(model.RawData.ContainsKey("content"));
-
     }
 
     [Fact]
@@ -691,7 +719,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -702,17 +732,18 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new()
+            ],
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -723,7 +754,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
 
             // Null should be interpreted as omitted for these properties
             Content = null,
@@ -735,31 +767,32 @@ public class MessageBodyTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MessageBody
-        {
-            Content = "content",
-        };
+        var model = new MessageBody { Content = "content" };
 
         Assert.Null(model.Buttons);
-        Assert.False(model.RawData.ContainsKey("buttons"));Assert.Null(model.CardCount);
-        Assert.False(model.RawData.ContainsKey("cardCount"));Assert.Null(model.CardMedia);
-        Assert.False(model.RawData.ContainsKey("cardMedia"));Assert.Null(model.FlowResponse);
-        Assert.False(model.RawData.ContainsKey("flowResponse"));Assert.Null(model.Footer);
-        Assert.False(model.RawData.ContainsKey("footer"));Assert.Null(model.Header);
-        Assert.False(model.RawData.ContainsKey("header"));Assert.Null(model.HeaderMedia);
-        Assert.False(model.RawData.ContainsKey("headerMedia"));Assert.Null(model.Media);
-        Assert.False(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
+        Assert.False(model.RawData.ContainsKey("buttons"));
+        Assert.Null(model.CardCount);
+        Assert.False(model.RawData.ContainsKey("cardCount"));
+        Assert.Null(model.CardMedia);
+        Assert.False(model.RawData.ContainsKey("cardMedia"));
+        Assert.Null(model.FlowResponse);
+        Assert.False(model.RawData.ContainsKey("flowResponse"));
+        Assert.Null(model.Footer);
+        Assert.False(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.Header);
+        Assert.False(model.RawData.ContainsKey("header"));
+        Assert.Null(model.HeaderMedia);
+        Assert.False(model.RawData.ContainsKey("headerMedia"));
+        Assert.Null(model.Media);
+        Assert.False(model.RawData.ContainsKey("media"));
+        Assert.Null(model.Subject);
         Assert.False(model.RawData.ContainsKey("subject"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MessageBody
-        {
-            Content = "content",
-        };
+        var model = new MessageBody { Content = "content" };
 
         model.Validate();
     }
@@ -771,20 +804,35 @@ public class MessageBodyTest : TestBase
         {
             Content = "content",
 
-            Buttons = null,CardCount = null,CardMedia = null,FlowResponse = null,Footer = null,Header = null,HeaderMedia = null,Media = null,Subject = null,
+            Buttons = null,
+            CardCount = null,
+            CardMedia = null,
+            FlowResponse = null,
+            Footer = null,
+            Header = null,
+            HeaderMedia = null,
+            Media = null,
+            Subject = null,
         };
 
         Assert.Null(model.Buttons);
-        Assert.True(model.RawData.ContainsKey("buttons"));Assert.Null(model.CardCount);
-        Assert.True(model.RawData.ContainsKey("cardCount"));Assert.Null(model.CardMedia);
-        Assert.True(model.RawData.ContainsKey("cardMedia"));Assert.Null(model.FlowResponse);
-        Assert.True(model.RawData.ContainsKey("flowResponse"));Assert.Null(model.Footer);
-        Assert.True(model.RawData.ContainsKey("footer"));Assert.Null(model.Header);
-        Assert.True(model.RawData.ContainsKey("header"));Assert.Null(model.HeaderMedia);
-        Assert.True(model.RawData.ContainsKey("headerMedia"));Assert.Null(model.Media);
-        Assert.True(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
+        Assert.True(model.RawData.ContainsKey("buttons"));
+        Assert.Null(model.CardCount);
+        Assert.True(model.RawData.ContainsKey("cardCount"));
+        Assert.Null(model.CardMedia);
+        Assert.True(model.RawData.ContainsKey("cardMedia"));
+        Assert.Null(model.FlowResponse);
+        Assert.True(model.RawData.ContainsKey("flowResponse"));
+        Assert.Null(model.Footer);
+        Assert.True(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.Header);
+        Assert.True(model.RawData.ContainsKey("header"));
+        Assert.Null(model.HeaderMedia);
+        Assert.True(model.RawData.ContainsKey("headerMedia"));
+        Assert.Null(model.Media);
+        Assert.True(model.RawData.ContainsKey("media"));
+        Assert.Null(model.Subject);
         Assert.True(model.RawData.ContainsKey("subject"));
-
     }
 
     [Fact]
@@ -794,7 +842,15 @@ public class MessageBodyTest : TestBase
         {
             Content = "content",
 
-            Buttons = null,CardCount = null,CardMedia = null,FlowResponse = null,Footer = null,Header = null,HeaderMedia = null,Media = null,Subject = null,
+            Buttons = null,
+            CardCount = null,
+            CardMedia = null,
+            FlowResponse = null,
+            Footer = null,
+            Header = null,
+            HeaderMedia = null,
+            Media = null,
+            Subject = null,
         };
 
         model.Validate();
@@ -828,7 +884,9 @@ public class MessageBodyTest : TestBase
                     Value = "value",
                     Webview = "webview",
                 },
-            ],CardCount = 0,CardMedia =
+            ],
+            CardCount = 0,
+            CardMedia =
             [
                 new()
                 {
@@ -839,17 +897,19 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new()
+            ],
+            Content = "content",
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
                 InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },Footer = "footer",Header = "header",HeaderMedia = new()
-            {
-                Type = "type",
-                Url = "url",
-            },Media =
+            },
+            Footer = "footer",
+            Header = "header",
+            HeaderMedia = new() { Type = "type", Url = "url" },
+            Media =
             [
                 new()
                 {
@@ -860,7 +920,8 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Subject = "subject",
+            ],
+            Subject = "subject",
         };
 
         MessageBody copied = new(model);
@@ -876,7 +937,10 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -896,11 +960,17 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -910,11 +980,17 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -934,7 +1010,10 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         model.Validate();
@@ -945,12 +1024,13 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(model.Answers);
         Assert.False(model.RawData.ContainsKey("answers"));
-
     }
 
     [Fact]
@@ -958,7 +1038,9 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         model.Validate();
@@ -969,7 +1051,9 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             // Null should be interpreted as omitted for these properties
             Answers = null,
@@ -977,7 +1061,6 @@ public class FlowResponseTest : TestBase
 
         Assert.Null(model.Answers);
         Assert.False(model.RawData.ContainsKey("answers"));
-
     }
 
     [Fact]
@@ -985,7 +1068,9 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             // Null should be interpreted as omitted for these properties
             Answers = null,
@@ -997,25 +1082,20 @@ public class FlowResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new FlowResponse
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-        };
+        var model = new FlowResponse { Answers = JsonSerializer.Deserialize<JsonElement>("{}") };
 
         Assert.Null(model.FlowID);
-        Assert.False(model.RawData.ContainsKey("flowId"));Assert.Null(model.InReplyTo);
-        Assert.False(model.RawData.ContainsKey("inReplyTo"));Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("flowId"));
+        Assert.Null(model.InReplyTo);
+        Assert.False(model.RawData.ContainsKey("inReplyTo"));
+        Assert.Null(model.TemplateID);
         Assert.False(model.RawData.ContainsKey("templateId"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new FlowResponse
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-        };
+        var model = new FlowResponse { Answers = JsonSerializer.Deserialize<JsonElement>("{}") };
 
         model.Validate();
     }
@@ -1027,14 +1107,17 @@ public class FlowResponseTest : TestBase
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
-            FlowID = null,InReplyTo = null,TemplateID = null,
+            FlowID = null,
+            InReplyTo = null,
+            TemplateID = null,
         };
 
         Assert.Null(model.FlowID);
-        Assert.True(model.RawData.ContainsKey("flowId"));Assert.Null(model.InReplyTo);
-        Assert.True(model.RawData.ContainsKey("inReplyTo"));Assert.Null(model.TemplateID);
+        Assert.True(model.RawData.ContainsKey("flowId"));
+        Assert.Null(model.InReplyTo);
+        Assert.True(model.RawData.ContainsKey("inReplyTo"));
+        Assert.Null(model.TemplateID);
         Assert.True(model.RawData.ContainsKey("templateId"));
-
     }
 
     [Fact]
@@ -1044,7 +1127,9 @@ public class FlowResponseTest : TestBase
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
-            FlowID = null,InReplyTo = null,TemplateID = null,
+            FlowID = null,
+            InReplyTo = null,
+            TemplateID = null,
         };
 
         model.Validate();
@@ -1055,7 +1140,10 @@ public class FlowResponseTest : TestBase
     {
         var model = new FlowResponse
         {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flowId",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         FlowResponse copied = new(model);

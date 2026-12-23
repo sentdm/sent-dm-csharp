@@ -33,12 +33,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source
     /// supplied no country, which can occur on rejection, deactivation and WhatsApp events.
     /// </summary>
-    public required string Country {
-        get {
+    public required string Country
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "country"
-            );
+            return this._rawData.GetNotNullClass<string>("country");
         }
         init { this._rawData.Set("country", value); }
     }
@@ -51,15 +51,17 @@ public sealed record class ChannelEventPayload : JsonModel
     /// profile's id. Together with channel, country, and number_type, it identifies
     /// the market.
     /// </summary>
-    public string? AccountID {
-        get {
+    public string? AccountID
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "account_id"
-            );
+            return this._rawData.GetNullableClass<string>("account_id");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -72,15 +74,17 @@ public sealed record class ChannelEventPayload : JsonModel
     /// value belongs to message events, where it names the smart-routing brand rather
     /// than a channel that can be provisioned.
     /// </summary>
-    public string? Channel {
-        get {
+    public string? Channel
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "channel"
-            );
+            return this._rawData.GetNullableClass<string>("channel");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -104,12 +108,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// is null only when the market registers with nobody and compliance was not
     /// computed — nothing to show at all.
     /// </summary>
-    public SuppliedCompliance? Compliance {
-        get {
+    public SuppliedCompliance? Compliance
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SuppliedCompliance>(
-                "compliance"
-            );
+            return this._rawData.GetNullableClass<SuppliedCompliance>("compliance");
         }
         init { this._rawData.Set("compliance", value); }
     }
@@ -118,12 +122,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// The kind of sender the market uses, for example TEN_DLC, LOCAL, or ALPHANUMERIC.
     /// Omitted when the subject has no sender type of its own.
     /// </summary>
-    public string? NumberType {
-        get {
+    public string? NumberType
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "number_type"
-            );
+            return this._rawData.GetNullableClass<string>("number_type");
         }
         init { this._rawData.Set("number_type", value); }
     }
@@ -134,12 +138,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// otherwise what reason_code means for this market. WhatsApp includes a reason
     /// only when one was supplied. Use the code when available.
     /// </summary>
-    public string? Reason {
-        get {
+    public string? Reason
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason"
-            );
+            return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -150,12 +154,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// was requested). The same code the channels resource reports for the market.
     /// Switch on this rather than on reason. Omitted while ACTIVE and on WhatsApp events.
     /// </summary>
-    public string? ReasonCode {
-        get {
+    public string? ReasonCode
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "reason_code"
-            );
+            return this._rawData.GetNullableClass<string>("reason_code");
         }
         init { this._rawData.Set("reason_code", value); }
     }
@@ -172,12 +176,12 @@ public sealed record class ChannelEventPayload : JsonModel
     /// is still waiting on a number, which for a US 10DLC registration is every
     /// event up to channel.activated.
     /// </summary>
-    public string? SenderValue {
-        get {
+    public string? SenderValue
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "sender_value"
-            );
+            return this._rawData.GetNullableClass<string>("sender_value");
         }
         init { this._rawData.Set("sender_value", value); }
     }
@@ -192,15 +196,17 @@ public sealed record class ChannelEventPayload : JsonModel
     /// filed against a market whose sender is already live is channel.submitted carrying
     /// ACTIVE: a correction is with the registry and the sender keeps working. Read both.
     /// </summary>
-    public string? Status {
-        get {
+    public string? Status
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "status"
-            );
+            return this._rawData.GetNullableClass<string>("status");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -211,15 +217,17 @@ public sealed record class ChannelEventPayload : JsonModel
     /// <summary>
     /// When the transition happened, in UTC (yyyy-MM-ddTHH:mm:ssZ).
     /// </summary>
-    public string? UpdatedAt {
-        get {
+    public string? UpdatedAt
+    {
+        get
+        {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "updated_at"
-            );
+            return this._rawData.GetNullableClass<string>("updated_at");
         }
-        init {
-            if (value == null) {
+        init
+        {
+            if (value == null)
+            {
                 return;
             }
 
@@ -242,44 +250,46 @@ public sealed record class ChannelEventPayload : JsonModel
         _ = this.UpdatedAt;
     }
 
-    public ChannelEventPayload ()
-    {  }
+    public ChannelEventPayload() { }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ChannelEventPayload (ChannelEventPayload channelEventPayload) : base(
-        channelEventPayload
-    )
-    {  }
-    #pragma warning restore CS8618
+    public ChannelEventPayload(ChannelEventPayload channelEventPayload)
+        : base(channelEventPayload) { }
+#pragma warning restore CS8618
 
-    public ChannelEventPayload (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    { this._rawData = new(rawData); }
+    public ChannelEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
 
-    #pragma warning disable CS8618
+#pragma warning disable CS8618
     [SetsRequiredMembers]
-    ChannelEventPayload (FrozenDictionary<string, JsonElement> rawData)
-    { this._rawData = new(rawData); }
-    #pragma warning restore CS8618
+    ChannelEventPayload(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
 
     /// <inheritdoc cref="ChannelEventPayloadFromRaw.FromRawUnchecked"/>
     public static ChannelEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
 
     [SetsRequiredMembers]
-    public ChannelEventPayload (string country) : this()
-    { this.Country = country; }
+    public ChannelEventPayload(string country)
+        : this()
+    {
+        this.Country = country;
+    }
 }
 
 class ChannelEventPayloadFromRaw : IFromRawJson<ChannelEventPayload>
 {
     /// <inheritdoc/>
-    public ChannelEventPayload FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    =>ChannelEventPayload.FromRawUnchecked(rawData);
+    public ChannelEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ChannelEventPayload.FromRawUnchecked(rawData);
 }

@@ -11,18 +11,15 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            Cursors = new() { After = "after", Before = "before" },
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
-        PaginationCursors expectedCursors = new()
-        {
-            After = "after",
-            Before = "before",
-        };
+        PaginationCursors expectedCursors = new() { After = "after", Before = "before" };
         bool expectedHasMore = true;
         int expectedPage = 0;
         int expectedPageSize = 0;
@@ -42,15 +39,19 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            Cursors = new() { After = "after", Before = "before" },
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaginationMeta>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaginationMeta>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -60,22 +61,22 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            Cursors = new() { After = "after", Before = "before" },
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaginationMeta>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaginationMeta>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
-        PaginationCursors expectedCursors = new()
-        {
-            After = "after",
-            Before = "before",
-        };
+        PaginationCursors expectedCursors = new() { After = "after", Before = "before" };
         bool expectedHasMore = true;
         int expectedPage = 0;
         int expectedPageSize = 0;
@@ -95,11 +96,12 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            Cursors = new() { After = "after", Before = "before" },
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         model.Validate();
@@ -110,20 +112,19 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
         };
 
         Assert.Null(model.HasMore);
-        Assert.False(model.RawData.ContainsKey("has_more"));Assert.Null(model.Page);
-        Assert.False(model.RawData.ContainsKey("page"));Assert.Null(model.PageSize);
-        Assert.False(model.RawData.ContainsKey("page_size"));Assert.Null(model.TotalCount);
-        Assert.False(model.RawData.ContainsKey("total_count"));Assert.Null(model.TotalPages);
+        Assert.False(model.RawData.ContainsKey("has_more"));
+        Assert.Null(model.Page);
+        Assert.False(model.RawData.ContainsKey("page"));
+        Assert.Null(model.PageSize);
+        Assert.False(model.RawData.ContainsKey("page_size"));
+        Assert.Null(model.TotalCount);
+        Assert.False(model.RawData.ContainsKey("total_count"));
+        Assert.Null(model.TotalPages);
         Assert.False(model.RawData.ContainsKey("total_pages"));
-
     }
 
     [Fact]
@@ -131,11 +132,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
         };
 
         model.Validate();
@@ -146,23 +143,26 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
 
             // Null should be interpreted as omitted for these properties
-            HasMore = null,Page = null,PageSize = null,TotalCount = null,TotalPages = null,
+            HasMore = null,
+            Page = null,
+            PageSize = null,
+            TotalCount = null,
+            TotalPages = null,
         };
 
         Assert.Null(model.HasMore);
-        Assert.False(model.RawData.ContainsKey("has_more"));Assert.Null(model.Page);
-        Assert.False(model.RawData.ContainsKey("page"));Assert.Null(model.PageSize);
-        Assert.False(model.RawData.ContainsKey("page_size"));Assert.Null(model.TotalCount);
-        Assert.False(model.RawData.ContainsKey("total_count"));Assert.Null(model.TotalPages);
+        Assert.False(model.RawData.ContainsKey("has_more"));
+        Assert.Null(model.Page);
+        Assert.False(model.RawData.ContainsKey("page"));
+        Assert.Null(model.PageSize);
+        Assert.False(model.RawData.ContainsKey("page_size"));
+        Assert.Null(model.TotalCount);
+        Assert.False(model.RawData.ContainsKey("total_count"));
+        Assert.Null(model.TotalPages);
         Assert.False(model.RawData.ContainsKey("total_pages"));
-
     }
 
     [Fact]
@@ -170,14 +170,14 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },
+            Cursors = new() { After = "after", Before = "before" },
 
             // Null should be interpreted as omitted for these properties
-            HasMore = null,Page = null,PageSize = null,TotalCount = null,TotalPages = null,
+            HasMore = null,
+            Page = null,
+            PageSize = null,
+            TotalCount = null,
+            TotalPages = null,
         };
 
         model.Validate();
@@ -188,12 +188,15 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         Assert.Null(model.Cursors);
         Assert.False(model.RawData.ContainsKey("cursors"));
-
     }
 
     [Fact]
@@ -201,7 +204,11 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         model.Validate();
@@ -212,14 +219,17 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
 
             Cursors = null,
         };
 
         Assert.Null(model.Cursors);
         Assert.True(model.RawData.ContainsKey("cursors"));
-
     }
 
     [Fact]
@@ -227,7 +237,11 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
 
             Cursors = null,
         };
@@ -240,11 +254,12 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new()
-            {
-                After = "after",
-                Before = "before",
-            },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
+            Cursors = new() { After = "after", Before = "before" },
+            HasMore = true,
+            Page = 0,
+            PageSize = 0,
+            TotalCount = 0,
+            TotalPages = 0,
         };
 
         PaginationMeta copied = new(model);

@@ -13,12 +13,17 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
-            [
-                "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Category = "category",
+            Channels = ["string"],
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Definition = new()
             {
                 Body = new()
                 {
@@ -45,14 +50,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -257,17 +255,20 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new(
-
-            )
+            },
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",Status = "status",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -277,10 +278,7 @@ public class TemplateTest : TestBase
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
-        List<string> expectedChannels =
-        [
-            "string"
-        ];
+        List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         TemplateDefinition expectedDefinition = new()
@@ -310,14 +308,7 @@ public class TemplateTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media =
-                    [
-                        new()
-                        {
-                            MediaType = "mediaType",
-                            Url = "https://example.com",
-                        },
-                    ],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -535,10 +526,7 @@ public class TemplateTest : TestBase
         string expectedSlug = "slug";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<string> expectedVariables =
-        [
-            "string"
-        ];
+        List<string> expectedVariables = ["string"];
 
         Assert.Equal(expectedCustomerID, model.CustomerID);
         Assert.Equal(expectedID, model.ID);
@@ -576,12 +564,17 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
-            [
-                "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Category = "category",
+            Channels = ["string"],
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Definition = new()
             {
                 Body = new()
                 {
@@ -608,14 +601,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -820,17 +806,20 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new(
-
-            )
+            },
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",Status = "status",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -844,12 +833,17 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
-            [
-                "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Category = "category",
+            Channels = ["string"],
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Definition = new()
             {
                 Body = new()
                 {
@@ -876,14 +870,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1088,21 +1075,27 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new(
-
-            )
+            },
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",Status = "status",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Template>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Template>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -1112,10 +1105,7 @@ public class TemplateTest : TestBase
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
-        List<string> expectedChannels =
-        [
-            "string"
-        ];
+        List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         TemplateDefinition expectedDefinition = new()
@@ -1145,14 +1135,7 @@ public class TemplateTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media =
-                    [
-                        new()
-                        {
-                            MediaType = "mediaType",
-                            Url = "https://example.com",
-                        },
-                    ],
+                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1370,10 +1353,7 @@ public class TemplateTest : TestBase
         string expectedSlug = "slug";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<string> expectedVariables =
-        [
-            "string"
-        ];
+        List<string> expectedVariables = ["string"];
 
         Assert.Equal(expectedCustomerID, deserialized.CustomerID);
         Assert.Equal(expectedID, deserialized.ID);
@@ -1411,12 +1391,17 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
-            [
-                "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Category = "category",
+            Channels = ["string"],
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Definition = new()
             {
                 Body = new()
                 {
@@ -1443,14 +1428,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1655,17 +1633,20 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new(
-
-            )
+            },
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",Status = "status",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         model.Validate();
@@ -1676,10 +1657,13 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
-            [
-                "string"
-            ],Definition = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Channels = ["string"],
+            Definition = new()
             {
                 Body = new()
                 {
@@ -1706,14 +1690,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1918,27 +1895,34 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },Pending = new()
+            },
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.Category);
-        Assert.False(model.RawData.ContainsKey("category"));Assert.Null(model.ContentFormat);
-        Assert.False(model.RawData.ContainsKey("content_format"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.IsPublished);
-        Assert.False(model.RawData.ContainsKey("is_published"));Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.Category);
+        Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));
+        Assert.Null(model.IsPublished);
+        Assert.False(model.RawData.ContainsKey("is_published"));
+        Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -1946,10 +1930,13 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
-            [
-                "string"
-            ],Definition = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Channels = ["string"],
+            Definition = new()
             {
                 Body = new()
                 {
@@ -1976,14 +1963,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -2188,15 +2168,16 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },Pending = new()
+            },
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         model.Validate();
@@ -2207,10 +2188,13 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
-            [
-                "string"
-            ],Definition = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Channels = ["string"],
+            Definition = new()
             {
                 Body = new()
                 {
@@ -2237,14 +2221,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -2449,30 +2426,44 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },Pending = new()
+            },
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Category = null,ContentFormat = null,CreatedAt = null,IsPublished = null,Language = null,Name = null,Status = null,
+            ID = null,
+            Category = null,
+            ContentFormat = null,
+            CreatedAt = null,
+            IsPublished = null,
+            Language = null,
+            Name = null,
+            Status = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.Category);
-        Assert.False(model.RawData.ContainsKey("category"));Assert.Null(model.ContentFormat);
-        Assert.False(model.RawData.ContainsKey("content_format"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.IsPublished);
-        Assert.False(model.RawData.ContainsKey("is_published"));Assert.Null(model.Language);
-        Assert.False(model.RawData.ContainsKey("language"));Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("id"));
+        Assert.Null(model.Category);
+        Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));
+        Assert.Null(model.IsPublished);
+        Assert.False(model.RawData.ContainsKey("is_published"));
+        Assert.Null(model.Language);
+        Assert.False(model.RawData.ContainsKey("language"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
-
     }
 
     [Fact]
@@ -2480,10 +2471,13 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
-            [
-                "string"
-            ],Definition = new()
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Channels = ["string"],
+            Definition = new()
             {
                 Body = new()
                 {
@@ -2510,14 +2504,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -2722,18 +2709,26 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },Pending = new()
+            },
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
 
             // Null should be interpreted as omitted for these properties
-            ID = null,Category = null,ContentFormat = null,CreatedAt = null,IsPublished = null,Language = null,Name = null,Status = null,
+            ID = null,
+            Category = null,
+            ContentFormat = null,
+            CreatedAt = null,
+            IsPublished = null,
+            Language = null,
+            Name = null,
+            Status = null,
         };
 
         model.Validate();
@@ -2744,21 +2739,37 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Category = "category",
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Status = "status",
         };
 
         Assert.Null(model.AutoReplyAction);
-        Assert.False(model.RawData.ContainsKey("auto_reply_action"));Assert.Null(model.AutoReplyChannel);
-        Assert.False(model.RawData.ContainsKey("auto_reply_channel"));Assert.Null(model.AutoReplyNumberType);
-        Assert.False(model.RawData.ContainsKey("auto_reply_number_type"));Assert.Null(model.AutoReplySender);
-        Assert.False(model.RawData.ContainsKey("auto_reply_sender"));Assert.Null(model.Channels);
-        Assert.False(model.RawData.ContainsKey("channels"));Assert.Null(model.Definition);
-        Assert.False(model.RawData.ContainsKey("definition"));Assert.Null(model.Pending);
-        Assert.False(model.RawData.ContainsKey("pending"));Assert.Null(model.Slug);
-        Assert.False(model.RawData.ContainsKey("slug"));Assert.Null(model.UpdatedAt);
-        Assert.False(model.RawData.ContainsKey("updated_at"));Assert.Null(model.Variables);
+        Assert.False(model.RawData.ContainsKey("auto_reply_action"));
+        Assert.Null(model.AutoReplyChannel);
+        Assert.False(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyNumberType);
+        Assert.False(model.RawData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(model.AutoReplySender);
+        Assert.False(model.RawData.ContainsKey("auto_reply_sender"));
+        Assert.Null(model.Channels);
+        Assert.False(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.Definition);
+        Assert.False(model.RawData.ContainsKey("definition"));
+        Assert.Null(model.Pending);
+        Assert.False(model.RawData.ContainsKey("pending"));
+        Assert.Null(model.Slug);
+        Assert.False(model.RawData.ContainsKey("slug"));
+        Assert.Null(model.UpdatedAt);
+        Assert.False(model.RawData.ContainsKey("updated_at"));
+        Assert.Null(model.Variables);
         Assert.False(model.RawData.ContainsKey("variables"));
-
     }
 
     [Fact]
@@ -2766,7 +2777,15 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Category = "category",
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Status = "status",
         };
 
         model.Validate();
@@ -2777,23 +2796,48 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Category = "category",
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Status = "status",
 
-            AutoReplyAction = null,AutoReplyChannel = null,AutoReplyNumberType = null,AutoReplySender = null,Channels = null,Definition = null,Pending = null,Slug = null,UpdatedAt = null,Variables = null,
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
+            Channels = null,
+            Definition = null,
+            Pending = null,
+            Slug = null,
+            UpdatedAt = null,
+            Variables = null,
         };
 
         Assert.Null(model.AutoReplyAction);
-        Assert.True(model.RawData.ContainsKey("auto_reply_action"));Assert.Null(model.AutoReplyChannel);
-        Assert.True(model.RawData.ContainsKey("auto_reply_channel"));Assert.Null(model.AutoReplyNumberType);
-        Assert.True(model.RawData.ContainsKey("auto_reply_number_type"));Assert.Null(model.AutoReplySender);
-        Assert.True(model.RawData.ContainsKey("auto_reply_sender"));Assert.Null(model.Channels);
-        Assert.True(model.RawData.ContainsKey("channels"));Assert.Null(model.Definition);
-        Assert.True(model.RawData.ContainsKey("definition"));Assert.Null(model.Pending);
-        Assert.True(model.RawData.ContainsKey("pending"));Assert.Null(model.Slug);
-        Assert.True(model.RawData.ContainsKey("slug"));Assert.Null(model.UpdatedAt);
-        Assert.True(model.RawData.ContainsKey("updated_at"));Assert.Null(model.Variables);
+        Assert.True(model.RawData.ContainsKey("auto_reply_action"));
+        Assert.Null(model.AutoReplyChannel);
+        Assert.True(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyNumberType);
+        Assert.True(model.RawData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(model.AutoReplySender);
+        Assert.True(model.RawData.ContainsKey("auto_reply_sender"));
+        Assert.Null(model.Channels);
+        Assert.True(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.Definition);
+        Assert.True(model.RawData.ContainsKey("definition"));
+        Assert.Null(model.Pending);
+        Assert.True(model.RawData.ContainsKey("pending"));
+        Assert.Null(model.Slug);
+        Assert.True(model.RawData.ContainsKey("slug"));
+        Assert.Null(model.UpdatedAt);
+        Assert.True(model.RawData.ContainsKey("updated_at"));
+        Assert.Null(model.Variables);
         Assert.True(model.RawData.ContainsKey("variables"));
-
     }
 
     [Fact]
@@ -2801,9 +2845,26 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Category = "category",
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Status = "status",
 
-            AutoReplyAction = null,AutoReplyChannel = null,AutoReplyNumberType = null,AutoReplySender = null,Channels = null,Definition = null,Pending = null,Slug = null,UpdatedAt = null,Variables = null,
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
+            Channels = null,
+            Definition = null,
+            Pending = null,
+            Slug = null,
+            UpdatedAt = null,
+            Variables = null,
         };
 
         model.Validate();
@@ -2814,12 +2875,17 @@ public class TemplateTest : TestBase
     {
         var model = new Template
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
-            [
-                "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoReplyAction = "auto_reply_action",
+            AutoReplyChannel = "auto_reply_channel",
+            AutoReplyNumberType = "auto_reply_number_type",
+            AutoReplySender = "auto_reply_sender",
+            Category = "category",
+            Channels = ["string"],
+            ContentFormat = "content_format",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Definition = new()
             {
                 Body = new()
                 {
@@ -2846,14 +2912,7 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media =
-                        [
-                            new()
-                            {
-                                MediaType = "mediaType",
-                                Url = "https://example.com",
-                            },
-                        ],
+                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -3058,17 +3117,20 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new(
-
-            )
+            },
+            IsPublished = true,
+            Language = "language",
+            Name = "name",
+            Pending = new()
             {
                 Reason = "reason",
                 Status = "status",
                 Version = 0,
-            },Slug = "slug",Status = "status",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Variables =
-            [
-                "string"
-            ],
+            },
+            Slug = "slug",
+            Status = "status",
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Variables = ["string"],
         };
 
         Template copied = new(model);
@@ -3084,7 +3146,9 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Reason = "reason",Status = "status",Version = 0,
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
         };
 
         string expectedReason = "reason";
@@ -3101,7 +3165,9 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Reason = "reason",Status = "status",Version = 0,
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3115,11 +3181,16 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Reason = "reason",Status = "status",Version = 0,
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Pending>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Pending>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedReason = "reason";
@@ -3136,7 +3207,9 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Reason = "reason",Status = "status",Version = 0,
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
         };
 
         model.Validate();
@@ -3145,24 +3218,18 @@ public class PendingTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Pending
-        {
-            Reason = "reason",
-        };
+        var model = new Pending { Reason = "reason" };
 
         Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Version);
         Assert.False(model.RawData.ContainsKey("version"));
-
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Pending
-        {
-            Reason = "reason",
-        };
+        var model = new Pending { Reason = "reason" };
 
         model.Validate();
     }
@@ -3175,13 +3242,14 @@ public class PendingTest : TestBase
             Reason = "reason",
 
             // Null should be interpreted as omitted for these properties
-            Status = null,Version = null,
+            Status = null,
+            Version = null,
         };
 
         Assert.Null(model.Status);
-        Assert.False(model.RawData.ContainsKey("status"));Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Version);
         Assert.False(model.RawData.ContainsKey("version"));
-
     }
 
     [Fact]
@@ -3192,7 +3260,8 @@ public class PendingTest : TestBase
             Reason = "reason",
 
             // Null should be interpreted as omitted for these properties
-            Status = null,Version = null,
+            Status = null,
+            Version = null,
         };
 
         model.Validate();
@@ -3201,23 +3270,16 @@ public class PendingTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Pending
-        {
-            Status = "status",Version = 0,
-        };
+        var model = new Pending { Status = "status", Version = 0 };
 
         Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
-
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Pending
-        {
-            Status = "status",Version = 0,
-        };
+        var model = new Pending { Status = "status", Version = 0 };
 
         model.Validate();
     }
@@ -3227,14 +3289,14 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Status = "status",Version = 0,
+            Status = "status",
+            Version = 0,
 
             Reason = null,
         };
 
         Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));
-
     }
 
     [Fact]
@@ -3242,7 +3304,8 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Status = "status",Version = 0,
+            Status = "status",
+            Version = 0,
 
             Reason = null,
         };
@@ -3255,7 +3318,9 @@ public class PendingTest : TestBase
     {
         var model = new Pending
         {
-            Reason = "reason",Status = "status",Version = 0,
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
         };
 
         Pending copied = new(model);
