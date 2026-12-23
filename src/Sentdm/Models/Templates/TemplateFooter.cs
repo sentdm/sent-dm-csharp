@@ -41,7 +41,7 @@ public sealed record class TemplateFooter : JsonModel
     }
 
     /// <summary>
-    /// Omit or pass an empty list. Footers do not support variables.
+    /// Footer text cannot contain variables. Omit this list or leave it empty.
     /// </summary>
     public IReadOnlyList<TemplateVariable>? Variables
     {

@@ -374,8 +374,8 @@ public record class SenderProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Short name, which is also the SMS sender id — required. 3–11 characters of
-    /// letters, numbers and spaces, with at least one letter.
+    /// SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with
+    /// at least one letter.
     /// </summary>
     public string? ShortName
     {

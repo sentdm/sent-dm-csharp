@@ -395,7 +395,8 @@ public record class RcCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// The registered address of the company behind the agent.
+    /// For a new application supply street, city, state, postal_code and country.
+    /// Older records may omit address fields.
     /// </summary>
     public RcsAddress? OfficialAddress
     {

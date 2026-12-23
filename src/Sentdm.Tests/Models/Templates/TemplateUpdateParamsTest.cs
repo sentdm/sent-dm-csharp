@@ -40,7 +40,7 @@ public class TemplateUpdateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -157,7 +157,7 @@ public class TemplateUpdateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "https://",
+                            Url = "url",
                             UrlType = "x",
                             Variables =
                             [
@@ -215,7 +215,7 @@ public class TemplateUpdateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "https://example.com",
+                    ExampleUrl = "example_url",
                     Location = new()
                     {
                         Address = "x",
@@ -283,7 +283,7 @@ public class TemplateUpdateParamsTest : TestBase
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                    Media = [new() { MediaType = "mediaType", Url = "url" }],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -400,7 +400,7 @@ public class TemplateUpdateParamsTest : TestBase
                         PhoneNumber = "x",
                         QuickReplyType = "x",
                         Text = "text",
-                        Url = "https://",
+                        Url = "url",
                         UrlType = "x",
                         Variables =
                         [
@@ -458,7 +458,7 @@ public class TemplateUpdateParamsTest : TestBase
             Header = new()
             {
                 Template = "template",
-                ExampleUrl = "https://example.com",
+                ExampleUrl = "example_url",
                 Location = new()
                 {
                     Address = "x",
@@ -540,7 +540,7 @@ public class TemplateUpdateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -657,7 +657,7 @@ public class TemplateUpdateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "https://",
+                            Url = "url",
                             UrlType = "x",
                             Variables =
                             [
@@ -715,7 +715,7 @@ public class TemplateUpdateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "https://example.com",
+                    ExampleUrl = "example_url",
                     Location = new()
                     {
                         Address = "x",
@@ -794,7 +794,7 @@ public class TemplateUpdateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -911,7 +911,7 @@ public class TemplateUpdateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "https://",
+                            Url = "url",
                             UrlType = "x",
                             Variables =
                             [
@@ -969,7 +969,7 @@ public class TemplateUpdateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "https://example.com",
+                    ExampleUrl = "example_url",
                     Location = new()
                     {
                         Address = "x",
@@ -1138,7 +1138,7 @@ public class TemplateUpdateParamsTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
                         Subject = "subject",
                     },
                     MultiChannel = new()
@@ -1255,7 +1255,7 @@ public class TemplateUpdateParamsTest : TestBase
                             PhoneNumber = "x",
                             QuickReplyType = "x",
                             Text = "text",
-                            Url = "https://",
+                            Url = "url",
                             UrlType = "x",
                             Variables =
                             [
@@ -1313,7 +1313,7 @@ public class TemplateUpdateParamsTest : TestBase
                 Header = new()
                 {
                     Template = "template",
-                    ExampleUrl = "https://example.com",
+                    ExampleUrl = "example_url",
                     Location = new()
                     {
                         Address = "x",

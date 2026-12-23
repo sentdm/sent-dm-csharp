@@ -34,7 +34,7 @@ public class TemplateBodyTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                Media = [new() { MediaType = "mediaType", Url = "url" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -158,7 +158,7 @@ public class TemplateBodyTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+            Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
         };
         TemplateBodyContent expectedMultiChannel = new()
@@ -293,7 +293,7 @@ public class TemplateBodyTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                Media = [new() { MediaType = "mediaType", Url = "url" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -431,7 +431,7 @@ public class TemplateBodyTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                Media = [new() { MediaType = "mediaType", Url = "url" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -562,7 +562,7 @@ public class TemplateBodyTest : TestBase
                     ID = 0,
                 },
             ],
-            Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+            Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
         };
         TemplateBodyContent expectedMultiChannel = new()
@@ -697,7 +697,7 @@ public class TemplateBodyTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                Media = [new() { MediaType = "mediaType", Url = "url" }],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -893,7 +893,7 @@ public class TemplateBodyTest : TestBase
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "https://example.com" }],
+                Media = [new() { MediaType = "mediaType", Url = "url" }],
                 Subject = "subject",
             },
             MultiChannel = new()

@@ -6,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Sentdm.Core;
 
 namespace Sentdm.Models.Channels.Sms.TenDlc;
@@ -52,187 +53,16 @@ namespace Sentdm.Models.Channels.Sms.TenDlc;
 /// </summary>
 public record class TenDlcAddCampaignParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
-        get { return this._rawBodyData.Freeze(); }
-    }
+    public JsonElement RawBodyData { get; private init; }
 
     /// <summary>
-    /// What this programme sends. TCR description: what recipients will get and why,
-    /// in a sentence. The only one of these TCR takes verbatim as a description
-    /// of the programme, which is why it is asked for rather than derived from the
-    /// customer's name.
+    /// The campaign's fields, at the top level. Reuse an `Idempotency-Key` on identical
+    /// retries to replay a stored success.
     /// </summary>
-    public required string Description
+    public required Body Body
     {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("description");
-        }
-        init { this._rawBodyData.Set("description", value); }
-    }
-
-    /// <summary>
-    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
-    /// </summary>
-    public required string HelpKeywords
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("help_keywords");
-        }
-        init { this._rawBodyData.Set("help_keywords", value); }
-    }
-
-    /// <summary>
-    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
-    /// </summary>
-    public required string HelpMessage
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("help_message");
-        }
-        init { this._rawBodyData.Set("help_message", value); }
-    }
-
-    /// <summary>
-    /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
-    /// 40 characters is refused, and carriers reject vague descriptions — say where
-    /// opt-in happens, that the box is unchecked by default, and that consent is
-    /// not a condition of purchase.
-    /// </summary>
-    public required string MessageFlow
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("message_flow");
-        }
-        init { this._rawBodyData.Set("message_flow", value); }
-    }
-
-    /// <summary>
-    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
-    /// </summary>
-    public required string OptInKeywords
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("opt_in_keywords");
-        }
-        init { this._rawBodyData.Set("opt_in_keywords", value); }
-    }
-
-    /// <summary>
-    /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
-    /// that rates may apply. Its presence is what sets subscriberOptin.
-    /// </summary>
-    public required string OptInMessage
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("opt_in_message");
-        }
-        init { this._rawBodyData.Set("opt_in_message", value); }
-    }
-
-    /// <summary>
-    /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
-    /// </summary>
-    public required string OptOutKeywords
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("opt_out_keywords");
-        }
-        init { this._rawBodyData.Set("opt_out_keywords", value); }
-    }
-
-    /// <summary>
-    /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
-    /// </summary>
-    public required string OptOutMessage
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("opt_out_message");
-        }
-        init { this._rawBodyData.Set("opt_out_message", value); }
-    }
-
-    /// <summary>
-    /// Privacy policy URL. TCR privacyPolicyLink.
-    /// </summary>
-    public required string PrivacyPolicyLink
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("privacy_policy_link");
-        }
-        init { this._rawBodyData.Set("privacy_policy_link", value); }
-    }
-
-    /// <summary>
-    /// Terms and conditions URL. TCR termsAndConditionsLink.
-    /// </summary>
-    public required string TermsAndConditionsLink
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("terms_and_conditions_link");
-        }
-        init { this._rawBodyData.Set("terms_and_conditions_link", value); }
-    }
-
-    /// <summary>
-    /// Use cases. What the campaign sends, and an example of each. One to five entries;
-    /// how they register is decided by volume, never declared.
-    /// </summary>
-    public required IReadOnlyList<TenDlcCampaignUseCase> UseCases
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullStruct<ImmutableArray<TenDlcCampaignUseCase>>(
-                "use_cases"
-            );
-        }
-        init
-        {
-            this._rawBodyData.Set<ImmutableArray<TenDlcCampaignUseCase>>(
-                "use_cases",
-                ImmutableArray.ToImmutableArray(value)
-            );
-        }
-    }
-
-    /// <summary>
-    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
-    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
-    /// 10000. Decides how the campaign registers and which fee tier applies: below
-    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
-    /// it as a single use case or MIXED.
-    /// </summary>
-    public required string Volume
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("volume");
-        }
-        init { this._rawBodyData.Set("volume", value); }
+        get { return WrappedJsonSerializer.GetNotNullClass<Body>(this.RawBodyData, "RawBodyData"); }
+        init { this.RawBodyData = JsonSerializer.SerializeToElement(value); }
     }
 
     public required string IdempotencyKey
@@ -243,28 +73,6 @@ public record class TenDlcAddCampaignParams : ParamsBase
             return this._rawHeaderData.GetNotNullClass<string>("Idempotency-Key");
         }
         init { this._rawHeaderData.Set("Idempotency-Key", value); }
-    }
-
-    /// <summary>
-    /// Set to true to simulate this change. Validation can read live data. Rate limits
-    /// and replay handling still apply.
-    /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("sandbox", value);
-        }
     }
 
     public string? XProfileID
@@ -292,19 +100,19 @@ public record class TenDlcAddCampaignParams : ParamsBase
     public TenDlcAddCampaignParams(TenDlcAddCampaignParams tenDlcAddCampaignParams)
         : base(tenDlcAddCampaignParams)
     {
-        this._rawBodyData = new(tenDlcAddCampaignParams._rawBodyData);
+        this.RawBodyData = tenDlcAddCampaignParams.RawBodyData;
     }
 #pragma warning restore CS8618
 
     public TenDlcAddCampaignParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData
+        JsonElement rawBodyData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
+        this.RawBodyData = rawBodyData;
     }
 
 #pragma warning disable CS8618
@@ -312,12 +120,12 @@ public record class TenDlcAddCampaignParams : ParamsBase
     TenDlcAddCampaignParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        FrozenDictionary<string, JsonElement> rawBodyData
+        JsonElement rawBodyData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
+        this.RawBodyData = rawBodyData;
     }
 #pragma warning restore CS8618
 
@@ -325,13 +133,13 @@ public record class TenDlcAddCampaignParams : ParamsBase
     public static TenDlcAddCampaignParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData
+        JsonElement rawBodyData
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
-            FrozenDictionary.ToFrozenDictionary(rawBodyData)
+            rawBodyData
         );
     }
 
@@ -346,7 +154,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
                     ["QueryData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
                     ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this.RawBodyData),
                 }
             ),
             ModelBase.ToStringSerializerOptions
@@ -360,7 +168,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
         }
         return this._rawHeaderData.Equals(other._rawHeaderData)
             && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+            && this.RawBodyData.Equals(other.RawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
@@ -395,4 +203,526 @@ public record class TenDlcAddCampaignParams : ParamsBase
     {
         return 0;
     }
+}
+
+/// <summary>
+/// The campaign's fields, at the top level. Reuse an `Idempotency-Key` on identical
+/// retries to replay a stored success.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<Body, BodyFromRaw>))]
+public sealed record class Body : JsonModel
+{
+    /// <summary>
+    /// What this programme sends. TCR description: what recipients will get and why,
+    /// in a sentence. The only one of these TCR takes verbatim as a description
+    /// of the programme, which is why it is asked for rather than derived from the
+    /// customer's name.
+    /// </summary>
+    public required string Description
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("description");
+        }
+        init { this._rawData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
+    /// </summary>
+    public required string HelpKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("help_keywords");
+        }
+        init { this._rawData.Set("help_keywords", value); }
+    }
+
+    /// <summary>
+    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
+    /// </summary>
+    public required string HelpMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("help_message");
+        }
+        init { this._rawData.Set("help_message", value); }
+    }
+
+    /// <summary>
+    /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
+    /// 40 characters is refused, and carriers reject vague descriptions — say where
+    /// opt-in happens, that the box is unchecked by default, and that consent is
+    /// not a condition of purchase.
+    /// </summary>
+    public required string MessageFlow
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("message_flow");
+        }
+        init { this._rawData.Set("message_flow", value); }
+    }
+
+    /// <summary>
+    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
+    /// </summary>
+    public required string OptInKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_in_keywords");
+        }
+        init { this._rawData.Set("opt_in_keywords", value); }
+    }
+
+    /// <summary>
+    /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
+    /// that rates may apply. Its presence is what sets subscriberOptin.
+    /// </summary>
+    public required string OptInMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_in_message");
+        }
+        init { this._rawData.Set("opt_in_message", value); }
+    }
+
+    /// <summary>
+    /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
+    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
+    /// </summary>
+    public required string OptOutKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_out_keywords");
+        }
+        init { this._rawData.Set("opt_out_keywords", value); }
+    }
+
+    /// <summary>
+    /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
+    /// </summary>
+    public required string OptOutMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_out_message");
+        }
+        init { this._rawData.Set("opt_out_message", value); }
+    }
+
+    /// <summary>
+    /// Privacy policy URL. TCR privacyPolicyLink.
+    /// </summary>
+    public required string PrivacyPolicyLink
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("privacy_policy_link");
+        }
+        init { this._rawData.Set("privacy_policy_link", value); }
+    }
+
+    /// <summary>
+    /// Terms and conditions URL. TCR termsAndConditionsLink.
+    /// </summary>
+    public required string TermsAndConditionsLink
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("terms_and_conditions_link");
+        }
+        init { this._rawData.Set("terms_and_conditions_link", value); }
+    }
+
+    /// <summary>
+    /// Use cases. What the campaign sends, and an example of each. One to five entries;
+    /// how they register is decided by volume, never declared.
+    /// </summary>
+    public required IReadOnlyList<TenDlcCampaignUseCase> UseCases
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<TenDlcCampaignUseCase>>(
+                "use_cases"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<TenDlcCampaignUseCase>>(
+                "use_cases",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED.
+    /// </summary>
+    public required string Volume
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("volume");
+        }
+        init { this._rawData.Set("volume", value); }
+    }
+
+    /// <summary>
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
+    /// </summary>
+    public bool? Sandbox
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("sandbox");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sandbox", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Description;
+        _ = this.HelpKeywords;
+        _ = this.HelpMessage;
+        _ = this.MessageFlow;
+        _ = this.OptInKeywords;
+        _ = this.OptInMessage;
+        _ = this.OptOutKeywords;
+        _ = this.OptOutMessage;
+        _ = this.PrivacyPolicyLink;
+        _ = this.TermsAndConditionsLink;
+        foreach (var item in this.UseCases)
+        {
+            item.Validate();
+        }
+        _ = this.Volume;
+        _ = this.Sandbox;
+    }
+
+    public Body() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Body(Body body)
+        : base(body) { }
+#pragma warning restore CS8618
+
+    public Body(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Body(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="BodyFromRaw.FromRawUnchecked"/>
+    public static Body FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class BodyFromRaw : IFromRawJson<Body>
+{
+    /// <inheritdoc/>
+    public Body FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Body.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<IntersectionMember1, IntersectionMember1FromRaw>))]
+public sealed record class IntersectionMember1 : JsonModel
+{
+    /// <summary>
+    /// What this programme sends. TCR description: what recipients will get and why,
+    /// in a sentence. The only one of these TCR takes verbatim as a description
+    /// of the programme, which is why it is asked for rather than derived from the
+    /// customer's name.
+    /// </summary>
+    public required string Description
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("description");
+        }
+        init { this._rawData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
+    /// </summary>
+    public required string HelpKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("help_keywords");
+        }
+        init { this._rawData.Set("help_keywords", value); }
+    }
+
+    /// <summary>
+    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
+    /// </summary>
+    public required string HelpMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("help_message");
+        }
+        init { this._rawData.Set("help_message", value); }
+    }
+
+    /// <summary>
+    /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
+    /// 40 characters is refused, and carriers reject vague descriptions — say where
+    /// opt-in happens, that the box is unchecked by default, and that consent is
+    /// not a condition of purchase.
+    /// </summary>
+    public required string MessageFlow
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("message_flow");
+        }
+        init { this._rawData.Set("message_flow", value); }
+    }
+
+    /// <summary>
+    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
+    /// </summary>
+    public required string OptInKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_in_keywords");
+        }
+        init { this._rawData.Set("opt_in_keywords", value); }
+    }
+
+    /// <summary>
+    /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
+    /// that rates may apply. Its presence is what sets subscriberOptin.
+    /// </summary>
+    public required string OptInMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_in_message");
+        }
+        init { this._rawData.Set("opt_in_message", value); }
+    }
+
+    /// <summary>
+    /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
+    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
+    /// </summary>
+    public required string OptOutKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_out_keywords");
+        }
+        init { this._rawData.Set("opt_out_keywords", value); }
+    }
+
+    /// <summary>
+    /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
+    /// </summary>
+    public required string OptOutMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("opt_out_message");
+        }
+        init { this._rawData.Set("opt_out_message", value); }
+    }
+
+    /// <summary>
+    /// Privacy policy URL. TCR privacyPolicyLink.
+    /// </summary>
+    public required string PrivacyPolicyLink
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("privacy_policy_link");
+        }
+        init { this._rawData.Set("privacy_policy_link", value); }
+    }
+
+    /// <summary>
+    /// Terms and conditions URL. TCR termsAndConditionsLink.
+    /// </summary>
+    public required string TermsAndConditionsLink
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("terms_and_conditions_link");
+        }
+        init { this._rawData.Set("terms_and_conditions_link", value); }
+    }
+
+    /// <summary>
+    /// Use cases. What the campaign sends, and an example of each. One to five entries;
+    /// how they register is decided by volume, never declared.
+    /// </summary>
+    public required IReadOnlyList<TenDlcCampaignUseCase> UseCases
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<TenDlcCampaignUseCase>>(
+                "use_cases"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<TenDlcCampaignUseCase>>(
+                "use_cases",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED.
+    /// </summary>
+    public required string Volume
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("volume");
+        }
+        init { this._rawData.Set("volume", value); }
+    }
+
+    /// <summary>
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
+    /// </summary>
+    public bool? Sandbox
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("sandbox");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sandbox", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Description;
+        _ = this.HelpKeywords;
+        _ = this.HelpMessage;
+        _ = this.MessageFlow;
+        _ = this.OptInKeywords;
+        _ = this.OptInMessage;
+        _ = this.OptOutKeywords;
+        _ = this.OptOutMessage;
+        _ = this.PrivacyPolicyLink;
+        _ = this.TermsAndConditionsLink;
+        foreach (var item in this.UseCases)
+        {
+            item.Validate();
+        }
+        _ = this.Volume;
+        _ = this.Sandbox;
+    }
+
+    public IntersectionMember1() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public IntersectionMember1(IntersectionMember1 intersectionMember1)
+        : base(intersectionMember1) { }
+#pragma warning restore CS8618
+
+    public IntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    IntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="IntersectionMember1FromRaw.FromRawUnchecked"/>
+    public static IntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class IntersectionMember1FromRaw : IFromRawJson<IntersectionMember1>
+{
+    /// <inheritdoc/>
+    public IntersectionMember1 FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        IntersectionMember1.FromRawUnchecked(rawData);
 }

@@ -61,7 +61,8 @@ public sealed record class TemplateRef : JsonModel
     }
 
     /// <summary>
-    /// Up to 100 characters after normalization. A UUID must be supplied as id.
+    /// Trimmed and lowercased. If nonblank, use up to 100 letters, digits and underscores,
+    /// starting with a letter or digit. A UUID must be supplied as id.
     /// </summary>
     public string? Slug
     {

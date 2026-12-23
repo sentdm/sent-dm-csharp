@@ -152,7 +152,7 @@ public interface ITenDlcService
     /// <inheritdoc cref="UpdateCampaign(TenDlcUpdateCampaignParams, CancellationToken)"/>
     Task<ApiResponseOfChannelMarket> UpdateCampaign(
         string campaignID,
-        TenDlcUpdateCampaignParams? parameters = null,
+        TenDlcUpdateCampaignParams parameters,
         CancellationToken cancellationToken = default
     );
 }
@@ -200,7 +200,7 @@ public interface ITenDlcServiceWithRawResponse
     /// <inheritdoc cref="UpdateCampaign(TenDlcUpdateCampaignParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfChannelMarket>> UpdateCampaign(
         string campaignID,
-        TenDlcUpdateCampaignParams? parameters = null,
+        TenDlcUpdateCampaignParams parameters,
         CancellationToken cancellationToken = default
     );
 }

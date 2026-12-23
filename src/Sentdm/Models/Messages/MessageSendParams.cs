@@ -283,7 +283,8 @@ public record class MessageSendParams : ParamsBase
 
     /// <summary>
     /// Recipient numbers that can be normalized to E.164. Responses can echo the
-    /// input without a leading plus.
+    /// input without a leading plus. The deployment's recipient limit applies (default
+    /// 1,000 per request).
     /// </summary>
     public IReadOnlyList<string>? To
     {

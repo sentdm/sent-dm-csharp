@@ -7,6 +7,9 @@ using Sentdm.Core;
 
 namespace Sentdm.Models.Webhooks;
 
+/// <summary>
+/// Base request for mutations that support sandbox mode, including DELETE.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<MutationRequest, MutationRequestFromRaw>))]
 public sealed record class MutationRequest : JsonModel
 {

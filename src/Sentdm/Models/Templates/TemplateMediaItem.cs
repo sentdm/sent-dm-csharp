@@ -27,7 +27,7 @@ public sealed record class TemplateMediaItem : JsonModel
     }
 
     /// <summary>
-    /// Public HTTPS URL with a DNS hostname. IP literals are refused.
+    /// When supplied, use a public HTTPS URL with a DNS hostname. IP literals are refused.
     /// </summary>
     public string? Url
     {

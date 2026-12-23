@@ -16,7 +16,7 @@ public class VoiceUpdateParamsTest : TestBase
         {
             Number = "number",
             AgentID = "agent_id",
-            CallbackUrl = "https://example.com",
+            CallbackUrl = "callback_url",
             DefaultForAppCalls = true,
             Sandbox = false,
             Status = Status.Active,
@@ -26,7 +26,7 @@ public class VoiceUpdateParamsTest : TestBase
 
         string expectedNumber = "number";
         string expectedAgentID = "agent_id";
-        string expectedCallbackUrl = "https://example.com";
+        string expectedCallbackUrl = "callback_url";
         bool expectedDefaultForAppCalls = true;
         bool expectedSandbox = false;
         ApiEnum<string, Status> expectedStatus = Status.Active;
@@ -50,7 +50,7 @@ public class VoiceUpdateParamsTest : TestBase
         {
             Number = "number",
             AgentID = "agent_id",
-            CallbackUrl = "https://example.com",
+            CallbackUrl = "callback_url",
             DefaultForAppCalls = true,
             Status = Status.Active,
         };
@@ -70,7 +70,7 @@ public class VoiceUpdateParamsTest : TestBase
         {
             Number = "number",
             AgentID = "agent_id",
-            CallbackUrl = "https://example.com",
+            CallbackUrl = "callback_url",
             DefaultForAppCalls = true,
             Status = Status.Active,
 
@@ -174,7 +174,7 @@ public class VoiceUpdateParamsTest : TestBase
         {
             Number = "number",
             AgentID = "agent_id",
-            CallbackUrl = "https://example.com",
+            CallbackUrl = "callback_url",
             DefaultForAppCalls = true,
             Sandbox = false,
             Status = Status.Active,

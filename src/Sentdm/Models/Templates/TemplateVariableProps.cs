@@ -7,6 +7,10 @@ using Sentdm.Core;
 
 namespace Sentdm.Models.Templates;
 
+/// <summary>
+/// For variable, supply variableType and a sample (optional for authentication templates).
+/// For link, supply url. For media, supply mediaType.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateVariableProps, TemplateVariablePropsFromRaw>))]
 public sealed record class TemplateVariableProps : JsonModel
 {
@@ -49,6 +53,9 @@ public sealed record class TemplateVariableProps : JsonModel
         init { this._rawData.Set("url", value); }
     }
 
+    /// <summary>
+    /// Variable type: text, link, image or file.
+    /// </summary>
     public required string VariableType
     {
         get

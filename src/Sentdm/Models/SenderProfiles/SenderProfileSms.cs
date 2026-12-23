@@ -75,8 +75,8 @@ public sealed record class SenderProfileSms : JsonModel
     }
 
     /// <summary>
-    /// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject
-    /// to country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
+    /// Sender type, case-insensitive: TEN_DLC, 10DLC, LOCAL or ALPHANUMERIC. Availability
+    /// depends on the market.
     /// </summary>
     public string? NumberType
     {

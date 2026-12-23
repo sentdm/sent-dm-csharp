@@ -52,7 +52,7 @@ public record class TemplateCreateParams : ParamsBase
 
     /// <summary>
     /// Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-    /// if not provided)
+    /// if not provided) When nonblank, use MARKETING, UTILITY or AUTHENTICATION.
     /// </summary>
     public string? Category
     {
@@ -116,6 +116,7 @@ public record class TemplateCreateParams : ParamsBase
     /// <summary>
     /// Template display name (optional). When omitted or blank, a name is generated
     /// from the template's content. It can be changed afterwards with PUT /v3/templates/{id}.
+    /// Up to 255 characters after trimming.
     /// </summary>
     public string? Name
     {

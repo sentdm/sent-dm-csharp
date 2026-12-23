@@ -62,6 +62,9 @@ public record class WebhookCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    ///  Supply an absolute HTTP or HTTPS URL.
+    /// </summary>
     public string? EndpointUrl
     {
         get

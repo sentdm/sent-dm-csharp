@@ -29,7 +29,7 @@ public record class UserUpdateRoleParams : ParamsBase
     public string? UserID { get; init; }
 
     /// <summary>
-    /// User role: admin, billing, or developer (required)
+    /// Required: admin, billing or developer. Matched ignoring case.
     /// </summary>
     public string? Role
     {

@@ -48,7 +48,8 @@ public record class TemplateUpdateParams : ParamsBase
     public string? ID { get; init; }
 
     /// <summary>
-    /// Template category: MARKETING, UTILITY, AUTHENTICATION
+    /// Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+    /// MARKETING, UTILITY or AUTHENTICATION.
     /// </summary>
     public string? Category
     {

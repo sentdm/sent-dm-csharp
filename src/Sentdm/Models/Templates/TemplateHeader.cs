@@ -115,7 +115,7 @@ public sealed record class TemplateHeader : JsonModel
     }
 
     /// <summary>
-    /// List of variables used in the header template
+    /// A text header accepts one variable. A location header can contain four.
     /// </summary>
     public IReadOnlyList<TemplateVariable>? Variables
     {

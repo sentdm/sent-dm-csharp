@@ -13,14 +13,14 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 
-        string expectedCountry = "xx";
+        string expectedCountry = "x";
         List<string> expectedAreaCodes = ["string"];
         string expectedNumberType = "number_type";
         List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 1 }];
@@ -48,7 +48,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
@@ -69,7 +69,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
@@ -83,7 +83,7 @@ public class SenderProfileSmsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedCountry = "xx";
+        string expectedCountry = "x";
         List<string> expectedAreaCodes = ["string"];
         string expectedNumberType = "number_type";
         List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 1 }];
@@ -111,7 +111,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
@@ -124,7 +124,7 @@ public class SenderProfileSmsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfileSms { Country = "xx" };
+        var model = new SenderProfileSms { Country = "x" };
 
         Assert.Null(model.AreaCodes);
         Assert.False(model.RawData.ContainsKey("area_codes"));
@@ -139,7 +139,7 @@ public class SenderProfileSmsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfileSms { Country = "xx" };
+        var model = new SenderProfileSms { Country = "x" };
 
         model.Validate();
     }
@@ -149,7 +149,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
 
             AreaCodes = null,
             NumberType = null,
@@ -172,7 +172,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
 
             AreaCodes = null,
             NumberType = null,
@@ -188,7 +188,7 @@ public class SenderProfileSmsTest : TestBase
     {
         var model = new SenderProfileSms
         {
-            Country = "xx",
+            Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],

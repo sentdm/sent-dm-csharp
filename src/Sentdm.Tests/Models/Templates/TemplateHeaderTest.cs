@@ -13,7 +13,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -45,7 +45,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         string expectedTemplate = "template";
-        string expectedExampleUrl = "https://example.com";
+        string expectedExampleUrl = "example_url";
         TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
@@ -94,7 +94,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -140,7 +140,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -179,7 +179,7 @@ public class TemplateHeaderTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
-        string expectedExampleUrl = "https://example.com";
+        string expectedExampleUrl = "example_url";
         TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
@@ -228,7 +228,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -268,7 +268,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -308,7 +308,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -347,7 +347,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -390,7 +390,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",
@@ -496,7 +496,7 @@ public class TemplateHeaderTest : TestBase
         var model = new TemplateHeader
         {
             Template = "template",
-            ExampleUrl = "https://example.com",
+            ExampleUrl = "example_url",
             Location = new()
             {
                 Address = "x",

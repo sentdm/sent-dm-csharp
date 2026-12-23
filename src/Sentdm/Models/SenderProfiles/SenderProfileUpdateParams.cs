@@ -108,6 +108,10 @@ public record class SenderProfileUpdateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with
+    /// at least one letter.
+    /// </summary>
     public string? ShortName
     {
         get

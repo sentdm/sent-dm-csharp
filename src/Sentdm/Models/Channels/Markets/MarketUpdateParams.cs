@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Sentdm.Core;
 using Sentdm.Models.Channels.Sms;
 
@@ -88,11 +89,7 @@ namespace Sentdm.Models.Channels.Markets;
 /// </summary>
 public record class MarketUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
-        get { return this._rawBodyData.Freeze(); }
-    }
+    public JsonElement RawBodyData { get; private init; }
 
     public required string Channel { get; init; }
 
@@ -101,44 +98,15 @@ public record class MarketUpdateParams : ParamsBase
     public string? Type { get; init; }
 
     /// <summary>
-    /// The compliance values a market registers with. `brand` and `campaign` apply
-    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
-    /// Upload files separately.
+    /// Base for v3 request DTOs. The API key is not bound here: CustomerV3AuthenticationHandler
+    /// reads it from the headers and endpoints read the customer from the CustomerId
+    /// claim. An endpoint that takes no input uses FastEndpoints' EmptyRequest,
+    /// because a request DTO with nothing to bind fails on its first request.
     /// </summary>
-    public MarketCompliance? Compliance
+    public required Body Body
     {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<MarketCompliance>("compliance");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("compliance", value);
-        }
-    }
-
-    public bool? Sandbox
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("sandbox", value);
-        }
+        get { return WrappedJsonSerializer.GetNotNullClass<Body>(this.RawBodyData, "RawBodyData"); }
+        init { this.RawBodyData = JsonSerializer.SerializeToElement(value); }
     }
 
     public string? IdempotencyKey
@@ -188,19 +156,19 @@ public record class MarketUpdateParams : ParamsBase
         this.Country = marketUpdateParams.Country;
         this.Type = marketUpdateParams.Type;
 
-        this._rawBodyData = new(marketUpdateParams._rawBodyData);
+        this.RawBodyData = marketUpdateParams.RawBodyData;
     }
 #pragma warning restore CS8618
 
     public MarketUpdateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData
+        JsonElement rawBodyData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
+        this.RawBodyData = rawBodyData;
     }
 
 #pragma warning disable CS8618
@@ -208,7 +176,7 @@ public record class MarketUpdateParams : ParamsBase
     MarketUpdateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        FrozenDictionary<string, JsonElement> rawBodyData,
+        JsonElement rawBodyData,
         string channel,
         string country,
         string type
@@ -216,7 +184,7 @@ public record class MarketUpdateParams : ParamsBase
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
+        this.RawBodyData = rawBodyData;
         this.Channel = channel;
         this.Country = country;
         this.Type = type;
@@ -227,7 +195,7 @@ public record class MarketUpdateParams : ParamsBase
     public static MarketUpdateParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData,
+        JsonElement rawBodyData,
         string channel,
         string country,
         string type
@@ -236,7 +204,7 @@ public record class MarketUpdateParams : ParamsBase
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
-            FrozenDictionary.ToFrozenDictionary(rawBodyData),
+            rawBodyData,
             channel,
             country,
             type
@@ -257,7 +225,7 @@ public record class MarketUpdateParams : ParamsBase
                     ["QueryData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
                     ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this.RawBodyData),
                 }
             ),
             ModelBase.ToStringSerializerOptions
@@ -274,7 +242,7 @@ public record class MarketUpdateParams : ParamsBase
             && (this.Type?.Equals(other.Type) ?? other.Type == null)
             && this._rawHeaderData.Equals(other._rawHeaderData)
             && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+            && this.RawBodyData.Equals(other.RawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
@@ -310,4 +278,184 @@ public record class MarketUpdateParams : ParamsBase
     {
         return 0;
     }
+}
+
+/// <summary>
+/// Base for v3 request DTOs. The API key is not bound here: CustomerV3AuthenticationHandler
+/// reads it from the headers and endpoints read the customer from the CustomerId
+/// claim. An endpoint that takes no input uses FastEndpoints' EmptyRequest, because
+/// a request DTO with nothing to bind fails on its first request.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<Body, BodyFromRaw>))]
+public sealed record class Body : JsonModel
+{
+    /// <summary>
+    /// The compliance values a market registers with. `brand` and `campaign` apply
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
+    /// </summary>
+    public MarketCompliance? Compliance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<MarketCompliance>("compliance");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("compliance", value);
+        }
+    }
+
+    public bool? Sandbox
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("sandbox");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sandbox", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Compliance?.Validate();
+        _ = this.Sandbox;
+    }
+
+    public Body() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Body(Body body)
+        : base(body) { }
+#pragma warning restore CS8618
+
+    public Body(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Body(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="BodyFromRaw.FromRawUnchecked"/>
+    public static Body FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class BodyFromRaw : IFromRawJson<Body>
+{
+    /// <inheritdoc/>
+    public Body FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Body.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<IntersectionMember1, IntersectionMember1FromRaw>))]
+public sealed record class IntersectionMember1 : JsonModel
+{
+    /// <summary>
+    /// The compliance values a market registers with. `brand` and `campaign` apply
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
+    /// </summary>
+    public MarketCompliance? Compliance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<MarketCompliance>("compliance");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("compliance", value);
+        }
+    }
+
+    public bool? Sandbox
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("sandbox");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sandbox", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Compliance?.Validate();
+        _ = this.Sandbox;
+    }
+
+    public IntersectionMember1() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public IntersectionMember1(IntersectionMember1 intersectionMember1)
+        : base(intersectionMember1) { }
+#pragma warning restore CS8618
+
+    public IntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    IntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="IntersectionMember1FromRaw.FromRawUnchecked"/>
+    public static IntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class IntersectionMember1FromRaw : IFromRawJson<IntersectionMember1>
+{
+    /// <inheritdoc/>
+    public IntersectionMember1 FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        IntersectionMember1.FromRawUnchecked(rawData);
 }
