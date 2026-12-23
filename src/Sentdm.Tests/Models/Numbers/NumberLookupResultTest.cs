@@ -11,15 +11,7 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsValid = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",PhoneNumber = "phone_number",
         };
 
         string expectedCarrierName = "carrier_name";
@@ -48,22 +40,11 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsValid = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",PhoneNumber = "phone_number",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NumberLookupResult>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<NumberLookupResult>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -73,22 +54,11 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsValid = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",PhoneNumber = "phone_number",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NumberLookupResult>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<NumberLookupResult>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedCarrierName = "carrier_name";
@@ -117,15 +87,7 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsValid = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",PhoneNumber = "phone_number",
         };
 
         model.Validate();
@@ -136,19 +98,13 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",
         };
 
         Assert.Null(model.IsValid);
-        Assert.False(model.RawData.ContainsKey("is_valid"));
-        Assert.Null(model.PhoneNumber);
+        Assert.False(model.RawData.ContainsKey("is_valid"));Assert.Null(model.PhoneNumber);
         Assert.False(model.RawData.ContainsKey("phone_number"));
+
     }
 
     [Fact]
@@ -156,13 +112,7 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",
         };
 
         model.Validate();
@@ -173,23 +123,16 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",
 
             // Null should be interpreted as omitted for these properties
-            IsValid = null,
-            PhoneNumber = null,
+            IsValid = null,PhoneNumber = null,
         };
 
         Assert.Null(model.IsValid);
-        Assert.False(model.RawData.ContainsKey("is_valid"));
-        Assert.Null(model.PhoneNumber);
+        Assert.False(model.RawData.ContainsKey("is_valid"));Assert.Null(model.PhoneNumber);
         Assert.False(model.RawData.ContainsKey("phone_number"));
+
     }
 
     [Fact]
@@ -197,17 +140,10 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",
 
             // Null should be interpreted as omitted for these properties
-            IsValid = null,
-            PhoneNumber = null,
+            IsValid = null,PhoneNumber = null,
         };
 
         model.Validate();
@@ -216,28 +152,29 @@ public class NumberLookupResultTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new NumberLookupResult { IsValid = true, PhoneNumber = "phone_number" };
+        var model = new NumberLookupResult
+        {
+            IsValid = true,PhoneNumber = "phone_number",
+        };
 
         Assert.Null(model.CarrierName);
-        Assert.False(model.RawData.ContainsKey("carrier_name"));
-        Assert.Null(model.CountryCode);
-        Assert.False(model.RawData.ContainsKey("country_code"));
-        Assert.Null(model.IsPorted);
-        Assert.False(model.RawData.ContainsKey("is_ported"));
-        Assert.Null(model.IsVoip);
-        Assert.False(model.RawData.ContainsKey("is_voip"));
-        Assert.Null(model.LineType);
-        Assert.False(model.RawData.ContainsKey("line_type"));
-        Assert.Null(model.MobileCountryCode);
-        Assert.False(model.RawData.ContainsKey("mobile_country_code"));
-        Assert.Null(model.MobileNetworkCode);
+        Assert.False(model.RawData.ContainsKey("carrier_name"));Assert.Null(model.CountryCode);
+        Assert.False(model.RawData.ContainsKey("country_code"));Assert.Null(model.IsPorted);
+        Assert.False(model.RawData.ContainsKey("is_ported"));Assert.Null(model.IsVoip);
+        Assert.False(model.RawData.ContainsKey("is_voip"));Assert.Null(model.LineType);
+        Assert.False(model.RawData.ContainsKey("line_type"));Assert.Null(model.MobileCountryCode);
+        Assert.False(model.RawData.ContainsKey("mobile_country_code"));Assert.Null(model.MobileNetworkCode);
         Assert.False(model.RawData.ContainsKey("mobile_network_code"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new NumberLookupResult { IsValid = true, PhoneNumber = "phone_number" };
+        var model = new NumberLookupResult
+        {
+            IsValid = true,PhoneNumber = "phone_number",
+        };
 
         model.Validate();
     }
@@ -247,32 +184,20 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            IsValid = true,
-            PhoneNumber = "phone_number",
+            IsValid = true,PhoneNumber = "phone_number",
 
-            CarrierName = null,
-            CountryCode = null,
-            IsPorted = null,
-            IsVoip = null,
-            LineType = null,
-            MobileCountryCode = null,
-            MobileNetworkCode = null,
+            CarrierName = null,CountryCode = null,IsPorted = null,IsVoip = null,LineType = null,MobileCountryCode = null,MobileNetworkCode = null,
         };
 
         Assert.Null(model.CarrierName);
-        Assert.True(model.RawData.ContainsKey("carrier_name"));
-        Assert.Null(model.CountryCode);
-        Assert.True(model.RawData.ContainsKey("country_code"));
-        Assert.Null(model.IsPorted);
-        Assert.True(model.RawData.ContainsKey("is_ported"));
-        Assert.Null(model.IsVoip);
-        Assert.True(model.RawData.ContainsKey("is_voip"));
-        Assert.Null(model.LineType);
-        Assert.True(model.RawData.ContainsKey("line_type"));
-        Assert.Null(model.MobileCountryCode);
-        Assert.True(model.RawData.ContainsKey("mobile_country_code"));
-        Assert.Null(model.MobileNetworkCode);
+        Assert.True(model.RawData.ContainsKey("carrier_name"));Assert.Null(model.CountryCode);
+        Assert.True(model.RawData.ContainsKey("country_code"));Assert.Null(model.IsPorted);
+        Assert.True(model.RawData.ContainsKey("is_ported"));Assert.Null(model.IsVoip);
+        Assert.True(model.RawData.ContainsKey("is_voip"));Assert.Null(model.LineType);
+        Assert.True(model.RawData.ContainsKey("line_type"));Assert.Null(model.MobileCountryCode);
+        Assert.True(model.RawData.ContainsKey("mobile_country_code"));Assert.Null(model.MobileNetworkCode);
         Assert.True(model.RawData.ContainsKey("mobile_network_code"));
+
     }
 
     [Fact]
@@ -280,16 +205,9 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            IsValid = true,
-            PhoneNumber = "phone_number",
+            IsValid = true,PhoneNumber = "phone_number",
 
-            CarrierName = null,
-            CountryCode = null,
-            IsPorted = null,
-            IsVoip = null,
-            LineType = null,
-            MobileCountryCode = null,
-            MobileNetworkCode = null,
+            CarrierName = null,CountryCode = null,IsPorted = null,IsVoip = null,LineType = null,MobileCountryCode = null,MobileNetworkCode = null,
         };
 
         model.Validate();
@@ -300,15 +218,7 @@ public class NumberLookupResultTest : TestBase
     {
         var model = new NumberLookupResult
         {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
+            CarrierName = "carrier_name",CountryCode = "country_code",IsPorted = true,IsValid = true,IsVoip = true,LineType = "line_type",MobileCountryCode = "mobile_country_code",MobileNetworkCode = "mobile_network_code",PhoneNumber = "phone_number",
         };
 
         NumberLookupResult copied = new(model);

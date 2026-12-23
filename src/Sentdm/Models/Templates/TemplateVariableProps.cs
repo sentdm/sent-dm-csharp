@@ -10,14 +10,43 @@ namespace Sentdm.Models.Templates;
 [JsonConverter(typeof(JsonModelConverter<TemplateVariableProps, TemplateVariablePropsFromRaw>))]
 public sealed record class TemplateVariableProps : JsonModel
 {
-    public required string MediaType
-    {
-        get
-        {
+    public string? Alt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("mediaType");
+            return this._rawData.GetNullableClass<string>(
+                "alt"
+            );
         }
-        init { this._rawData.Set("mediaType", value); }
+        init { this._rawData.Set("alt", value); }
+    }
+
+    /// <summary>
+    /// Media format. A header media slot can supply a sample without a static URL.
+    /// </summary>
+    public string? MediaType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "mediaType"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("mediaType", value);
+        }
+    }
+
+    public string? Regex {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "regex"
+            );
+        }
+        init { this._rawData.Set("regex", value); }
     }
 
     /// <summary>
@@ -26,106 +55,103 @@ public sealed record class TemplateVariableProps : JsonModel
     /// number or boolean here and normalizes it — see JsonScalarToStringConverter
     /// for why — and guarantees it is always serialized back out as a JSON string.
     /// </summary>
-    public required string Sample
-    {
-        get
-        {
+    public string? Sample {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("sample");
+            return this._rawData.GetNullableClass<string>(
+                "sample"
+            );
         }
-        init { this._rawData.Set("sample", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("sample", value);
+        }
     }
 
-    public required string Url
-    {
-        get
-        {
+    public string? ShortUrl {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("url");
-        }
-        init { this._rawData.Set("url", value); }
-    }
-
-    public required string VariableType
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("variableType");
-        }
-        init { this._rawData.Set("variableType", value); }
-    }
-
-    public string? Alt
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("alt");
-        }
-        init { this._rawData.Set("alt", value); }
-    }
-
-    public string? Regex
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("regex");
-        }
-        init { this._rawData.Set("regex", value); }
-    }
-
-    public string? ShortUrl
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("shortUrl");
+            return this._rawData.GetNullableClass<string>(
+                "shortUrl"
+            );
         }
         init { this._rawData.Set("shortUrl", value); }
+    }
+
+    public string? Url {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("url", value);
+        }
+    }
+
+    public string? VariableType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "variableType"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("variableType", value);
+        }
     }
 
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Alt;
         _ = this.MediaType;
+        _ = this.Regex;
         _ = this.Sample;
+        _ = this.ShortUrl;
         _ = this.Url;
         _ = this.VariableType;
-        _ = this.Alt;
-        _ = this.Regex;
-        _ = this.ShortUrl;
     }
 
-    public TemplateVariableProps() { }
+    public TemplateVariableProps ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateVariableProps(TemplateVariableProps templateVariableProps)
-        : base(templateVariableProps) { }
-#pragma warning restore CS8618
+    public TemplateVariableProps (
+        TemplateVariableProps templateVariableProps
+    ) : base(templateVariableProps)
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateVariableProps(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateVariableProps (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateVariableProps(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateVariableProps (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateVariablePropsFromRaw.FromRawUnchecked"/>
     public static TemplateVariableProps FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateVariablePropsFromRaw : IFromRawJson<TemplateVariableProps>
@@ -133,5 +159,6 @@ class TemplateVariablePropsFromRaw : IFromRawJson<TemplateVariableProps>
     /// <inheritdoc/>
     public TemplateVariableProps FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TemplateVariableProps.FromRawUnchecked(rawData);
+    )
+    =>TemplateVariableProps.FromRawUnchecked(rawData);
 }

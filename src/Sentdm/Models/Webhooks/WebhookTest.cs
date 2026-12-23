@@ -10,17 +10,15 @@ namespace Sentdm.Models.Webhooks;
 [JsonConverter(typeof(JsonModelConverter<WebhookTest, WebhookTestFromRaw>))]
 public sealed record class WebhookTest : JsonModel
 {
-    public string? Message
-    {
-        get
-        {
+    public string? Message {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message");
+            return this._rawData.GetNullableClass<string>(
+                "message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -28,17 +26,15 @@ public sealed record class WebhookTest : JsonModel
         }
     }
 
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -53,37 +49,36 @@ public sealed record class WebhookTest : JsonModel
         _ = this.Success;
     }
 
-    public WebhookTest() { }
+    public WebhookTest ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WebhookTest(WebhookTest webhookTest)
-        : base(webhookTest) { }
-#pragma warning restore CS8618
+    public WebhookTest (WebhookTest webhookTest) : base(webhookTest)
+    {  }
+    #pragma warning restore CS8618
 
-    public WebhookTest(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public WebhookTest (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    WebhookTest(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    WebhookTest (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="WebhookTestFromRaw.FromRawUnchecked"/>
-    public static WebhookTest FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static WebhookTest FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class WebhookTestFromRaw : IFromRawJson<WebhookTest>
 {
     /// <inheritdoc/>
-    public WebhookTest FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        WebhookTest.FromRawUnchecked(rawData);
+    public WebhookTest FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>WebhookTest.FromRawUnchecked(rawData);
 }

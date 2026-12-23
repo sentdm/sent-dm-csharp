@@ -38,12 +38,12 @@ public sealed record class ContactEventPayload : JsonModel
     /// stamped in the same second as unordered and read the contact resource to
     /// settle them.
     /// </summary>
-    public required bool OptOut
-    {
-        get
-        {
+    public required bool OptOut {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<bool>("opt_out");
+            return this._rawData.GetNotNullStruct<bool>(
+                "opt_out"
+            );
         }
         init { this._rawData.Set("opt_out", value); }
     }
@@ -51,15 +51,16 @@ public sealed record class ContactEventPayload : JsonModel
     /// <summary>
     /// How the signal reached us. INBOUND_KEYWORD means the contact sent a message
     /// whose text matched one of the keywords; PROVIDER_SIGNAL means the network
-    /// reported it. A provider signal usually carries no message_id or text, so read
-    /// both for null rather than inferring them from this field.
+    /// reported it; AGENT means a Sent agent opted the contact out. A provider signal
+    /// usually carries no message_id or text, so read both for null rather than
+    /// inferring them from this field.
     /// </summary>
-    public required string Source
-    {
-        get
-        {
+    public required string Source {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("source");
+            return this._rawData.GetNotNullClass<string>(
+                "source"
+            );
         }
         init { this._rawData.Set("source", value); }
     }
@@ -67,17 +68,15 @@ public sealed record class ContactEventPayload : JsonModel
     /// <summary>
     /// The account the contact belongs to. Present so one endpoint can serve several accounts.
     /// </summary>
-    public string? AccountID
-    {
-        get
-        {
+    public string? AccountID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("account_id");
+            return this._rawData.GetNullableClass<string>(
+                "account_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -88,17 +87,15 @@ public sealed record class ContactEventPayload : JsonModel
     /// <summary>
     /// The RCS agent the signal reached, when it reached one.              Omitted
     /// entirely on channels that have no agent, rather than sent as null — an SMS
-    /// or WhatsApp payload does not carry this key at all. On RCS it is the counterpart
-    /// to To: a contact reaches an agent rather than a number, so exactly one of
-    /// the two is populated and never both. If you run more than one agent, this
-    /// is what tells you which of them the contact acted on.
+    /// or WhatsApp payload does not carry this key at all. On RCS, To is null. An
+    /// agent-triggered opt-out can also omit the RCS agent ID.
     /// </summary>
-    public string? AgentID
-    {
-        get
-        {
+    public string? AgentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("agent_id");
+            return this._rawData.GetNullableClass<string>(
+                "agent_id"
+            );
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -106,17 +103,15 @@ public sealed record class ContactEventPayload : JsonModel
     /// <summary>
     /// The channel the signal arrived on, for example sms or whatsapp.
     /// </summary>
-    public string? Channel
-    {
-        get
-        {
+    public string? Channel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("channel");
+            return this._rawData.GetNullableClass<string>(
+                "channel"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -130,17 +125,15 @@ public sealed record class ContactEventPayload : JsonModel
     /// contact is created if it does not exist yet, so this identifier is always
     /// resolvable against the contacts API.
     /// </summary>
-    public string? ContactID
-    {
-        get
-        {
+    public string? ContactID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("contact_id");
+            return this._rawData.GetNullableClass<string>(
+                "contact_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -152,17 +145,15 @@ public sealed record class ContactEventPayload : JsonModel
     /// The contact's number, in E.164 format with the leading + — who raised the
     /// signal. The same party message.received publishes as inbound_number.
     /// </summary>
-    public string? From
-    {
-        get
-        {
+    public string? From {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("from");
+            return this._rawData.GetNullableClass<string>(
+                "from"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -179,12 +170,12 @@ public sealed record class ContactEventPayload : JsonModel
     /// number. The field is always present, so read it and check for null rather
     /// than checking whether the key exists.
     /// </summary>
-    public string? MessageID
-    {
-        get
-        {
+    public string? MessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNullableClass<string>(
+                "message_id"
+            );
         }
         init { this._rawData.Set("message_id", value); }
     }
@@ -200,12 +191,12 @@ public sealed record class ContactEventPayload : JsonModel
     /// was involved — a network-reported opt-out matches no keyword. The field is
     /// always present, so read it and check for null.
     /// </summary>
-    public string? TemplateID
-    {
-        get
-        {
+    public string? TemplateID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_id");
+            return this._rawData.GetNullableClass<string>(
+                "template_id"
+            );
         }
         init { this._rawData.Set("template_id", value); }
     }
@@ -215,12 +206,12 @@ public sealed record class ContactEventPayload : JsonModel
     /// the signal did not arrive as text. The field is always present, so read it
     /// and check for null rather than checking whether the key exists.
     /// </summary>
-    public string? Text
-    {
-        get
-        {
+    public string? Text {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("text");
+            return this._rawData.GetNullableClass<string>(
+                "text"
+            );
         }
         init { this._rawData.Set("text", value); }
     }
@@ -237,12 +228,12 @@ public sealed record class ContactEventPayload : JsonModel
     /// no receiving number at all. The field is always present, so read it and check
     /// for null rather than checking whether the key exists.
     /// </summary>
-    public string? To
-    {
-        get
-        {
+    public string? To {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("to");
+            return this._rawData.GetNullableClass<string>(
+                "to"
+            );
         }
         init { this._rawData.Set("to", value); }
     }
@@ -263,39 +254,40 @@ public sealed record class ContactEventPayload : JsonModel
         _ = this.To;
     }
 
-    public ContactEventPayload() { }
+    public ContactEventPayload ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ContactEventPayload(ContactEventPayload contactEventPayload)
-        : base(contactEventPayload) { }
-#pragma warning restore CS8618
+    public ContactEventPayload (ContactEventPayload contactEventPayload) : base(
+        contactEventPayload
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public ContactEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ContactEventPayload (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ContactEventPayload(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ContactEventPayload (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ContactEventPayloadFromRaw.FromRawUnchecked"/>
     public static ContactEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ContactEventPayloadFromRaw : IFromRawJson<ContactEventPayload>
 {
     /// <inheritdoc/>
-    public ContactEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ContactEventPayload.FromRawUnchecked(rawData);
+    public ContactEventPayload FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>ContactEventPayload.FromRawUnchecked(rawData);
 }

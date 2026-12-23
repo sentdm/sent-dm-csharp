@@ -9,7 +9,10 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ProfileCompletionAccepted { Message = "message" };
+        var model = new ProfileCompletionAccepted
+        {
+            Message = "message",
+        };
 
         string expectedMessage = "message";
 
@@ -19,13 +22,13 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ProfileCompletionAccepted { Message = "message" };
+        var model = new ProfileCompletionAccepted
+        {
+            Message = "message",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileCompletionAccepted>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ProfileCompletionAccepted>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -33,13 +36,13 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ProfileCompletionAccepted { Message = "message" };
+        var model = new ProfileCompletionAccepted
+        {
+            Message = "message",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileCompletionAccepted>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ProfileCompletionAccepted>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedMessage = "message";
@@ -50,7 +53,10 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ProfileCompletionAccepted { Message = "message" };
+        var model = new ProfileCompletionAccepted
+        {
+            Message = "message",
+        };
 
         model.Validate();
     }
@@ -58,16 +64,23 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ProfileCompletionAccepted { };
+        var model = new ProfileCompletionAccepted
+        {
+
+        };
 
         Assert.Null(model.Message);
         Assert.False(model.RawData.ContainsKey("message"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ProfileCompletionAccepted { };
+        var model = new ProfileCompletionAccepted
+        {
+
+        };
 
         model.Validate();
     }
@@ -77,12 +90,15 @@ public class ProfileCompletionAcceptedTest : TestBase
     {
         var model = new ProfileCompletionAccepted
         {
+
+
             // Null should be interpreted as omitted for these properties
             Message = null,
         };
 
         Assert.Null(model.Message);
         Assert.False(model.RawData.ContainsKey("message"));
+
     }
 
     [Fact]
@@ -90,6 +106,8 @@ public class ProfileCompletionAcceptedTest : TestBase
     {
         var model = new ProfileCompletionAccepted
         {
+
+
             // Null should be interpreted as omitted for these properties
             Message = null,
         };
@@ -100,7 +118,10 @@ public class ProfileCompletionAcceptedTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ProfileCompletionAccepted { Message = "message" };
+        var model = new ProfileCompletionAccepted
+        {
+            Message = "message",
+        };
 
         ProfileCompletionAccepted copied = new(model);
 

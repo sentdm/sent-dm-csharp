@@ -27,12 +27,12 @@ public sealed record class TemplateBody : JsonModel
     /// copy, a subject or attachments. When present it replaces that body on MMS
     /// rather than adding to it.
     /// </summary>
-    public TemplateMmsBodyContent? Mms
-    {
-        get
-        {
+    public TemplateMmsBodyContent? Mms {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateMmsBodyContent>("mms");
+            return this._rawData.GetNullableClass<TemplateMmsBodyContent>(
+                "mms"
+            );
         }
         init { this._rawData.Set("mms", value); }
     }
@@ -40,12 +40,12 @@ public sealed record class TemplateBody : JsonModel
     /// <summary>
     /// The shared body, used for every channel. One half of the choice described above.
     /// </summary>
-    public TemplateBodyContent? MultiChannel
-    {
-        get
-        {
+    public TemplateBodyContent? MultiChannel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateBodyContent>("multiChannel");
+            return this._rawData.GetNullableClass<TemplateBodyContent>(
+                "multiChannel"
+            );
         }
         init { this._rawData.Set("multiChannel", value); }
     }
@@ -55,12 +55,12 @@ public sealed record class TemplateBody : JsonModel
     /// true override: optional on top of either strategy, but it cannot be the only
     /// body present. Its length cap is the higher one described on Template.
     /// </summary>
-    public TemplateBodyContent? Rcs
-    {
-        get
-        {
+    public TemplateBodyContent? Rcs {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateBodyContent>("rcs");
+            return this._rawData.GetNullableClass<TemplateBodyContent>(
+                "rcs"
+            );
         }
         init { this._rawData.Set("rcs", value); }
     }
@@ -68,12 +68,12 @@ public sealed record class TemplateBody : JsonModel
     /// <summary>
     /// The SMS body. It does not override multiChannel, it replaces it.
     /// </summary>
-    public TemplateBodyContent? Sms
-    {
-        get
-        {
+    public TemplateBodyContent? Sms {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateBodyContent>("sms");
+            return this._rawData.GetNullableClass<TemplateBodyContent>(
+                "sms"
+            );
         }
         init { this._rawData.Set("sms", value); }
     }
@@ -81,12 +81,12 @@ public sealed record class TemplateBody : JsonModel
     /// <summary>
     /// The WhatsApp body. It does not override multiChannel, it replaces it.
     /// </summary>
-    public TemplateBodyContent? Whatsapp
-    {
-        get
-        {
+    public TemplateBodyContent? Whatsapp {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateBodyContent>("whatsapp");
+            return this._rawData.GetNullableClass<TemplateBodyContent>(
+                "whatsapp"
+            );
         }
         init { this._rawData.Set("whatsapp", value); }
     }
@@ -101,37 +101,36 @@ public sealed record class TemplateBody : JsonModel
         this.Whatsapp?.Validate();
     }
 
-    public TemplateBody() { }
+    public TemplateBody ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateBody(TemplateBody templateBody)
-        : base(templateBody) { }
-#pragma warning restore CS8618
+    public TemplateBody (TemplateBody templateBody) : base(templateBody)
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateBody(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateBody (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateBody(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateBody (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateBodyFromRaw.FromRawUnchecked"/>
-    public static TemplateBody FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static TemplateBody FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateBodyFromRaw : IFromRawJson<TemplateBody>
 {
     /// <inheritdoc/>
-    public TemplateBody FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateBody.FromRawUnchecked(rawData);
+    public TemplateBody FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>TemplateBody.FromRawUnchecked(rawData);
 }

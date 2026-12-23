@@ -11,17 +11,7 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         bool expectedOptOut = true;
@@ -54,24 +44,11 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -81,24 +58,11 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         bool expectedOptOut = true;
@@ -131,17 +95,7 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         model.Validate();
@@ -152,23 +106,15 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AgentID = "agent_id",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AgentID = "agent_id",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.ContactID);
-        Assert.False(model.RawData.ContainsKey("contact_id"));
-        Assert.Null(model.From);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.ContactID);
+        Assert.False(model.RawData.ContainsKey("contact_id"));Assert.Null(model.From);
         Assert.False(model.RawData.ContainsKey("from"));
+
     }
 
     [Fact]
@@ -176,13 +122,7 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AgentID = "agent_id",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AgentID = "agent_id",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         model.Validate();
@@ -193,29 +133,18 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AgentID = "agent_id",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AgentID = "agent_id",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Channel = null,
-            ContactID = null,
-            From = null,
+            AccountID = null,Channel = null,ContactID = null,From = null,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.ContactID);
-        Assert.False(model.RawData.ContainsKey("contact_id"));
-        Assert.Null(model.From);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.ContactID);
+        Assert.False(model.RawData.ContainsKey("contact_id"));Assert.Null(model.From);
         Assert.False(model.RawData.ContainsKey("from"));
+
     }
 
     [Fact]
@@ -223,19 +152,10 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AgentID = "agent_id",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AgentID = "agent_id",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            Channel = null,
-            ContactID = null,
-            From = null,
+            AccountID = null,Channel = null,ContactID = null,From = null,
         };
 
         model.Validate();
@@ -246,24 +166,16 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",
         };
 
         Assert.Null(model.AgentID);
-        Assert.False(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.MessageID);
-        Assert.False(model.RawData.ContainsKey("message_id"));
-        Assert.Null(model.TemplateID);
-        Assert.False(model.RawData.ContainsKey("template_id"));
-        Assert.Null(model.Text);
-        Assert.False(model.RawData.ContainsKey("text"));
-        Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("agent_id"));Assert.Null(model.MessageID);
+        Assert.False(model.RawData.ContainsKey("message_id"));Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));Assert.Null(model.Text);
+        Assert.False(model.RawData.ContainsKey("text"));Assert.Null(model.To);
         Assert.False(model.RawData.ContainsKey("to"));
+
     }
 
     [Fact]
@@ -271,12 +183,7 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",
         };
 
         model.Validate();
@@ -287,30 +194,18 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",
 
-            AgentID = null,
-            MessageID = null,
-            TemplateID = null,
-            Text = null,
-            To = null,
+            AgentID = null,MessageID = null,TemplateID = null,Text = null,To = null,
         };
 
         Assert.Null(model.AgentID);
-        Assert.True(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.MessageID);
-        Assert.True(model.RawData.ContainsKey("message_id"));
-        Assert.Null(model.TemplateID);
-        Assert.True(model.RawData.ContainsKey("template_id"));
-        Assert.Null(model.Text);
-        Assert.True(model.RawData.ContainsKey("text"));
-        Assert.Null(model.To);
+        Assert.True(model.RawData.ContainsKey("agent_id"));Assert.Null(model.MessageID);
+        Assert.True(model.RawData.ContainsKey("message_id"));Assert.Null(model.TemplateID);
+        Assert.True(model.RawData.ContainsKey("template_id"));Assert.Null(model.Text);
+        Assert.True(model.RawData.ContainsKey("text"));Assert.Null(model.To);
         Assert.True(model.RawData.ContainsKey("to"));
+
     }
 
     [Fact]
@@ -318,18 +213,9 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",
 
-            AgentID = null,
-            MessageID = null,
-            TemplateID = null,
-            Text = null,
-            To = null,
+            AgentID = null,MessageID = null,TemplateID = null,Text = null,To = null,
         };
 
         model.Validate();
@@ -340,17 +226,7 @@ public class ContactEventPayloadTest : TestBase
     {
         var model = new ContactEventPayload
         {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
+            OptOut = true,Source = "source",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Channel = "channel",ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",From = "from",MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Text = "text",To = "to",
         };
 
         ContactEventPayload copied = new(model);

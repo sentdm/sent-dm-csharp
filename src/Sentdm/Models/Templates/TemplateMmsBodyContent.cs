@@ -25,14 +25,10 @@ public sealed record class TemplateMmsBodyContent : JsonModel
 {
     /// <summary>
     /// The body copy, with variables written as {{index:variable}}.
-    ///  Length cap depends on which channel this body belongs to: TemplateContentLimits.MaxBodyLength
-    /// (1024) for multiChannel, sms and whatsapp — Meta's BODY limit, which a multiChannel
-    /// body may be delivered under — and TemplateContentLimits.MaxRcsBodyLength
-    /// (3072) for an rcs body, which never reaches Meta. The maxLength advertised
-    /// on this schema is the 1024 one, because all four channel bodies share this
-    /// single schema — an rcs body between the two is accepted.              Meta
-    /// requires every variable to carry surrounding context, so a body is refused
-    /// unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
+    ///  Up to 1,024 characters for multiChannel, sms and whatsapp, 1,600 for mms
+    /// and 3,072 for rcs. MMS may omit text when it supplies an attachment.
+    ///         Meta requires every variable to carry surrounding context, so a body
+    /// is refused unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
     /// At least one letter before the first variable and after the last — trailing
     /// punctuation such as "... {{1:variable}}." does not count. At least (2 × variable
     /// count) + 1 words once the placeholders are removed. No two variables adjacent
@@ -42,14 +38,20 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public required string Template
-    {
-        get
-        {
+    public string? Template {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("template");
+            return this._rawData.GetNullableClass<string>(
+                "template"
+            );
         }
-        init { this._rawData.Set("template", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("template", value);
+        }
     }
 
     /// <summary>
@@ -57,12 +59,12 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// it in when reading stored bodies saved without it; the template editor refuses
     /// to load a body with no type.
     /// </summary>
-    public string? Type
-    {
-        get
-        {
+    public string? Type {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("type");
+            return this._rawData.GetNullableClass<string>(
+                "type"
+            );
         }
         init { this._rawData.Set("type", value); }
     }
@@ -70,15 +72,14 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// <summary>
     /// The variables referenced by the body copy, one entry per {{index:variable}} placeholder.
     /// </summary>
-    public IReadOnlyList<TemplateVariable>? Variables
-    {
-        get
-        {
+    public IReadOnlyList<TemplateVariable>? Variables {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>("variables");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>(
+                "variables"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<TemplateVariable>?>(
                 "variables",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -91,15 +92,14 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// media_urls on the request replaces this list rather than adding to it, so
     /// a template can hold a default creative and a caller can still send something recipient-specific.
     /// </summary>
-    public IReadOnlyList<TemplateMediaItem>? Media
-    {
-        get
-        {
+    public IReadOnlyList<TemplateMediaItem>? Media {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateMediaItem>>("media");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateMediaItem>>(
+                "media"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<TemplateMediaItem>?>(
                 "media",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -114,25 +114,23 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// Meta's 60-character cap plus its no-newline, no-emoji text rules, none of
     /// which describe an MMS subject.
     /// </summary>
-    public string? Subject
-    {
-        get
-        {
+    public string? Subject {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("subject");
+            return this._rawData.GetNullableClass<string>(
+                "subject"
+            );
         }
         init { this._rawData.Set("subject", value); }
     }
 
-    public static implicit operator TemplateBodyContent(
+    public static implicit operator TemplateBodyContent (
         TemplateMmsBodyContent templateMmsBodyContent
-    ) =>
-        new()
-        {
-            Template = templateMmsBodyContent.Template,
-            Type = templateMmsBodyContent.Type,
-            Variables = templateMmsBodyContent.Variables,
-        };
+    )=> new() {
+        Template = templateMmsBodyContent.Template,
+        Type = templateMmsBodyContent.Type,
+        Variables = templateMmsBodyContent.Variables
+    } ;
 
     /// <inheritdoc/>
     public override void Validate()
@@ -150,41 +148,33 @@ public sealed record class TemplateMmsBodyContent : JsonModel
         _ = this.Subject;
     }
 
-    public TemplateMmsBodyContent() { }
+    public TemplateMmsBodyContent ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateMmsBodyContent(TemplateMmsBodyContent templateMmsBodyContent)
-        : base(templateMmsBodyContent) { }
-#pragma warning restore CS8618
+    public TemplateMmsBodyContent (
+        TemplateMmsBodyContent templateMmsBodyContent
+    ) : base(templateMmsBodyContent)
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateMmsBodyContent(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateMmsBodyContent (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateMmsBodyContent(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateMmsBodyContent (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateMmsBodyContentFromRaw.FromRawUnchecked"/>
     public static TemplateMmsBodyContent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public TemplateMmsBodyContent(string template)
-        : this()
-    {
-        this.Template = template;
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateMmsBodyContentFromRaw : IFromRawJson<TemplateMmsBodyContent>
@@ -192,7 +182,8 @@ class TemplateMmsBodyContentFromRaw : IFromRawJson<TemplateMmsBodyContent>
     /// <inheritdoc/>
     public TemplateMmsBodyContent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TemplateMmsBodyContent.FromRawUnchecked(rawData);
+    )
+    =>TemplateMmsBodyContent.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -207,12 +198,7 @@ class TemplateMmsBodyContentFromRaw : IFromRawJson<TemplateMmsBodyContent>
 /// The two extra members are what the MMS strategy and the provider request need
 /// on top.
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties,
-        SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties, SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw>))]
 public sealed record class SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties : JsonModel
 {
     /// <summary>
@@ -220,15 +206,14 @@ public sealed record class SentDmServicesCommonEntitiesTemplateMmsBodyContentPro
     /// media_urls on the request replaces this list rather than adding to it, so
     /// a template can hold a default creative and a caller can still send something recipient-specific.
     /// </summary>
-    public IReadOnlyList<TemplateMediaItem>? Media
-    {
-        get
-        {
+    public IReadOnlyList<TemplateMediaItem>? Media {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateMediaItem>>("media");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateMediaItem>>(
+                "media"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<TemplateMediaItem>?>(
                 "media",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -243,12 +228,12 @@ public sealed record class SentDmServicesCommonEntitiesTemplateMmsBodyContentPro
     /// Meta's 60-character cap plus its no-newline, no-emoji text rules, none of
     /// which describe an MMS subject.
     /// </summary>
-    public string? Subject
-    {
-        get
-        {
+    public string? Subject {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("subject");
+            return this._rawData.GetNullableClass<string>(
+                "subject"
+            );
         }
         init { this._rawData.Set("subject", value); }
     }
@@ -263,47 +248,40 @@ public sealed record class SentDmServicesCommonEntitiesTemplateMmsBodyContentPro
         _ = this.Subject;
     }
 
-    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties() { }
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties(
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
         SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties sentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
-    )
-        : base(sentDmServicesCommonEntitiesTemplateMmsBodyContentProperties) { }
-#pragma warning restore CS8618
+    ) : base(sentDmServicesCommonEntitiesTemplateMmsBodyContentProperties)
+    {  }
+    #pragma warning restore CS8618
 
-    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties(
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        this._rawData = new(rawData);
-    }
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties(
+    SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
         FrozenDictionary<string, JsonElement> rawData
     )
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw.FromRawUnchecked"/>
     public static SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw
-    : IFromRawJson<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+}class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw : IFromRawJson<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>
 {
     /// <inheritdoc/>
     public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties.FromRawUnchecked(rawData);
+    )
+    =>SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties.FromRawUnchecked(rawData);
 }

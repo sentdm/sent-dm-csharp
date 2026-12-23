@@ -11,23 +11,18 @@ namespace Sentdm.Models.Messages;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        ApiResponseOfMessageActivities,
-        ApiResponseOfMessageActivitiesFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfMessageActivities, ApiResponseOfMessageActivitiesFromRaw>))]
 public sealed record class ApiResponseOfMessageActivities : JsonModel
 {
     /// <summary>
     /// Response for GET /messages/{id}/activities
     /// </summary>
-    public MessageActivities? Data
-    {
-        get
-        {
+    public MessageActivities? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MessageActivities>("data");
+            return this._rawData.GetNullableClass<MessageActivities>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -35,12 +30,12 @@ public sealed record class ApiResponseOfMessageActivities : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -48,17 +43,15 @@ public sealed record class ApiResponseOfMessageActivities : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -69,17 +62,15 @@ public sealed record class ApiResponseOfMessageActivities : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -96,36 +87,35 @@ public sealed record class ApiResponseOfMessageActivities : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfMessageActivities() { }
+    public ApiResponseOfMessageActivities ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfMessageActivities(
+    public ApiResponseOfMessageActivities (
         ApiResponseOfMessageActivities apiResponseOfMessageActivities
+    ) : base(apiResponseOfMessageActivities)
+    {  }
+    #pragma warning restore CS8618
+
+    public ApiResponseOfMessageActivities (
+        IReadOnlyDictionary<string, JsonElement> rawData
     )
-        : base(apiResponseOfMessageActivities) { }
-#pragma warning restore CS8618
+    { this._rawData = new(rawData); }
 
-    public ApiResponseOfMessageActivities(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfMessageActivities(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfMessageActivities (
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfMessageActivitiesFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfMessageActivities FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfMessageActivitiesFromRaw : IFromRawJson<ApiResponseOfMessageActivities>
@@ -133,5 +123,6 @@ class ApiResponseOfMessageActivitiesFromRaw : IFromRawJson<ApiResponseOfMessageA
     /// <inheritdoc/>
     public ApiResponseOfMessageActivities FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfMessageActivities.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfMessageActivities.FromRawUnchecked(rawData);
 }

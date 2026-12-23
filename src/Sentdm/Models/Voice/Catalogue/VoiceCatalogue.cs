@@ -18,17 +18,15 @@ public sealed record class VoiceCatalogue : JsonModel
     /// <summary>
     /// BCP 47 tags accepted as speech.language.
     /// </summary>
-    public IReadOnlyList<string>? Languages
-    {
-        get
-        {
+    public IReadOnlyList<string>? Languages {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>("languages");
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
+                "languages"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -39,17 +37,15 @@ public sealed record class VoiceCatalogue : JsonModel
         }
     }
 
-    public IReadOnlyList<VoiceCatalogueVoice>? Voices
-    {
-        get
-        {
+    public IReadOnlyList<VoiceCatalogueVoice>? Voices {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<VoiceCatalogueVoice>>("voices");
+            return this._rawData.GetNullableStruct<ImmutableArray<VoiceCatalogueVoice>>(
+                "voices"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -70,37 +66,36 @@ public sealed record class VoiceCatalogue : JsonModel
         }
     }
 
-    public VoiceCatalogue() { }
+    public VoiceCatalogue ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCatalogue(VoiceCatalogue voiceCatalogue)
-        : base(voiceCatalogue) { }
-#pragma warning restore CS8618
+    public VoiceCatalogue (VoiceCatalogue voiceCatalogue) : base(voiceCatalogue)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceCatalogue(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceCatalogue (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCatalogue(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceCatalogue (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceCatalogueFromRaw.FromRawUnchecked"/>
-    public static VoiceCatalogue FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static VoiceCatalogue FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceCatalogueFromRaw : IFromRawJson<VoiceCatalogue>
 {
     /// <inheritdoc/>
-    public VoiceCatalogue FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceCatalogue.FromRawUnchecked(rawData);
+    public VoiceCatalogue FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceCatalogue.FromRawUnchecked(rawData);
 }

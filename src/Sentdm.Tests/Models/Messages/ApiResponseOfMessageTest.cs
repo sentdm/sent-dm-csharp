@@ -40,16 +40,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -58,6 +96,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -70,25 +109,29 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Message expectedData = new()
@@ -117,16 +160,54 @@ public class ApiResponseOfMessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new() { Type = "type", Url = "url" },
+                HeaderMedia = new()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
                 Media =
                 [
                     new()
@@ -135,6 +216,7 @@ public class ApiResponseOfMessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -147,6 +229,7 @@ public class ApiResponseOfMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -155,7 +238,13 @@ public class ApiResponseOfMessageTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -204,16 +293,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -222,6 +349,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -234,32 +362,33 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessage>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessage>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -295,16 +424,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -313,6 +480,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -325,32 +493,33 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessage>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessage>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         Message expectedData = new()
@@ -379,16 +548,54 @@ public class ApiResponseOfMessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new() { Type = "type", Url = "url" },
+                HeaderMedia = new()
+                {
+                    Type = "type",
+                    Url = "url",
+                },
                 Media =
                 [
                     new()
@@ -397,6 +604,7 @@ public class ApiResponseOfMessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -409,6 +617,7 @@ public class ApiResponseOfMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -417,7 +626,13 @@ public class ApiResponseOfMessageTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -466,16 +681,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -484,6 +737,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -496,25 +750,29 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -551,16 +809,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -569,6 +865,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -581,24 +878,30 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -632,16 +935,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -650,6 +991,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -662,15 +1004,21 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -710,16 +1058,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -728,6 +1114,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -740,28 +1127,33 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -795,16 +1187,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -813,6 +1243,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -825,22 +1256,27 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -856,14 +1292,13 @@ public class ApiResponseOfMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -876,8 +1311,7 @@ public class ApiResponseOfMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -893,17 +1327,15 @@ public class ApiResponseOfMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -916,11 +1348,9 @@ public class ApiResponseOfMessageTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -957,16 +1387,54 @@ public class ApiResponseOfMessageTest : TestBase
                     [
                         new()
                         {
+                            Event = new()
+                            {
+                                Description = "description",
+                                End = "end",
+                                Start = "start",
+                                Title = "title",
+                            },
+                            Location = new()
+                            {
+                                Label = "label",
+                                Latitude = "latitude",
+                                Longitude = "longitude",
+                            },
                             PostbackData = "postbackData",
                             Text = "text",
                             Type = "type",
                             Value = "value",
+                            Webview = "webview",
+                        },
+                    ],
+                    CardCount = 0,
+                    CardMedia =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            MimeType = "mimeType",
+                            SizeBytes = 0,
+                            SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
+                            Url = "url",
                         },
                     ],
                     Content = "content",
+                    FlowResponse = new()
+                    {
+                        Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        FlowID = "flowId",
+                        InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new() { Type = "type", Url = "url" },
+                    HeaderMedia = new()
+                    {
+                        Type = "type",
+                        Url = "url",
+                    },
                     Media =
                     [
                         new()
@@ -975,6 +1443,7 @@ public class ApiResponseOfMessageTest : TestBase
                             MimeType = "mimeType",
                             SizeBytes = 0,
                             SourceHashSha256 = "sourceHashSha256",
+                            ThumbnailUrl = "thumbnailUrl",
                             Url = "url",
                         },
                     ],
@@ -987,25 +1456,29 @@ public class ApiResponseOfMessageTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 RegionCode = "region_code",
+                ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = "status",
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfMessage copied = new(model);

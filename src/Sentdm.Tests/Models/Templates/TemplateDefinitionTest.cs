@@ -25,19 +25,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -51,13 +58,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -75,13 +82,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -99,13 +106,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -123,38 +130,40 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            AuthenticationConfig = new()
+            },AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
-            },
-            Buttons =
+            },Buttons =
             [
                 new()
                 {
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -163,31 +172,25 @@ public class TemplateDefinitionTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
+            ],DefinitionVersion = "definitionVersion",Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -196,23 +199,21 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-            Header = new()
+            },Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -221,6 +222,7 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -229,13 +231,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -257,19 +259,26 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "url" }],
+                Media =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
+                    },
+                ],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -283,13 +292,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -307,13 +316,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -331,13 +340,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -355,13 +364,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -381,12 +390,16 @@ public class TemplateDefinitionTest : TestBase
                 Props = new()
                 {
                     ActiveFor = 1,
+                    AutofillText = "autofillText",
                     CountryCode = "x",
                     OfferCode = "x",
+                    OtpType = "otpType",
+                    PackageName = "packageName",
                     PhoneNumber = "x",
                     QuickReplyType = "x",
+                    SignatureHash = "signatureHash",
                     Text = "text",
-                    Url = "url",
+                    Url = "https://",
                     UrlType = "x",
                     Variables =
                     [
@@ -395,22 +408,18 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    AutofillText = "autofillText",
-                    OtpType = "otpType",
-                    PackageName = "packageName",
-                    SignatureHash = "signatureHash",
                 },
                 Type = "x",
                 ID = 0,
@@ -419,7 +428,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -428,13 +437,13 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -443,8 +452,7 @@ public class TemplateDefinitionTest : TestBase
         };
         TemplateHeader expectedHeader = new()
         {
-            Template = "template",
-            ExampleUrl = "example_url",
+            ExampleUrl = "https://example.com",
             Location = new()
             {
                 Address = "x",
@@ -453,6 +461,7 @@ public class TemplateDefinitionTest : TestBase
                 Name = "x",
             },
             StaticResource = true,
+            Template = "template",
             Type = "type",
             Variables =
             [
@@ -461,13 +470,13 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -506,19 +515,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -532,13 +548,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -556,13 +572,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -580,13 +596,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -604,38 +620,40 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            AuthenticationConfig = new()
+            },AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
-            },
-            Buttons =
+            },Buttons =
             [
                 new()
                 {
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -644,31 +662,25 @@ public class TemplateDefinitionTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
+            ],DefinitionVersion = "definitionVersion",Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -677,23 +689,21 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-            Header = new()
+            },Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -702,6 +712,7 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -710,13 +721,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -726,10 +737,7 @@ public class TemplateDefinitionTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -752,19 +760,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -778,13 +793,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -802,13 +817,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -826,13 +841,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -850,38 +865,40 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            AuthenticationConfig = new()
+            },AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
-            },
-            Buttons =
+            },Buttons =
             [
                 new()
                 {
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -890,31 +907,25 @@ public class TemplateDefinitionTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
+            ],DefinitionVersion = "definitionVersion",Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -923,23 +934,21 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-            Header = new()
+            },Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -948,6 +957,7 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -956,13 +966,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -972,10 +982,7 @@ public class TemplateDefinitionTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         TemplateBody expectedBody = new()
@@ -991,19 +998,26 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                Media = [new() { MediaType = "mediaType", Url = "url" }],
+                Media =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
+                    },
+                ],
                 Subject = "subject",
             },
             MultiChannel = new()
@@ -1017,13 +1031,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1041,13 +1055,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1065,13 +1079,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1089,13 +1103,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1115,12 +1129,16 @@ public class TemplateDefinitionTest : TestBase
                 Props = new()
                 {
                     ActiveFor = 1,
+                    AutofillText = "autofillText",
                     CountryCode = "x",
                     OfferCode = "x",
+                    OtpType = "otpType",
+                    PackageName = "packageName",
                     PhoneNumber = "x",
                     QuickReplyType = "x",
+                    SignatureHash = "signatureHash",
                     Text = "text",
-                    Url = "url",
+                    Url = "https://",
                     UrlType = "x",
                     Variables =
                     [
@@ -1129,22 +1147,18 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    AutofillText = "autofillText",
-                    OtpType = "otpType",
-                    PackageName = "packageName",
-                    SignatureHash = "signatureHash",
                 },
                 Type = "x",
                 ID = 0,
@@ -1153,7 +1167,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -1162,13 +1176,13 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1177,8 +1191,7 @@ public class TemplateDefinitionTest : TestBase
         };
         TemplateHeader expectedHeader = new()
         {
-            Template = "template",
-            ExampleUrl = "example_url",
+            ExampleUrl = "https://example.com",
             Location = new()
             {
                 Address = "x",
@@ -1187,6 +1200,7 @@ public class TemplateDefinitionTest : TestBase
                 Name = "x",
             },
             StaticResource = true,
+            Template = "template",
             Type = "type",
             Variables =
             [
@@ -1195,13 +1209,13 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1240,19 +1254,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1266,13 +1287,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1290,13 +1311,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1314,13 +1335,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1338,38 +1359,40 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            AuthenticationConfig = new()
+            },AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
-            },
-            Buttons =
+            },Buttons =
             [
                 new()
                 {
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -1378,31 +1401,25 @@ public class TemplateDefinitionTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
+            ],DefinitionVersion = "definitionVersion",Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -1411,23 +1428,21 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-            Header = new()
+            },Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -1436,6 +1451,7 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -1444,13 +1460,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1480,19 +1496,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1506,13 +1529,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1530,13 +1553,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1554,13 +1577,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1578,13 +1601,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1595,15 +1618,12 @@ public class TemplateDefinitionTest : TestBase
         };
 
         Assert.Null(model.AuthenticationConfig);
-        Assert.False(model.RawData.ContainsKey("authenticationConfig"));
-        Assert.Null(model.Buttons);
-        Assert.False(model.RawData.ContainsKey("buttons"));
-        Assert.Null(model.DefinitionVersion);
-        Assert.False(model.RawData.ContainsKey("definitionVersion"));
-        Assert.Null(model.Footer);
-        Assert.False(model.RawData.ContainsKey("footer"));
-        Assert.Null(model.Header);
+        Assert.False(model.RawData.ContainsKey("authenticationConfig"));Assert.Null(model.Buttons);
+        Assert.False(model.RawData.ContainsKey("buttons"));Assert.Null(model.DefinitionVersion);
+        Assert.False(model.RawData.ContainsKey("definitionVersion"));Assert.Null(model.Footer);
+        Assert.False(model.RawData.ContainsKey("footer"));Assert.Null(model.Header);
         Assert.False(model.RawData.ContainsKey("header"));
+
     }
 
     [Fact]
@@ -1624,19 +1644,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1650,13 +1677,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1674,13 +1701,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1698,13 +1725,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1722,13 +1749,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1759,19 +1786,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1785,13 +1819,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1809,13 +1843,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1833,13 +1867,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1857,13 +1891,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1872,23 +1906,16 @@ public class TemplateDefinitionTest : TestBase
                 },
             },
 
-            AuthenticationConfig = null,
-            Buttons = null,
-            DefinitionVersion = null,
-            Footer = null,
-            Header = null,
+            AuthenticationConfig = null,Buttons = null,DefinitionVersion = null,Footer = null,Header = null,
         };
 
         Assert.Null(model.AuthenticationConfig);
-        Assert.True(model.RawData.ContainsKey("authenticationConfig"));
-        Assert.Null(model.Buttons);
-        Assert.True(model.RawData.ContainsKey("buttons"));
-        Assert.Null(model.DefinitionVersion);
-        Assert.True(model.RawData.ContainsKey("definitionVersion"));
-        Assert.Null(model.Footer);
-        Assert.True(model.RawData.ContainsKey("footer"));
-        Assert.Null(model.Header);
+        Assert.True(model.RawData.ContainsKey("authenticationConfig"));Assert.Null(model.Buttons);
+        Assert.True(model.RawData.ContainsKey("buttons"));Assert.Null(model.DefinitionVersion);
+        Assert.True(model.RawData.ContainsKey("definitionVersion"));Assert.Null(model.Footer);
+        Assert.True(model.RawData.ContainsKey("footer"));Assert.Null(model.Header);
         Assert.True(model.RawData.ContainsKey("header"));
+
     }
 
     [Fact]
@@ -1909,19 +1936,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -1935,13 +1969,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1959,13 +1993,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -1983,13 +2017,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -2007,13 +2041,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -2022,11 +2056,7 @@ public class TemplateDefinitionTest : TestBase
                 },
             },
 
-            AuthenticationConfig = null,
-            Buttons = null,
-            DefinitionVersion = null,
-            Footer = null,
-            Header = null,
+            AuthenticationConfig = null,Buttons = null,DefinitionVersion = null,Footer = null,Header = null,
         };
 
         model.Validate();
@@ -2050,19 +2080,26 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
                     Subject = "subject",
                 },
                 MultiChannel = new()
@@ -2076,13 +2113,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -2100,13 +2137,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -2124,13 +2161,13 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
@@ -2148,38 +2185,40 @@ public class TemplateDefinitionTest : TestBase
                             Name = "x",
                             Props = new()
                             {
+                                Alt = "alt",
                                 MediaType = "x",
+                                Regex = "regex",
                                 Sample = "x",
+                                ShortUrl = "shortUrl",
                                 Url = "x",
                                 VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
                             },
                             Type = "x",
                             ID = 0,
                         },
                     ],
                 },
-            },
-            AuthenticationConfig = new()
+            },AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
-            },
-            Buttons =
+            },Buttons =
             [
                 new()
                 {
                     Props = new()
                     {
                         ActiveFor = 1,
+                        AutofillText = "autofillText",
                         CountryCode = "x",
                         OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
                         PhoneNumber = "x",
                         QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
                         Text = "text",
-                        Url = "url",
+                        Url = "https://",
                         UrlType = "x",
                         Variables =
                         [
@@ -2188,31 +2227,25 @@ public class TemplateDefinitionTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
                     },
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
+            ],DefinitionVersion = "definitionVersion",Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -2221,23 +2254,21 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-            Header = new()
+            },Header = new()
             {
-                Template = "template",
-                ExampleUrl = "example_url",
+                ExampleUrl = "https://example.com",
                 Location = new()
                 {
                     Address = "x",
@@ -2246,6 +2277,7 @@ public class TemplateDefinitionTest : TestBase
                     Name = "x",
                 },
                 StaticResource = true,
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
@@ -2254,13 +2286,13 @@ public class TemplateDefinitionTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,

@@ -18,17 +18,15 @@ public sealed record class UsersList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination
-    {
-        get
-        {
+    public PaginationMeta? Pagination {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
+            return this._rawData.GetNullableClass<PaginationMeta>(
+                "pagination"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -39,17 +37,15 @@ public sealed record class UsersList : JsonModel
     /// <summary>
     /// The users on this page.
     /// </summary>
-    public IReadOnlyList<UserResponse>? Users
-    {
-        get
-        {
+    public IReadOnlyList<UserResponse>? Users {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<UserResponse>>("users");
+            return this._rawData.GetNullableStruct<ImmutableArray<UserResponse>>(
+                "users"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -70,37 +66,36 @@ public sealed record class UsersList : JsonModel
         }
     }
 
-    public UsersList() { }
+    public UsersList ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public UsersList(UsersList usersList)
-        : base(usersList) { }
-#pragma warning restore CS8618
+    public UsersList (UsersList usersList) : base(usersList)
+    {  }
+    #pragma warning restore CS8618
 
-    public UsersList(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public UsersList (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    UsersList(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    UsersList (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="UsersListFromRaw.FromRawUnchecked"/>
-    public static UsersList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static UsersList FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class UsersListFromRaw : IFromRawJson<UsersList>
 {
     /// <inheritdoc/>
-    public UsersList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        UsersList.FromRawUnchecked(rawData);
+    public UsersList FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>UsersList.FromRawUnchecked(rawData);
 }

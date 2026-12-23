@@ -10,17 +10,15 @@ namespace Sentdm.Models.Voice.Agents;
 [JsonConverter(typeof(JsonModelConverter<VoiceAgentTranscripts, VoiceAgentTranscriptsFromRaw>))]
 public sealed record class VoiceAgentTranscripts : JsonModel
 {
-    public int? RetentionDays
-    {
-        get
-        {
+    public int? RetentionDays {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("retention_days");
+            return this._rawData.GetNullableStruct<int>(
+                "retention_days"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -28,17 +26,15 @@ public sealed record class VoiceAgentTranscripts : JsonModel
         }
     }
 
-    public bool? Store
-    {
-        get
-        {
+    public bool? Store {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("store");
+            return this._rawData.GetNullableStruct<bool>(
+                "store"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -53,34 +49,33 @@ public sealed record class VoiceAgentTranscripts : JsonModel
         _ = this.Store;
     }
 
-    public VoiceAgentTranscripts() { }
+    public VoiceAgentTranscripts ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentTranscripts(VoiceAgentTranscripts voiceAgentTranscripts)
-        : base(voiceAgentTranscripts) { }
-#pragma warning restore CS8618
+    public VoiceAgentTranscripts (
+        VoiceAgentTranscripts voiceAgentTranscripts
+    ) : base(voiceAgentTranscripts)
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceAgentTranscripts(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceAgentTranscripts (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentTranscripts(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceAgentTranscripts (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentTranscriptsFromRaw.FromRawUnchecked"/>
     public static VoiceAgentTranscripts FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceAgentTranscriptsFromRaw : IFromRawJson<VoiceAgentTranscripts>
@@ -88,5 +83,6 @@ class VoiceAgentTranscriptsFromRaw : IFromRawJson<VoiceAgentTranscripts>
     /// <inheritdoc/>
     public VoiceAgentTranscripts FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => VoiceAgentTranscripts.FromRawUnchecked(rawData);
+    )
+    =>VoiceAgentTranscripts.FromRawUnchecked(rawData);
 }

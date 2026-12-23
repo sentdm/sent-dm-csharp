@@ -39,32 +39,32 @@ public sealed record class ChannelMarket : JsonModel
     /// is null only when the market registers with nobody and compliance was not
     /// computed — nothing to show at all.
     /// </summary>
-    public SuppliedCompliance? Compliance
-    {
-        get
-        {
+    public SuppliedCompliance? Compliance {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SuppliedCompliance>("compliance");
+            return this._rawData.GetNullableClass<SuppliedCompliance>(
+                "compliance"
+            );
         }
         init { this._rawData.Set("compliance", value); }
     }
 
-    public string? Country
-    {
-        get
-        {
+    public string? Country {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("country");
+            return this._rawData.GetNullableClass<string>(
+                "country"
+            );
         }
         init { this._rawData.Set("country", value); }
     }
 
-    public string? NumberType
-    {
-        get
-        {
+    public string? NumberType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("number_type");
+            return this._rawData.GetNullableClass<string>(
+                "number_type"
+            );
         }
         init { this._rawData.Set("number_type", value); }
     }
@@ -76,17 +76,15 @@ public sealed record class ChannelMarket : JsonModel
     /// for a market holding one number. US 10DLC numbers are assigned when the campaign
     /// is approved, so they read as owed until then. Read-only.
     /// </summary>
-    public IReadOnlyList<SmsNumber>? Numbers
-    {
-        get
-        {
+    public IReadOnlyList<SmsNumber>? Numbers {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<SmsNumber>>("numbers");
+            return this._rawData.GetNullableStruct<ImmutableArray<SmsNumber>>(
+                "numbers"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -101,12 +99,12 @@ public sealed record class ChannelMarket : JsonModel
     /// A sentence for reason_code: this market's own explanation, naming what is
     /// outstanding where that is you. Omitted while ACTIVE.
     /// </summary>
-    public string? Reason
-    {
-        get
-        {
+    public string? Reason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason");
+            return this._rawData.GetNullableClass<string>(
+                "reason"
+            );
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -117,35 +115,35 @@ public sealed record class ChannelMarket : JsonModel
     /// Switch on this rather than on reason. Omitted while ACTIVE. Read-only; when
     /// nothing more specific is known it is the generic reason for the status.
     /// </summary>
-    public string? ReasonCode
-    {
-        get
-        {
+    public string? ReasonCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason_code");
+            return this._rawData.GetNullableClass<string>(
+                "reason_code"
+            );
         }
         init { this._rawData.Set("reason_code", value); }
     }
 
     /// <summary>
     /// Where this market's sender stands, in terms of who is holding it up — PROVISIONING,
-    /// ACTION_NEEDED, PENDING_REVIEW or ACTIVE. Read-only.              Resolved
-    /// rather than reported raw: a live sender reads ACTIVE whatever it still owes,
-    /// a market with outstanding requirements or an open resubmission request reads
-    /// ACTION_NEEDED, and a market that registers with a regime reads PENDING_REVIEW
-    /// once its brand exists — filing to The Campaign Registry is ours to do and
-    /// need not have happened yet, so a dedicated brand created through this API
-    /// reads PENDING_REVIEW from the moment it is stored.              Describes
+    /// ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.
+    ///  Resolved rather than reported raw: a live sender reads ACTIVE whatever it
+    /// still owes, a market with outstanding requirements or an open resubmission
+    /// request reads ACTION_NEEDED, and a market that registers with a regime reads
+    /// PENDING_REVIEW once its brand exists — filing to The Campaign Registry is
+    /// ours to do and need not have happened yet, so a dedicated brand created through
+    /// this API reads PENDING_REVIEW from the moment it is stored.              Describes
     /// whether the market can send, not each number: a market holding several numbers
     /// reads ACTIVE as soon as one of them is, whatever the others are doing. Each
     /// number's own status is in numbers.
     /// </summary>
-    public ApiEnum<string, Status>? Status
-    {
-        get
-        {
+    public ApiEnum<string, Status>? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, Status>>("status");
+            return this._rawData.GetNullableClass<ApiEnum<string, Status>>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
@@ -165,52 +163,51 @@ public sealed record class ChannelMarket : JsonModel
         this.Status?.Validate();
     }
 
-    public ChannelMarket() { }
+    public ChannelMarket ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ChannelMarket(ChannelMarket channelMarket)
-        : base(channelMarket) { }
-#pragma warning restore CS8618
+    public ChannelMarket (ChannelMarket channelMarket) : base(channelMarket)
+    {  }
+    #pragma warning restore CS8618
 
-    public ChannelMarket(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ChannelMarket (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ChannelMarket(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ChannelMarket (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ChannelMarketFromRaw.FromRawUnchecked"/>
-    public static ChannelMarket FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static ChannelMarket FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ChannelMarketFromRaw : IFromRawJson<ChannelMarket>
 {
     /// <inheritdoc/>
-    public ChannelMarket FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ChannelMarket.FromRawUnchecked(rawData);
+    public ChannelMarket FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>ChannelMarket.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Where this market's sender stands, in terms of who is holding it up — PROVISIONING,
-/// ACTION_NEEDED, PENDING_REVIEW or ACTIVE. Read-only.              Resolved rather
-/// than reported raw: a live sender reads ACTIVE whatever it still owes, a market
-/// with outstanding requirements or an open resubmission request reads ACTION_NEEDED,
+/// ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.              Resolved
+/// rather than reported raw: a live sender reads ACTIVE whatever it still owes, a
+/// market with outstanding requirements or an open resubmission request reads ACTION_NEEDED,
 /// and a market that registers with a regime reads PENDING_REVIEW once its brand
 /// exists — filing to The Campaign Registry is ours to do and need not have happened
-/// yet, so a dedicated brand created through this API reads PENDING_REVIEW from the
-/// moment it is stored.              Describes whether the market can send, not each
-/// number: a market holding several numbers reads ACTIVE as soon as one of them
-/// is, whatever the others are doing. Each number's own status is in numbers.
+/// yet, so a dedicated brand created through this API reads PENDING_REVIEW from
+/// the moment it is stored.              Describes whether the market can send, not
+/// each number: a market holding several numbers reads ACTIVE as soon as one of
+/// them is, whatever the others are doing. Each number's own status is in numbers.
 /// </summary>
 [JsonConverter(typeof(StatusConverter))]
 public enum Status
@@ -220,7 +217,6 @@ public enum Status
     /// procured, or a registration is being assembled. Minutes to hours.
     /// </summary>
     Provisioning,
-
     /// <summary>
     /// **Waiting on you.** Something the market asks for has not been supplied,
     /// a regulator rejected what was, or we have asked you to correct and resubmit
@@ -229,30 +225,25 @@ public enum Status
     /// the same path supplies it — compliance values, documents and numbers alike.
     /// </summary>
     ActionNeeded,
-
     /// <summary>
     /// With a regulator or carrier — filed, or assembled and queued for us to file
     /// — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`.
     /// Nothing on your side changes it. Days for SMS, weeks for RCS.
     /// </summary>
     PendingReview,
-
     /// <summary>
     /// Can carry traffic now. A channel a sender profile runs on its organization's
     /// reads `ACTIVE` too — it sends, which is what the field is about.
     /// </summary>
     Active,
-
     /// <summary>
     /// **It had a working sender and no longer does** — the number was released,
     /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
     /// it has never sent yet: the same absence of a sender, opposite news. Sends
     /// will fail until it returns to `ACTIVE`.
     /// </summary>
-    Inactive,
-}
-
-sealed class StatusConverter : JsonConverter<Status>
+    Inactive
+}sealed class StatusConverter : JsonConverter<Status>
 {
     public override Status Read(
         ref Utf8JsonReader reader,
@@ -262,31 +253,29 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "PROVISIONING" => Status.Provisioning,
-            "ACTION_NEEDED" => Status.ActionNeeded,
-            "PENDING_REVIEW" => Status.PendingReview,
-            "ACTIVE" => Status.Active,
-            "INACTIVE" => Status.Inactive,
-            _ => (Status)(-1),
+            "PROVISIONING"=>Status.Provisioning,
+            "ACTION_NEEDED"=>Status.ActionNeeded,
+            "PENDING_REVIEW"=>Status.PendingReview,
+            "ACTIVE"=>Status.Active,
+            "INACTIVE"=>Status.Inactive,
+            _ =>(Status)(-1)
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer, Status value, JsonSerializerOptions options
+    )
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                Status.Provisioning => "PROVISIONING",
-                Status.ActionNeeded => "ACTION_NEEDED",
-                Status.PendingReview => "PENDING_REVIEW",
-                Status.Active => "ACTIVE",
-                Status.Inactive => "INACTIVE",
-                _ => throw new SentInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value switch
+        {
+            Status.Provisioning=>"PROVISIONING",
+            Status.ActionNeeded=>"ACTION_NEEDED",
+            Status.PendingReview=>"PENDING_REVIEW",
+            Status.Active=>"ACTIVE",
+            Status.Inactive=>"INACTIVE",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }

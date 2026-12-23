@@ -22,11 +22,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -53,6 +53,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -61,21 +62,24 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         List<ChannelMarket> expectedData =
@@ -86,17 +90,17 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -117,6 +121,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                     },
@@ -129,7 +134,13 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -165,11 +176,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -196,6 +207,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -204,28 +216,28 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarket>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarket>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -243,11 +255,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -274,6 +286,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -282,28 +295,28 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarket>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarket>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         List<ChannelMarket> expectedData =
@@ -314,17 +327,17 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -345,6 +358,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                     },
@@ -357,7 +371,13 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -393,11 +413,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -424,6 +444,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -432,21 +453,24 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -465,11 +489,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -496,6 +520,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -504,20 +529,25 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -533,11 +563,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -564,6 +594,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -572,11 +603,16 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -598,11 +634,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -629,6 +665,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -637,24 +674,28 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -670,11 +711,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -701,6 +742,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -709,18 +751,22 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -736,14 +782,13 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -756,8 +801,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -773,17 +817,15 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -796,11 +838,9 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -819,11 +859,11 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -850,6 +890,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                         {
                             AreaCode = "area_code",
                             CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             SenderValue = "sender_value",
                             Status = "status",
                         },
@@ -858,21 +899,24 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],
-            Error = new()
+            ],Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfListOfChannelMarket copied = new(model);

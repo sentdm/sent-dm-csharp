@@ -17,17 +17,15 @@ public sealed record class WebhookEventsList : JsonModel
     /// <summary>
     /// The events on this page.
     /// </summary>
-    public IReadOnlyList<WebhookDelivery>? Events
-    {
-        get
-        {
+    public IReadOnlyList<WebhookDelivery>? Events {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<WebhookDelivery>>("events");
+            return this._rawData.GetNullableStruct<ImmutableArray<WebhookDelivery>>(
+                "events"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -41,17 +39,15 @@ public sealed record class WebhookEventsList : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination
-    {
-        get
-        {
+    public PaginationMeta? Pagination {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
+            return this._rawData.GetNullableClass<PaginationMeta>(
+                "pagination"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -69,39 +65,38 @@ public sealed record class WebhookEventsList : JsonModel
         this.Pagination?.Validate();
     }
 
-    public WebhookEventsList() { }
+    public WebhookEventsList ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WebhookEventsList(WebhookEventsList webhookEventsList)
-        : base(webhookEventsList) { }
-#pragma warning restore CS8618
+    public WebhookEventsList (WebhookEventsList webhookEventsList) : base(
+        webhookEventsList
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public WebhookEventsList(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public WebhookEventsList (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    WebhookEventsList(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    WebhookEventsList (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="WebhookEventsListFromRaw.FromRawUnchecked"/>
     public static WebhookEventsList FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class WebhookEventsListFromRaw : IFromRawJson<WebhookEventsList>
 {
     /// <inheritdoc/>
-    public WebhookEventsList FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        WebhookEventsList.FromRawUnchecked(rawData);
+    public WebhookEventsList FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>WebhookEventsList.FromRawUnchecked(rawData);
 }

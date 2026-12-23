@@ -9,7 +9,10 @@ public class CallPartyTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CallParty { Kind = "kind", Value = "value" };
+        var model = new CallParty
+        {
+            Kind = "kind",Value = "value",
+        };
 
         string expectedKind = "kind";
         string expectedValue = "value";
@@ -21,7 +24,10 @@ public class CallPartyTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CallParty { Kind = "kind", Value = "value" };
+        var model = new CallParty
+        {
+            Kind = "kind",Value = "value",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CallParty>(json, ModelBase.SerializerOptions);
@@ -32,13 +38,13 @@ public class CallPartyTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CallParty { Kind = "kind", Value = "value" };
+        var model = new CallParty
+        {
+            Kind = "kind",Value = "value",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallParty>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<CallParty>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedKind = "kind";
@@ -51,7 +57,10 @@ public class CallPartyTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CallParty { Kind = "kind", Value = "value" };
+        var model = new CallParty
+        {
+            Kind = "kind",Value = "value",
+        };
 
         model.Validate();
     }
@@ -59,16 +68,23 @@ public class CallPartyTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallParty { Value = "value" };
+        var model = new CallParty
+        {
+            Value = "value",
+        };
 
         Assert.Null(model.Kind);
         Assert.False(model.RawData.ContainsKey("kind"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallParty { Value = "value" };
+        var model = new CallParty
+        {
+            Value = "value",
+        };
 
         model.Validate();
     }
@@ -86,6 +102,7 @@ public class CallPartyTest : TestBase
 
         Assert.Null(model.Kind);
         Assert.False(model.RawData.ContainsKey("kind"));
+
     }
 
     [Fact]
@@ -105,16 +122,23 @@ public class CallPartyTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallParty { Kind = "kind" };
+        var model = new CallParty
+        {
+            Kind = "kind",
+        };
 
         Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallParty { Kind = "kind" };
+        var model = new CallParty
+        {
+            Kind = "kind",
+        };
 
         model.Validate();
     }
@@ -131,6 +155,7 @@ public class CallPartyTest : TestBase
 
         Assert.Null(model.Value);
         Assert.True(model.RawData.ContainsKey("value"));
+
     }
 
     [Fact]
@@ -149,7 +174,10 @@ public class CallPartyTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CallParty { Kind = "kind", Value = "value" };
+        var model = new CallParty
+        {
+            Kind = "kind",Value = "value",
+        };
 
         CallParty copied = new(model);
 

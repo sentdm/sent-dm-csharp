@@ -34,17 +34,15 @@ public record class SenderProfileListParams : ParamsBase
     /// <summary>
     /// Page number, 1-indexed.
     /// </summary>
-    public int? Page
-    {
-        get
-        {
+    public int? Page {
+        get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<int>("page");
+            return this._rawQueryData.GetNullableStruct<int>(
+                "page"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -55,17 +53,15 @@ public record class SenderProfileListParams : ParamsBase
     /// <summary>
     /// Profiles per page. Between 1 and 100.
     /// </summary>
-    public int? PageSize
-    {
-        get
-        {
+    public int? PageSize {
+        get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<int>("page_size");
+            return this._rawQueryData.GetNullableStruct<int>(
+                "page_size"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -73,15 +69,18 @@ public record class SenderProfileListParams : ParamsBase
         }
     }
 
-    public SenderProfileListParams() { }
+    public SenderProfileListParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileListParams(SenderProfileListParams senderProfileListParams)
-        : base(senderProfileListParams) { }
-#pragma warning restore CS8618
+    public SenderProfileListParams (
+        SenderProfileListParams senderProfileListParams
+    ) : base(senderProfileListParams)
+    {  }
+    #pragma warning restore CS8618
 
-    public SenderProfileListParams(
+    public SenderProfileListParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -90,9 +89,9 @@ public record class SenderProfileListParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileListParams(
+    SenderProfileListParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData
     )
@@ -100,7 +99,7 @@ public record class SenderProfileListParams : ParamsBase
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static SenderProfileListParams FromRawUnchecked(
@@ -111,24 +110,17 @@ public record class SenderProfileListParams : ParamsBase
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData)
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(SenderProfileListParams? other)
     {
@@ -136,19 +128,22 @@ public record class SenderProfileListParams : ParamsBase
         {
             return false;
         }
-        return this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+        return this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v3/sender-profiles")
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/') + "/v3/sender-profiles"
+        )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -158,7 +153,5 @@ public record class SenderProfileListParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

@@ -13,24 +13,25 @@ public sealed class TokenService : ITokenService
     readonly Lazy<ITokenServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public ITokenServiceWithRawResponse WithRawResponse
-    {
+    public ITokenServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public ITokenService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new TokenService(this._client.WithOptions(modifier));
-    }
+    public ITokenService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new TokenService(this._client.WithOptions(modifier)); }
 
-    public TokenService(ISentClient client)
+    public TokenService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new TokenServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new TokenServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -39,9 +40,7 @@ public sealed class TokenService : ITokenService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -52,15 +51,15 @@ public sealed class TokenServiceWithRawResponse : ITokenServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public ITokenServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public ITokenServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new TokenServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public TokenServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public TokenServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfVoiceToken>> Create(
@@ -76,19 +75,12 @@ public sealed class TokenServiceWithRawResponse : ITokenServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfVoiceToken = await response
-                    .Deserialize<ApiResponseOfVoiceToken>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfVoiceToken.Validate();
-                }
-                return apiResponseOfVoiceToken;
+        return new(response, async ( token )=>{
+            var apiResponseOfVoiceToken = await response.Deserialize<ApiResponseOfVoiceToken>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfVoiceToken.Validate();
             }
-        );
+            return apiResponseOfVoiceToken;
+        });
     }
 }

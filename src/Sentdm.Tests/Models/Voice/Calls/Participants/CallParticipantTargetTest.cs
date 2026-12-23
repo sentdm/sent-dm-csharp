@@ -9,10 +9,13 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget
+        {
+            Kind = "kind",Value = "x",
+        };
 
         string expectedKind = "kind";
-        string expectedValue = "value";
+        string expectedValue = "x";
 
         Assert.Equal(expectedKind, model.Kind);
         Assert.Equal(expectedValue, model.Value);
@@ -21,13 +24,13 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget
+        {
+            Kind = "kind",Value = "x",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -35,17 +38,17 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget
+        {
+            Kind = "kind",Value = "x",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedKind = "kind";
-        string expectedValue = "value";
+        string expectedValue = "x";
 
         Assert.Equal(expectedKind, deserialized.Kind);
         Assert.Equal(expectedValue, deserialized.Value);
@@ -54,7 +57,10 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget
+        {
+            Kind = "kind",Value = "x",
+        };
 
         model.Validate();
     }
@@ -62,18 +68,24 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallParticipantTarget { };
+        var model = new CallParticipantTarget
+        {
+
+        };
 
         Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));
-        Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallParticipantTarget { };
+        var model = new CallParticipantTarget
+        {
+
+        };
 
         model.Validate();
     }
@@ -83,15 +95,16 @@ public class CallParticipantTargetTest : TestBase
     {
         var model = new CallParticipantTarget
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Kind = null,
-            Value = null,
+            Kind = null,Value = null,
         };
 
         Assert.Null(model.Kind);
-        Assert.False(model.RawData.ContainsKey("kind"));
-        Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
         Assert.False(model.RawData.ContainsKey("value"));
+
     }
 
     [Fact]
@@ -99,9 +112,10 @@ public class CallParticipantTargetTest : TestBase
     {
         var model = new CallParticipantTarget
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Kind = null,
-            Value = null,
+            Kind = null,Value = null,
         };
 
         model.Validate();
@@ -110,7 +124,10 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget
+        {
+            Kind = "kind",Value = "x",
+        };
 
         CallParticipantTarget copied = new(model);
 

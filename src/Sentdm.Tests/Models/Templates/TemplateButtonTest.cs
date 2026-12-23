@@ -14,12 +14,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -28,36 +32,34 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         TemplateButtonProps expectedProps = new()
         {
             ActiveFor = 1,
+            AutofillText = "autofillText",
             CountryCode = "x",
             OfferCode = "x",
+            OtpType = "otpType",
+            PackageName = "packageName",
             PhoneNumber = "x",
             QuickReplyType = "x",
+            SignatureHash = "signatureHash",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -66,22 +68,18 @@ public class TemplateButtonTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-            AutofillText = "autofillText",
-            OtpType = "otpType",
-            PackageName = "packageName",
-            SignatureHash = "signatureHash",
         };
         string expectedType = "x";
         int expectedID = 0;
@@ -99,12 +97,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -113,32 +115,23 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateButton>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateButton>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -151,12 +144,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -165,43 +162,38 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateButton>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateButton>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         TemplateButtonProps expectedProps = new()
         {
             ActiveFor = 1,
+            AutofillText = "autofillText",
             CountryCode = "x",
             OfferCode = "x",
+            OtpType = "otpType",
+            PackageName = "packageName",
             PhoneNumber = "x",
             QuickReplyType = "x",
+            SignatureHash = "signatureHash",
             Text = "text",
-            Url = "url",
+            Url = "https://",
             UrlType = "x",
             Variables =
             [
@@ -210,22 +202,18 @@ public class TemplateButtonTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-            AutofillText = "autofillText",
-            OtpType = "otpType",
-            PackageName = "packageName",
-            SignatureHash = "signatureHash",
         };
         string expectedType = "x";
         int expectedID = 0;
@@ -243,12 +231,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -257,25 +249,19 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         model.Validate();
@@ -289,12 +275,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -303,28 +293,24 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
+            },Type = "x",
         };
 
         Assert.Null(model.ID);
         Assert.False(model.RawData.ContainsKey("id"));
+
     }
 
     [Fact]
@@ -335,12 +321,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -349,24 +339,19 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
+            },Type = "x",
         };
 
         model.Validate();
@@ -380,12 +365,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -394,24 +383,19 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
+            },Type = "x",
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -419,6 +403,7 @@ public class TemplateButtonTest : TestBase
 
         Assert.Null(model.ID);
         Assert.False(model.RawData.ContainsKey("id"));
+
     }
 
     [Fact]
@@ -429,12 +414,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -443,24 +432,19 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
+            },Type = "x",
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -477,12 +461,16 @@ public class TemplateButtonTest : TestBase
             Props = new()
             {
                 ActiveFor = 1,
+                AutofillText = "autofillText",
                 CountryCode = "x",
                 OfferCode = "x",
+                OtpType = "otpType",
+                PackageName = "packageName",
                 PhoneNumber = "x",
                 QuickReplyType = "x",
+                SignatureHash = "signatureHash",
                 Text = "text",
-                Url = "url",
+                Url = "https://",
                 UrlType = "x",
                 Variables =
                 [
@@ -491,25 +479,19 @@ public class TemplateButtonTest : TestBase
                         Name = "x",
                         Props = new()
                         {
+                            Alt = "alt",
                             MediaType = "x",
+                            Regex = "regex",
                             Sample = "x",
+                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-                AutofillText = "autofillText",
-                OtpType = "otpType",
-                PackageName = "packageName",
-                SignatureHash = "signatureHash",
-            },
-            Type = "x",
-            ID = 0,
+            },Type = "x",ID = 0,
         };
 
         TemplateButton copied = new(model);

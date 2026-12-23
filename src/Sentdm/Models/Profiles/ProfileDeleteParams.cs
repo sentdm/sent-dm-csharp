@@ -11,14 +11,14 @@ namespace Sentdm.Models.Profiles;
 
 /// <summary>
 /// **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-/// removed in a future release. It still behaves exactly as before, so nothing needs
-/// to change today — but new integrations should use `/v3/sender-profiles`, which
-/// models a profile's markets, compliance, brand, campaigns and billing explicitly.
+/// removed in a future release. New integrations should use `/v3/sender-profiles`,
+/// which models a profile's markets, compliance, brand, campaigns and billing explicitly.
 ///
 /// <para>Soft deletes a sender profile. The profile will be marked as deleted but
-/// data is retained. Anything it still held is released first: phone numbers return
-/// to our inventory and can go to whoever asks next, its own WhatsApp account is
-/// deregistered, and its routing rules stop being used. Requires admin role in the organization.</para>
+/// data is retained. Resource cleanup is best effort. Numbers may remain assigned.
+/// WhatsApp deregistration is attempted only for the last live account using the
+/// number. Requires admin role in the organization: a signed-in admin, or an API
+/// key issued with the admin role.</para>
 ///
 /// <para>A number it holds that your WhatsApp Business Account still carries refuses
 /// the delete with a `409 CONFLICT_012`, and nothing is deleted: the number would
@@ -34,29 +34,25 @@ namespace Sentdm.Models.Profiles;
 [Obsolete("deprecated")]
 public record class ProfileDeleteParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
     public string? ProfileID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -64,17 +60,15 @@ public record class ProfileDeleteParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -82,20 +76,22 @@ public record class ProfileDeleteParams : ParamsBase
         }
     }
 
-    public ProfileDeleteParams() { }
+    public ProfileDeleteParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ProfileDeleteParams(ProfileDeleteParams profileDeleteParams)
-        : base(profileDeleteParams)
+    public ProfileDeleteParams (ProfileDeleteParams profileDeleteParams) : base(
+        profileDeleteParams
+    )
     {
         this.ProfileID = profileDeleteParams.ProfileID;
 
         this._rawBodyData = new(profileDeleteParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public ProfileDeleteParams(
+    public ProfileDeleteParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -106,9 +102,9 @@ public record class ProfileDeleteParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ProfileDeleteParams(
+    ProfileDeleteParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -120,7 +116,7 @@ public record class ProfileDeleteParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ProfileID = profileID;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static ProfileDeleteParams FromRawUnchecked(
@@ -135,26 +131,19 @@ public record class ProfileDeleteParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             profileID
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ProfileID"] = JsonSerializer.SerializeToElement(this.ProfileID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ProfileID"] = JsonSerializer.SerializeToElement(this.ProfileID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(ProfileDeleteParams? other)
     {
@@ -162,21 +151,20 @@ public record class ProfileDeleteParams : ParamsBase
         {
             return false;
         }
-        return (this.ProfileID?.Equals(other.ProfileID) ?? other.ProfileID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.ProfileID?.Equals(other.ProfileID) ?? other.ProfileID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/profiles/{0}", this.ProfileID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/profiles/{0}",
+            this.ProfileID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -185,10 +173,12 @@ public record class ProfileDeleteParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -198,7 +188,5 @@ public record class ProfileDeleteParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

@@ -11,9 +11,15 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
-            Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-            Sms = new() { Configured = true, PhoneNumber = "phone_number" },
-            Whatsapp = new()
+            Rcs = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Sms = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Whatsapp = new()
             {
                 BusinessName = "business_name",
                 Configured = true,
@@ -21,8 +27,16 @@ public class AccountChannelsTest : TestBase
             },
         };
 
-        AccountRcsChannel expectedRcs = new() { Configured = true, PhoneNumber = "phone_number" };
-        AccountSmsChannel expectedSms = new() { Configured = true, PhoneNumber = "phone_number" };
+        AccountRcsChannel expectedRcs = new()
+        {
+            Configured = true,
+            PhoneNumber = "phone_number",
+        };
+        AccountSmsChannel expectedSms = new()
+        {
+            Configured = true,
+            PhoneNumber = "phone_number",
+        };
         AccountWhatsappChannel expectedWhatsapp = new()
         {
             BusinessName = "business_name",
@@ -40,9 +54,15 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
-            Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-            Sms = new() { Configured = true, PhoneNumber = "phone_number" },
-            Whatsapp = new()
+            Rcs = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Sms = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Whatsapp = new()
             {
                 BusinessName = "business_name",
                 Configured = true,
@@ -51,10 +71,7 @@ public class AccountChannelsTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountChannels>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AccountChannels>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -64,9 +81,15 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
-            Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-            Sms = new() { Configured = true, PhoneNumber = "phone_number" },
-            Whatsapp = new()
+            Rcs = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Sms = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Whatsapp = new()
             {
                 BusinessName = "business_name",
                 Configured = true,
@@ -75,14 +98,19 @@ public class AccountChannelsTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AccountChannels>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AccountChannels>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        AccountRcsChannel expectedRcs = new() { Configured = true, PhoneNumber = "phone_number" };
-        AccountSmsChannel expectedSms = new() { Configured = true, PhoneNumber = "phone_number" };
+        AccountRcsChannel expectedRcs = new()
+        {
+            Configured = true,
+            PhoneNumber = "phone_number",
+        };
+        AccountSmsChannel expectedSms = new()
+        {
+            Configured = true,
+            PhoneNumber = "phone_number",
+        };
         AccountWhatsappChannel expectedWhatsapp = new()
         {
             BusinessName = "business_name",
@@ -100,9 +128,15 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
-            Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-            Sms = new() { Configured = true, PhoneNumber = "phone_number" },
-            Whatsapp = new()
+            Rcs = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Sms = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Whatsapp = new()
             {
                 BusinessName = "business_name",
                 Configured = true,
@@ -116,20 +150,25 @@ public class AccountChannelsTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new AccountChannels { };
+        var model = new AccountChannels
+        {
+
+        };
 
         Assert.Null(model.Rcs);
-        Assert.False(model.RawData.ContainsKey("rcs"));
-        Assert.Null(model.Sms);
-        Assert.False(model.RawData.ContainsKey("sms"));
-        Assert.Null(model.Whatsapp);
+        Assert.False(model.RawData.ContainsKey("rcs"));Assert.Null(model.Sms);
+        Assert.False(model.RawData.ContainsKey("sms"));Assert.Null(model.Whatsapp);
         Assert.False(model.RawData.ContainsKey("whatsapp"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new AccountChannels { };
+        var model = new AccountChannels
+        {
+
+        };
 
         model.Validate();
     }
@@ -139,18 +178,17 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Rcs = null,
-            Sms = null,
-            Whatsapp = null,
+            Rcs = null,Sms = null,Whatsapp = null,
         };
 
         Assert.Null(model.Rcs);
-        Assert.False(model.RawData.ContainsKey("rcs"));
-        Assert.Null(model.Sms);
-        Assert.False(model.RawData.ContainsKey("sms"));
-        Assert.Null(model.Whatsapp);
+        Assert.False(model.RawData.ContainsKey("rcs"));Assert.Null(model.Sms);
+        Assert.False(model.RawData.ContainsKey("sms"));Assert.Null(model.Whatsapp);
         Assert.False(model.RawData.ContainsKey("whatsapp"));
+
     }
 
     [Fact]
@@ -158,10 +196,10 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Rcs = null,
-            Sms = null,
-            Whatsapp = null,
+            Rcs = null,Sms = null,Whatsapp = null,
         };
 
         model.Validate();
@@ -172,9 +210,15 @@ public class AccountChannelsTest : TestBase
     {
         var model = new AccountChannels
         {
-            Rcs = new() { Configured = true, PhoneNumber = "phone_number" },
-            Sms = new() { Configured = true, PhoneNumber = "phone_number" },
-            Whatsapp = new()
+            Rcs = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Sms = new()
+            {
+                Configured = true,
+                PhoneNumber = "phone_number",
+            },Whatsapp = new()
             {
                 BusinessName = "business_name",
                 Configured = true,

@@ -9,7 +9,10 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SenderProfileBillingRequest { Inherit = true };
+        var model = new SenderProfileBillingRequest
+        {
+            Inherit = true,
+        };
 
         bool expectedInherit = true;
 
@@ -19,13 +22,13 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SenderProfileBillingRequest { Inherit = true };
+        var model = new SenderProfileBillingRequest
+        {
+            Inherit = true,
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileBillingRequest>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfileBillingRequest>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -33,13 +36,13 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SenderProfileBillingRequest { Inherit = true };
+        var model = new SenderProfileBillingRequest
+        {
+            Inherit = true,
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileBillingRequest>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfileBillingRequest>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         bool expectedInherit = true;
@@ -50,7 +53,10 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SenderProfileBillingRequest { Inherit = true };
+        var model = new SenderProfileBillingRequest
+        {
+            Inherit = true,
+        };
 
         model.Validate();
     }
@@ -58,16 +64,23 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfileBillingRequest { };
+        var model = new SenderProfileBillingRequest
+        {
+
+        };
 
         Assert.Null(model.Inherit);
         Assert.False(model.RawData.ContainsKey("inherit"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfileBillingRequest { };
+        var model = new SenderProfileBillingRequest
+        {
+
+        };
 
         model.Validate();
     }
@@ -77,12 +90,15 @@ public class SenderProfileBillingRequestTest : TestBase
     {
         var model = new SenderProfileBillingRequest
         {
+
+
             // Null should be interpreted as omitted for these properties
             Inherit = null,
         };
 
         Assert.Null(model.Inherit);
         Assert.False(model.RawData.ContainsKey("inherit"));
+
     }
 
     [Fact]
@@ -90,6 +106,8 @@ public class SenderProfileBillingRequestTest : TestBase
     {
         var model = new SenderProfileBillingRequest
         {
+
+
             // Null should be interpreted as omitted for these properties
             Inherit = null,
         };
@@ -100,7 +118,10 @@ public class SenderProfileBillingRequestTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SenderProfileBillingRequest { Inherit = true };
+        var model = new SenderProfileBillingRequest
+        {
+            Inherit = true,
+        };
 
         SenderProfileBillingRequest copied = new(model);
 

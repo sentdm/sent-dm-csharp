@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
+using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 using Sentdm.Models.SenderProfiles;
 using Sentdm.Models.Webhooks;
-using Markets = Sentdm.Models.Channels.Markets;
-using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 
 namespace Sentdm.Tests.Models.SenderProfiles;
 
@@ -19,14 +19,17 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },
-            SenderProfiles =
+            },SenderProfiles =
             [
                 new()
                 {
@@ -79,7 +82,10 @@ public class SenderProfilesListTest : TestBase
                             PrivacyPolicyUrl = "privacy_policy_url",
                             Reason = "reason",
                             ReasonCode = "reason_code",
-                            SampleMessages = ["string"],
+                            SampleMessages =
+                            [
+                                "string"
+                            ],
                             StartMessage = "start_message",
                             Status = Status.Provisioning,
                             StopMessage = "stop_message",
@@ -92,11 +98,15 @@ public class SenderProfilesListTest : TestBase
                             {
                                 Compliance = new()
                                 {
-                                    Brand = new Dictionary<string, JsonElement>()
+                                    Brand = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
-                                    Campaign = new Dictionary<string, JsonElement>()
+                                    Campaign = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
@@ -125,6 +135,7 @@ public class SenderProfilesListTest : TestBase
                                     {
                                         AreaCode = "area_code",
                                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                         SenderValue = "sender_value",
                                         Status = "status",
                                     },
@@ -144,6 +155,7 @@ public class SenderProfilesListTest : TestBase
                                 DefaultForAppCalls = true,
                                 Number = "number",
                                 RoutesTo = "routes_to",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -163,11 +175,11 @@ public class SenderProfilesListTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -198,7 +210,11 @@ public class SenderProfilesListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -258,7 +274,10 @@ public class SenderProfilesListTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -304,6 +323,7 @@ public class SenderProfilesListTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -323,6 +343,7 @@ public class SenderProfilesListTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -342,17 +363,17 @@ public class SenderProfilesListTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -390,14 +411,17 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },
-            SenderProfiles =
+            },SenderProfiles =
             [
                 new()
                 {
@@ -450,7 +474,10 @@ public class SenderProfilesListTest : TestBase
                             PrivacyPolicyUrl = "privacy_policy_url",
                             Reason = "reason",
                             ReasonCode = "reason_code",
-                            SampleMessages = ["string"],
+                            SampleMessages =
+                            [
+                                "string"
+                            ],
                             StartMessage = "start_message",
                             Status = Status.Provisioning,
                             StopMessage = "stop_message",
@@ -463,11 +490,15 @@ public class SenderProfilesListTest : TestBase
                             {
                                 Compliance = new()
                                 {
-                                    Brand = new Dictionary<string, JsonElement>()
+                                    Brand = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
-                                    Campaign = new Dictionary<string, JsonElement>()
+                                    Campaign = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
@@ -496,6 +527,7 @@ public class SenderProfilesListTest : TestBase
                                     {
                                         AreaCode = "area_code",
                                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                         SenderValue = "sender_value",
                                         Status = "status",
                                     },
@@ -515,6 +547,7 @@ public class SenderProfilesListTest : TestBase
                                 DefaultForAppCalls = true,
                                 Number = "number",
                                 RoutesTo = "routes_to",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -534,11 +567,11 @@ public class SenderProfilesListTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -568,10 +601,7 @@ public class SenderProfilesListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfilesList>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfilesList>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -583,14 +613,17 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },
-            SenderProfiles =
+            },SenderProfiles =
             [
                 new()
                 {
@@ -643,7 +676,10 @@ public class SenderProfilesListTest : TestBase
                             PrivacyPolicyUrl = "privacy_policy_url",
                             Reason = "reason",
                             ReasonCode = "reason_code",
-                            SampleMessages = ["string"],
+                            SampleMessages =
+                            [
+                                "string"
+                            ],
                             StartMessage = "start_message",
                             Status = Status.Provisioning,
                             StopMessage = "stop_message",
@@ -656,11 +692,15 @@ public class SenderProfilesListTest : TestBase
                             {
                                 Compliance = new()
                                 {
-                                    Brand = new Dictionary<string, JsonElement>()
+                                    Brand = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
-                                    Campaign = new Dictionary<string, JsonElement>()
+                                    Campaign = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
@@ -689,6 +729,7 @@ public class SenderProfilesListTest : TestBase
                                     {
                                         AreaCode = "area_code",
                                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                         SenderValue = "sender_value",
                                         Status = "status",
                                     },
@@ -708,6 +749,7 @@ public class SenderProfilesListTest : TestBase
                                 DefaultForAppCalls = true,
                                 Number = "number",
                                 RoutesTo = "routes_to",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -727,11 +769,11 @@ public class SenderProfilesListTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -761,15 +803,16 @@ public class SenderProfilesListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfilesList>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<SenderProfilesList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -829,7 +872,10 @@ public class SenderProfilesListTest : TestBase
                         PrivacyPolicyUrl = "privacy_policy_url",
                         Reason = "reason",
                         ReasonCode = "reason_code",
-                        SampleMessages = ["string"],
+                        SampleMessages =
+                        [
+                            "string"
+                        ],
                         StartMessage = "start_message",
                         Status = Status.Provisioning,
                         StopMessage = "stop_message",
@@ -875,6 +921,7 @@ public class SenderProfilesListTest : TestBase
                                 {
                                     AreaCode = "area_code",
                                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                     SenderValue = "sender_value",
                                     Status = "status",
                                 },
@@ -894,6 +941,7 @@ public class SenderProfilesListTest : TestBase
                             DefaultForAppCalls = true,
                             Number = "number",
                             RoutesTo = "routes_to",
+                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -913,17 +961,17 @@ public class SenderProfilesListTest : TestBase
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaign = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                     Campaigns =
                     [
                         new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                     ],
                     Documents =
@@ -961,14 +1009,17 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },
-            SenderProfiles =
+            },SenderProfiles =
             [
                 new()
                 {
@@ -1021,7 +1072,10 @@ public class SenderProfilesListTest : TestBase
                             PrivacyPolicyUrl = "privacy_policy_url",
                             Reason = "reason",
                             ReasonCode = "reason_code",
-                            SampleMessages = ["string"],
+                            SampleMessages =
+                            [
+                                "string"
+                            ],
                             StartMessage = "start_message",
                             Status = Status.Provisioning,
                             StopMessage = "stop_message",
@@ -1034,11 +1088,15 @@ public class SenderProfilesListTest : TestBase
                             {
                                 Compliance = new()
                                 {
-                                    Brand = new Dictionary<string, JsonElement>()
+                                    Brand = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
-                                    Campaign = new Dictionary<string, JsonElement>()
+                                    Campaign = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
@@ -1067,6 +1125,7 @@ public class SenderProfilesListTest : TestBase
                                     {
                                         AreaCode = "area_code",
                                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                         SenderValue = "sender_value",
                                         Status = "status",
                                     },
@@ -1086,6 +1145,7 @@ public class SenderProfilesListTest : TestBase
                                 DefaultForAppCalls = true,
                                 Number = "number",
                                 RoutesTo = "routes_to",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -1105,11 +1165,11 @@ public class SenderProfilesListTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [
@@ -1144,18 +1204,24 @@ public class SenderProfilesListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfilesList { };
+        var model = new SenderProfilesList
+        {
+
+        };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));
-        Assert.Null(model.SenderProfiles);
+        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.SenderProfiles);
         Assert.False(model.RawData.ContainsKey("sender_profiles"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfilesList { };
+        var model = new SenderProfilesList
+        {
+
+        };
 
         model.Validate();
     }
@@ -1165,15 +1231,16 @@ public class SenderProfilesListTest : TestBase
     {
         var model = new SenderProfilesList
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Pagination = null,
-            SenderProfiles = null,
+            Pagination = null,SenderProfiles = null,
         };
 
         Assert.Null(model.Pagination);
-        Assert.False(model.RawData.ContainsKey("pagination"));
-        Assert.Null(model.SenderProfiles);
+        Assert.False(model.RawData.ContainsKey("pagination"));Assert.Null(model.SenderProfiles);
         Assert.False(model.RawData.ContainsKey("sender_profiles"));
+
     }
 
     [Fact]
@@ -1181,9 +1248,10 @@ public class SenderProfilesListTest : TestBase
     {
         var model = new SenderProfilesList
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Pagination = null,
-            SenderProfiles = null,
+            Pagination = null,SenderProfiles = null,
         };
 
         model.Validate();
@@ -1196,14 +1264,17 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
                 TotalCount = 0,
                 TotalPages = 0,
-            },
-            SenderProfiles =
+            },SenderProfiles =
             [
                 new()
                 {
@@ -1256,7 +1327,10 @@ public class SenderProfilesListTest : TestBase
                             PrivacyPolicyUrl = "privacy_policy_url",
                             Reason = "reason",
                             ReasonCode = "reason_code",
-                            SampleMessages = ["string"],
+                            SampleMessages =
+                            [
+                                "string"
+                            ],
                             StartMessage = "start_message",
                             Status = Status.Provisioning,
                             StopMessage = "stop_message",
@@ -1269,11 +1343,15 @@ public class SenderProfilesListTest : TestBase
                             {
                                 Compliance = new()
                                 {
-                                    Brand = new Dictionary<string, JsonElement>()
+                                    Brand = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
-                                    Campaign = new Dictionary<string, JsonElement>()
+                                    Campaign = new Dictionary<string, JsonElement>(
+
+                                    )
                                     {
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
@@ -1302,6 +1380,7 @@ public class SenderProfilesListTest : TestBase
                                     {
                                         AreaCode = "area_code",
                                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                         SenderValue = "sender_value",
                                         Status = "status",
                                     },
@@ -1321,6 +1400,7 @@ public class SenderProfilesListTest : TestBase
                                 DefaultForAppCalls = true,
                                 Number = "number",
                                 RoutesTo = "routes_to",
+                                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -1340,11 +1420,11 @@ public class SenderProfilesListTest : TestBase
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaign = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                            { "foo", JsonSerializer.SerializeToElement("bar") }
                         },
                         Campaigns =
                         [

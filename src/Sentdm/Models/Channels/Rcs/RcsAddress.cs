@@ -13,52 +13,52 @@ namespace Sentdm.Models.Channels.Rcs;
 [JsonConverter(typeof(JsonModelConverter<RcsAddress, RcsAddressFromRaw>))]
 public sealed record class RcsAddress : JsonModel
 {
-    public string? City
-    {
-        get
-        {
+    public string? City {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("city");
+            return this._rawData.GetNullableClass<string>(
+                "city"
+            );
         }
         init { this._rawData.Set("city", value); }
     }
 
-    public string? Country
-    {
-        get
-        {
+    public string? Country {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("country");
+            return this._rawData.GetNullableClass<string>(
+                "country"
+            );
         }
         init { this._rawData.Set("country", value); }
     }
 
-    public string? PostalCode
-    {
-        get
-        {
+    public string? PostalCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("postal_code");
+            return this._rawData.GetNullableClass<string>(
+                "postal_code"
+            );
         }
         init { this._rawData.Set("postal_code", value); }
     }
 
-    public string? State
-    {
-        get
-        {
+    public string? State {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("state");
+            return this._rawData.GetNullableClass<string>(
+                "state"
+            );
         }
         init { this._rawData.Set("state", value); }
     }
 
-    public string? Street
-    {
-        get
-        {
+    public string? Street {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("street");
+            return this._rawData.GetNullableClass<string>(
+                "street"
+            );
         }
         init { this._rawData.Set("street", value); }
     }
@@ -73,37 +73,36 @@ public sealed record class RcsAddress : JsonModel
         _ = this.Street;
     }
 
-    public RcsAddress() { }
+    public RcsAddress ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public RcsAddress(RcsAddress rcsAddress)
-        : base(rcsAddress) { }
-#pragma warning restore CS8618
+    public RcsAddress (RcsAddress rcsAddress) : base(rcsAddress)
+    {  }
+    #pragma warning restore CS8618
 
-    public RcsAddress(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public RcsAddress (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    RcsAddress(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    RcsAddress (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="RcsAddressFromRaw.FromRawUnchecked"/>
-    public static RcsAddress FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static RcsAddress FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class RcsAddressFromRaw : IFromRawJson<RcsAddress>
 {
     /// <inheritdoc/>
-    public RcsAddress FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        RcsAddress.FromRawUnchecked(rawData);
+    public RcsAddress FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>RcsAddress.FromRawUnchecked(rawData);
 }

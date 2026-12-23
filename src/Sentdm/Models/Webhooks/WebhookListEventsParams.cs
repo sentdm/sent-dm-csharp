@@ -9,11 +9,10 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Retrieves a paginated list of delivery events for the specified webhook, newest
-/// first. If the webhook is inheritable by your sender profiles (is_inheritable),
-/// the list includes their events; read payload.account_id to tell whose event it
-/// is. A sender profile may read its organization's inheritable webhook too, and
-/// gets the events about itself.
+/// Pages through a window of up to 1,000 delivery events. Totals and `has_more` refer
+/// to that window. `event_data` can be null if the payload is no longer available.
+/// For an inheritable webhook, the organization can distinguish profiles by `payload.account_id`.
+/// Each profile sees only its own events.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -23,17 +22,15 @@ public record class WebhookListEventsParams : ParamsBase
 {
     public string? ID { get; init; }
 
-    public int? Page
-    {
-        get
-        {
+    public int? Page {
+        get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<int>("page");
+            return this._rawQueryData.GetNullableStruct<int>(
+                "page"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -41,17 +38,15 @@ public record class WebhookListEventsParams : ParamsBase
         }
     }
 
-    public int? PageSize
-    {
-        get
-        {
+    public int? PageSize {
+        get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<int>("page_size");
+            return this._rawQueryData.GetNullableStruct<int>(
+                "page_size"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -59,27 +54,25 @@ public record class WebhookListEventsParams : ParamsBase
         }
     }
 
-    public string? Search
-    {
-        get
-        {
+    public string? Search {
+        get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<string>("search");
+            return this._rawQueryData.GetNullableClass<string>(
+                "search"
+            );
         }
         init { this._rawQueryData.Set("search", value); }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -87,18 +80,18 @@ public record class WebhookListEventsParams : ParamsBase
         }
     }
 
-    public WebhookListEventsParams() { }
+    public WebhookListEventsParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WebhookListEventsParams(WebhookListEventsParams webhookListEventsParams)
-        : base(webhookListEventsParams)
-    {
-        this.ID = webhookListEventsParams.ID;
-    }
-#pragma warning restore CS8618
+    public WebhookListEventsParams (
+        WebhookListEventsParams webhookListEventsParams
+    ) : base(webhookListEventsParams)
+    { this.ID = webhookListEventsParams.ID; }
+    #pragma warning restore CS8618
 
-    public WebhookListEventsParams(
+    public WebhookListEventsParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -107,9 +100,9 @@ public record class WebhookListEventsParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    WebhookListEventsParams(
+    WebhookListEventsParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         string id
@@ -119,7 +112,7 @@ public record class WebhookListEventsParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this.ID = id;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static WebhookListEventsParams FromRawUnchecked(
@@ -132,25 +125,18 @@ public record class WebhookListEventsParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             id
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(WebhookListEventsParams? other)
     {
@@ -158,23 +144,23 @@ public record class WebhookListEventsParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/webhooks/{0}/events", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/webhooks/{0}/events",
+            this.ID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -184,7 +170,5 @@ public record class WebhookListEventsParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

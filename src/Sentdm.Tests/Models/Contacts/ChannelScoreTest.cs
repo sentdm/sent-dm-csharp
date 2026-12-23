@@ -11,9 +11,7 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
-            Channel = "channel",
-            FailScore = 0,
-            SuccessScore = 0,
+            Channel = "channel",FailScore = 0,SuccessScore = 0,
         };
 
         string expectedChannel = "channel";
@@ -30,16 +28,11 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
-            Channel = "channel",
-            FailScore = 0,
-            SuccessScore = 0,
+            Channel = "channel",FailScore = 0,SuccessScore = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelScore>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelScore>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -49,16 +42,11 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
-            Channel = "channel",
-            FailScore = 0,
-            SuccessScore = 0,
+            Channel = "channel",FailScore = 0,SuccessScore = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelScore>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelScore>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedChannel = "channel";
@@ -75,9 +63,7 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
-            Channel = "channel",
-            FailScore = 0,
-            SuccessScore = 0,
+            Channel = "channel",FailScore = 0,SuccessScore = 0,
         };
 
         model.Validate();
@@ -86,20 +72,25 @@ public class ChannelScoreTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ChannelScore { };
+        var model = new ChannelScore
+        {
+
+        };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.FailScore);
-        Assert.False(model.RawData.ContainsKey("fail_score"));
-        Assert.Null(model.SuccessScore);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.FailScore);
+        Assert.False(model.RawData.ContainsKey("fail_score"));Assert.Null(model.SuccessScore);
         Assert.False(model.RawData.ContainsKey("success_score"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ChannelScore { };
+        var model = new ChannelScore
+        {
+
+        };
 
         model.Validate();
     }
@@ -109,18 +100,17 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Channel = null,
-            FailScore = null,
-            SuccessScore = null,
+            Channel = null,FailScore = null,SuccessScore = null,
         };
 
         Assert.Null(model.Channel);
-        Assert.False(model.RawData.ContainsKey("channel"));
-        Assert.Null(model.FailScore);
-        Assert.False(model.RawData.ContainsKey("fail_score"));
-        Assert.Null(model.SuccessScore);
+        Assert.False(model.RawData.ContainsKey("channel"));Assert.Null(model.FailScore);
+        Assert.False(model.RawData.ContainsKey("fail_score"));Assert.Null(model.SuccessScore);
         Assert.False(model.RawData.ContainsKey("success_score"));
+
     }
 
     [Fact]
@@ -128,10 +118,10 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Channel = null,
-            FailScore = null,
-            SuccessScore = null,
+            Channel = null,FailScore = null,SuccessScore = null,
         };
 
         model.Validate();
@@ -142,9 +132,7 @@ public class ChannelScoreTest : TestBase
     {
         var model = new ChannelScore
         {
-            Channel = "channel",
-            FailScore = 0,
-            SuccessScore = 0,
+            Channel = "channel",FailScore = 0,SuccessScore = 0,
         };
 
         ChannelScore copied = new(model);
