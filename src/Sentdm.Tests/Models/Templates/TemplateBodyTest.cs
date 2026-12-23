@@ -23,13 +23,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -55,13 +55,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -78,13 +78,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -101,13 +101,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -124,13 +124,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -150,13 +150,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -183,13 +183,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -207,13 +207,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -231,13 +231,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -255,13 +255,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -292,13 +292,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -324,13 +324,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -347,13 +347,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -370,13 +370,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -393,13 +393,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -430,13 +430,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -462,13 +462,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -485,13 +485,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -508,13 +508,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -531,13 +531,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -561,13 +561,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -594,13 +594,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -618,13 +618,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -642,13 +642,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -666,13 +666,13 @@ public class TemplateBodyTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -703,13 +703,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -735,13 +735,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -758,13 +758,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -781,13 +781,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -804,13 +804,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -898,13 +898,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -930,13 +930,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -953,13 +953,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -976,13 +976,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -999,13 +999,13 @@ public class TemplateBodyTest : TestBase
                         Name = "x",
                         Props = new()
                         {
-                            Alt = "alt",
                             MediaType = "x",
-                            Regex = "regex",
                             Sample = "x",
-                            ShortUrl = "shortUrl",
                             Url = "x",
                             VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
                         },
                         Type = "x",
                         ID = 0,
@@ -1034,13 +1034,13 @@ public class MultiChannelTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1057,13 +1057,13 @@ public class MultiChannelTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -1092,13 +1092,13 @@ public class MultiChannelTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1124,13 +1124,13 @@ public class MultiChannelTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1151,13 +1151,13 @@ public class MultiChannelTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -1186,144 +1186,18 @@ public class MultiChannelTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new MultiChannel
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new MultiChannel
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new MultiChannel
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new MultiChannel
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
         };
 
         model.Validate();
@@ -1395,13 +1269,13 @@ public class MultiChannelTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1500,13 +1374,13 @@ public class RcsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1523,13 +1397,13 @@ public class RcsTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -1558,13 +1432,13 @@ public class RcsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1590,13 +1464,13 @@ public class RcsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1617,13 +1491,13 @@ public class RcsTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -1652,144 +1526,18 @@ public class RcsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new Rcs
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new Rcs
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new Rcs
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new Rcs
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
         };
 
         model.Validate();
@@ -1861,13 +1609,13 @@ public class RcsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1966,13 +1714,13 @@ public class SmsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -1989,13 +1737,13 @@ public class SmsTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -2024,13 +1772,13 @@ public class SmsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2056,13 +1804,13 @@ public class SmsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2083,13 +1831,13 @@ public class SmsTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -2118,144 +1866,18 @@ public class SmsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new Sms
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new Sms
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new Sms
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new Sms
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
         };
 
         model.Validate();
@@ -2327,13 +1949,13 @@ public class SmsTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2432,13 +2054,13 @@ public class WhatsappTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2455,13 +2077,13 @@ public class WhatsappTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -2490,13 +2112,13 @@ public class WhatsappTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2522,13 +2144,13 @@ public class WhatsappTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -2549,13 +2171,13 @@ public class WhatsappTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -2584,144 +2206,18 @@ public class WhatsappTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new Whatsapp
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new Whatsapp
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new Whatsapp
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
-        };
-
-        Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new Whatsapp
-        {
-            Type = "type",Variables =
-            [
-                new()
-                {
-                    Name = "x",
-                    Props = new()
-                    {
-                        Alt = "alt",
-                        MediaType = "x",
-                        Regex = "regex",
-                        Sample = "x",
-                        ShortUrl = "shortUrl",
-                        Url = "x",
-                        VariableType = "x",
-                    },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-
-            // Null should be interpreted as omitted for these properties
-            Template = null,
         };
 
         model.Validate();
@@ -2793,13 +2289,13 @@ public class WhatsappTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,

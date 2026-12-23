@@ -166,7 +166,7 @@ public class WhatsappChannelTest : TestBase
 
 public class StatusTest : TestBase
 {
-    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.Active)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)][InlineData(Status.Inactive)]
     public void Validation_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -183,7 +183,7 @@ public class StatusTest : TestBase
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.Active)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)][InlineData(Status.Inactive)]
     public void SerializationRoundtrip_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us

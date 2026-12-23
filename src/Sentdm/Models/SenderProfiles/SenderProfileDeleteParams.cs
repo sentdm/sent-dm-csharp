@@ -3,7 +3,6 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using Sentdm.Core;
 
@@ -41,31 +40,7 @@ namespace Sentdm.Models.SenderProfiles;
 /// </summary>
 public record class SenderProfileDeleteParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
-        get { return this._rawBodyData.Freeze(); }
-    }
-
     public string? ID { get; init; }
-
-    /// <summary>
-    /// Set to true to simulate this change. Validation can read live data. Rate limits
-    /// and replay handling still apply.
-    /// </summary>
-    public bool? Sandbox {
-        get {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>(
-                "sandbox"
-            );
-        }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawBodyData.Set("sandbox", value);
-        }
-    }
 
     public SenderProfileDeleteParams ()
     {  }
@@ -75,22 +50,16 @@ public record class SenderProfileDeleteParams : ParamsBase
     public SenderProfileDeleteParams (
         SenderProfileDeleteParams senderProfileDeleteParams
     ) : base(senderProfileDeleteParams)
-    {
-        this.ID = senderProfileDeleteParams.ID;
-
-        this._rawBodyData = new(senderProfileDeleteParams._rawBodyData);
-    }
+    { this.ID = senderProfileDeleteParams.ID; }
     #pragma warning restore CS8618
 
     public SenderProfileDeleteParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
-        IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData
+        IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
     }
 
     #pragma warning disable CS8618
@@ -98,13 +67,11 @@ public record class SenderProfileDeleteParams : ParamsBase
     SenderProfileDeleteParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        FrozenDictionary<string, JsonElement> rawBodyData,
         string id
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
     #pragma warning restore CS8618
@@ -113,14 +80,12 @@ public record class SenderProfileDeleteParams : ParamsBase
     public static SenderProfileDeleteParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData,
         string id
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
-            FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
         ) ;
     }
@@ -133,7 +98,6 @@ public record class SenderProfileDeleteParams : ParamsBase
         ["ID"] = JsonSerializer.SerializeToElement(this.ID),
         ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
         ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
-        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
     }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(SenderProfileDeleteParams? other)
@@ -142,9 +106,7 @@ public record class SenderProfileDeleteParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
-            other._rawBodyData
-        ) ;
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
     public override Uri Url(ClientOptions options)
@@ -156,15 +118,6 @@ public record class SenderProfileDeleteParams : ParamsBase
         {
             Query = this.QueryString(options)
         }.Uri ;
-    }
-
-    internal override HttpContent? BodyContent()
-    {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        ) ;
     }
 
     internal override void AddHeadersToRequest(

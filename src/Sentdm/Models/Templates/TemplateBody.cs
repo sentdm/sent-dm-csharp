@@ -157,20 +157,14 @@ public sealed record class MultiChannel : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public string? Template {
+    public required string Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
+            return this._rawData.GetNotNullClass<string>(
                 "template"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
+        init { this._rawData.Set("template", value); }
     }
 
     /// <summary>
@@ -248,10 +242,6 @@ public sealed record class MultiChannel : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public MultiChannel (string template) : this()
-    { this.Template = template; }
 }class MultiChannelFromRaw : IFromRawJson<MultiChannel>
 {
     /// <inheritdoc/>
@@ -337,20 +327,14 @@ public sealed record class Rcs : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public string? Template {
+    public required string Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
+            return this._rawData.GetNotNullClass<string>(
                 "template"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
+        init { this._rawData.Set("template", value); }
     }
 
     /// <summary>
@@ -424,10 +408,6 @@ public sealed record class Rcs : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public Rcs (string template) : this()
-    { this.Template = template; }
 }class RcsFromRaw : IFromRawJson<Rcs>
 {
     /// <inheritdoc/>
@@ -511,20 +491,14 @@ public sealed record class Sms : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public string? Template {
+    public required string Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
+            return this._rawData.GetNotNullClass<string>(
                 "template"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
+        init { this._rawData.Set("template", value); }
     }
 
     /// <summary>
@@ -598,10 +572,6 @@ public sealed record class Sms : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public Sms (string template) : this()
-    { this.Template = template; }
 }class SmsFromRaw : IFromRawJson<Sms>
 {
     /// <inheritdoc/>
@@ -685,20 +655,14 @@ public sealed record class Whatsapp : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public string? Template {
+    public required string Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
+            return this._rawData.GetNotNullClass<string>(
                 "template"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
+        init { this._rawData.Set("template", value); }
     }
 
     /// <summary>
@@ -776,10 +740,6 @@ public sealed record class Whatsapp : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public Whatsapp (string template) : this()
-    { this.Template = template; }
 }class WhatsappFromRaw : IFromRawJson<Whatsapp>
 {
     /// <inheritdoc/>

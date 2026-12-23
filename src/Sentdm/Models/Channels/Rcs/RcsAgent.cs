@@ -442,7 +442,14 @@ public enum Status
     /// Can carry traffic now. A channel a sender profile runs on its organization's
     /// reads `ACTIVE` too — it sends, which is what the field is about.
     /// </summary>
-    Active
+    Active,
+    /// <summary>
+    /// **It had a working sender and no longer does** — the number was released,
+    /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
+    /// it has never sent yet: the same absence of a sender, opposite news. Sends
+    /// will fail until it returns to `ACTIVE`.
+    /// </summary>
+    Inactive
 }sealed class StatusConverter : JsonConverter<Status>
 {
     public override Status Read(
@@ -457,6 +464,7 @@ public enum Status
             "ACTION_NEEDED"=>Status.ActionNeeded,
             "PENDING_REVIEW"=>Status.PendingReview,
             "ACTIVE"=>Status.Active,
+            "INACTIVE"=>Status.Inactive,
             _ =>(Status)(-1)
         };
     }
@@ -471,6 +479,7 @@ public enum Status
             Status.ActionNeeded=>"ACTION_NEEDED",
             Status.PendingReview=>"PENDING_REVIEW",
             Status.Active=>"ACTIVE",
+            Status.Inactive=>"INACTIVE",
             _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
             value,
             nameof(value)))
