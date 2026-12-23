@@ -21,6 +21,16 @@ namespace Sentdm.Models.SenderProfiles;
 [JsonConverter(typeof(JsonModelConverter<SenderProfileRcs, SenderProfileRcsFromRaw>))]
 public sealed record class SenderProfileRcs : JsonModel
 {
+    public required string Description {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>(
+                "description"
+            );
+        }
+        init { this._rawData.Set("description", value); }
+    }
+
     public string? AgentUseCase {
         get {
             this._rawData.Freeze();
@@ -139,22 +149,6 @@ public sealed record class SenderProfileRcs : JsonModel
             );
         }
         init { this._rawData.Set("customer_support_phone_number", value); }
-    }
-
-    public string? Description {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "description"
-            );
-        }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("description", value);
-        }
     }
 
     public string? DisplayName {
@@ -311,6 +305,7 @@ public sealed record class SenderProfileRcs : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Description;
         _ = this.AgentUseCase;
         _ = this.BannerUrl;
         _ = this.BillingCategory;
@@ -323,7 +318,6 @@ public sealed record class SenderProfileRcs : JsonModel
         _ = this.ContactNameAndTitle;
         _ = this.CustomerSupportEmail;
         _ = this.CustomerSupportPhoneNumber;
-        _ = this.Description;
         _ = this.DisplayName;
         _ = this.EntityType;
         _ = this.HelpMessage;
@@ -365,6 +359,10 @@ public sealed record class SenderProfileRcs : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+
+    [SetsRequiredMembers]
+    public SenderProfileRcs (string description) : this()
+    { this.Description = description; }
 }
 
 class SenderProfileRcsFromRaw : IFromRawJson<SenderProfileRcs>

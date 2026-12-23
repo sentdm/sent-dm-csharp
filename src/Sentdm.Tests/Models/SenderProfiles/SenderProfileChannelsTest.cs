@@ -13,6 +13,7 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
+                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -25,7 +26,6 @@ public class SenderProfileChannelsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
-                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",
@@ -76,6 +76,7 @@ public class SenderProfileChannelsTest : TestBase
 
         SenderProfileRcs expectedRcs = new()
         {
+            Description = "P",
             AgentUseCase = "P",
             BannerUrl = "https://",
             BillingCategory = "billing_category",
@@ -88,7 +89,6 @@ public class SenderProfileChannelsTest : TestBase
             ContactNameAndTitle = "P",
             CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "P",
-            Description = "P",
             DisplayName = "P",
             EntityType = "P",
             HelpMessage = "P",
@@ -150,6 +150,7 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
+                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -162,7 +163,6 @@ public class SenderProfileChannelsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
-                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",
@@ -224,6 +224,7 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
+                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -236,7 +237,6 @@ public class SenderProfileChannelsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
-                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",
@@ -291,6 +291,7 @@ public class SenderProfileChannelsTest : TestBase
 
         SenderProfileRcs expectedRcs = new()
         {
+            Description = "P",
             AgentUseCase = "P",
             BannerUrl = "https://",
             BillingCategory = "billing_category",
@@ -303,7 +304,6 @@ public class SenderProfileChannelsTest : TestBase
             ContactNameAndTitle = "P",
             CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "P",
-            Description = "P",
             DisplayName = "P",
             EntityType = "P",
             HelpMessage = "P",
@@ -365,6 +365,7 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
+                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -377,7 +378,6 @@ public class SenderProfileChannelsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
-                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",
@@ -492,6 +492,7 @@ public class SenderProfileChannelsTest : TestBase
         {
             Rcs = new()
             {
+                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -504,7 +505,6 @@ public class SenderProfileChannelsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
-                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",

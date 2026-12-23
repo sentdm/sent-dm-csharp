@@ -275,13 +275,7 @@ public sealed record class Message : JsonModel
                 "scheduled_at"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("scheduled_at", value);
-        }
+        init { this._rawData.Set("scheduled_at", value); }
     }
 
     public string? Status {

@@ -12,26 +12,28 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },StaticResource = true,Template = "template",Type = "type",Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -39,6 +41,7 @@ public class TemplateHeaderTest : TestBase
             ],
         };
 
+        string expectedTemplate = "template";
         string expectedExampleUrl = "https://example.com";
         TemplateHeaderLocation expectedLocation = new()
         {
@@ -48,7 +51,6 @@ public class TemplateHeaderTest : TestBase
             Name = "x",
         };
         bool expectedStaticResource = true;
-        string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
@@ -57,23 +59,23 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
             },
         ];
 
+        Assert.Equal(expectedTemplate, model.Template);
         Assert.Equal(expectedExampleUrl, model.ExampleUrl);
         Assert.Equal(expectedLocation, model.Location);
         Assert.Equal(expectedStaticResource, model.StaticResource);
-        Assert.Equal(expectedTemplate, model.Template);
         Assert.Equal(expectedType, model.Type);
         Assert.NotNull(model.Variables);
         Assert.Equal(expectedVariables.Count, model.Variables.Count);
@@ -88,26 +90,28 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },StaticResource = true,Template = "template",Type = "type",Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -126,26 +130,28 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },StaticResource = true,Template = "template",Type = "type",Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -157,6 +163,7 @@ public class TemplateHeaderTest : TestBase
         var deserialized = JsonSerializer.Deserialize<TemplateHeader>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
+        string expectedTemplate = "template";
         string expectedExampleUrl = "https://example.com";
         TemplateHeaderLocation expectedLocation = new()
         {
@@ -166,7 +173,6 @@ public class TemplateHeaderTest : TestBase
             Name = "x",
         };
         bool expectedStaticResource = true;
-        string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
@@ -175,23 +181,23 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
                 Props = new()
                 {
-                    Alt = "alt",
                     MediaType = "x",
-                    Regex = "regex",
                     Sample = "x",
-                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
+                    Alt = "alt",
+                    Regex = "regex",
+                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
             },
         ];
 
+        Assert.Equal(expectedTemplate, deserialized.Template);
         Assert.Equal(expectedExampleUrl, deserialized.ExampleUrl);
         Assert.Equal(expectedLocation, deserialized.Location);
         Assert.Equal(expectedStaticResource, deserialized.StaticResource);
-        Assert.Equal(expectedTemplate, deserialized.Template);
         Assert.Equal(expectedType, deserialized.Type);
         Assert.NotNull(deserialized.Variables);
         Assert.Equal(expectedVariables.Count, deserialized.Variables.Count);
@@ -206,26 +212,28 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },StaticResource = true,Template = "template",Type = "type",Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -241,7 +249,9 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
@@ -254,13 +264,13 @@ public class TemplateHeaderTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -269,8 +279,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         Assert.Null(model.StaticResource);
-        Assert.False(model.RawData.ContainsKey("static_resource"));Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
+        Assert.False(model.RawData.ContainsKey("static_resource"));
 
     }
 
@@ -279,7 +288,9 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
@@ -292,13 +303,13 @@ public class TemplateHeaderTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -314,7 +325,9 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
@@ -327,13 +340,13 @@ public class TemplateHeaderTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -341,12 +354,11 @@ public class TemplateHeaderTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            StaticResource = null,Template = null,
+            StaticResource = null,
         };
 
         Assert.Null(model.StaticResource);
-        Assert.False(model.RawData.ContainsKey("static_resource"));Assert.Null(model.Template);
-        Assert.False(model.RawData.ContainsKey("template"));
+        Assert.False(model.RawData.ContainsKey("static_resource"));
 
     }
 
@@ -355,7 +367,9 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
@@ -368,13 +382,13 @@ public class TemplateHeaderTest : TestBase
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -382,7 +396,7 @@ public class TemplateHeaderTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            StaticResource = null,Template = null,
+            StaticResource = null,
         };
 
         model.Validate();
@@ -393,7 +407,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            StaticResource = true,Template = "template",
+            Template = "template",StaticResource = true,
         };
 
         Assert.Null(model.ExampleUrl);
@@ -409,7 +423,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            StaticResource = true,Template = "template",
+            Template = "template",StaticResource = true,
         };
 
         model.Validate();
@@ -420,7 +434,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            StaticResource = true,Template = "template",
+            Template = "template",StaticResource = true,
 
             ExampleUrl = null,Location = null,Type = null,Variables = null,
         };
@@ -438,7 +452,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            StaticResource = true,Template = "template",
+            Template = "template",StaticResource = true,
 
             ExampleUrl = null,Location = null,Type = null,Variables = null,
         };
@@ -451,26 +465,28 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },StaticResource = true,Template = "template",Type = "type",Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
                     Name = "x",
                     Props = new()
                     {
-                        Alt = "alt",
                         MediaType = "x",
-                        Regex = "regex",
                         Sample = "x",
-                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
+                        Alt = "alt",
+                        Regex = "regex",
+                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,

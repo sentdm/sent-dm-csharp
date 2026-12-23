@@ -13,7 +13,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",Description = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
+            Description = "P",AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
 
             )
             {
@@ -28,6 +28,7 @@ public class SenderProfileRcsTest : TestBase
             ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
         };
 
+        string expectedDescription = "P";
         string expectedAgentUseCase = "P";
         string expectedBannerUrl = "https://";
         string expectedBillingCategory = "billing_category";
@@ -40,7 +41,6 @@ public class SenderProfileRcsTest : TestBase
         string expectedContactNameAndTitle = "P";
         string expectedCustomerSupportEmail = "P";
         string expectedCustomerSupportPhoneNumber = "P";
-        string expectedDescription = "P";
         string expectedDisplayName = "P";
         string expectedEntityType = "P";
         string expectedHelpMessage = "P";
@@ -66,6 +66,7 @@ public class SenderProfileRcsTest : TestBase
         string expectedTermsAndConditionsUrl = "https://";
         string expectedWebsiteUrl = "https://";
 
+        Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedAgentUseCase, model.AgentUseCase);
         Assert.Equal(expectedBannerUrl, model.BannerUrl);
         Assert.Equal(expectedBillingCategory, model.BillingCategory);
@@ -78,7 +79,6 @@ public class SenderProfileRcsTest : TestBase
         Assert.Equal(expectedContactNameAndTitle, model.ContactNameAndTitle);
         Assert.Equal(expectedCustomerSupportEmail, model.CustomerSupportEmail);
         Assert.Equal(expectedCustomerSupportPhoneNumber, model.CustomerSupportPhoneNumber);
-        Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedDisplayName, model.DisplayName);
         Assert.Equal(expectedEntityType, model.EntityType);
         Assert.Equal(expectedHelpMessage, model.HelpMessage);
@@ -105,7 +105,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",Description = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
+            Description = "P",AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
 
             )
             {
@@ -131,7 +131,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",Description = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
+            Description = "P",AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
 
             )
             {
@@ -150,6 +150,7 @@ public class SenderProfileRcsTest : TestBase
         var deserialized = JsonSerializer.Deserialize<SenderProfileRcs>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
+        string expectedDescription = "P";
         string expectedAgentUseCase = "P";
         string expectedBannerUrl = "https://";
         string expectedBillingCategory = "billing_category";
@@ -162,7 +163,6 @@ public class SenderProfileRcsTest : TestBase
         string expectedContactNameAndTitle = "P";
         string expectedCustomerSupportEmail = "P";
         string expectedCustomerSupportPhoneNumber = "P";
-        string expectedDescription = "P";
         string expectedDisplayName = "P";
         string expectedEntityType = "P";
         string expectedHelpMessage = "P";
@@ -188,6 +188,7 @@ public class SenderProfileRcsTest : TestBase
         string expectedTermsAndConditionsUrl = "https://";
         string expectedWebsiteUrl = "https://";
 
+        Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedAgentUseCase, deserialized.AgentUseCase);
         Assert.Equal(expectedBannerUrl, deserialized.BannerUrl);
         Assert.Equal(expectedBillingCategory, deserialized.BillingCategory);
@@ -200,7 +201,6 @@ public class SenderProfileRcsTest : TestBase
         Assert.Equal(expectedContactNameAndTitle, deserialized.ContactNameAndTitle);
         Assert.Equal(expectedCustomerSupportEmail, deserialized.CustomerSupportEmail);
         Assert.Equal(expectedCustomerSupportPhoneNumber, deserialized.CustomerSupportPhoneNumber);
-        Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedDisplayName, deserialized.DisplayName);
         Assert.Equal(expectedEntityType, deserialized.EntityType);
         Assert.Equal(expectedHelpMessage, deserialized.HelpMessage);
@@ -227,7 +227,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",Description = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
+            Description = "P",AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
 
             )
             {
@@ -240,108 +240,6 @@ public class SenderProfileRcsTest : TestBase
             [
                 "string"
             ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new SenderProfileRcs
-        {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
-
-            )
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },OptInProcessDescription = "P",OptInScreenshotUrl = "opt_in_screenshot_url",PrivacyPolicyUrl = "https://",SampleMessages =
-            [
-                "string"
-            ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
-        };
-
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new SenderProfileRcs
-        {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
-
-            )
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },OptInProcessDescription = "P",OptInScreenshotUrl = "opt_in_screenshot_url",PrivacyPolicyUrl = "https://",SampleMessages =
-            [
-                "string"
-            ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new SenderProfileRcs
-        {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
-
-            )
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },OptInProcessDescription = "P",OptInScreenshotUrl = "opt_in_screenshot_url",PrivacyPolicyUrl = "https://",SampleMessages =
-            [
-                "string"
-            ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
-
-            // Null should be interpreted as omitted for these properties
-            Description = null,
-        };
-
-        Assert.Null(model.Description);
-        Assert.False(model.RawData.ContainsKey("description"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new SenderProfileRcs
-        {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
-
-            )
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },OptInProcessDescription = "P",OptInScreenshotUrl = "opt_in_screenshot_url",PrivacyPolicyUrl = "https://",SampleMessages =
-            [
-                "string"
-            ],StartMessage = "P",StopMessage = "P",TermsAndConditionsUrl = "https://",WebsiteUrl = "https://",
-
-            // Null should be interpreted as omitted for these properties
-            Description = null,
         };
 
         model.Validate();
@@ -454,7 +352,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",Description = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
+            Description = "P",AgentUseCase = "P",BannerUrl = "https://",BillingCategory = "billing_category",BrandColor = "#e1cb97",BrandEmail = "P",BrandName = "P",BrandPhoneNumber = "P",BriefCompanyDescription = "P",CompanyEin = "P",ContactNameAndTitle = "P",CustomerSupportEmail = "P",CustomerSupportPhoneNumber = "P",DisplayName = "P",EntityType = "P",HelpMessage = "P",HostingRegion = "hosting_region",LogoUrl = "https://",OfficialAddress = new(
 
             )
             {

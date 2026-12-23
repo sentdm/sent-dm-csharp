@@ -15,6 +15,20 @@ namespace Sentdm.Models.Templates;
 public sealed record class TemplateHeader : JsonModel
 {
     /// <summary>
+    /// The header template text with optional variable placeholders (e.g., "Welcome
+    /// to {{0:variable}}")
+    /// </summary>
+    public required string Template {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>(
+                "template"
+            );
+        }
+        init { this._rawData.Set("template", value); }
+    }
+
+    /// <summary>
     /// Request-only. The s.dm URL of the asset Meta's reviewers see — https://s.dm/s/{ID},
     /// eight uppercase characters, uploaded to s.dm out of band. NormalizeRichHeader
     /// folds it into the synthesized media variable's Props.Sample and clears it,
@@ -77,26 +91,6 @@ public sealed record class TemplateHeader : JsonModel
     }
 
     /// <summary>
-    /// The header template text with optional variable placeholders (e.g., "Welcome
-    /// to {{0:variable}}")
-    /// </summary>
-    public string? Template {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template"
-            );
-        }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
-    }
-
-    /// <summary>
     /// Header kinds supported for Meta submission. Saving a draft can apply text
     /// rules to an unknown kind; submission rejects unsupported kinds. On creation,
     /// media headers require an s.dm sample in example_url or the media variable's
@@ -139,10 +133,10 @@ public sealed record class TemplateHeader : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Template;
         _ = this.ExampleUrl;
         this.Location?.Validate();
         _ = this.StaticResource;
-        _ = this.Template;
         _ = this.Type;
         foreach (var item in this.Variables ?? [])
         {
@@ -173,6 +167,10 @@ public sealed record class TemplateHeader : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+
+    [SetsRequiredMembers]
+    public TemplateHeader (string template) : this()
+    { this.Template = template; }
 }
 
 class TemplateHeaderFromRaw : IFromRawJson<TemplateHeader>
