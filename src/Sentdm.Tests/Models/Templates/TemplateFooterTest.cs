@@ -12,7 +12,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -35,7 +35,7 @@ public class TemplateFooterTest : TestBase
             ],
         };
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
@@ -72,7 +72,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -109,7 +109,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -139,7 +139,7 @@ public class TemplateFooterTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
@@ -176,7 +176,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -205,7 +205,7 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new TemplateFooter { Template = "P" };
 
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
@@ -216,7 +216,7 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new TemplateFooter { Template = "P" };
 
         model.Validate();
     }
@@ -226,7 +226,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
             Type = null,
             Variables = null,
@@ -243,7 +243,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
             Type = null,
             Variables = null,
@@ -257,7 +257,7 @@ public class TemplateFooterTest : TestBase
     {
         var model = new TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [

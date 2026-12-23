@@ -97,9 +97,14 @@ namespace Sentdm.Models.Channels.Sms;
 /// type in a country you already send in is fine** — `US TOLL_FREE` alongside `US
 /// TEN_DLC` is the ordinary case. Two of the same type is not.</para>
 ///
-/// <para>One exception: while a market's sender type is still unassigned, adding
-/// any type to that country is `409`, because the market you have may be about to
-/// become the one you asked for.</para>
+/// <para>An unassigned market normally blocks a second request in that country with
+/// `409`. US `TEN_DLC` can take over an unassigned US market. Supplying an inherited
+/// identity can return `400`. Otherwise this call opens the market in its place
+/// as for a customer with no US market. Only when the brand is already submitted
+/// for review and no campaign is held or inherited is the market recorded as `TEN_DLC`
+/// and answered `409` instead, naming the routes that complete it — `PATCH /v3/channels/sms/US/TEN_DLC`
+/// for the brand and `POST /v3/channels/sms/US/TEN_DLC/campaigns` for the campaign;
+/// a campaign in the request is not read then.</para>
 ///
 /// <para>Returns **the market**, in the shape `GET` and `PATCH` on `/v3/channels/sms/{country}/{type}`
 /// use — so what this answers can be read back and written back without reshaping.
@@ -180,8 +185,8 @@ public record class SmsCreateParams : ParamsBase
 
     /// <summary>
     /// The compliance values a market registers with. `brand` and `campaign` apply
-    /// to US `TEN_DLC`; other markets fill this map with the document keys their
-    /// own requirements name.
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
     /// </summary>
     public MarketCompliance? Compliance
     {
@@ -202,16 +207,38 @@ public record class SmsCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// ISO 3166-1 alpha-2 country.
+    /// </summary>
+    public string? Country
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("country");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("country", value);
+        }
+    }
+
+    /// <summary>
     /// The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
     /// "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212,
     /// one in 415 and one in any area code. quantity defaults to 1, and an entry
     /// without area_code means any area code. Omit numbers for one number.
     ///        Only with LOCAL or TEN_DLC, and not together with area_codes. Each
     /// area code is validated against country the same way area_codes is and may
-    /// appear once, and at most one entry may leave area_code out. On a LOCAL market
-    /// you already hold, this adds the numbers to it. US TEN_DLC numbers are assigned
-    /// when the campaign is approved, not at request time. Not available when the
-    /// profile inherits the organization's campaign.
+    /// appear once, and at most one entry may leave area_code out. For an existing
+    /// LOCAL market this call returns 409; add numbers at the market's /numbers route.
+    /// US TEN_DLC numbers are assigned when the campaign is approved. Not available
+    /// when the profile inherits the organization's campaign. The sum of all quantities
+    /// must not exceed 49.
     /// </summary>
     public IReadOnlyList<SmsNumberRequest>? Numbers
     {
@@ -230,8 +257,8 @@ public record class SmsCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

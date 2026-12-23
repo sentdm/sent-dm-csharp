@@ -13,7 +13,7 @@ namespace Sentdm.Models.Channels.Voice;
 /// Adds voice to one of the numbers you hold, or gives you a new one. Send `number`
 /// for a number that is already yours (see `GET /v3/channels`); leave it out to be
 /// given a new US number, optionally in a particular `area_code`. Sending both is
-/// refused. Nothing registers, so the number can carry calls as soon as this returns.
+/// refused. Provider changes can take time to take effect.
 ///
 /// <para>A number given to you this way carries calls only: it is not on an SMS
 /// campaign and cannot send messages. To call and text from the same US number,
@@ -30,13 +30,12 @@ namespace Sentdm.Models.Channels.Voice;
 /// sends a test question and reports the verdict.</para>
 ///
 /// <para>Send `agent_id` instead of `callback_url`, or with it, to have one of your
-/// voice agents (`GET /v3/voice/agents`) answer calls to the number. The agent wins
-/// over the callback URL for calls to the number; calls your app places from it
-/// still follow your app. `routes_to` in the response says which answers, and reads
-/// `agent_pending` while the number is still being moved to the agent. Calls follow
-/// the move within about an hour, as the provider applies it on its own clock. While
-/// numbers cannot be bound to agents, a request with `agent_id` is refused with `502`
-/// before any number is obtained or anything is written; send `callback_url` instead.</para>
+/// voice agents (`GET /v3/voice/agents`) answer calls to the number. You can also
+/// supply a plain Sent agent UUID. A live request can provision its backing voice
+/// agent. The agent wins over the callback URL for calls to the number; calls your
+/// app places from it still follow your app. `routes_to` in the response says which
+/// answers, and reads `agent_pending` while the number is still being moved to the
+/// agent. Provider changes can take time. If binding is unavailable, use `callback_url` instead.</para>
 ///
 /// <para>Your first voice number becomes the line app-originated calls are placed
 /// from when a voice token names no number; send `default_for_app_calls: true` to
@@ -146,8 +145,8 @@ public record class VoiceCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

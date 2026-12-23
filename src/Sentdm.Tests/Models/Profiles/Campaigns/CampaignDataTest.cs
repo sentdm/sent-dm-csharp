@@ -32,7 +32,7 @@ public class CampaignDataTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
 
         string expectedDescription = "x";
@@ -55,7 +55,7 @@ public class CampaignDataTest : TestBase
         string expectedOptoutMessage = "optoutMessage";
         string expectedPrivacyPolicyLink = "https://example.com";
         string expectedTermsAndConditionsLink = "https://example.com";
-        string expectedVolume = "volume";
+        string expectedVolume = "\n\u000b\t\r\r \t";
 
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedName, model.Name);
@@ -102,7 +102,7 @@ public class CampaignDataTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -139,7 +139,7 @@ public class CampaignDataTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -169,7 +169,7 @@ public class CampaignDataTest : TestBase
         string expectedOptoutMessage = "optoutMessage";
         string expectedPrivacyPolicyLink = "https://example.com";
         string expectedTermsAndConditionsLink = "https://example.com";
-        string expectedVolume = "volume";
+        string expectedVolume = "\n\u000b\t\r\r \t";
 
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedName, deserialized.Name);
@@ -216,7 +216,7 @@ public class CampaignDataTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
 
         model.Validate();
@@ -391,7 +391,7 @@ public class CampaignDataTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
 
         CampaignData copied = new(model);
