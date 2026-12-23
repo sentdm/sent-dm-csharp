@@ -79,8 +79,9 @@ public interface ITenDlcService
     /// give it some. **The campaign you already have, and its numbers, are not
     /// touched** — including a campaign you run on from your organization.</para>
     ///
-    /// <para>**Each call files a new campaign**, which is charged when it is submitted.
-    /// Send an `Idempotency-Key` so a retried request does not file a second one.</para>
+    /// <para>**Each accepted creation adds a new campaign**, charged on submission.
+    /// Reuse an `Idempotency-Key` to replay a stored success. If the outcome is
+    /// unclear, check the market before retrying.</para>
     ///
     /// <para>To change a campaign, use `PATCH
     /// /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`; `PATCH

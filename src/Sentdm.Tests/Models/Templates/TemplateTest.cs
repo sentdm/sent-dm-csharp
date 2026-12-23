@@ -21,6 +21,7 @@ public class TemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -199,7 +200,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -258,6 +259,12 @@ public class TemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -272,6 +279,7 @@ public class TemplateTest : TestBase
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
         List<string> expectedChannels = ["string"];
+        string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         TemplateDefinition expectedDefinition = new()
         {
@@ -450,7 +458,7 @@ public class TemplateTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -509,6 +517,12 @@ public class TemplateTest : TestBase
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
+        Pending expectedPending = new()
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
         string expectedSlug = "slug";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -527,11 +541,13 @@ public class TemplateTest : TestBase
         {
             Assert.Equal(expectedChannels[i], model.Channels[i]);
         }
+        Assert.Equal(expectedContentFormat, model.ContentFormat);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedDefinition, model.Definition);
         Assert.Equal(expectedIsPublished, model.IsPublished);
         Assert.Equal(expectedLanguage, model.Language);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPending, model.Pending);
         Assert.Equal(expectedSlug, model.Slug);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
@@ -556,6 +572,7 @@ public class TemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -734,7 +751,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -793,6 +810,12 @@ public class TemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -818,6 +841,7 @@ public class TemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -996,7 +1020,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1055,6 +1079,12 @@ public class TemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1076,6 +1106,7 @@ public class TemplateTest : TestBase
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
         List<string> expectedChannels = ["string"];
+        string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         TemplateDefinition expectedDefinition = new()
         {
@@ -1254,7 +1285,7 @@ public class TemplateTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -1313,6 +1344,12 @@ public class TemplateTest : TestBase
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
+        Pending expectedPending = new()
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
         string expectedSlug = "slug";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -1331,11 +1368,13 @@ public class TemplateTest : TestBase
         {
             Assert.Equal(expectedChannels[i], deserialized.Channels[i]);
         }
+        Assert.Equal(expectedContentFormat, deserialized.ContentFormat);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedDefinition, deserialized.Definition);
         Assert.Equal(expectedIsPublished, deserialized.IsPublished);
         Assert.Equal(expectedLanguage, deserialized.Language);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPending, deserialized.Pending);
         Assert.Equal(expectedSlug, deserialized.Slug);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
@@ -1360,6 +1399,7 @@ public class TemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -1538,7 +1578,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1597,6 +1637,12 @@ public class TemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1794,7 +1840,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1850,6 +1896,12 @@ public class TemplateTest : TestBase
                     ],
                 },
             },
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Variables = ["string"],
@@ -1859,6 +1911,8 @@ public class TemplateTest : TestBase
         Assert.False(model.RawData.ContainsKey("id"));
         Assert.Null(model.Category);
         Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("created_at"));
         Assert.Null(model.IsPublished);
@@ -2059,7 +2113,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -2114,6 +2168,12 @@ public class TemplateTest : TestBase
                         },
                     ],
                 },
+            },
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
             },
             Slug = "slug",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2311,7 +2371,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -2367,6 +2427,12 @@ public class TemplateTest : TestBase
                     ],
                 },
             },
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Variables = ["string"],
@@ -2374,6 +2440,7 @@ public class TemplateTest : TestBase
             // Null should be interpreted as omitted for these properties
             ID = null,
             Category = null,
+            ContentFormat = null,
             CreatedAt = null,
             IsPublished = null,
             Language = null,
@@ -2385,6 +2452,8 @@ public class TemplateTest : TestBase
         Assert.False(model.RawData.ContainsKey("id"));
         Assert.Null(model.Category);
         Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("created_at"));
         Assert.Null(model.IsPublished);
@@ -2585,7 +2654,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -2641,6 +2710,12 @@ public class TemplateTest : TestBase
                     ],
                 },
             },
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Variables = ["string"],
@@ -2648,6 +2723,7 @@ public class TemplateTest : TestBase
             // Null should be interpreted as omitted for these properties
             ID = null,
             Category = null,
+            ContentFormat = null,
             CreatedAt = null,
             IsPublished = null,
             Language = null,
@@ -2666,6 +2742,7 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2685,6 +2762,8 @@ public class TemplateTest : TestBase
         Assert.False(model.RawData.ContainsKey("channels"));
         Assert.Null(model.Definition);
         Assert.False(model.RawData.ContainsKey("definition"));
+        Assert.Null(model.Pending);
+        Assert.False(model.RawData.ContainsKey("pending"));
         Assert.Null(model.Slug);
         Assert.False(model.RawData.ContainsKey("slug"));
         Assert.Null(model.UpdatedAt);
@@ -2701,6 +2780,7 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2719,6 +2799,7 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2731,6 +2812,7 @@ public class TemplateTest : TestBase
             AutoReplySender = null,
             Channels = null,
             Definition = null,
+            Pending = null,
             Slug = null,
             UpdatedAt = null,
             Variables = null,
@@ -2748,6 +2830,8 @@ public class TemplateTest : TestBase
         Assert.True(model.RawData.ContainsKey("channels"));
         Assert.Null(model.Definition);
         Assert.True(model.RawData.ContainsKey("definition"));
+        Assert.Null(model.Pending);
+        Assert.True(model.RawData.ContainsKey("pending"));
         Assert.Null(model.Slug);
         Assert.True(model.RawData.ContainsKey("slug"));
         Assert.Null(model.UpdatedAt);
@@ -2764,6 +2848,7 @@ public class TemplateTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2776,6 +2861,7 @@ public class TemplateTest : TestBase
             AutoReplySender = null,
             Channels = null,
             Definition = null,
+            Pending = null,
             Slug = null,
             UpdatedAt = null,
             Variables = null,
@@ -2797,6 +2883,7 @@ public class TemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -2975,7 +3062,7 @@ public class TemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -3034,6 +3121,12 @@ public class TemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3041,6 +3134,196 @@ public class TemplateTest : TestBase
         };
 
         Template copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class PendingTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
+
+        string expectedReason = "reason";
+        string expectedStatus = "status";
+        int expectedVersion = 0;
+
+        Assert.Equal(expectedReason, model.Reason);
+        Assert.Equal(expectedStatus, model.Status);
+        Assert.Equal(expectedVersion, model.Version);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Pending>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Pending>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedReason = "reason";
+        string expectedStatus = "status";
+        int expectedVersion = 0;
+
+        Assert.Equal(expectedReason, deserialized.Reason);
+        Assert.Equal(expectedStatus, deserialized.Status);
+        Assert.Equal(expectedVersion, deserialized.Version);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Pending { Reason = "reason" };
+
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("version"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Pending { Reason = "reason" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+
+            // Null should be interpreted as omitted for these properties
+            Status = null,
+            Version = null,
+        };
+
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
+        Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("version"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+
+            // Null should be interpreted as omitted for these properties
+            Status = null,
+            Version = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Pending { Status = "status", Version = 0 };
+
+        Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Pending { Status = "status", Version = 0 };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Pending
+        {
+            Status = "status",
+            Version = 0,
+
+            Reason = null,
+        };
+
+        Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Pending
+        {
+            Status = "status",
+            Version = 0,
+
+            Reason = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Pending
+        {
+            Reason = "reason",
+            Status = "status",
+            Version = 0,
+        };
+
+        Pending copied = new(model);
 
         Assert.Equal(model, copied);
     }

@@ -14,7 +14,7 @@ namespace Sentdm.Models.Messages;
 public sealed record class MessageHeaderMedia : JsonModel
 {
     /// <summary>
-    /// "image", "video" or "document" — taken from the header's media variable.
+    /// image, video, document, gif (legacy WhatsApp header) or animation (content template).
     /// </summary>
     public string? Type
     {

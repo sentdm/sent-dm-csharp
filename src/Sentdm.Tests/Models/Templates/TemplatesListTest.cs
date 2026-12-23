@@ -35,6 +35,7 @@ public class TemplatesListTest : TestBase
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Definition = new()
                     {
@@ -213,7 +214,7 @@ public class TemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -272,6 +273,12 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
+                    Pending = new()
+                    {
+                        Reason = "reason",
+                        Status = "status",
+                        Version = 0,
+                    },
                     Slug = "slug",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -301,6 +308,7 @@ public class TemplatesListTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -479,7 +487,7 @@ public class TemplatesListTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -538,6 +546,12 @@ public class TemplatesListTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -580,6 +594,7 @@ public class TemplatesListTest : TestBase
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Definition = new()
                     {
@@ -758,7 +773,7 @@ public class TemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -817,6 +832,12 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
+                    Pending = new()
+                    {
+                        Reason = "reason",
+                        Status = "status",
+                        Version = 0,
+                    },
                     Slug = "slug",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -860,6 +881,7 @@ public class TemplatesListTest : TestBase
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Definition = new()
                     {
@@ -1038,7 +1060,7 @@ public class TemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -1097,6 +1119,12 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
+                    Pending = new()
+                    {
+                        Reason = "reason",
+                        Status = "status",
+                        Version = 0,
+                    },
                     Slug = "slug",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1133,6 +1161,7 @@ public class TemplatesListTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1311,7 +1340,7 @@ public class TemplatesListTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1370,6 +1399,12 @@ public class TemplatesListTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1412,6 +1447,7 @@ public class TemplatesListTest : TestBase
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Definition = new()
                     {
@@ -1590,7 +1626,7 @@ public class TemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -1649,6 +1685,12 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
+                    Pending = new()
+                    {
+                        Reason = "reason",
+                        Status = "status",
+                        Version = 0,
+                    },
                     Slug = "slug",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1734,6 +1776,7 @@ public class TemplatesListTest : TestBase
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Definition = new()
                     {
@@ -1912,7 +1955,7 @@ public class TemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -1971,6 +2014,12 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
+                    Pending = new()
+                    {
+                        Reason = "reason",
+                        Status = "status",
+                        Version = 0,
+                    },
                     Slug = "slug",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

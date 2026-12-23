@@ -84,8 +84,8 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
-    /// Which customer owns this — the key's own, or the profile named in x-profile-id.
-    /// Says whose resource this is, which the resource's own id does not.
+    /// Customer that owns the webhook. An inherited webhook belongs to the organization,
+    /// even when a sender profile reads it.
     /// </summary>
     public string? CustomerID
     {
