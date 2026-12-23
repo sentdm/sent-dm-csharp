@@ -13,24 +13,25 @@ public sealed class WhatsappService : IWhatsappService
     readonly Lazy<IWhatsappServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IWhatsappServiceWithRawResponse WithRawResponse
-    {
+    public IWhatsappServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public IWhatsappService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new WhatsappService(this._client.WithOptions(modifier));
-    }
+    public IWhatsappService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new WhatsappService(this._client.WithOptions(modifier)); }
 
-    public WhatsappService(ISentClient client)
+    public WhatsappService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new WhatsappServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new WhatsappServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -39,9 +40,7 @@ public sealed class WhatsappService : IWhatsappService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Create(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
@@ -52,15 +51,15 @@ public sealed class WhatsappServiceWithRawResponse : IWhatsappServiceWithRawResp
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public IWhatsappServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public IWhatsappServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new WhatsappServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public WhatsappServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public WhatsappServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfWhatsappChannel>> Create(
@@ -76,19 +75,12 @@ public sealed class WhatsappServiceWithRawResponse : IWhatsappServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfWhatsappChannel = await response
-                    .Deserialize<ApiResponseOfWhatsappChannel>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfWhatsappChannel.Validate();
-                }
-                return apiResponseOfWhatsappChannel;
+        return new(response, async ( token )=>{
+            var apiResponseOfWhatsappChannel = await response.Deserialize<ApiResponseOfWhatsappChannel>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfWhatsappChannel.Validate();
             }
-        );
+            return apiResponseOfWhatsappChannel;
+        });
     }
 }

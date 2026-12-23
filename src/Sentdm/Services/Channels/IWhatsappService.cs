@@ -50,43 +50,46 @@ public interface IWhatsappService
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IWhatsappService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IWhatsappService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    ;
 
     /// <summary>
-    /// Connects a WhatsApp Business Account shared with us through a Multi-Partner
-    /// Solution to the calling sender profile. Send `x-profile-id` for the profile the
-    /// account belongs to.
-    ///
-    /// <para>**Two fields, because everything else is derived.** `waba_id` says which
-    /// of your organization's shared accounts this is — you hold one per client, and
-    /// nothing else can say which. `phone_number_id` names the account's number, which
-    /// is what assigns it to the profile as the number it sends from.</para>
-    ///
-    /// <para>The solution the account arrived through, the client business portfolio
-    /// that owns it, the access token and its expiry are all resolved from your
-    /// organization. They are not accepted here: the first two are Meta's answer about
-    /// provenance, and the token is minted per client business and rotates roughly
-    /// every sixty days, so a value you sent would be stale before it was useful.</para>
-    ///
-    /// <para>`phone_number_id` is optional. Omit it to connect the account now and
-    /// settle the number later — the channel reads as `ACTION_NEEDED` with
-    /// `reason_code` `CHANNEL_007`, and the profile's WhatsApp messages fail until a
-    /// number is named. They do not fall back to your organization's account. Call this
-    /// endpoint again with `phone_number_id` to name one.</para>
-    ///
-    /// <para>The same resolution runs behind `channels.whatsapp` on `POST
-    /// /v3/sender-profiles`, so connecting at create and connecting afterwards fill the
-    /// same fields.</para>
-    ///
-    /// <para>Returns **the account**, not every channel you have — adding one cannot
-    /// change a market or an RCS agent, and `GET /v3/channels` is the whole picture.
-    /// Giving an account up is not self-service: ask support, because deregistering a
-    /// number lands in your own Meta business.</para>
-    /// </summary>
+/// Connects a WhatsApp Business Account shared with us through a Multi-Partner
+/// Solution to the calling sender profile. Send `x-profile-id` for the profile the
+/// account belongs to. Sandbox checks the profile and simulates the connection
+/// without contacting Meta.
+/// 
+/// <para>**Two fields, because everything else is derived.** `waba_id` says which
+/// of your organization's shared accounts this is — you hold one per client, and
+/// nothing else can say which. `phone_number_id` names the account's number, which
+/// is what assigns it to the profile as the number it sends from.</para>
+/// 
+/// <para>The solution the account arrived through, the client business portfolio
+/// that owns it, the access token and its expiry are all resolved from your
+/// organization. They are not accepted here: the first two are Meta's answer about
+/// provenance, and the token is minted per client business and rotates roughly
+/// every sixty days, so a value you sent would be stale before it was useful.</para>
+/// 
+/// <para>`phone_number_id` is optional. Omit it to connect the account now and
+/// settle the number later — the channel reads as `ACTION_NEEDED` with
+/// `reason_code` `CHANNEL_007`, and the profile's WhatsApp messages fail until a
+/// number is named. They do not fall back to your organization's account. Call this
+/// endpoint again with `phone_number_id` to name one.</para>
+/// 
+/// <para>The same resolution runs behind `channels.whatsapp` on `POST
+/// /v3/sender-profiles`, so connecting at create and connecting afterwards fill the
+/// same fields.</para>
+/// 
+/// <para>Returns **the account**, not every channel you have — adding one cannot
+/// change a market or an RCS agent, and `GET /v3/channels` is the whole picture.
+/// Giving an account up is not self-service: ask support, because deregistering a
+/// number lands in your own Meta business.</para>
+/// </summary>
     Task<ApiResponseOfWhatsappChannel> Create(
         WhatsappCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }
 
 /// <summary>
@@ -100,14 +103,18 @@ public interface IWhatsappServiceWithRawResponse
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IWhatsappServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IWhatsappServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    ;
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>post /v3/channels/whatsapp</c>, but is otherwise the
-    /// same as <see cref="IWhatsappService.Create(WhatsappCreateParams?, CancellationToken)"/>.
-    /// </summary>
+/// Returns a raw HTTP response for <c>post /v3/channels/whatsapp</c>, but is otherwise the
+/// same as <see cref="IWhatsappService.Create(WhatsappCreateParams?, CancellationToken)"/>.
+/// </summary>
     Task<HttpResponse<ApiResponseOfWhatsappChannel>> Create(
         WhatsappCreateParams? parameters = null,
         CancellationToken cancellationToken = default
-    );
+    )
+    ;
 }

@@ -20,13 +20,7 @@ public class ComplianceSetupStepTest : TestBase
                     Label = "label",
                     Required = true,
                 },
-            ],
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            ],Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         List<ComplianceAttachmentTemplate> expectedAttachments =
@@ -73,20 +67,11 @@ public class ComplianceSetupStepTest : TestBase
                     Label = "label",
                     Required = true,
                 },
-            ],
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            ],Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceSetupStep>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ComplianceSetupStep>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -104,20 +89,11 @@ public class ComplianceSetupStepTest : TestBase
                     Label = "label",
                     Required = true,
                 },
-            ],
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            ],Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ComplianceSetupStep>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ComplianceSetupStep>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         List<ComplianceAttachmentTemplate> expectedAttachments =
@@ -164,13 +140,7 @@ public class ComplianceSetupStepTest : TestBase
                     Label = "label",
                     Required = true,
                 },
-            ],
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            ],Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         model.Validate();
@@ -193,17 +163,13 @@ public class ComplianceSetupStepTest : TestBase
         };
 
         Assert.Null(model.Body);
-        Assert.False(model.RawData.ContainsKey("body"));
-        Assert.Null(model.Method);
-        Assert.False(model.RawData.ContainsKey("method"));
-        Assert.Null(model.Path);
-        Assert.False(model.RawData.ContainsKey("path"));
-        Assert.Null(model.Resource);
-        Assert.False(model.RawData.ContainsKey("resource"));
-        Assert.Null(model.Step);
-        Assert.False(model.RawData.ContainsKey("step"));
-        Assert.Null(model.Why);
+        Assert.False(model.RawData.ContainsKey("body"));Assert.Null(model.Method);
+        Assert.False(model.RawData.ContainsKey("method"));Assert.Null(model.Path);
+        Assert.False(model.RawData.ContainsKey("path"));Assert.Null(model.Resource);
+        Assert.False(model.RawData.ContainsKey("resource"));Assert.Null(model.Step);
+        Assert.False(model.RawData.ContainsKey("step"));Assert.Null(model.Why);
         Assert.False(model.RawData.ContainsKey("why"));
+
     }
 
     [Fact]
@@ -241,26 +207,17 @@ public class ComplianceSetupStepTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            Body = null,
-            Method = null,
-            Path = null,
-            Resource = null,
-            Step = null,
-            Why = null,
+            Body = null,Method = null,Path = null,Resource = null,Step = null,Why = null,
         };
 
         Assert.Null(model.Body);
-        Assert.False(model.RawData.ContainsKey("body"));
-        Assert.Null(model.Method);
-        Assert.False(model.RawData.ContainsKey("method"));
-        Assert.Null(model.Path);
-        Assert.False(model.RawData.ContainsKey("path"));
-        Assert.Null(model.Resource);
-        Assert.False(model.RawData.ContainsKey("resource"));
-        Assert.Null(model.Step);
-        Assert.False(model.RawData.ContainsKey("step"));
-        Assert.Null(model.Why);
+        Assert.False(model.RawData.ContainsKey("body"));Assert.Null(model.Method);
+        Assert.False(model.RawData.ContainsKey("method"));Assert.Null(model.Path);
+        Assert.False(model.RawData.ContainsKey("path"));Assert.Null(model.Resource);
+        Assert.False(model.RawData.ContainsKey("resource"));Assert.Null(model.Step);
+        Assert.False(model.RawData.ContainsKey("step"));Assert.Null(model.Why);
         Assert.False(model.RawData.ContainsKey("why"));
+
     }
 
     [Fact]
@@ -279,12 +236,7 @@ public class ComplianceSetupStepTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
-            Body = null,
-            Method = null,
-            Path = null,
-            Resource = null,
-            Step = null,
-            Why = null,
+            Body = null,Method = null,Path = null,Resource = null,Step = null,Why = null,
         };
 
         model.Validate();
@@ -295,16 +247,12 @@ public class ComplianceSetupStepTest : TestBase
     {
         var model = new ComplianceSetupStep
         {
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         Assert.Null(model.Attachments);
         Assert.False(model.RawData.ContainsKey("attachments"));
+
     }
 
     [Fact]
@@ -312,12 +260,7 @@ public class ComplianceSetupStepTest : TestBase
     {
         var model = new ComplianceSetupStep
         {
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         model.Validate();
@@ -328,18 +271,14 @@ public class ComplianceSetupStepTest : TestBase
     {
         var model = new ComplianceSetupStep
         {
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
 
             Attachments = null,
         };
 
         Assert.Null(model.Attachments);
         Assert.True(model.RawData.ContainsKey("attachments"));
+
     }
 
     [Fact]
@@ -347,12 +286,7 @@ public class ComplianceSetupStepTest : TestBase
     {
         var model = new ComplianceSetupStep
         {
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
 
             Attachments = null,
         };
@@ -373,13 +307,7 @@ public class ComplianceSetupStepTest : TestBase
                     Label = "label",
                     Required = true,
                 },
-            ],
-            Body = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Method = "method",
-            Path = "path",
-            Resource = "resource",
-            Step = 0,
-            Why = "why",
+            ],Body = JsonSerializer.Deserialize<JsonElement>("{}"),Method = "method",Path = "path",Resource = "resource",Step = 0,Why = "why",
         };
 
         ComplianceSetupStep copied = new(model);

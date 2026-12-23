@@ -9,10 +9,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Contacts;
 
 /// <summary>
-/// Returns aggregate message counts, time bounds, channels used, and per-channel
-/// success/fail scores (each as a percentage 0-100 of messages on that channel)
-/// for one of your contacts. Successful terminal states: SENT/DELIVERED/READ for
-/// outbound, RECEIVED for inbound. Fail: FAILED.
+/// Returns counts, time bounds and channels. Per-channel percentages exclude FILTERED,
+/// BLOCKED, SCHEDULED and CANCELLED from the denominator; counts and channels include
+/// them. Success: SENT, DELIVERED or READ outbound, RECEIVED inbound. Failure: FAILED.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -22,17 +21,15 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
 {
     public string? ContactID { get; init; }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -40,20 +37,18 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
         }
     }
 
-    public ContactRetrieveMessageSummaryParams() { }
+    public ContactRetrieveMessageSummaryParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ContactRetrieveMessageSummaryParams(
+    public ContactRetrieveMessageSummaryParams (
         ContactRetrieveMessageSummaryParams contactRetrieveMessageSummaryParams
-    )
-        : base(contactRetrieveMessageSummaryParams)
-    {
-        this.ContactID = contactRetrieveMessageSummaryParams.ContactID;
-    }
-#pragma warning restore CS8618
+    ) : base(contactRetrieveMessageSummaryParams)
+    { this.ContactID = contactRetrieveMessageSummaryParams.ContactID; }
+    #pragma warning restore CS8618
 
-    public ContactRetrieveMessageSummaryParams(
+    public ContactRetrieveMessageSummaryParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -62,9 +57,9 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ContactRetrieveMessageSummaryParams(
+    ContactRetrieveMessageSummaryParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         string contactID
@@ -74,7 +69,7 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this.ContactID = contactID;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static ContactRetrieveMessageSummaryParams FromRawUnchecked(
@@ -87,25 +82,18 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             contactID
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ContactID"] = JsonSerializer.SerializeToElement(this.ContactID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ContactID"] = JsonSerializer.SerializeToElement(this.ContactID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(ContactRetrieveMessageSummaryParams? other)
     {
@@ -113,23 +101,23 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
         {
             return false;
         }
-        return (this.ContactID?.Equals(other.ContactID) ?? other.ContactID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+        return (this.ContactID?.Equals(other.ContactID) ?? other.ContactID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/contacts/{0}/message-summary", this.ContactID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/contacts/{0}/message-summary",
+            this.ContactID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -139,7 +127,5 @@ public record class ContactRetrieveMessageSummaryParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

@@ -11,32 +11,35 @@ public class SenderProfileCreateParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
+
+
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentTemplateID = null,Billing = new()
+            {
+                Inherit = true
+            },Channels = new()
             {
                 Rcs = new()
                 {
-                    Description = "description",
-                    AgentUseCase = "agent_use_case",
-                    BannerUrl = "banner_url",
+                    Description = "P",
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
                     BillingCategory = "billing_category",
-                    BrandColor = "brand_color",
-                    BrandEmail = "brand_email",
-                    BrandName = "brand_name",
-                    BrandPhoneNumber = "brand_phone_number",
-                    BriefCompanyDescription = "brief_company_description",
-                    CompanyEin = "company_ein",
-                    ContactNameAndTitle = "contact_name_and_title",
-                    CustomerSupportEmail = "customer_support_email",
-                    CustomerSupportPhoneNumber = "customer_support_phone_number",
-                    DisplayName = "display_name",
-                    EntityType = "entity_type",
-                    HelpMessage = "help_message",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
                     HostingRegion = "hosting_region",
-                    LogoUrl = "logo_url",
+                    LogoUrl = "https://",
                     OfficialAddress = new()
                     {
                         City = "city",
@@ -45,26 +48,42 @@ public class SenderProfileCreateParamsTest : TestBase
                         State = "state",
                         Street = "street",
                     },
-                    OptInProcessDescription = "opt_in_process_description",
+                    OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
-                    PrivacyPolicyUrl = "privacy_policy_url",
-                    SampleMessages = ["string"],
-                    StartMessage = "start_message",
-                    StopMessage = "stop_message",
-                    TermsAndConditionsUrl = "terms_and_conditions_url",
-                    WebsiteUrl = "website_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
                 },
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes = ["string"],
+                    AreaCodes =
+                    [
+                        "string"
+                    ],
                     NumberType = "TEN_DLC",
-                    Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                    Numbers =
+                    [
+                        new()
+                        {
+                            AreaCode = "area_code",
+                            Quantity = 1,
+                        },
+                    ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
-            },
-            Compliance = new()
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "x",
+                    WabaID = "P",
+                },
+            },Compliance = new()
             {
                 Brand = new()
                 {
@@ -102,19 +121,16 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },
-            Description = null,
-            Name = "Example Retail",
-            Notifications = null,
-            Sandbox = false,
-            ShortName = "Example",
-            IdempotencyKey = "req_abc123_retry1",
+            },Description = null,Name = "Example Retail",Notifications = null,Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
         };
 
         SenderProfileBillingRequest expectedBilling = new() { Inherit = true };
@@ -122,24 +138,24 @@ public class SenderProfileCreateParamsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "description",
-                AgentUseCase = "agent_use_case",
-                BannerUrl = "banner_url",
+                Description = "P",
+                AgentUseCase = "P",
+                BannerUrl = "https://",
                 BillingCategory = "billing_category",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
-                BrandName = "brand_name",
-                BrandPhoneNumber = "brand_phone_number",
-                BriefCompanyDescription = "brief_company_description",
-                CompanyEin = "company_ein",
-                ContactNameAndTitle = "contact_name_and_title",
-                CustomerSupportEmail = "customer_support_email",
-                CustomerSupportPhoneNumber = "customer_support_phone_number",
-                DisplayName = "display_name",
-                EntityType = "entity_type",
-                HelpMessage = "help_message",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
+                BrandName = "P",
+                BrandPhoneNumber = "P",
+                BriefCompanyDescription = "P",
+                CompanyEin = "P",
+                ContactNameAndTitle = "P",
+                CustomerSupportEmail = "P",
+                CustomerSupportPhoneNumber = "P",
+                DisplayName = "P",
+                EntityType = "P",
+                HelpMessage = "P",
                 HostingRegion = "hosting_region",
-                LogoUrl = "logo_url",
+                LogoUrl = "https://",
                 OfficialAddress = new()
                 {
                     City = "city",
@@ -148,24 +164,41 @@ public class SenderProfileCreateParamsTest : TestBase
                     State = "state",
                     Street = "street",
                 },
-                OptInProcessDescription = "opt_in_process_description",
+                OptInProcessDescription = "P",
                 OptInScreenshotUrl = "opt_in_screenshot_url",
-                PrivacyPolicyUrl = "privacy_policy_url",
-                SampleMessages = ["string"],
-                StartMessage = "start_message",
-                StopMessage = "stop_message",
-                TermsAndConditionsUrl = "terms_and_conditions_url",
-                WebsiteUrl = "website_url",
+                PrivacyPolicyUrl = "https://",
+                SampleMessages =
+                [
+                    "string"
+                ],
+                StartMessage = "P",
+                StopMessage = "P",
+                TermsAndConditionsUrl = "https://",
+                WebsiteUrl = "https://",
             },
             Sms = new()
             {
                 Country = "US",
-                AreaCodes = ["string"],
+                AreaCodes =
+                [
+                    "string"
+                ],
                 NumberType = "TEN_DLC",
-                Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                Numbers =
+                [
+                    new()
+                    {
+                        AreaCode = "area_code",
+                        Quantity = 1,
+                    },
+                ],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "x",
+                WabaID = "P",
+            },
         };
         MarketCompliance expectedCompliance = new()
         {
@@ -205,7 +238,10 @@ public class SenderProfileCreateParamsTest : TestBase
                 [
                     new()
                     {
-                        SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                        SampleMessages =
+                        [
+                            JsonSerializer.Deserialize<JsonElement>("{}")
+                        ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
@@ -232,32 +268,35 @@ public class SenderProfileCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentTemplateID = null,Billing = new()
+            {
+                Inherit = true
+            },Channels = new()
             {
                 Rcs = new()
                 {
-                    Description = "description",
-                    AgentUseCase = "agent_use_case",
-                    BannerUrl = "banner_url",
+                    Description = "P",
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
                     BillingCategory = "billing_category",
-                    BrandColor = "brand_color",
-                    BrandEmail = "brand_email",
-                    BrandName = "brand_name",
-                    BrandPhoneNumber = "brand_phone_number",
-                    BriefCompanyDescription = "brief_company_description",
-                    CompanyEin = "company_ein",
-                    ContactNameAndTitle = "contact_name_and_title",
-                    CustomerSupportEmail = "customer_support_email",
-                    CustomerSupportPhoneNumber = "customer_support_phone_number",
-                    DisplayName = "display_name",
-                    EntityType = "entity_type",
-                    HelpMessage = "help_message",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
                     HostingRegion = "hosting_region",
-                    LogoUrl = "logo_url",
+                    LogoUrl = "https://",
                     OfficialAddress = new()
                     {
                         City = "city",
@@ -266,70 +305,85 @@ public class SenderProfileCreateParamsTest : TestBase
                         State = "state",
                         Street = "street",
                     },
-                    OptInProcessDescription = "opt_in_process_description",
+                    OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
-                    PrivacyPolicyUrl = "privacy_policy_url",
-                    SampleMessages = ["string"],
-                    StartMessage = "start_message",
-                    StopMessage = "stop_message",
-                    TermsAndConditionsUrl = "terms_and_conditions_url",
-                    WebsiteUrl = "website_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
                 },
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes = ["string"],
+                    AreaCodes =
+                    [
+                        "string"
+                    ],
                     NumberType = "TEN_DLC",
-                    Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                    Numbers =
+                    [
+                        new()
+                        {
+                            AreaCode = "area_code",
+                            Quantity = 1,
+                        },
+                    ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
-            },
-            Description = null,
-            Notifications = null,
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "x",
+                    WabaID = "P",
+                },
+            },Description = null,Notifications = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
-        Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.ShortName);
-        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));
-        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.ShortName);
+        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+
     }
 
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
+
+
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,
-            Billing = new() { Inherit = true },
-            Channels = new()
+            AgentTemplateID = null,Billing = new()
+            {
+                Inherit = true
+            },Channels = new()
             {
                 Rcs = new()
                 {
-                    Description = "description",
-                    AgentUseCase = "agent_use_case",
-                    BannerUrl = "banner_url",
+                    Description = "P",
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
                     BillingCategory = "billing_category",
-                    BrandColor = "brand_color",
-                    BrandEmail = "brand_email",
-                    BrandName = "brand_name",
-                    BrandPhoneNumber = "brand_phone_number",
-                    BriefCompanyDescription = "brief_company_description",
-                    CompanyEin = "company_ein",
-                    ContactNameAndTitle = "contact_name_and_title",
-                    CustomerSupportEmail = "customer_support_email",
-                    CustomerSupportPhoneNumber = "customer_support_phone_number",
-                    DisplayName = "display_name",
-                    EntityType = "entity_type",
-                    HelpMessage = "help_message",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
                     HostingRegion = "hosting_region",
-                    LogoUrl = "logo_url",
+                    LogoUrl = "https://",
                     OfficialAddress = new()
                     {
                         City = "city",
@@ -338,51 +392,61 @@ public class SenderProfileCreateParamsTest : TestBase
                         State = "state",
                         Street = "street",
                     },
-                    OptInProcessDescription = "opt_in_process_description",
+                    OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
-                    PrivacyPolicyUrl = "privacy_policy_url",
-                    SampleMessages = ["string"],
-                    StartMessage = "start_message",
-                    StopMessage = "stop_message",
-                    TermsAndConditionsUrl = "terms_and_conditions_url",
-                    WebsiteUrl = "website_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
                 },
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes = ["string"],
+                    AreaCodes =
+                    [
+                        "string"
+                    ],
                     NumberType = "TEN_DLC",
-                    Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                    Numbers =
+                    [
+                        new()
+                        {
+                            AreaCode = "area_code",
+                            Quantity = 1,
+                        },
+                    ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
-            },
-            Description = null,
-            Notifications = null,
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "x",
+                    WabaID = "P",
+                },
+            },Description = null,Notifications = null,
 
             // Null should be interpreted as omitted for these properties
-            Compliance = null,
-            Name = null,
-            Sandbox = null,
-            ShortName = null,
-            IdempotencyKey = null,
+            Compliance = null,Name = null,Sandbox = null,ShortName = null,IdempotencyKey = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
-        Assert.Null(parameters.Name);
-        Assert.False(parameters.RawBodyData.ContainsKey("name"));
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.ShortName);
-        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));
-        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.ShortName);
+        Assert.False(parameters.RawBodyData.ContainsKey("short_name"));Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
+
+
         var parameters = new SenderProfileCreateParams
         {
             Compliance = new()
@@ -423,34 +487,32 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },
-            Name = "Example Retail",
-            Sandbox = false,
-            ShortName = "Example",
-            IdempotencyKey = "req_abc123_retry1",
+            },Name = "Example Retail",Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
         };
 
         Assert.Null(parameters.AgentTemplateID);
-        Assert.False(parameters.RawBodyData.ContainsKey("agent_template_id"));
-        Assert.Null(parameters.Billing);
-        Assert.False(parameters.RawBodyData.ContainsKey("billing"));
-        Assert.Null(parameters.Channels);
-        Assert.False(parameters.RawBodyData.ContainsKey("channels"));
-        Assert.Null(parameters.Description);
-        Assert.False(parameters.RawBodyData.ContainsKey("description"));
-        Assert.Null(parameters.Notifications);
+        Assert.False(parameters.RawBodyData.ContainsKey("agent_template_id"));Assert.Null(parameters.Billing);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing"));Assert.Null(parameters.Channels);
+        Assert.False(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.Description);
+        Assert.False(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
         Assert.False(parameters.RawBodyData.ContainsKey("notifications"));
+
     }
 
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
+
+
         var parameters = new SenderProfileCreateParams
         {
             Compliance = new()
@@ -491,35 +553,27 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },
-            Name = "Example Retail",
-            Sandbox = false,
-            ShortName = "Example",
-            IdempotencyKey = "req_abc123_retry1",
+            },Name = "Example Retail",Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
 
-            AgentTemplateID = null,
-            Billing = null,
-            Channels = null,
-            Description = null,
-            Notifications = null,
+            AgentTemplateID = null,Billing = null,Channels = null,Description = null,Notifications = null,
         };
 
         Assert.Null(parameters.AgentTemplateID);
-        Assert.True(parameters.RawBodyData.ContainsKey("agent_template_id"));
-        Assert.Null(parameters.Billing);
-        Assert.True(parameters.RawBodyData.ContainsKey("billing"));
-        Assert.Null(parameters.Channels);
-        Assert.True(parameters.RawBodyData.ContainsKey("channels"));
-        Assert.Null(parameters.Description);
-        Assert.True(parameters.RawBodyData.ContainsKey("description"));
-        Assert.Null(parameters.Notifications);
+        Assert.True(parameters.RawBodyData.ContainsKey("agent_template_id"));Assert.Null(parameters.Billing);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing"));Assert.Null(parameters.Channels);
+        Assert.True(parameters.RawBodyData.ContainsKey("channels"));Assert.Null(parameters.Description);
+        Assert.True(parameters.RawBodyData.ContainsKey("description"));Assert.Null(parameters.Notifications);
         Assert.True(parameters.RawBodyData.ContainsKey("notifications"));
+
     }
 
     [Fact]
@@ -527,7 +581,12 @@ public class SenderProfileCreateParamsTest : TestBase
     {
         SenderProfileCreateParams parameters = new();
 
-        var url = parameters.Url(new() { ApiKey = "My API Key" });
+        var url = parameters.Url(
+            new()
+            {
+                ApiKey = "My API Key"
+            }
+        );
 
         Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/sender-profiles"), url));
     }
@@ -536,9 +595,18 @@ public class SenderProfileCreateParamsTest : TestBase
     public void AddHeadersToRequest_Works()
     {
         HttpRequestMessage requestMessage = new();
-        SenderProfileCreateParams parameters = new() { IdempotencyKey = "req_abc123_retry1" };
+        SenderProfileCreateParams parameters = new()
+        {
+            IdempotencyKey = "req_abc123_retry1"
+        };
 
-        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
+        parameters.AddHeadersToRequest(
+            requestMessage,
+            new()
+            {
+                ApiKey = "My API Key"
+            }
+        );
 
         Assert.Equal(["req_abc123_retry1"], requestMessage.Headers.GetValues("Idempotency-Key"));
     }
@@ -554,24 +622,24 @@ public class SenderProfileCreateParamsTest : TestBase
             {
                 Rcs = new()
                 {
-                    Description = "description",
-                    AgentUseCase = "agent_use_case",
-                    BannerUrl = "banner_url",
+                    Description = "P",
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
                     BillingCategory = "billing_category",
-                    BrandColor = "brand_color",
-                    BrandEmail = "brand_email",
-                    BrandName = "brand_name",
-                    BrandPhoneNumber = "brand_phone_number",
-                    BriefCompanyDescription = "brief_company_description",
-                    CompanyEin = "company_ein",
-                    ContactNameAndTitle = "contact_name_and_title",
-                    CustomerSupportEmail = "customer_support_email",
-                    CustomerSupportPhoneNumber = "customer_support_phone_number",
-                    DisplayName = "display_name",
-                    EntityType = "entity_type",
-                    HelpMessage = "help_message",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
                     HostingRegion = "hosting_region",
-                    LogoUrl = "logo_url",
+                    LogoUrl = "https://",
                     OfficialAddress = new()
                     {
                         City = "city",
@@ -580,24 +648,41 @@ public class SenderProfileCreateParamsTest : TestBase
                         State = "state",
                         Street = "street",
                     },
-                    OptInProcessDescription = "opt_in_process_description",
+                    OptInProcessDescription = "P",
                     OptInScreenshotUrl = "opt_in_screenshot_url",
-                    PrivacyPolicyUrl = "privacy_policy_url",
-                    SampleMessages = ["string"],
-                    StartMessage = "start_message",
-                    StopMessage = "stop_message",
-                    TermsAndConditionsUrl = "terms_and_conditions_url",
-                    WebsiteUrl = "website_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
                 },
                 Sms = new()
                 {
                     Country = "US",
-                    AreaCodes = ["string"],
+                    AreaCodes =
+                    [
+                        "string"
+                    ],
                     NumberType = "TEN_DLC",
-                    Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+                    Numbers =
+                    [
+                        new()
+                        {
+                            AreaCode = "area_code",
+                            Quantity = 1,
+                        },
+                    ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "phone_number_id", WabaID = "waba_id" },
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "x",
+                    WabaID = "P",
+                },
             },
             Compliance = new()
             {
@@ -637,7 +722,10 @@ public class SenderProfileCreateParamsTest : TestBase
                     [
                         new()
                         {
-                            SampleMessages = [JsonSerializer.Deserialize<JsonElement>("{}")],
+                            SampleMessages =
+                            [
+                                JsonSerializer.Deserialize<JsonElement>("{}")
+                            ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],

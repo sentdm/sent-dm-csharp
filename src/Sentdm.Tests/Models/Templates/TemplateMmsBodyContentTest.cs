@@ -12,9 +12,7 @@ public class TemplateMmsBodyContentTest : TestBase
     {
         var model = new TemplateMmsBodyContent
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "template",Type = "type",Variables =
             [
                 new()
                 {
@@ -32,9 +30,14 @@ public class TemplateMmsBodyContentTest : TestBase
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            ],Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
         };
 
         string expectedTemplate = "template";
@@ -58,7 +61,14 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new()
+            {
+                MediaType = "mediaType",
+                Url = "https://example.com",
+            },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, model.Template);
@@ -83,9 +93,7 @@ public class TemplateMmsBodyContentTest : TestBase
     {
         var model = new TemplateMmsBodyContent
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "template",Type = "type",Variables =
             [
                 new()
                 {
@@ -103,16 +111,18 @@ public class TemplateMmsBodyContentTest : TestBase
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            ],Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -122,9 +132,7 @@ public class TemplateMmsBodyContentTest : TestBase
     {
         var model = new TemplateMmsBodyContent
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "template",Type = "type",Variables =
             [
                 new()
                 {
@@ -142,16 +150,18 @@ public class TemplateMmsBodyContentTest : TestBase
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            ],Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
@@ -175,7 +185,14 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new()
+            {
+                MediaType = "mediaType",
+                Url = "https://example.com",
+            },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, deserialized.Template);
@@ -200,9 +217,7 @@ public class TemplateMmsBodyContentTest : TestBase
     {
         var model = new TemplateMmsBodyContent
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "template",Type = "type",Variables =
             [
                 new()
                 {
@@ -220,9 +235,14 @@ public class TemplateMmsBodyContentTest : TestBase
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            ],Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
         };
 
         model.Validate();
@@ -231,22 +251,26 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateMmsBodyContent { Template = "template" };
+        var model = new TemplateMmsBodyContent
+        {
+            Template = "template",
+        };
 
         Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
-        Assert.False(model.RawData.ContainsKey("variables"));
-        Assert.Null(model.Media);
-        Assert.False(model.RawData.ContainsKey("media"));
-        Assert.Null(model.Subject);
+        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
+        Assert.False(model.RawData.ContainsKey("variables"));Assert.Null(model.Media);
+        Assert.False(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
         Assert.False(model.RawData.ContainsKey("subject"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateMmsBodyContent { Template = "template" };
+        var model = new TemplateMmsBodyContent
+        {
+            Template = "template",
+        };
 
         model.Validate();
     }
@@ -258,20 +282,15 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",
 
-            Type = null,
-            Variables = null,
-            Media = null,
-            Subject = null,
+            Type = null,Variables = null,Media = null,Subject = null,
         };
 
         Assert.Null(model.Type);
-        Assert.True(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
-        Assert.True(model.RawData.ContainsKey("variables"));
-        Assert.Null(model.Media);
-        Assert.True(model.RawData.ContainsKey("media"));
-        Assert.Null(model.Subject);
+        Assert.True(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
+        Assert.True(model.RawData.ContainsKey("variables"));Assert.Null(model.Media);
+        Assert.True(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
         Assert.True(model.RawData.ContainsKey("subject"));
+
     }
 
     [Fact]
@@ -281,10 +300,7 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",
 
-            Type = null,
-            Variables = null,
-            Media = null,
-            Subject = null,
+            Type = null,Variables = null,Media = null,Subject = null,
         };
 
         model.Validate();
@@ -295,9 +311,7 @@ public class TemplateMmsBodyContentTest : TestBase
     {
         var model = new TemplateMmsBodyContent
         {
-            Template = "template",
-            Type = "type",
-            Variables =
+            Template = "template",Type = "type",Variables =
             [
                 new()
                 {
@@ -315,9 +329,14 @@ public class TemplateMmsBodyContentTest : TestBase
                     Type = "x",
                     ID = 0,
                 },
-            ],
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            ],Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
         };
 
         TemplateMmsBodyContent copied = new(model);
@@ -326,19 +345,33 @@ public class TemplateMmsBodyContentTest : TestBase
     }
 }
 
-public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : TestBase
+public class TemplateMmsBodyContentIntersectionMember1Test : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",Template = "template",
         };
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new()
+            {
+                MediaType = "mediaType",
+                Url = "https://example.com",
+            },
+        ];
         string expectedSubject = "subject";
+        string expectedTemplate = "template";
 
         Assert.NotNull(model.Media);
         Assert.Equal(expectedMedia.Count, model.Media.Count);
@@ -347,23 +380,26 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
             Assert.Equal(expectedMedia[i], model.Media[i]);
         }
         Assert.Equal(expectedSubject, model.Subject);
+        Assert.Equal(expectedTemplate, model.Template);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",Template = "template",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized =
-            JsonSerializer.Deserialize<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
-                json,
-                ModelBase.SerializerOptions
-            );
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -371,22 +407,32 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",Template = "template",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized =
-            JsonSerializer.Deserialize<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
-                element,
-                ModelBase.SerializerOptions
-            );
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<TemplateMediaItem> expectedMedia =
+        [
+            new()
+            {
+                MediaType = "mediaType",
+                Url = "https://example.com",
+            },
+        ];
         string expectedSubject = "subject";
+        string expectedTemplate = "template";
 
         Assert.NotNull(deserialized.Media);
         Assert.Equal(expectedMedia.Count, deserialized.Media.Count);
@@ -395,15 +441,104 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
             Assert.Equal(expectedMedia[i], deserialized.Media[i]);
         }
         Assert.Equal(expectedSubject, deserialized.Subject);
+        Assert.Equal(expectedTemplate, deserialized.Template);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",Template = "template",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
+        };
+
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
+
+            // Null should be interpreted as omitted for these properties
+            Template = null,
+        };
+
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",
+
+            // Null should be interpreted as omitted for these properties
+            Template = null,
         };
 
         model.Validate();
@@ -412,18 +547,24 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Template = "template",
+        };
 
         Assert.Null(model.Media);
-        Assert.False(model.RawData.ContainsKey("media"));
-        Assert.Null(model.Subject);
+        Assert.False(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
         Assert.False(model.RawData.ContainsKey("subject"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
+        var model = new TemplateMmsBodyContentIntersectionMember1
+        {
+            Template = "template",
+        };
 
         model.Validate();
     }
@@ -431,25 +572,27 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = null,
-            Subject = null,
+            Template = "template",
+
+            Media = null,Subject = null,
         };
 
         Assert.Null(model.Media);
-        Assert.True(model.RawData.ContainsKey("media"));
-        Assert.Null(model.Subject);
+        Assert.True(model.RawData.ContainsKey("media"));Assert.Null(model.Subject);
         Assert.True(model.RawData.ContainsKey("subject"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = null,
-            Subject = null,
+            Template = "template",
+
+            Media = null,Subject = null,
         };
 
         model.Validate();
@@ -458,13 +601,19 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
-            Media = [new() { MediaType = "mediaType", Url = "url" }],
-            Subject = "subject",
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],Subject = "subject",Template = "template",
         };
 
-        SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties copied = new(model);
+        TemplateMmsBodyContentIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }

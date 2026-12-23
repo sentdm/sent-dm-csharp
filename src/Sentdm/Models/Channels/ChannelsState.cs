@@ -27,34 +27,32 @@ public sealed record class ChannelsState : JsonModel
     /// this is the profile the call resolved to rather than the caller. Absent when
     /// nested inside a sender profile, whose own id already says whose they are.
     /// </summary>
-    public string? CustomerID
-    {
-        get
-        {
+    public string? CustomerID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("customer_id");
+            return this._rawData.GetNullableClass<string>(
+                "customer_id"
+            );
         }
         init { this._rawData.Set("customer_id", value); }
     }
 
     /// <summary>
-    /// The markets this profile can send MMS in, one entry per country, or empty
-    /// when none.              Appears alongside sms rather than replacing an entry
-    /// in it: the two are separate senders on the same number and a caller needs
-    /// to see both — a market can be live for SMS while its MMS row is still provisioning,
+    /// One entry per MMS sender. Several senders can share a country. Empty when
+    /// none.              Appears alongside sms rather than replacing an entry in
+    /// it: the two are separate senders on the same number and a caller needs to
+    /// see both — a market can be live for SMS while its MMS row is still provisioning,
     /// or MMS-incapable entirely because the market's sender-type SKU does not carry it.
     /// </summary>
-    public IReadOnlyList<MmsMarket>? Mms
-    {
-        get
-        {
+    public IReadOnlyList<MmsMarket>? Mms {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<MmsMarket>>("mms");
+            return this._rawData.GetNullableStruct<ImmutableArray<MmsMarket>>(
+                "mms"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -77,27 +75,25 @@ public sealed record class ChannelsState : JsonModel
     /// id, its status, and the number it sends from. So a read after a write shows
     /// the form as stored rather than as echoed.
     /// </summary>
-    public RcsAgent? Rcs
-    {
-        get
-        {
+    public RcsAgent? Rcs {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<RcsAgent>("rcs");
+            return this._rawData.GetNullableClass<RcsAgent>(
+                "rcs"
+            );
         }
         init { this._rawData.Set("rcs", value); }
     }
 
-    public IReadOnlyList<ChannelMarket>? Sms
-    {
-        get
-        {
+    public IReadOnlyList<ChannelMarket>? Sms {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ChannelMarket>>("sms");
+            return this._rawData.GetNullableStruct<ImmutableArray<ChannelMarket>>(
+                "sms"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -114,17 +110,15 @@ public sealed record class ChannelsState : JsonModel
     /// number is its own channel row, turned on and off on its own, and one of them
     /// is the line app-originated calls fall back to.
     /// </summary>
-    public IReadOnlyList<VoiceNumber>? Voice
-    {
-        get
-        {
+    public IReadOnlyList<VoiceNumber>? Voice {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<VoiceNumber>>("voice");
+            return this._rawData.GetNullableStruct<ImmutableArray<VoiceNumber>>(
+                "voice"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -136,14 +130,15 @@ public sealed record class ChannelsState : JsonModel
     }
 
     /// <summary>
-    /// The profile's WhatsApp account. Its status is Meta's verification state.
+    /// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+    /// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
     /// </summary>
-    public WhatsappChannel? Whatsapp
-    {
-        get
-        {
+    public WhatsappChannel? Whatsapp {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<WhatsappChannel>("whatsapp");
+            return this._rawData.GetNullableClass<WhatsappChannel>(
+                "whatsapp"
+            );
         }
         init { this._rawData.Set("whatsapp", value); }
     }
@@ -168,37 +163,36 @@ public sealed record class ChannelsState : JsonModel
         this.Whatsapp?.Validate();
     }
 
-    public ChannelsState() { }
+    public ChannelsState ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ChannelsState(ChannelsState channelsState)
-        : base(channelsState) { }
-#pragma warning restore CS8618
+    public ChannelsState (ChannelsState channelsState) : base(channelsState)
+    {  }
+    #pragma warning restore CS8618
 
-    public ChannelsState(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ChannelsState (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ChannelsState(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ChannelsState (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ChannelsStateFromRaw.FromRawUnchecked"/>
-    public static ChannelsState FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static ChannelsState FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ChannelsStateFromRaw : IFromRawJson<ChannelsState>
 {
     /// <inheritdoc/>
-    public ChannelsState FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ChannelsState.FromRawUnchecked(rawData);
+    public ChannelsState FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>ChannelsState.FromRawUnchecked(rawData);
 }

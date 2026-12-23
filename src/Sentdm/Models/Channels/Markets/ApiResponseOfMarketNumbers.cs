@@ -11,20 +11,18 @@ namespace Sentdm.Models.Channels.Markets;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<ApiResponseOfMarketNumbers, ApiResponseOfMarketNumbersFromRaw>)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfMarketNumbers, ApiResponseOfMarketNumbersFromRaw>))]
 public sealed record class ApiResponseOfMarketNumbers : JsonModel
 {
     /// <summary>
     /// The numbers a customer holds in one market: GET /v3/channels/{channel}/{country}/{type}/numbers.
     /// </summary>
-    public MarketNumbers? Data
-    {
-        get
-        {
+    public MarketNumbers? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MarketNumbers>("data");
+            return this._rawData.GetNullableClass<MarketNumbers>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -32,12 +30,12 @@ public sealed record class ApiResponseOfMarketNumbers : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -45,17 +43,15 @@ public sealed record class ApiResponseOfMarketNumbers : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -66,17 +62,15 @@ public sealed record class ApiResponseOfMarketNumbers : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -93,34 +87,33 @@ public sealed record class ApiResponseOfMarketNumbers : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfMarketNumbers() { }
+    public ApiResponseOfMarketNumbers ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfMarketNumbers(ApiResponseOfMarketNumbers apiResponseOfMarketNumbers)
-        : base(apiResponseOfMarketNumbers) { }
-#pragma warning restore CS8618
+    public ApiResponseOfMarketNumbers (
+        ApiResponseOfMarketNumbers apiResponseOfMarketNumbers
+    ) : base(apiResponseOfMarketNumbers)
+    {  }
+    #pragma warning restore CS8618
 
-    public ApiResponseOfMarketNumbers(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ApiResponseOfMarketNumbers (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfMarketNumbers(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfMarketNumbers (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfMarketNumbersFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfMarketNumbers FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfMarketNumbersFromRaw : IFromRawJson<ApiResponseOfMarketNumbers>
@@ -128,5 +121,6 @@ class ApiResponseOfMarketNumbersFromRaw : IFromRawJson<ApiResponseOfMarketNumber
     /// <inheritdoc/>
     public ApiResponseOfMarketNumbers FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfMarketNumbers.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfMarketNumbers.FromRawUnchecked(rawData);
 }

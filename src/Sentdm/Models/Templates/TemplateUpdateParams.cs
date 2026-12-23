@@ -23,17 +23,15 @@ namespace Sentdm.Models.Templates;
 /// or REVOKED template is accepted and answers 200, but opens no review and does
 /// not move the status — only the reviewer can reinstate it.</para>
 ///
-/// <para>Editing an APPROVED template is a live edit: the new content is stored immediately,
-/// and sending `submit_for_review: true` re-opens review, which returns the affected
-/// channels to PENDING so they stop sending until they are approved again. The previously
-/// approved content is never sent during re-review. Watch the per-channel `templates`
-/// webhook events rather than assuming the template-level status.</para>
+/// <para>For legacy templates, save edits first and request review separately. `submit_for_review:
+/// true` submits the stored version and can return 200 without applying other edits.
+/// Changes to approved content take effect immediately. Channels in re-review stop
+/// sending until approved again. A requested AUTHENTICATION category becomes UTILITY
+/// when the new or retained definition has a header.</para>
 ///
-/// <para>Templates provisioned by Sent (light-onboarding templates, whose names
-/// carry the reserved `sent_` prefix) are read-only: every field is refused with
-/// 400 VALIDATION_001 and the detail "This template is read-only. Only 'submit for
-/// review' is allowed.", and only `submit_for_review` is accepted. A `name` starting
-/// with `sent_` is refused for the same reason — the prefix is reserved.</para>
+/// <para>On content-format templates, `definition` or `submit_for_review` can return
+/// 409 CONFLICT_026. Protected onboarding templates can return 400 BUSINESS_030.
+/// Legacy display names reserve the `sent_` prefix.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -41,9 +39,7 @@ namespace Sentdm.Models.Templates;
 /// </summary>
 public record class TemplateUpdateParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
+    readonly JsonDictionary _rawBodyData = new();public IReadOnlyDictionary<string, JsonElement> RawBodyData {
         get { return this._rawBodyData.Freeze(); }
     }
 
@@ -52,12 +48,12 @@ public record class TemplateUpdateParams : ParamsBase
     /// <summary>
     /// Template category: MARKETING, UTILITY, AUTHENTICATION
     /// </summary>
-    public string? Category
-    {
-        get
-        {
+    public string? Category {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("category");
+            return this._rawBodyData.GetNullableClass<string>(
+                "category"
+            );
         }
         init { this._rawBodyData.Set("category", value); }
     }
@@ -66,12 +62,12 @@ public record class TemplateUpdateParams : ParamsBase
     /// Complete definition of a message template including header, body, footer,
     /// and buttons
     /// </summary>
-    public TemplateDefinition? Definition
-    {
-        get
-        {
+    public TemplateDefinition? Definition {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<TemplateDefinition>("definition");
+            return this._rawBodyData.GetNullableClass<TemplateDefinition>(
+                "definition"
+            );
         }
         init { this._rawBodyData.Set("definition", value); }
     }
@@ -79,44 +75,43 @@ public record class TemplateUpdateParams : ParamsBase
     /// <summary>
     /// Template language code (e.g., en_US)
     /// </summary>
-    public string? Language
-    {
-        get
-        {
+    public string? Language {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("language");
+            return this._rawBodyData.GetNullableClass<string>(
+                "language"
+            );
         }
         init { this._rawBodyData.Set("language", value); }
     }
 
     /// <summary>
-    /// Template display name
+    /// Display name. Legacy templates reserve the sent_ prefix, ignoring leading
+    /// whitespace and case.
     /// </summary>
-    public string? Name
-    {
-        get
-        {
+    public string? Name {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("name");
+            return this._rawBodyData.GetNullableClass<string>(
+                "name"
+            );
         }
         init { this._rawBodyData.Set("name", value); }
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
-    public bool? Sandbox
-    {
-        get
-        {
+    public bool? Sandbox {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("sandbox");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "sandbox"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -127,17 +122,15 @@ public record class TemplateUpdateParams : ParamsBase
     /// <summary>
     /// Whether to submit the template for review after updating (default: false)
     /// </summary>
-    public bool? SubmitForReview
-    {
-        get
-        {
+    public bool? SubmitForReview {
+        get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<bool>("submit_for_review");
+            return this._rawBodyData.GetNullableStruct<bool>(
+                "submit_for_review"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -145,17 +138,15 @@ public record class TemplateUpdateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
+    public string? IdempotencyKey {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "Idempotency-Key"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -163,17 +154,15 @@ public record class TemplateUpdateParams : ParamsBase
         }
     }
 
-    public string? XProfileID
-    {
-        get
-        {
+    public string? XProfileID {
+        get {
             this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("x-profile-id");
+            return this._rawHeaderData.GetNullableClass<string>(
+                "x-profile-id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -181,20 +170,22 @@ public record class TemplateUpdateParams : ParamsBase
         }
     }
 
-    public TemplateUpdateParams() { }
+    public TemplateUpdateParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateUpdateParams(TemplateUpdateParams templateUpdateParams)
-        : base(templateUpdateParams)
+    public TemplateUpdateParams (
+        TemplateUpdateParams templateUpdateParams
+    ) : base(templateUpdateParams)
     {
         this.ID = templateUpdateParams.ID;
 
         this._rawBodyData = new(templateUpdateParams._rawBodyData);
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
-    public TemplateUpdateParams(
+    public TemplateUpdateParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -205,9 +196,9 @@ public record class TemplateUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateUpdateParams(
+    TemplateUpdateParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -219,7 +210,7 @@ public record class TemplateUpdateParams : ParamsBase
         this._rawBodyData = new(rawBodyData);
         this.ID = id;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static TemplateUpdateParams FromRawUnchecked(
@@ -234,26 +225,19 @@ public record class TemplateUpdateParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
             id
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(TemplateUpdateParams? other)
     {
@@ -261,20 +245,20 @@ public record class TemplateUpdateParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData)&&this._rawBodyData.Equals(
+            other._rawBodyData
+        ) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/templates/{0}", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/templates/{0}",
+            this.ID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
     internal override HttpContent? BodyContent()
@@ -283,10 +267,12 @@ public record class TemplateUpdateParams : ParamsBase
             JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
             Encoding.UTF8,
             "application/json"
-        );
+        ) ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -296,7 +282,5 @@ public record class TemplateUpdateParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

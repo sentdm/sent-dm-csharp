@@ -11,15 +11,14 @@ namespace Sentdm.Models.Voice.Agents;
 [JsonConverter(typeof(JsonModelConverter<VoiceAgentLimits, VoiceAgentLimitsFromRaw>))]
 public sealed record class VoiceAgentLimits : JsonModel
 {
-    public IReadOnlyList<string>? AllowedCountries
-    {
-        get
-        {
+    public IReadOnlyList<string>? AllowedCountries {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<string>>("allowed_countries");
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
+                "allowed_countries"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<string>?>(
                 "allowed_countries",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -27,17 +26,15 @@ public sealed record class VoiceAgentLimits : JsonModel
         }
     }
 
-    public int? MaxCallSeconds
-    {
-        get
-        {
+    public int? MaxCallSeconds {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("max_call_seconds");
+            return this._rawData.GetNullableStruct<int>(
+                "max_call_seconds"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -45,17 +42,15 @@ public sealed record class VoiceAgentLimits : JsonModel
         }
     }
 
-    public int? MaxConcurrentCalls
-    {
-        get
-        {
+    public int? MaxConcurrentCalls {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("max_concurrent_calls");
+            return this._rawData.GetNullableStruct<int>(
+                "max_concurrent_calls"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -71,39 +66,38 @@ public sealed record class VoiceAgentLimits : JsonModel
         _ = this.MaxConcurrentCalls;
     }
 
-    public VoiceAgentLimits() { }
+    public VoiceAgentLimits ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceAgentLimits(VoiceAgentLimits voiceAgentLimits)
-        : base(voiceAgentLimits) { }
-#pragma warning restore CS8618
+    public VoiceAgentLimits (VoiceAgentLimits voiceAgentLimits) : base(
+        voiceAgentLimits
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceAgentLimits(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceAgentLimits (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceAgentLimits(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceAgentLimits (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceAgentLimitsFromRaw.FromRawUnchecked"/>
     public static VoiceAgentLimits FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceAgentLimitsFromRaw : IFromRawJson<VoiceAgentLimits>
 {
     /// <inheritdoc/>
-    public VoiceAgentLimits FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceAgentLimits.FromRawUnchecked(rawData);
+    public VoiceAgentLimits FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceAgentLimits.FromRawUnchecked(rawData);
 }

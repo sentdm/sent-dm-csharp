@@ -14,13 +14,27 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                "string"
+            ],
         };
 
-        Dictionary<string, List<string>> expectedEventFilters = new() { { "foo", ["string"] } };
-        List<string> expectedEventTypes = ["string"];
+        Dictionary<string, List<string>> expectedEventFilters = new()
+        {
+            { "foo",
+            [
+                "string"
+            ] },
+        };
+        List<string> expectedEventTypes =
+        [
+            "string"
+        ];
 
         Assert.NotNull(model.EventFilters);
         Assert.Equal(expectedEventFilters.Count, model.EventFilters.Count);
@@ -49,16 +63,18 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                "string"
+            ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfile>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfile>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -70,20 +86,31 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                "string"
+            ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfile>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<WebhookSenderProfile>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Dictionary<string, List<string>> expectedEventFilters = new() { { "foo", ["string"] } };
-        List<string> expectedEventTypes = ["string"];
+        Dictionary<string, List<string>> expectedEventFilters = new()
+        {
+            { "foo",
+            [
+                "string"
+            ] },
+        };
+        List<string> expectedEventTypes =
+        [
+            "string"
+        ];
 
         Assert.NotNull(deserialized.EventFilters);
         Assert.Equal(expectedEventFilters.Count, deserialized.EventFilters.Count);
@@ -112,9 +139,14 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                "string"
+            ],
         };
 
         model.Validate();
@@ -127,12 +159,16 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
         };
 
         Assert.Null(model.EventTypes);
         Assert.False(model.RawData.ContainsKey("event_types"));
+
     }
 
     [Fact]
@@ -142,7 +178,10 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
         };
 
@@ -156,7 +195,10 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
 
             // Null should be interpreted as omitted for these properties
@@ -165,6 +207,7 @@ public class WebhookSenderProfileTest : TestBase
 
         Assert.Null(model.EventTypes);
         Assert.False(model.RawData.ContainsKey("event_types"));
+
     }
 
     [Fact]
@@ -174,7 +217,10 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
+                { "foo",
+                [
+                    "string"
+                ] },
             },
 
             // Null should be interpreted as omitted for these properties
@@ -187,16 +233,29 @@ public class WebhookSenderProfileTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WebhookSenderProfile { EventTypes = ["string"] };
+        var model = new WebhookSenderProfile
+        {
+            EventTypes =
+            [
+                "string"
+            ],
+        };
 
         Assert.Null(model.EventFilters);
         Assert.False(model.RawData.ContainsKey("event_filters"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WebhookSenderProfile { EventTypes = ["string"] };
+        var model = new WebhookSenderProfile
+        {
+            EventTypes =
+            [
+                "string"
+            ],
+        };
 
         model.Validate();
     }
@@ -206,13 +265,17 @@ public class WebhookSenderProfileTest : TestBase
     {
         var model = new WebhookSenderProfile
         {
-            EventTypes = ["string"],
+            EventTypes =
+            [
+                "string"
+            ],
 
             EventFilters = null,
         };
 
         Assert.Null(model.EventFilters);
         Assert.True(model.RawData.ContainsKey("event_filters"));
+
     }
 
     [Fact]
@@ -220,7 +283,10 @@ public class WebhookSenderProfileTest : TestBase
     {
         var model = new WebhookSenderProfile
         {
-            EventTypes = ["string"],
+            EventTypes =
+            [
+                "string"
+            ],
 
             EventFilters = null,
         };
@@ -235,9 +301,14 @@ public class WebhookSenderProfileTest : TestBase
         {
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
-                { "foo", ["string"] },
-            },
-            EventTypes = ["string"],
+                { "foo",
+                [
+                    "string"
+                ] },
+            },EventTypes =
+            [
+                "string"
+            ],
         };
 
         WebhookSenderProfile copied = new(model);

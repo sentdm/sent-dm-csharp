@@ -9,9 +9,12 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = 0, Store = true };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+            RetentionDays = 1,Store = true,
+        };
 
-        int expectedRetentionDays = 0;
+        int expectedRetentionDays = 1;
         bool expectedStore = true;
 
         Assert.Equal(expectedRetentionDays, model.RetentionDays);
@@ -21,13 +24,13 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = 0, Store = true };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+            RetentionDays = 1,Store = true,
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentTranscriptsSpec>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentTranscriptsSpec>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -35,16 +38,16 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = 0, Store = true };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+            RetentionDays = 1,Store = true,
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentTranscriptsSpec>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentTranscriptsSpec>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        int expectedRetentionDays = 0;
+        int expectedRetentionDays = 1;
         bool expectedStore = true;
 
         Assert.Equal(expectedRetentionDays, deserialized.RetentionDays);
@@ -54,7 +57,10 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = 0, Store = true };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+            RetentionDays = 1,Store = true,
+        };
 
         model.Validate();
     }
@@ -62,18 +68,24 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+
+        };
 
         Assert.Null(model.RetentionDays);
-        Assert.False(model.RawData.ContainsKey("retention_days"));
-        Assert.Null(model.Store);
+        Assert.False(model.RawData.ContainsKey("retention_days"));Assert.Null(model.Store);
         Assert.False(model.RawData.ContainsKey("store"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+
+        };
 
         model.Validate();
     }
@@ -81,18 +93,28 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = null, Store = null };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+
+
+            RetentionDays = null,Store = null,
+        };
 
         Assert.Null(model.RetentionDays);
-        Assert.True(model.RawData.ContainsKey("retention_days"));
-        Assert.Null(model.Store);
+        Assert.True(model.RawData.ContainsKey("retention_days"));Assert.Null(model.Store);
         Assert.True(model.RawData.ContainsKey("store"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = null, Store = null };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+
+
+            RetentionDays = null,Store = null,
+        };
 
         model.Validate();
     }
@@ -100,7 +122,10 @@ public class VoiceAgentTranscriptsSpecTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new VoiceAgentTranscriptsSpec { RetentionDays = 0, Store = true };
+        var model = new VoiceAgentTranscriptsSpec
+        {
+            RetentionDays = 1,Store = true,
+        };
 
         VoiceAgentTranscriptsSpec copied = new(model);
 

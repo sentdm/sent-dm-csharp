@@ -15,24 +15,25 @@ public sealed class TenDlcService : ITenDlcService
     readonly Lazy<ITenDlcServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public ITenDlcServiceWithRawResponse WithRawResponse
-    {
+    public ITenDlcServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public ITenDlcService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new TenDlcService(this._client.WithOptions(modifier));
-    }
+    public ITenDlcService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new TenDlcService(this._client.WithOptions(modifier)); }
 
-    public TenDlcService(ISentClient client)
+    public TenDlcService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new TenDlcServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new TenDlcServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -41,9 +42,7 @@ public sealed class TenDlcService : ITenDlcService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.AddCampaign(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.AddCampaign(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -53,9 +52,7 @@ public sealed class TenDlcService : ITenDlcService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.ListCampaigns(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.ListCampaigns(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
@@ -65,13 +62,9 @@ public sealed class TenDlcService : ITenDlcService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.UpdateCampaign(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.UpdateCampaign(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfChannelMarket> UpdateCampaign(
         string campaignID,
         TenDlcUpdateCampaignParams? parameters = null,
@@ -80,7 +73,9 @@ public sealed class TenDlcService : ITenDlcService
     {
         parameters ??= new();
 
-        return this.UpdateCampaign(parameters with { CampaignID = campaignID }, cancellationToken);
+        return this.UpdateCampaign(parameters with{
+            CampaignID = campaignID
+        }, cancellationToken);
     }
 }
 
@@ -90,15 +85,15 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
     readonly ISentClientWithRawResponse _client;
 
     /// <inheritdoc/>
-    public ITenDlcServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    public ITenDlcServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
     {
         return new TenDlcServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public TenDlcServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public TenDlcServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     public async Task<HttpResponse<ApiResponseOfChannelMarket>> AddCampaign(
@@ -112,20 +107,13 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfChannelMarket = await response
-                    .Deserialize<ApiResponseOfChannelMarket>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfChannelMarket.Validate();
-                }
-                return apiResponseOfChannelMarket;
+        return new(response, async ( token )=>{
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfChannelMarket.Validate();
             }
-        );
+            return apiResponseOfChannelMarket;
+        });
     }
 
     /// <inheritdoc/>
@@ -142,20 +130,13 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var deserializedResponse = await response
-                    .Deserialize<TenDlcListCampaignsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+        return new(response, async ( token )=>{
+            var deserializedResponse = await response.Deserialize<TenDlcListCampaignsResponse>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -166,7 +147,9 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
     {
         if (parameters.CampaignID == null)
         {
-            throw new SentInvalidDataException("'parameters.CampaignID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.CampaignID' cannot be null"
+            );
         }
 
         HttpRequest<TenDlcUpdateCampaignParams> request = new()
@@ -175,23 +158,14 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfChannelMarket = await response
-                    .Deserialize<ApiResponseOfChannelMarket>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfChannelMarket.Validate();
-                }
-                return apiResponseOfChannelMarket;
+        return new(response, async ( token )=>{
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfChannelMarket.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfChannelMarket;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfChannelMarket>> UpdateCampaign(
         string campaignID,
         TenDlcUpdateCampaignParams? parameters = null,
@@ -200,6 +174,8 @@ public sealed class TenDlcServiceWithRawResponse : ITenDlcServiceWithRawResponse
     {
         parameters ??= new();
 
-        return this.UpdateCampaign(parameters with { CampaignID = campaignID }, cancellationToken);
+        return this.UpdateCampaign(parameters with{
+            CampaignID = campaignID
+        }, cancellationToken);
     }
 }

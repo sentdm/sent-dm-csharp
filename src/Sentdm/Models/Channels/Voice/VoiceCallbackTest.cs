@@ -17,12 +17,12 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// Your answer as Sent read it, with numbers in E.164 and a missing caller id
     /// filled in. Set only when the outcome is ok.
     /// </summary>
-    public JsonElement? Answer
-    {
-        get
-        {
+    public JsonElement? Answer {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<JsonElement>("answer");
+            return this._rawData.GetNullableStruct<JsonElement>(
+                "answer"
+            );
         }
         init { this._rawData.Set("answer", value); }
     }
@@ -31,17 +31,15 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// The call id the test question carried. It does not exist anywhere else and
     /// cannot be looked up.
     /// </summary>
-    public string? CallID
-    {
-        get
-        {
+    public string? CallID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("call_id");
+            return this._rawData.GetNullableClass<string>(
+                "call_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -52,12 +50,12 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// <summary>
     /// Why the test did not end with ok
     /// </summary>
-    public VoiceCallbackTestErrorInfo? Error
-    {
-        get
-        {
+    public VoiceCallbackTestErrorInfo? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceCallbackTestErrorInfo>("error");
+            return this._rawData.GetNullableClass<VoiceCallbackTestErrorInfo>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -65,17 +63,15 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// <summary>
     /// What happened: ok, timeout, connection_failed, http_error or invalid_answer
     /// </summary>
-    public string? Outcome
-    {
-        get
-        {
+    public string? Outcome {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("outcome");
+            return this._rawData.GetNullableClass<string>(
+                "outcome"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -86,12 +82,12 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// <summary>
     /// The test question exactly as it was sent
     /// </summary>
-    public VoiceCallbackTestRequestInfo? Request
-    {
-        get
-        {
+    public VoiceCallbackTestRequestInfo? Request {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceCallbackTestRequestInfo>("request");
+            return this._rawData.GetNullableClass<VoiceCallbackTestRequestInfo>(
+                "request"
+            );
         }
         init { this._rawData.Set("request", value); }
     }
@@ -99,12 +95,12 @@ public sealed record class VoiceCallbackTest : JsonModel
     /// <summary>
     /// What your endpoint answered
     /// </summary>
-    public VoiceCallbackTestResponseInfo? Response
-    {
-        get
-        {
+    public VoiceCallbackTestResponseInfo? Response {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceCallbackTestResponseInfo>("response");
+            return this._rawData.GetNullableClass<VoiceCallbackTestResponseInfo>(
+                "response"
+            );
         }
         init { this._rawData.Set("response", value); }
     }
@@ -120,39 +116,38 @@ public sealed record class VoiceCallbackTest : JsonModel
         this.Response?.Validate();
     }
 
-    public VoiceCallbackTest() { }
+    public VoiceCallbackTest ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public VoiceCallbackTest(VoiceCallbackTest voiceCallbackTest)
-        : base(voiceCallbackTest) { }
-#pragma warning restore CS8618
+    public VoiceCallbackTest (VoiceCallbackTest voiceCallbackTest) : base(
+        voiceCallbackTest
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public VoiceCallbackTest(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public VoiceCallbackTest (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    VoiceCallbackTest(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    VoiceCallbackTest (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="VoiceCallbackTestFromRaw.FromRawUnchecked"/>
     public static VoiceCallbackTest FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class VoiceCallbackTestFromRaw : IFromRawJson<VoiceCallbackTest>
 {
     /// <inheritdoc/>
-    public VoiceCallbackTest FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        VoiceCallbackTest.FromRawUnchecked(rawData);
+    public VoiceCallbackTest FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>VoiceCallbackTest.FromRawUnchecked(rawData);
 }

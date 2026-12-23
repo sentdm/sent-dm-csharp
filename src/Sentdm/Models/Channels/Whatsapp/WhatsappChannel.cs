@@ -10,35 +10,35 @@ using Sentdm.Exceptions;
 namespace Sentdm.Models.Channels.Whatsapp;
 
 /// <summary>
-/// The profile's WhatsApp account. Its status is Meta's verification state.
+/// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+/// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<WhatsappChannel, WhatsappChannelFromRaw>))]
 public sealed record class WhatsappChannel : JsonModel
 {
     /// <summary>
-    /// Derived from the organization's shared-account listing, like SolutionId.
+    /// Owner business from the organization's shared-account listing.
     /// </summary>
-    public string? OwnerBusinessID
-    {
-        get
-        {
+    public string? OwnerBusinessID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("owner_business_id");
+            return this._rawData.GetNullableClass<string>(
+                "owner_business_id"
+            );
         }
         init { this._rawData.Set("owner_business_id", value); }
     }
 
     /// <summary>
     /// The Meta phone-number id the profile sends from, or null when the account
-    /// is connected but no number has been named yet — which is what a provisioning
-    /// status means here.
+    /// is connected but no number has been named yet. Select a number to resolve ACTION_NEEDED.
     /// </summary>
-    public string? PhoneNumberID
-    {
-        get
-        {
+    public string? PhoneNumberID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("phone_number_id");
+            return this._rawData.GetNullableClass<string>(
+                "phone_number_id"
+            );
         }
         init { this._rawData.Set("phone_number_id", value); }
     }
@@ -46,12 +46,12 @@ public sealed record class WhatsappChannel : JsonModel
     /// <summary>
     /// A sentence for reason_code, saying what to do where it is yours. Omitted while ACTIVE.
     /// </summary>
-    public string? Reason
-    {
-        get
-        {
+    public string? Reason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason");
+            return this._rawData.GetNullableClass<string>(
+                "reason"
+            );
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -62,27 +62,25 @@ public sealed record class WhatsappChannel : JsonModel
     /// Switch on this rather than on reason. Omitted while ACTIVE. Read-only; when
     /// nothing more specific is known it is the generic reason for the status.
     /// </summary>
-    public string? ReasonCode
-    {
-        get
-        {
+    public string? ReasonCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason_code");
+            return this._rawData.GetNullableClass<string>(
+                "reason_code"
+            );
         }
         init { this._rawData.Set("reason_code", value); }
     }
 
     /// <summary>
-    /// Derived, not echoed. The request no longer accepts this — it is read off
-    /// the organization's shared-account listing at connect time and reported back
-    /// so a caller can see which partnership the account actually arrived through.
+    /// The organization's recorded solution for a shared account. Null for its own account.
     /// </summary>
-    public string? SolutionID
-    {
-        get
-        {
+    public string? SolutionID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("solution_id");
+            return this._rawData.GetNullableClass<string>(
+                "solution_id"
+            );
         }
         init { this._rawData.Set("solution_id", value); }
     }
@@ -92,22 +90,22 @@ public sealed record class WhatsappChannel : JsonModel
     /// ACTION_NEEDED when no account is connected or the account has no phone number:
     /// both are yours to do.
     /// </summary>
-    public ApiEnum<string, Status>? Status
-    {
-        get
-        {
+    public ApiEnum<string, Status>? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, Status>>("status");
+            return this._rawData.GetNullableClass<ApiEnum<string, Status>>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
 
-    public string? WabaID
-    {
-        get
-        {
+    public string? WabaID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("waba_id");
+            return this._rawData.GetNullableClass<string>(
+                "waba_id"
+            );
         }
         init { this._rawData.Set("waba_id", value); }
     }
@@ -124,39 +122,40 @@ public sealed record class WhatsappChannel : JsonModel
         _ = this.WabaID;
     }
 
-    public WhatsappChannel() { }
+    public WhatsappChannel ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public WhatsappChannel(WhatsappChannel whatsappChannel)
-        : base(whatsappChannel) { }
-#pragma warning restore CS8618
+    public WhatsappChannel (WhatsappChannel whatsappChannel) : base(
+        whatsappChannel
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public WhatsappChannel(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public WhatsappChannel (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    WhatsappChannel(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    WhatsappChannel (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="WhatsappChannelFromRaw.FromRawUnchecked"/>
-    public static WhatsappChannel FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static WhatsappChannel FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class WhatsappChannelFromRaw : IFromRawJson<WhatsappChannel>
 {
     /// <inheritdoc/>
-    public WhatsappChannel FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        WhatsappChannel.FromRawUnchecked(rawData);
+    public WhatsappChannel FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>WhatsappChannel.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -172,7 +171,6 @@ public enum Status
     /// procured, or a registration is being assembled. Minutes to hours.
     /// </summary>
     Provisioning,
-
     /// <summary>
     /// **Waiting on you.** Something the market asks for has not been supplied,
     /// a regulator rejected what was, or we have asked you to correct and resubmit
@@ -181,30 +179,25 @@ public enum Status
     /// the same path supplies it — compliance values, documents and numbers alike.
     /// </summary>
     ActionNeeded,
-
     /// <summary>
     /// With a regulator or carrier — filed, or assembled and queued for us to file
     /// — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`.
     /// Nothing on your side changes it. Days for SMS, weeks for RCS.
     /// </summary>
     PendingReview,
-
     /// <summary>
     /// Can carry traffic now. A channel a sender profile runs on its organization's
     /// reads `ACTIVE` too — it sends, which is what the field is about.
     /// </summary>
     Active,
-
     /// <summary>
     /// **It had a working sender and no longer does** — the number was released,
     /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
     /// it has never sent yet: the same absence of a sender, opposite news. Sends
     /// will fail until it returns to `ACTIVE`.
     /// </summary>
-    Inactive,
-}
-
-sealed class StatusConverter : JsonConverter<Status>
+    Inactive
+}sealed class StatusConverter : JsonConverter<Status>
 {
     public override Status Read(
         ref Utf8JsonReader reader,
@@ -214,31 +207,29 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "PROVISIONING" => Status.Provisioning,
-            "ACTION_NEEDED" => Status.ActionNeeded,
-            "PENDING_REVIEW" => Status.PendingReview,
-            "ACTIVE" => Status.Active,
-            "INACTIVE" => Status.Inactive,
-            _ => (Status)(-1),
+            "PROVISIONING"=>Status.Provisioning,
+            "ACTION_NEEDED"=>Status.ActionNeeded,
+            "PENDING_REVIEW"=>Status.PendingReview,
+            "ACTIVE"=>Status.Active,
+            "INACTIVE"=>Status.Inactive,
+            _ =>(Status)(-1)
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer, Status value, JsonSerializerOptions options
+    )
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                Status.Provisioning => "PROVISIONING",
-                Status.ActionNeeded => "ACTION_NEEDED",
-                Status.PendingReview => "PENDING_REVIEW",
-                Status.Active => "ACTIVE",
-                Status.Inactive => "INACTIVE",
-                _ => throw new SentInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value switch
+        {
+            Status.Provisioning=>"PROVISIONING",
+            Status.ActionNeeded=>"ACTION_NEEDED",
+            Status.PendingReview=>"PENDING_REVIEW",
+            Status.Active=>"ACTIVE",
+            Status.Inactive=>"INACTIVE",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }

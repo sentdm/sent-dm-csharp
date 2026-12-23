@@ -17,11 +17,10 @@ namespace Sentdm.Models.SenderProfiles;
 ///
 /// <para>## What it releases</para>
 ///
-/// <para>Anything the profile still held goes with it. A **phone number** returns
-/// to our inventory and can be given to whoever asks next — it does not stay reserved
-/// for you, and getting the same number back afterwards is not something we can promise.
-/// A **WhatsApp account of its own** is deregistered from Meta. Its routing rules
-/// stop being used, so nothing sends through the profile after this call.</para>
+/// <para>Resource cleanup is best effort. Released numbers can be reassigned. A number
+/// can stay assigned if cleanup fails. WhatsApp deregistration at Meta is attempted
+/// only for the last live account using the number and can fail independently. With
+/// `sandbox: true`, the API checks profile ownership and skips deletion and cleanup.</para>
 ///
 /// <para>A profile that only inherits from its organization holds nothing of its
 /// own and releases nothing.</para>
@@ -43,18 +42,18 @@ public record class SenderProfileDeleteParams : ParamsBase
 {
     public string? ID { get; init; }
 
-    public SenderProfileDeleteParams() { }
+    public SenderProfileDeleteParams ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SenderProfileDeleteParams(SenderProfileDeleteParams senderProfileDeleteParams)
-        : base(senderProfileDeleteParams)
-    {
-        this.ID = senderProfileDeleteParams.ID;
-    }
-#pragma warning restore CS8618
+    public SenderProfileDeleteParams (
+        SenderProfileDeleteParams senderProfileDeleteParams
+    ) : base(senderProfileDeleteParams)
+    { this.ID = senderProfileDeleteParams.ID; }
+    #pragma warning restore CS8618
 
-    public SenderProfileDeleteParams(
+    public SenderProfileDeleteParams (
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -63,9 +62,9 @@ public record class SenderProfileDeleteParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
     }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SenderProfileDeleteParams(
+    SenderProfileDeleteParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         string id
@@ -75,7 +74,7 @@ public record class SenderProfileDeleteParams : ParamsBase
         this._rawQueryData = new(rawQueryData);
         this.ID = id;
     }
-#pragma warning restore CS8618
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
     public static SenderProfileDeleteParams FromRawUnchecked(
@@ -88,25 +87,18 @@ public record class SenderProfileDeleteParams : ParamsBase
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             id
-        );
+        ) ;
     }
 
-    public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["ID"] = JsonSerializer.SerializeToElement(this.ID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                }
-            ),
-            ModelBase.ToStringSerializerOptions
-        );
+    public override string ToString()
+    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(new Dictionary<string, JsonElement>(
+
+    )
+    {
+        ["ID"] = JsonSerializer.SerializeToElement(this.ID),
+        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())),
+        ["QueryData"] = FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())),
+    }), ModelBase.ToStringSerializerOptions);
 
     public virtual bool Equals(SenderProfileDeleteParams? other)
     {
@@ -114,23 +106,23 @@ public record class SenderProfileDeleteParams : ParamsBase
         {
             return false;
         }
-        return (this.ID?.Equals(other.ID) ?? other.ID == null)
-            && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+        return (this.ID?.Equals(other.ID) ?? other.ID == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v3/sender-profiles/{0}", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/sender-profiles/{0}",
+            this.ID)
         )
         {
-            Query = this.QueryString(options),
-        }.Uri;
+            Query = this.QueryString(options)
+        }.Uri ;
     }
 
-    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request, ClientOptions options
+    )
     {
         ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.RawHeaderData)
@@ -140,7 +132,5 @@ public record class SenderProfileDeleteParams : ParamsBase
     }
 
     public override int GetHashCode()
-    {
-        return 0;
-    }
+    { return 0; }
 }

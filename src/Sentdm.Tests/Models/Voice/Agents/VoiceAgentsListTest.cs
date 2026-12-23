@@ -21,11 +21,18 @@ public class VoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -38,16 +45,33 @@ public class VoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
-            ],
-            Pagination = new()
+            ],Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -63,11 +87,18 @@ public class VoiceAgentsListTest : TestBase
                 ID = "id",
                 Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new() { Kind = "kind", Value = "value" },
+                Fallback = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Greeting = "greeting",
                 Limits = new()
                 {
-                    AllowedCountries = ["string"],
+                    AllowedCountries =
+                    [
+                        "string"
+                    ],
                     MaxCallSeconds = 0,
                     MaxConcurrentCalls = 0,
                 },
@@ -80,16 +111,34 @@ public class VoiceAgentsListTest : TestBase
                     Setting = "setting",
                     Voice = "voice",
                 },
-                Tools = ["string"],
-                Transcripts = new() { RetentionDays = 0, Store = true },
-                TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                Tools =
+                [
+                    "string"
+                ],
+                Transcripts = new()
+                {
+                    RetentionDays = 0,
+                    Store = true,
+                },
+                TransferTargets =
+                [
+                    new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -118,11 +167,18 @@ public class VoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -135,16 +191,33 @@ public class VoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
-            ],
-            Pagination = new()
+            ],Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -154,10 +227,7 @@ public class VoiceAgentsListTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentsList>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentsList>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -174,11 +244,18 @@ public class VoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -191,16 +268,33 @@ public class VoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
-            ],
-            Pagination = new()
+            ],Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -210,10 +304,7 @@ public class VoiceAgentsListTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentsList>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgentsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         List<VoiceAgent> expectedAgents =
@@ -223,11 +314,18 @@ public class VoiceAgentsListTest : TestBase
                 ID = "id",
                 Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new() { Kind = "kind", Value = "value" },
+                Fallback = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Greeting = "greeting",
                 Limits = new()
                 {
-                    AllowedCountries = ["string"],
+                    AllowedCountries =
+                    [
+                        "string"
+                    ],
                     MaxCallSeconds = 0,
                     MaxConcurrentCalls = 0,
                 },
@@ -240,16 +338,34 @@ public class VoiceAgentsListTest : TestBase
                     Setting = "setting",
                     Voice = "voice",
                 },
-                Tools = ["string"],
-                Transcripts = new() { RetentionDays = 0, Store = true },
-                TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                Tools =
+                [
+                    "string"
+                ],
+                Transcripts = new()
+                {
+                    RetentionDays = 0,
+                    Store = true,
+                },
+                TransferTargets =
+                [
+                    new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
+                ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
             },
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new() { After = "after", Before = "before" },
+            Cursors = new()
+            {
+                After = "after",
+                Before = "before",
+            },
             HasMore = true,
             Page = 0,
             PageSize = 0,
@@ -278,11 +394,18 @@ public class VoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -295,16 +418,33 @@ public class VoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
-            ],
-            Pagination = new()
+            ],Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,
@@ -319,18 +459,24 @@ public class VoiceAgentsListTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceAgentsList { };
+        var model = new VoiceAgentsList
+        {
+
+        };
 
         Assert.Null(model.Agents);
-        Assert.False(model.RawData.ContainsKey("agents"));
-        Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("agents"));Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceAgentsList { };
+        var model = new VoiceAgentsList
+        {
+
+        };
 
         model.Validate();
     }
@@ -340,15 +486,16 @@ public class VoiceAgentsListTest : TestBase
     {
         var model = new VoiceAgentsList
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Agents = null,
-            Pagination = null,
+            Agents = null,Pagination = null,
         };
 
         Assert.Null(model.Agents);
-        Assert.False(model.RawData.ContainsKey("agents"));
-        Assert.Null(model.Pagination);
+        Assert.False(model.RawData.ContainsKey("agents"));Assert.Null(model.Pagination);
         Assert.False(model.RawData.ContainsKey("pagination"));
+
     }
 
     [Fact]
@@ -356,9 +503,10 @@ public class VoiceAgentsListTest : TestBase
     {
         var model = new VoiceAgentsList
         {
+
+
             // Null should be interpreted as omitted for these properties
-            Agents = null,
-            Pagination = null,
+            Agents = null,Pagination = null,
         };
 
         model.Validate();
@@ -376,11 +524,18 @@ public class VoiceAgentsListTest : TestBase
                     ID = "id",
                     Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new() { Kind = "kind", Value = "value" },
+                    Fallback = new()
+                    {
+                        Kind = "kind",
+                        Value = "value",
+                    },
                     Greeting = "greeting",
                     Limits = new()
                     {
-                        AllowedCountries = ["string"],
+                        AllowedCountries =
+                        [
+                            "string"
+                        ],
                         MaxCallSeconds = 0,
                         MaxConcurrentCalls = 0,
                     },
@@ -393,16 +548,33 @@ public class VoiceAgentsListTest : TestBase
                         Setting = "setting",
                         Voice = "voice",
                     },
-                    Tools = ["string"],
-                    Transcripts = new() { RetentionDays = 0, Store = true },
-                    TransferTargets = [new() { Kind = "kind", Value = "value" }],
+                    Tools =
+                    [
+                        "string"
+                    ],
+                    Transcripts = new()
+                    {
+                        RetentionDays = 0,
+                        Store = true,
+                    },
+                    TransferTargets =
+                    [
+                        new()
+                        {
+                            Kind = "kind",
+                            Value = "value",
+                        },
+                    ],
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WebsocketUrl = "websocket_url",
                 },
-            ],
-            Pagination = new()
+            ],Pagination = new()
             {
-                Cursors = new() { After = "after", Before = "before" },
+                Cursors = new()
+                {
+                    After = "after",
+                    Before = "before",
+                },
                 HasMore = true,
                 Page = 0,
                 PageSize = 0,

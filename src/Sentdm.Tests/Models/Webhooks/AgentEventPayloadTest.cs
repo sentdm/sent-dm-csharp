@@ -11,18 +11,7 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Actor = "actor",AgentID = "agent_id",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",Data = JsonSerializer.Deserialize<JsonElement>("{}"),InstanceID = "instance_id",Sequence = 0,
         };
 
         string expectedEventID = "event_id";
@@ -58,25 +47,11 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Actor = "actor",AgentID = "agent_id",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",Data = JsonSerializer.Deserialize<JsonElement>("{}"),InstanceID = "instance_id",Sequence = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentEventPayload>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AgentEventPayload>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -86,25 +61,11 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Actor = "actor",AgentID = "agent_id",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",Data = JsonSerializer.Deserialize<JsonElement>("{}"),InstanceID = "instance_id",Sequence = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentEventPayload>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<AgentEventPayload>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedEventID = "event_id";
@@ -140,18 +101,7 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Actor = "actor",AgentID = "agent_id",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",Data = JsonSerializer.Deserialize<JsonElement>("{}"),InstanceID = "instance_id",Sequence = 0,
         };
 
         model.Validate();
@@ -162,23 +112,14 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            Actor = "actor",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",Actor = "actor",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",InstanceID = "instance_id",Sequence = 0,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.AgentID);
-        Assert.False(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.Data);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.AgentID);
+        Assert.False(model.RawData.ContainsKey("agent_id"));Assert.Null(model.Data);
         Assert.False(model.RawData.ContainsKey("data"));
+
     }
 
     [Fact]
@@ -186,15 +127,7 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            Actor = "actor",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",Actor = "actor",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",InstanceID = "instance_id",Sequence = 0,
         };
 
         model.Validate();
@@ -205,28 +138,17 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            Actor = "actor",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",Actor = "actor",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",InstanceID = "instance_id",Sequence = 0,
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            AgentID = null,
-            Data = null,
+            AccountID = null,AgentID = null,Data = null,
         };
 
         Assert.Null(model.AccountID);
-        Assert.False(model.RawData.ContainsKey("account_id"));
-        Assert.Null(model.AgentID);
-        Assert.False(model.RawData.ContainsKey("agent_id"));
-        Assert.Null(model.Data);
+        Assert.False(model.RawData.ContainsKey("account_id"));Assert.Null(model.AgentID);
+        Assert.False(model.RawData.ContainsKey("agent_id"));Assert.Null(model.Data);
         Assert.False(model.RawData.ContainsKey("data"));
+
     }
 
     [Fact]
@@ -234,20 +156,10 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            Actor = "actor",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",Actor = "actor",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",InstanceID = "instance_id",Sequence = 0,
 
             // Null should be interpreted as omitted for these properties
-            AccountID = null,
-            AgentID = null,
-            Data = null,
+            AccountID = null,AgentID = null,Data = null,
         };
 
         model.Validate();
@@ -258,27 +170,18 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Data = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
         Assert.Null(model.Actor);
-        Assert.False(model.RawData.ContainsKey("actor"));
-        Assert.Null(model.AgentName);
-        Assert.False(model.RawData.ContainsKey("agent_name"));
-        Assert.Null(model.AgentVersion);
-        Assert.False(model.RawData.ContainsKey("agent_version"));
-        Assert.Null(model.ContactID);
-        Assert.False(model.RawData.ContainsKey("contact_id"));
-        Assert.Null(model.ContactPhoneNumber);
-        Assert.False(model.RawData.ContainsKey("contact_phone_number"));
-        Assert.Null(model.InstanceID);
-        Assert.False(model.RawData.ContainsKey("instance_id"));
-        Assert.Null(model.Sequence);
+        Assert.False(model.RawData.ContainsKey("actor"));Assert.Null(model.AgentName);
+        Assert.False(model.RawData.ContainsKey("agent_name"));Assert.Null(model.AgentVersion);
+        Assert.False(model.RawData.ContainsKey("agent_version"));Assert.Null(model.ContactID);
+        Assert.False(model.RawData.ContainsKey("contact_id"));Assert.Null(model.ContactPhoneNumber);
+        Assert.False(model.RawData.ContainsKey("contact_phone_number"));Assert.Null(model.InstanceID);
+        Assert.False(model.RawData.ContainsKey("instance_id"));Assert.Null(model.Sequence);
         Assert.False(model.RawData.ContainsKey("sequence"));
+
     }
 
     [Fact]
@@ -286,11 +189,7 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Data = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
         model.Validate();
@@ -301,35 +200,20 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Data = JsonSerializer.Deserialize<JsonElement>("{}"),
 
-            Actor = null,
-            AgentName = null,
-            AgentVersion = null,
-            ContactID = null,
-            ContactPhoneNumber = null,
-            InstanceID = null,
-            Sequence = null,
+            Actor = null,AgentName = null,AgentVersion = null,ContactID = null,ContactPhoneNumber = null,InstanceID = null,Sequence = null,
         };
 
         Assert.Null(model.Actor);
-        Assert.True(model.RawData.ContainsKey("actor"));
-        Assert.Null(model.AgentName);
-        Assert.True(model.RawData.ContainsKey("agent_name"));
-        Assert.Null(model.AgentVersion);
-        Assert.True(model.RawData.ContainsKey("agent_version"));
-        Assert.Null(model.ContactID);
-        Assert.True(model.RawData.ContainsKey("contact_id"));
-        Assert.Null(model.ContactPhoneNumber);
-        Assert.True(model.RawData.ContainsKey("contact_phone_number"));
-        Assert.Null(model.InstanceID);
-        Assert.True(model.RawData.ContainsKey("instance_id"));
-        Assert.Null(model.Sequence);
+        Assert.True(model.RawData.ContainsKey("actor"));Assert.Null(model.AgentName);
+        Assert.True(model.RawData.ContainsKey("agent_name"));Assert.Null(model.AgentVersion);
+        Assert.True(model.RawData.ContainsKey("agent_version"));Assert.Null(model.ContactID);
+        Assert.True(model.RawData.ContainsKey("contact_id"));Assert.Null(model.ContactPhoneNumber);
+        Assert.True(model.RawData.ContainsKey("contact_phone_number"));Assert.Null(model.InstanceID);
+        Assert.True(model.RawData.ContainsKey("instance_id"));Assert.Null(model.Sequence);
         Assert.True(model.RawData.ContainsKey("sequence"));
+
     }
 
     [Fact]
@@ -337,19 +221,9 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentID = "agent_id",Data = JsonSerializer.Deserialize<JsonElement>("{}"),
 
-            Actor = null,
-            AgentName = null,
-            AgentVersion = null,
-            ContactID = null,
-            ContactPhoneNumber = null,
-            InstanceID = null,
-            Sequence = null,
+            Actor = null,AgentName = null,AgentVersion = null,ContactID = null,ContactPhoneNumber = null,InstanceID = null,Sequence = null,
         };
 
         model.Validate();
@@ -360,18 +234,7 @@ public class AgentEventPayloadTest : TestBase
     {
         var model = new AgentEventPayload
         {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
+            EventID = "event_id",OccurredAt = "occurred_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Actor = "actor",AgentID = "agent_id",AgentName = "agent_name",AgentVersion = 0,ContactID = "contact_id",ContactPhoneNumber = "contact_phone_number",Data = JsonSerializer.Deserialize<JsonElement>("{}"),InstanceID = "instance_id",Sequence = 0,
         };
 
         AgentEventPayload copied = new(model);

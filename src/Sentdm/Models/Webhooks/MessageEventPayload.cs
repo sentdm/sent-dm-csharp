@@ -8,8 +8,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Body of an outbound message lifecycle event. Delivered once per status change,
-/// so a single message produces several of these as it moves toward a terminal status.
+/// Outbound lifecycle event or message charge. A positive inbound charge also generates
+/// message.charged with status RECEIVED.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<MessageEventPayload, MessageEventPayloadFromRaw>))]
 public sealed record class MessageEventPayload : JsonModel
@@ -18,12 +18,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// The status the message just reached, for example SENT, DELIVERED, or FAILED.
     /// Sent means dispatched and delivered means confirmed, so treat them as distinct outcomes.
     /// </summary>
-    public required string MessageStatus
-    {
-        get
-        {
+    public required string MessageStatus {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("message_status");
+            return this._rawData.GetNotNullClass<string>(
+                "message_status"
+            );
         }
         init { this._rawData.Set("message_status", value); }
     }
@@ -31,17 +31,15 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// The account the message belongs to.
     /// </summary>
-    public string? AccountID
-    {
-        get
-        {
+    public string? AccountID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("account_id");
+            return this._rawData.GetNullableClass<string>(
+                "account_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -52,12 +50,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// The agent attributed to the send, when the send was attributed to one.
     /// </summary>
-    public string? AgentID
-    {
-        get
-        {
+    public string? AgentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("agent_id");
+            return this._rawData.GetNullableClass<string>(
+                "agent_id"
+            );
         }
         init { this._rawData.Set("agent_id", value); }
     }
@@ -67,12 +65,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// a body for this event. The field is always present, so read it and check for
     /// null rather than checking whether the key exists. Truncated to 3072 characters.
     /// </summary>
-    public string? Body
-    {
-        get
-        {
+    public string? Body {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("body");
+            return this._rawData.GetNullableClass<string>(
+                "body"
+            );
         }
         init { this._rawData.Set("body", value); }
     }
@@ -81,17 +79,15 @@ public sealed record class MessageEventPayload : JsonModel
     /// The channel the message went out on, for example sms or whatsapp. A message
     /// that falls back to another channel reports the channel actually used.
     /// </summary>
-    public string? Channel
-    {
-        get
-        {
+    public string? Channel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("channel");
+            return this._rawData.GetNullableClass<string>(
+                "channel"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -105,12 +101,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// then the delivery of the attempt it was rerouted to), and each charge is
     /// its own event with its own charge_id. Omitted on every other sub-type.
     /// </summary>
-    public string? ChargeID
-    {
-        get
-        {
+    public string? ChargeID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("charge_id");
+            return this._rawData.GetNullableClass<string>(
+                "charge_id"
+            );
         }
         init { this._rawData.Set("charge_id", value); }
     }
@@ -118,12 +114,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// The currency of price: always USD. Sent with price and omitted without it.
     /// </summary>
-    public string? Currency
-    {
-        get
-        {
+    public string? Currency {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("currency");
+            return this._rawData.GetNullableClass<string>(
+                "currency"
+            );
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -132,17 +128,15 @@ public sealed record class MessageEventPayload : JsonModel
     /// The message this event describes. Stable across every event in the message's
     /// lifecycle, so use it to correlate them.
     /// </summary>
-    public string? MessageID
-    {
-        get
-        {
+    public string? MessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNullableClass<string>(
+                "message_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -153,17 +147,15 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// The recipient's number in E.164 format.
     /// </summary>
-    public string? OutboundNumber
-    {
-        get
-        {
+    public string? OutboundNumber {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("outbound_number");
+            return this._rawData.GetNullableClass<string>(
+                "outbound_number"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -177,12 +169,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// own message_id, so this ties its events back to the message you sent. Always
     /// the first message, however many sends lie between them.
     /// </summary>
-    public string? ParentMessageID
-    {
-        get
-        {
+    public string? ParentMessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("parent_message_id");
+            return this._rawData.GetNullableClass<string>(
+                "parent_message_id"
+            );
         }
         init { this._rawData.Set("parent_message_id", value); }
     }
@@ -192,12 +184,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// markup, for every segment. Omitted on every other sub-type, message.delivered
     /// and message.failed included.
     /// </summary>
-    public double? Price
-    {
-        get
-        {
+    public double? Price {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>("price");
+            return this._rawData.GetNullableStruct<double>(
+                "price"
+            );
         }
         init { this._rawData.Set("price", value); }
     }
@@ -206,12 +198,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// A human-readable sentence for ReasonCode, for example "The recipient is not
     /// registered on this channel". Omitted whenever reason_code is.
     /// </summary>
-    public string? Reason
-    {
-        get
-        {
+    public string? Reason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason");
+            return this._rawData.GetNullableClass<string>(
+                "reason"
+            );
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -223,12 +215,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// than on Reason: the code is stable, the wording may be improved. It is the
     /// platform's classification of the outcome and never a carrier or vendor code.
     /// </summary>
-    public string? ReasonCode
-    {
-        get
-        {
+    public string? ReasonCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason_code");
+            return this._rawData.GetNullableClass<string>(
+                "reason_code"
+            );
         }
         init { this._rawData.Set("reason_code", value); }
     }
@@ -240,12 +232,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// the hold, not of the cancellation, and repeating it there would read as "why
     /// was this cancelled", which it does not answer.
     /// </summary>
-    public string? ScheduleReason
-    {
-        get
-        {
+    public string? ScheduleReason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("schedule_reason");
+            return this._rawData.GetNullableClass<string>(
+                "schedule_reason"
+            );
         }
         init { this._rawData.Set("schedule_reason", value); }
     }
@@ -257,26 +249,27 @@ public sealed record class MessageEventPayload : JsonModel
     /// before and after. A consumer that recorded a future send from the first event
     /// has what it needs to un-record it from the second. Omitted on every other event.
     /// </summary>
-    public string? ScheduledAt
-    {
-        get
-        {
+    public string? ScheduledAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("scheduled_at");
+            return this._rawData.GetNullableClass<string>(
+                "scheduled_at"
+            );
         }
         init { this._rawData.Set("scheduled_at", value); }
     }
 
     /// <summary>
-    /// The SMS segments Price was charged for; 1 on every other channel. Sent with
-    ///             price and omitted with it or when not known.
+    /// The units Price was charged for: SMS segments, the units of every content
+    /// type of an             outbound RCS message, 1 on every other channel. Sent
+    /// with price and omitted with it or when not             known.
     /// </summary>
-    public int? Segments
-    {
-        get
-        {
+    public int? Segments {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("segments");
+            return this._rawData.GetNullableStruct<int>(
+                "segments"
+            );
         }
         init { this._rawData.Set("segments", value); }
     }
@@ -286,12 +279,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// RCS agent_id above: that names the RCS sender agent, this names the autonomous
     /// agent running on the account.
     /// </summary>
-    public string? SentAgentID
-    {
-        get
-        {
+    public string? SentAgentID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sent_agent_id");
+            return this._rawData.GetNullableClass<string>(
+                "sent_agent_id"
+            );
         }
         init { this._rawData.Set("sent_agent_id", value); }
     }
@@ -300,12 +293,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// The conversation (agent × contact) the message belongs to, when a Sent agent
     /// sent it.
     /// </summary>
-    public string? SentInstanceID
-    {
-        get
-        {
+    public string? SentInstanceID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sent_instance_id");
+            return this._rawData.GetNullableClass<string>(
+                "sent_instance_id"
+            );
         }
         init { this._rawData.Set("sent_instance_id", value); }
     }
@@ -313,12 +306,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// The template the message was sent from, when it was sent from one.
     /// </summary>
-    public string? TemplateID
-    {
-        get
-        {
+    public string? TemplateID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_id");
+            return this._rawData.GetNullableClass<string>(
+                "template_id"
+            );
         }
         init { this._rawData.Set("template_id", value); }
     }
@@ -326,12 +319,12 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// Name of the template the message was sent from. Omitted when the message wasn't template-based.
     /// </summary>
-    public string? TemplateName
-    {
-        get
-        {
+    public string? TemplateName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_name");
+            return this._rawData.GetNullableClass<string>(
+                "template_name"
+            );
         }
         init { this._rawData.Set("template_name", value); }
     }
@@ -339,17 +332,15 @@ public sealed record class MessageEventPayload : JsonModel
     /// <summary>
     /// When the message reached the status this event reports, in UTC (yyyy-MM-ddTHH:mm:ssZ).
     /// </summary>
-    public string? UpdatedAt
-    {
-        get
-        {
+    public string? UpdatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("updated_at");
+            return this._rawData.GetNullableClass<string>(
+                "updated_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -383,46 +374,44 @@ public sealed record class MessageEventPayload : JsonModel
         _ = this.UpdatedAt;
     }
 
-    public MessageEventPayload() { }
+    public MessageEventPayload ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageEventPayload(MessageEventPayload messageEventPayload)
-        : base(messageEventPayload) { }
-#pragma warning restore CS8618
+    public MessageEventPayload (MessageEventPayload messageEventPayload) : base(
+        messageEventPayload
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public MessageEventPayload(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public MessageEventPayload (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageEventPayload(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    MessageEventPayload (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageEventPayloadFromRaw.FromRawUnchecked"/>
     public static MessageEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 
     [SetsRequiredMembers]
-    public MessageEventPayload(string messageStatus)
-        : this()
-    {
-        this.MessageStatus = messageStatus;
-    }
+    public MessageEventPayload (string messageStatus) : this()
+    { this.MessageStatus = messageStatus; }
 }
 
 class MessageEventPayloadFromRaw : IFromRawJson<MessageEventPayload>
 {
     /// <inheritdoc/>
-    public MessageEventPayload FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MessageEventPayload.FromRawUnchecked(rawData);
+    public MessageEventPayload FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>MessageEventPayload.FromRawUnchecked(rawData);
 }

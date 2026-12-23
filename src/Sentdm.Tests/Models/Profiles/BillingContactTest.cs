@@ -11,10 +11,7 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = "address",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
+            Address = "address",Email = "email",Name = "name",Phone = "phone",
         };
 
         string expectedAddress = "address";
@@ -33,17 +30,11 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = "address",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
+            Address = "address",Email = "email",Name = "name",Phone = "phone",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BillingContact>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<BillingContact>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -53,17 +44,11 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = "address",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
+            Address = "address",Email = "email",Name = "name",Phone = "phone",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BillingContact>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<BillingContact>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedAddress = "address";
@@ -82,10 +67,7 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = "address",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
+            Address = "address",Email = "email",Name = "name",Phone = "phone",
         };
 
         model.Validate();
@@ -94,22 +76,26 @@ public class BillingContactTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BillingContact { };
+        var model = new BillingContact
+        {
+
+        };
 
         Assert.Null(model.Address);
-        Assert.False(model.RawData.ContainsKey("address"));
-        Assert.Null(model.Email);
-        Assert.False(model.RawData.ContainsKey("email"));
-        Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));
-        Assert.Null(model.Phone);
+        Assert.False(model.RawData.ContainsKey("address"));Assert.Null(model.Email);
+        Assert.False(model.RawData.ContainsKey("email"));Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.Phone);
         Assert.False(model.RawData.ContainsKey("phone"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BillingContact { };
+        var model = new BillingContact
+        {
+
+        };
 
         model.Validate();
     }
@@ -119,20 +105,17 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = null,
-            Email = null,
-            Name = null,
-            Phone = null,
+
+
+            Address = null,Email = null,Name = null,Phone = null,
         };
 
         Assert.Null(model.Address);
-        Assert.True(model.RawData.ContainsKey("address"));
-        Assert.Null(model.Email);
-        Assert.True(model.RawData.ContainsKey("email"));
-        Assert.Null(model.Name);
-        Assert.True(model.RawData.ContainsKey("name"));
-        Assert.Null(model.Phone);
+        Assert.True(model.RawData.ContainsKey("address"));Assert.Null(model.Email);
+        Assert.True(model.RawData.ContainsKey("email"));Assert.Null(model.Name);
+        Assert.True(model.RawData.ContainsKey("name"));Assert.Null(model.Phone);
         Assert.True(model.RawData.ContainsKey("phone"));
+
     }
 
     [Fact]
@@ -140,10 +123,9 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = null,
-            Email = null,
-            Name = null,
-            Phone = null,
+
+
+            Address = null,Email = null,Name = null,Phone = null,
         };
 
         model.Validate();
@@ -154,10 +136,7 @@ public class BillingContactTest : TestBase
     {
         var model = new BillingContact
         {
-            Address = "address",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
+            Address = "address",Email = "email",Name = "name",Phone = "phone",
         };
 
         BillingContact copied = new(model);

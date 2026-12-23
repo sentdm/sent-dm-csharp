@@ -26,12 +26,12 @@ public sealed record class ApiResponseOfRcsAgent : JsonModel
     /// id, its status, and the number it sends from. So a read after a write shows
     /// the form as stored rather than as echoed.
     /// </summary>
-    public RcsAgent? Data
-    {
-        get
-        {
+    public RcsAgent? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<RcsAgent>("data");
+            return this._rawData.GetNullableClass<RcsAgent>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -39,12 +39,12 @@ public sealed record class ApiResponseOfRcsAgent : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -52,17 +52,15 @@ public sealed record class ApiResponseOfRcsAgent : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -73,17 +71,15 @@ public sealed record class ApiResponseOfRcsAgent : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -100,34 +96,33 @@ public sealed record class ApiResponseOfRcsAgent : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfRcsAgent() { }
+    public ApiResponseOfRcsAgent ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfRcsAgent(ApiResponseOfRcsAgent apiResponseOfRcsAgent)
-        : base(apiResponseOfRcsAgent) { }
-#pragma warning restore CS8618
+    public ApiResponseOfRcsAgent (
+        ApiResponseOfRcsAgent apiResponseOfRcsAgent
+    ) : base(apiResponseOfRcsAgent)
+    {  }
+    #pragma warning restore CS8618
 
-    public ApiResponseOfRcsAgent(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ApiResponseOfRcsAgent (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfRcsAgent(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfRcsAgent (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfRcsAgentFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfRcsAgent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfRcsAgentFromRaw : IFromRawJson<ApiResponseOfRcsAgent>
@@ -135,5 +130,6 @@ class ApiResponseOfRcsAgentFromRaw : IFromRawJson<ApiResponseOfRcsAgent>
     /// <inheritdoc/>
     public ApiResponseOfRcsAgent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfRcsAgent.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfRcsAgent.FromRawUnchecked(rawData);
 }
