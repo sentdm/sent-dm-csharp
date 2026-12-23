@@ -13,26 +13,26 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",ID = 0,
         };
 
         string expectedName = "x";
         TemplateVariableProps expectedProps = new()
         {
+            Alt = "alt",
             MediaType = "x",
+            Regex = "regex",
             Sample = "x",
+            ShortUrl = "shortUrl",
             Url = "x",
             VariableType = "x",
-            Alt = "alt",
-            Regex = "regex",
-            ShortUrl = "shortUrl",
         };
         string expectedType = "x";
         int expectedID = 0;
@@ -50,13 +50,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",ID = 0,
         };
 
@@ -73,13 +73,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",ID = 0,
         };
 
@@ -90,13 +90,13 @@ public class TemplateVariableTest : TestBase
         string expectedName = "x";
         TemplateVariableProps expectedProps = new()
         {
+            Alt = "alt",
             MediaType = "x",
+            Regex = "regex",
             Sample = "x",
+            ShortUrl = "shortUrl",
             Url = "x",
             VariableType = "x",
-            Alt = "alt",
-            Regex = "regex",
-            ShortUrl = "shortUrl",
         };
         string expectedType = "x";
         int expectedID = 0;
@@ -114,13 +114,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",ID = 0,
         };
 
@@ -134,13 +134,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",
         };
 
@@ -156,13 +156,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",
         };
 
@@ -176,13 +176,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",
 
             // Null should be interpreted as omitted for these properties
@@ -201,13 +201,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",
 
             // Null should be interpreted as omitted for these properties
@@ -224,13 +224,13 @@ public class TemplateVariableTest : TestBase
         {
             Name = "x",Props = new()
             {
+                Alt = "alt",
                 MediaType = "x",
+                Regex = "regex",
                 Sample = "x",
+                ShortUrl = "shortUrl",
                 Url = "x",
                 VariableType = "x",
-                Alt = "alt",
-                Regex = "regex",
-                ShortUrl = "shortUrl",
             },Type = "x",ID = 0,
         };
 

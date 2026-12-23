@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,7 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Webhooks;
 
@@ -94,8 +92,7 @@ public sealed record class InboundMessageEventPayload : JsonModel
     }
 
     /// <summary>
-    /// WhatsApp only: what the contact submitted in a Flow. Omitted on every other
-    /// message, so their payloads keep the shape they have always had.
+    /// The answers to a WhatsApp Flow and the message whose Flow was submitted.
     /// </summary>
     public FlowResponse? FlowResponse {
         get {
@@ -345,251 +342,10 @@ class InboundMessageEventPayloadFromRaw : IFromRawJson<InboundMessageEventPayloa
 }
 
 /// <summary>
-/// WhatsApp only: what the contact submitted in a Flow. Omitted on every other message,
-/// so their payloads keep the shape they have always had.
-/// </summary>
-[JsonConverter(typeof(FlowResponseConverter))]
-public record class FlowResponse : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public FlowResponse (
-        SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public FlowResponse (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickSentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(out var value)) {
-///     // `value` is of type `SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickSentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-        [NotNullWhen(true)] out SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload? value
-    )
-    {
-        value =this.Value as SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload> sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload,
-        Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value:
-                sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of FlowResponse");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (
-        Func<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload, T> sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload,
-        Func<JsonElement, T> jsonElement
-    )
-    {
-        return this.Value switch
-        {
-            SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value=>sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of FlowResponse")
-        } ;
-    }
-
-    public static implicit operator FlowResponse (
-        SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload value
-    )=> new(value) ;
-
-    public static implicit operator FlowResponse (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of FlowResponse");
-        }
-        this.Switch((sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload) => sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload.Validate(),
-        (_) => {});
-    }
-
-    public virtual bool Equals(FlowResponse? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        {
-            SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload _=>0,
-            JsonElement _=>1,
-            _ =>-1
-        } ;
-    }
-}sealed class FlowResponseConverter : JsonConverter<FlowResponse?>
-{
-    public override FlowResponse? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        FlowResponse? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
-}/// <summary>
 /// The answers to a WhatsApp Flow and the message whose Flow was submitted.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload, SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadFromRaw>))]
-public sealed record class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload : JsonModel
+[JsonConverter(typeof(JsonModelConverter<FlowResponse, FlowResponseFromRaw>))]
+public sealed record class FlowResponse : JsonModel
 {
     /// <summary>
     /// The answers as WhatsApp returns them, keyed by the Flow's own field names.
@@ -653,44 +409,34 @@ public sealed record class SentDmServicesCommonServicesWebhooksContractsInboundF
         _ = this.TemplateID;
     }
 
-    public SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload (
-
-    )
+    public FlowResponse ()
     {  }
 
     #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload (
-        SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
-    ) : base(
-        sentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
-    )
+    public FlowResponse (FlowResponse flowResponse) : base(flowResponse)
     {  }
     #pragma warning restore CS8618
 
-    public SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload (
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    public FlowResponse (IReadOnlyDictionary<string, JsonElement> rawData)
     { this._rawData = new(rawData); }
 
     #pragma warning disable CS8618
     [SetsRequiredMembers]
-    SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload (
-        FrozenDictionary<string, JsonElement> rawData
-    )
+    FlowResponse (FrozenDictionary<string, JsonElement> rawData)
     { this._rawData = new(rawData); }
     #pragma warning restore CS8618
 
-    /// <inheritdoc cref="SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadFromRaw.FromRawUnchecked"/>
-    public static SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload FromRawUnchecked(
+    /// <inheritdoc cref="FlowResponseFromRaw.FromRawUnchecked"/>
+    public static FlowResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-}class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadFromRaw : IFromRawJson<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload>
+}class FlowResponseFromRaw : IFromRawJson<FlowResponse>
 {
     /// <inheritdoc/>
-    public SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload FromRawUnchecked(
+    public FlowResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    =>SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload.FromRawUnchecked(rawData);
+    =>FlowResponse.FromRawUnchecked(rawData);
 }

@@ -19,13 +19,13 @@ public class TemplateBodyContentTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -42,13 +42,13 @@ public class TemplateBodyContentTest : TestBase
                 Name = "x",
                 Props = new()
                 {
+                    Alt = "alt",
                     MediaType = "x",
+                    Regex = "regex",
                     Sample = "x",
+                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
-                    Alt = "alt",
-                    Regex = "regex",
-                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -77,13 +77,13 @@ public class TemplateBodyContentTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -109,13 +109,13 @@ public class TemplateBodyContentTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
@@ -136,13 +136,13 @@ public class TemplateBodyContentTest : TestBase
                 Name = "x",
                 Props = new()
                 {
+                    Alt = "alt",
                     MediaType = "x",
+                    Regex = "regex",
                     Sample = "x",
+                    ShortUrl = "shortUrl",
                     Url = "x",
                     VariableType = "x",
-                    Alt = "alt",
-                    Regex = "regex",
-                    ShortUrl = "shortUrl",
                 },
                 Type = "x",
                 ID = 0,
@@ -171,18 +171,144 @@ public class TemplateBodyContentTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,
                 },
             ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new TemplateBodyContent
+        {
+            Type = "type",Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+        };
+
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new TemplateBodyContent
+        {
+            Type = "type",Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new TemplateBodyContent
+        {
+            Type = "type",Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+
+            // Null should be interpreted as omitted for these properties
+            Template = null,
+        };
+
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new TemplateBodyContent
+        {
+            Type = "type",Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+
+            // Null should be interpreted as omitted for these properties
+            Template = null,
         };
 
         model.Validate();
@@ -254,13 +380,13 @@ public class TemplateBodyContentTest : TestBase
                     Name = "x",
                     Props = new()
                     {
+                        Alt = "alt",
                         MediaType = "x",
+                        Regex = "regex",
                         Sample = "x",
+                        ShortUrl = "shortUrl",
                         Url = "x",
                         VariableType = "x",
-                        Alt = "alt",
-                        Regex = "regex",
-                        ShortUrl = "shortUrl",
                     },
                     Type = "x",
                     ID = 0,

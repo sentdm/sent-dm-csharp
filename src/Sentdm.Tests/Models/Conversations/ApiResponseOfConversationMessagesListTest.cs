@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Conversations;
-using Sentdm.Models.Messages;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Conversations;
@@ -45,18 +44,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -83,9 +78,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -190,18 +183,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         [
                             new()
                             {
-                                Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                )
+                                Event = new()
                                 {
                                     Description = "description",
                                     End = "end",
                                     Start = "start",
                                     Title = "title",
                                 },
-                                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                )
+                                Location = new()
                                 {
                                     Label = "label",
                                     Latitude = "latitude",
@@ -228,9 +217,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             },
                         ],
                         Content = "content",
-                        FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                        )
+                        FlowResponse = new()
                         {
                             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                             FlowID = "flowId",
@@ -348,18 +335,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -386,9 +369,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -504,18 +485,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -542,9 +519,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -653,18 +628,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                         [
                             new()
                             {
-                                Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                )
+                                Event = new()
                                 {
                                     Description = "description",
                                     End = "end",
                                     Start = "start",
                                     Title = "title",
                                 },
-                                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                )
+                                Location = new()
                                 {
                                     Label = "label",
                                     Latitude = "latitude",
@@ -691,9 +662,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             },
                         ],
                         Content = "content",
-                        FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                        )
+                        FlowResponse = new()
                         {
                             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                             FlowID = "flowId",
@@ -811,18 +780,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -849,9 +814,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -964,18 +927,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -1002,9 +961,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -1115,18 +1072,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -1153,9 +1106,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -1263,18 +1214,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -1301,9 +1248,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -1417,18 +1362,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -1455,9 +1396,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",
@@ -1642,18 +1581,14 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                             [
                                 new()
                                 {
-                                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                                    )
+                                    Event = new()
                                     {
                                         Description = "description",
                                         End = "end",
                                         Start = "start",
                                         Title = "title",
                                     },
-                                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                                    )
+                                    Location = new()
                                     {
                                         Label = "label",
                                         Latitude = "latitude",
@@ -1680,9 +1615,7 @@ public class ApiResponseOfConversationMessagesListTest : TestBase
                                 },
                             ],
                             Content = "content",
-                            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                            )
+                            FlowResponse = new()
                             {
                                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                                 FlowID = "flowId",

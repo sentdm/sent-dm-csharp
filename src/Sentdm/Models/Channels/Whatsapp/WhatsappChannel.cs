@@ -180,9 +180,7 @@ public enum Status
     /// </summary>
     ActionNeeded,
     /// <summary>
-    /// With a regulator or carrier — filed, or assembled and queued for us to file
-    /// — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`.
-    /// Nothing on your side changes it. Days for SMS, weeks for RCS.
+    /// Legacy value retained for compatibility.
     /// </summary>
     PendingReview,
     /// <summary>
@@ -191,10 +189,7 @@ public enum Status
     /// </summary>
     Active,
     /// <summary>
-    /// **It had a working sender and no longer does** — the number was released,
-    /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
-    /// it has never sent yet: the same absence of a sender, opposite news. Sends
-    /// will fail until it returns to `ACTIVE`.
+    /// Legacy value retained for compatibility.
     /// </summary>
     Inactive
 }sealed class StatusConverter : JsonConverter<Status>

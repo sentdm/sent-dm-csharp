@@ -16,16 +16,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -48,9 +46,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],Content = "content",FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -78,16 +74,14 @@ public class MessageBodyTest : TestBase
         [
             new()
             {
-                Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                Event = new()
                 {
                     Description = "description",
                     End = "end",
                     Start = "start",
                     Title = "title",
                 },
-                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                )
+                Location = new()
                 {
                     Label = "label",
                     Latitude = "latitude",
@@ -114,9 +108,7 @@ public class MessageBodyTest : TestBase
             },
         ];
         string expectedContent = "content";
-        FlowResponse expectedFlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-        )
+        FlowResponse expectedFlowResponse = new()
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
             FlowID = "flowId",
@@ -180,16 +172,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -212,9 +202,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],Content = "content",FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -253,16 +241,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -285,9 +271,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],Content = "content",FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -319,16 +303,14 @@ public class MessageBodyTest : TestBase
         [
             new()
             {
-                Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                Event = new()
                 {
                     Description = "description",
                     End = "end",
                     Start = "start",
                     Title = "title",
                 },
-                Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                )
+                Location = new()
                 {
                     Label = "label",
                     Latitude = "latitude",
@@ -355,9 +337,7 @@ public class MessageBodyTest : TestBase
             },
         ];
         string expectedContent = "content";
-        FlowResponse expectedFlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-        )
+        FlowResponse expectedFlowResponse = new()
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
             FlowID = "flowId",
@@ -421,16 +401,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -453,9 +431,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],Content = "content",FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -491,16 +467,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -523,9 +497,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -563,16 +535,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -595,9 +565,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -633,16 +601,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -665,9 +631,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -708,16 +672,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -740,9 +702,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -849,16 +809,14 @@ public class MessageBodyTest : TestBase
             [
                 new()
                 {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+                    Event = new()
                     {
                         Description = "description",
                         End = "end",
                         Start = "start",
                         Title = "title",
                     },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
+                    Location = new()
                     {
                         Label = "label",
                         Latitude = "latitude",
@@ -881,9 +839,7 @@ public class MessageBodyTest : TestBase
                     ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
-            ],Content = "content",FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-            )
+            ],Content = "content",FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flowId",
@@ -916,62 +872,9 @@ public class MessageBodyTest : TestBase
 public class FlowResponseTest : TestBase
 {
     [Fact]
-    public void SentDmServicesCommonEntitiesMessageValidationWorks()
-    {
-        FlowResponse value = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-        )
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-            FlowID = "flowId",
-            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        FlowResponse value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SentDmServicesCommonEntitiesMessageSerializationRoundtripWorks()
-    {
-        FlowResponse value = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-        )
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-            FlowID = "flowId",
-            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        FlowResponse value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -991,13 +894,13 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageFlowResponse>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -1005,13 +908,13 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageFlowResponse>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -1029,7 +932,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -1040,7 +943,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -1053,7 +956,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -1064,7 +967,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -1080,7 +983,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -1094,7 +997,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
@@ -1109,7 +1012,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
@@ -1120,7 +1023,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
@@ -1137,7 +1040,7 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
@@ -1150,12 +1053,12 @@ public class SentDmServicesCommonEntitiesMessageFlowResponseTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageFlowResponse
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flowId",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        SentDmServicesCommonEntitiesMessageFlowResponse copied = new(model);
+        FlowResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }

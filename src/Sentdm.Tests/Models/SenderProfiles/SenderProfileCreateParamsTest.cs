@@ -22,7 +22,6 @@ public class SenderProfileCreateParamsTest : TestBase
             {
                 Rcs = new()
                 {
-                    Description = "P",
                     AgentUseCase = "P",
                     BannerUrl = "https://",
                     BillingCategory = "billing_category",
@@ -35,6 +34,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactNameAndTitle = "P",
                     CustomerSupportEmail = "P",
                     CustomerSupportPhoneNumber = "P",
+                    Description = "P",
                     DisplayName = "P",
                     EntityType = "P",
                     HelpMessage = "P",
@@ -138,7 +138,6 @@ public class SenderProfileCreateParamsTest : TestBase
         {
             Rcs = new()
             {
-                Description = "P",
                 AgentUseCase = "P",
                 BannerUrl = "https://",
                 BillingCategory = "billing_category",
@@ -151,6 +150,7 @@ public class SenderProfileCreateParamsTest : TestBase
                 ContactNameAndTitle = "P",
                 CustomerSupportEmail = "P",
                 CustomerSupportPhoneNumber = "P",
+                Description = "P",
                 DisplayName = "P",
                 EntityType = "P",
                 HelpMessage = "P",
@@ -279,7 +279,6 @@ public class SenderProfileCreateParamsTest : TestBase
             {
                 Rcs = new()
                 {
-                    Description = "P",
                     AgentUseCase = "P",
                     BannerUrl = "https://",
                     BillingCategory = "billing_category",
@@ -292,6 +291,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactNameAndTitle = "P",
                     CustomerSupportEmail = "P",
                     CustomerSupportPhoneNumber = "P",
+                    Description = "P",
                     DisplayName = "P",
                     EntityType = "P",
                     HelpMessage = "P",
@@ -366,7 +366,6 @@ public class SenderProfileCreateParamsTest : TestBase
             {
                 Rcs = new()
                 {
-                    Description = "P",
                     AgentUseCase = "P",
                     BannerUrl = "https://",
                     BillingCategory = "billing_category",
@@ -379,6 +378,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactNameAndTitle = "P",
                     CustomerSupportEmail = "P",
                     CustomerSupportPhoneNumber = "P",
+                    Description = "P",
                     DisplayName = "P",
                     EntityType = "P",
                     HelpMessage = "P",
@@ -622,7 +622,6 @@ public class SenderProfileCreateParamsTest : TestBase
             {
                 Rcs = new()
                 {
-                    Description = "P",
                     AgentUseCase = "P",
                     BannerUrl = "https://",
                     BillingCategory = "billing_category",
@@ -635,6 +634,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactNameAndTitle = "P",
                     CustomerSupportEmail = "P",
                     CustomerSupportPhoneNumber = "P",
+                    Description = "P",
                     DisplayName = "P",
                     EntityType = "P",
                     HelpMessage = "P",

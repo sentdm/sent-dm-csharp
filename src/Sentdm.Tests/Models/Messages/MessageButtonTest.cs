@@ -11,13 +11,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -25,18 +25,14 @@ public class MessageButtonTest : TestBase
             },PostbackData = "postbackData",Text = "text",Type = "type",Value = "value",Webview = "webview",
         };
 
-        Event expectedEvent = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-        )
+        Event expectedEvent = new()
         {
             Description = "description",
             End = "end",
             Start = "start",
             Title = "title",
         };
-        Location expectedLocation = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-        )
+        Location expectedLocation = new()
         {
             Label = "label",
             Latitude = "latitude",
@@ -62,13 +58,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -87,13 +83,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -105,18 +101,14 @@ public class MessageButtonTest : TestBase
         var deserialized = JsonSerializer.Deserialize<MessageButton>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Event expectedEvent = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-        )
+        Event expectedEvent = new()
         {
             Description = "description",
             End = "end",
             Start = "start",
             Title = "title",
         };
-        Location expectedLocation = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-        )
+        Location expectedLocation = new()
         {
             Label = "label",
             Latitude = "latitude",
@@ -142,13 +134,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -164,13 +156,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -189,13 +181,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -211,13 +203,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -239,13 +231,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -324,13 +316,13 @@ public class MessageButtonTest : TestBase
     {
         var model = new MessageButton
         {
-            Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
+            Event = new()
             {
                 Description = "description",
                 End = "end",
                 Start = "start",
                 Title = "title",
-            },Location = new SentDmServicesCommonEntitiesMessageButtonLocation()
+            },Location = new()
             {
                 Label = "label",
                 Latitude = "latitude",
@@ -347,60 +339,9 @@ public class MessageButtonTest : TestBase
 public class EventTest : TestBase
 {
     [Fact]
-    public void SentDmServicesCommonEntitiesMessageButtonValidationWorks()
-    {
-        Event value = new SentDmServicesCommonEntitiesMessageButtonEvent()
-        {
-            Description = "description",
-            End = "end",
-            Start = "start",
-            Title = "title",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Event value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SentDmServicesCommonEntitiesMessageButtonSerializationRoundtripWorks(
-
-    )
-    {
-        Event value = new SentDmServicesCommonEntitiesMessageButtonEvent()
-        {
-            Description = "description",
-            End = "end",
-            Start = "start",
-            Title = "title",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Event>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Event value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Event>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",End = "end",Start = "start",Title = "title",
         };
@@ -419,13 +360,13 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",End = "end",Start = "start",Title = "title",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageButtonEvent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Event>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -433,13 +374,13 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",End = "end",Start = "start",Title = "title",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageButtonEvent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Event>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedDescription = "description";
@@ -456,7 +397,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",End = "end",Start = "start",Title = "title",
         };
@@ -467,7 +408,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",
         };
@@ -482,7 +423,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",
         };
@@ -493,7 +434,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",
 
@@ -511,7 +452,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",
 
@@ -525,7 +466,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             End = "end",Start = "start",Title = "title",
         };
@@ -538,7 +479,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             End = "end",Start = "start",Title = "title",
         };
@@ -549,7 +490,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             End = "end",Start = "start",Title = "title",
 
@@ -564,7 +505,7 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             End = "end",Start = "start",Title = "title",
 
@@ -577,12 +518,12 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonEvent
+        var model = new Event
         {
             Description = "description",End = "end",Start = "start",Title = "title",
         };
 
-        SentDmServicesCommonEntitiesMessageButtonEvent copied = new(model);
+        Event copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -591,58 +532,9 @@ public class SentDmServicesCommonEntitiesMessageButtonEventTest : TestBase
 public class LocationTest : TestBase
 {
     [Fact]
-    public void SentDmServicesCommonEntitiesMessageButtonValidationWorks()
-    {
-        Location value = new SentDmServicesCommonEntitiesMessageButtonLocation()
-        {
-            Label = "label",
-            Latitude = "latitude",
-            Longitude = "longitude",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Location value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SentDmServicesCommonEntitiesMessageButtonSerializationRoundtripWorks(
-
-    )
-    {
-        Location value = new SentDmServicesCommonEntitiesMessageButtonLocation()
-        {
-            Label = "label",
-            Latitude = "latitude",
-            Longitude = "longitude",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Location value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",Latitude = "latitude",Longitude = "longitude",
         };
@@ -659,13 +551,13 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",Latitude = "latitude",Longitude = "longitude",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageButtonLocation>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Location>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -673,13 +565,13 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",Latitude = "latitude",Longitude = "longitude",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonEntitiesMessageButtonLocation>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedLabel = "label";
@@ -694,7 +586,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",Latitude = "latitude",Longitude = "longitude",
         };
@@ -705,7 +597,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",
         };
@@ -719,7 +611,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",
         };
@@ -730,7 +622,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",
 
@@ -747,7 +639,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",
 
@@ -761,7 +653,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Latitude = "latitude",Longitude = "longitude",
         };
@@ -774,7 +666,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Latitude = "latitude",Longitude = "longitude",
         };
@@ -785,7 +677,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Latitude = "latitude",Longitude = "longitude",
 
@@ -800,7 +692,7 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Latitude = "latitude",Longitude = "longitude",
 
@@ -813,12 +705,12 @@ public class SentDmServicesCommonEntitiesMessageButtonLocationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonEntitiesMessageButtonLocation
+        var model = new Location
         {
             Label = "label",Latitude = "latitude",Longitude = "longitude",
         };
 
-        SentDmServicesCommonEntitiesMessageButtonLocation copied = new(model);
+        Location copied = new(model);
 
         Assert.Equal(model, copied);
     }

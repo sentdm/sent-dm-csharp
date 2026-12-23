@@ -58,13 +58,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -82,7 +82,7 @@ public class TemplatesListTest : TestBase
                             },
                             MultiChannel = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -91,13 +91,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -106,7 +106,7 @@ public class TemplatesListTest : TestBase
                             },
                             Rcs = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -115,13 +115,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -130,7 +130,7 @@ public class TemplatesListTest : TestBase
                             },
                             Sms = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -139,13 +139,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -154,7 +154,7 @@ public class TemplatesListTest : TestBase
                             },
                             Whatsapp = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -163,13 +163,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -189,10 +189,14 @@ public class TemplatesListTest : TestBase
                                 Props = new()
                                 {
                                     ActiveFor = 1,
+                                    AutofillText = "autofillText",
                                     CountryCode = "x",
                                     OfferCode = "x",
+                                    OtpType = "otpType",
+                                    PackageName = "packageName",
                                     PhoneNumber = "x",
                                     QuickReplyType = "x",
+                                    SignatureHash = "signatureHash",
                                     Text = "text",
                                     Url = "https://",
                                     UrlType = "x",
@@ -203,22 +207,18 @@ public class TemplatesListTest : TestBase
                                             Name = "x",
                                             Props = new()
                                             {
+                                                Alt = "alt",
                                                 MediaType = "x",
+                                                Regex = "regex",
                                                 Sample = "x",
+                                                ShortUrl = "shortUrl",
                                                 Url = "x",
                                                 VariableType = "x",
-                                                Alt = "alt",
-                                                Regex = "regex",
-                                                ShortUrl = "shortUrl",
                                             },
                                             Type = "x",
                                             ID = 0,
                                         },
                                     ],
-                                    AutofillText = "autofillText",
-                                    OtpType = "otpType",
-                                    PackageName = "packageName",
-                                    SignatureHash = "signatureHash",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -236,13 +236,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -251,7 +251,6 @@ public class TemplatesListTest : TestBase
                         },
                         Header = new()
                         {
-                            Template = "template",
                             ExampleUrl = "https://example.com",
                             Location = new()
                             {
@@ -261,6 +260,7 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                             },
                             StaticResource = true,
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -269,13 +269,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -286,9 +286,7 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
-                    Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                    )
+                    Pending = new()
                     {
                         Reason = "reason",
                         Status = "status",
@@ -350,13 +348,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -374,7 +372,7 @@ public class TemplatesListTest : TestBase
                         },
                         MultiChannel = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -383,13 +381,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -398,7 +396,7 @@ public class TemplatesListTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -407,13 +405,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -422,7 +420,7 @@ public class TemplatesListTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -431,13 +429,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -446,7 +444,7 @@ public class TemplatesListTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -455,13 +453,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -481,10 +479,14 @@ public class TemplatesListTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
                                 Url = "https://",
                                 UrlType = "x",
@@ -495,22 +497,18 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -528,13 +526,13 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -543,7 +541,6 @@ public class TemplatesListTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
                         ExampleUrl = "https://example.com",
                         Location = new()
                         {
@@ -553,6 +550,7 @@ public class TemplatesListTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -561,13 +559,13 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -578,9 +576,7 @@ public class TemplatesListTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
-                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                )
+                Pending = new()
                 {
                     Reason = "reason",
                     Status = "status",
@@ -654,13 +650,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -678,7 +674,7 @@ public class TemplatesListTest : TestBase
                             },
                             MultiChannel = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -687,13 +683,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -702,7 +698,7 @@ public class TemplatesListTest : TestBase
                             },
                             Rcs = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -711,13 +707,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -726,7 +722,7 @@ public class TemplatesListTest : TestBase
                             },
                             Sms = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -735,13 +731,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -750,7 +746,7 @@ public class TemplatesListTest : TestBase
                             },
                             Whatsapp = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -759,13 +755,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -785,10 +781,14 @@ public class TemplatesListTest : TestBase
                                 Props = new()
                                 {
                                     ActiveFor = 1,
+                                    AutofillText = "autofillText",
                                     CountryCode = "x",
                                     OfferCode = "x",
+                                    OtpType = "otpType",
+                                    PackageName = "packageName",
                                     PhoneNumber = "x",
                                     QuickReplyType = "x",
+                                    SignatureHash = "signatureHash",
                                     Text = "text",
                                     Url = "https://",
                                     UrlType = "x",
@@ -799,22 +799,18 @@ public class TemplatesListTest : TestBase
                                             Name = "x",
                                             Props = new()
                                             {
+                                                Alt = "alt",
                                                 MediaType = "x",
+                                                Regex = "regex",
                                                 Sample = "x",
+                                                ShortUrl = "shortUrl",
                                                 Url = "x",
                                                 VariableType = "x",
-                                                Alt = "alt",
-                                                Regex = "regex",
-                                                ShortUrl = "shortUrl",
                                             },
                                             Type = "x",
                                             ID = 0,
                                         },
                                     ],
-                                    AutofillText = "autofillText",
-                                    OtpType = "otpType",
-                                    PackageName = "packageName",
-                                    SignatureHash = "signatureHash",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -832,13 +828,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -847,7 +843,6 @@ public class TemplatesListTest : TestBase
                         },
                         Header = new()
                         {
-                            Template = "template",
                             ExampleUrl = "https://example.com",
                             Location = new()
                             {
@@ -857,6 +852,7 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                             },
                             StaticResource = true,
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -865,13 +861,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -882,9 +878,7 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
-                    Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                    )
+                    Pending = new()
                     {
                         Reason = "reason",
                         Status = "status",
@@ -956,13 +950,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -980,7 +974,7 @@ public class TemplatesListTest : TestBase
                             },
                             MultiChannel = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -989,13 +983,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1004,7 +998,7 @@ public class TemplatesListTest : TestBase
                             },
                             Rcs = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1013,13 +1007,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1028,7 +1022,7 @@ public class TemplatesListTest : TestBase
                             },
                             Sms = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1037,13 +1031,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1052,7 +1046,7 @@ public class TemplatesListTest : TestBase
                             },
                             Whatsapp = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1061,13 +1055,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1087,10 +1081,14 @@ public class TemplatesListTest : TestBase
                                 Props = new()
                                 {
                                     ActiveFor = 1,
+                                    AutofillText = "autofillText",
                                     CountryCode = "x",
                                     OfferCode = "x",
+                                    OtpType = "otpType",
+                                    PackageName = "packageName",
                                     PhoneNumber = "x",
                                     QuickReplyType = "x",
+                                    SignatureHash = "signatureHash",
                                     Text = "text",
                                     Url = "https://",
                                     UrlType = "x",
@@ -1101,22 +1099,18 @@ public class TemplatesListTest : TestBase
                                             Name = "x",
                                             Props = new()
                                             {
+                                                Alt = "alt",
                                                 MediaType = "x",
+                                                Regex = "regex",
                                                 Sample = "x",
+                                                ShortUrl = "shortUrl",
                                                 Url = "x",
                                                 VariableType = "x",
-                                                Alt = "alt",
-                                                Regex = "regex",
-                                                ShortUrl = "shortUrl",
                                             },
                                             Type = "x",
                                             ID = 0,
                                         },
                                     ],
-                                    AutofillText = "autofillText",
-                                    OtpType = "otpType",
-                                    PackageName = "packageName",
-                                    SignatureHash = "signatureHash",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1134,13 +1128,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1149,7 +1143,6 @@ public class TemplatesListTest : TestBase
                         },
                         Header = new()
                         {
-                            Template = "template",
                             ExampleUrl = "https://example.com",
                             Location = new()
                             {
@@ -1159,6 +1152,7 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                             },
                             StaticResource = true,
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1167,13 +1161,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1184,9 +1178,7 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
-                    Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                    )
+                    Pending = new()
                     {
                         Reason = "reason",
                         Status = "status",
@@ -1252,13 +1244,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1276,7 +1268,7 @@ public class TemplatesListTest : TestBase
                         },
                         MultiChannel = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1285,13 +1277,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1300,7 +1292,7 @@ public class TemplatesListTest : TestBase
                         },
                         Rcs = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1309,13 +1301,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1324,7 +1316,7 @@ public class TemplatesListTest : TestBase
                         },
                         Sms = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1333,13 +1325,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1348,7 +1340,7 @@ public class TemplatesListTest : TestBase
                         },
                         Whatsapp = new()
                         {
-                            Template = "x",
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1357,13 +1349,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1383,10 +1375,14 @@ public class TemplatesListTest : TestBase
                             Props = new()
                             {
                                 ActiveFor = 1,
+                                AutofillText = "autofillText",
                                 CountryCode = "x",
                                 OfferCode = "x",
+                                OtpType = "otpType",
+                                PackageName = "packageName",
                                 PhoneNumber = "x",
                                 QuickReplyType = "x",
+                                SignatureHash = "signatureHash",
                                 Text = "text",
                                 Url = "https://",
                                 UrlType = "x",
@@ -1397,22 +1393,18 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
                                     },
                                 ],
-                                AutofillText = "autofillText",
-                                OtpType = "otpType",
-                                PackageName = "packageName",
-                                SignatureHash = "signatureHash",
                             },
                             Type = "x",
                             ID = 0,
@@ -1430,13 +1422,13 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1445,7 +1437,6 @@ public class TemplatesListTest : TestBase
                     },
                     Header = new()
                     {
-                        Template = "template",
                         ExampleUrl = "https://example.com",
                         Location = new()
                         {
@@ -1455,6 +1446,7 @@ public class TemplatesListTest : TestBase
                             Name = "x",
                         },
                         StaticResource = true,
+                        Template = "template",
                         Type = "type",
                         Variables =
                         [
@@ -1463,13 +1455,13 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                                 Props = new()
                                 {
+                                    Alt = "alt",
                                     MediaType = "x",
+                                    Regex = "regex",
                                     Sample = "x",
+                                    ShortUrl = "shortUrl",
                                     Url = "x",
                                     VariableType = "x",
-                                    Alt = "alt",
-                                    Regex = "regex",
-                                    ShortUrl = "shortUrl",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1480,9 +1472,7 @@ public class TemplatesListTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
-                Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                )
+                Pending = new()
                 {
                     Reason = "reason",
                     Status = "status",
@@ -1556,13 +1546,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1580,7 +1570,7 @@ public class TemplatesListTest : TestBase
                             },
                             MultiChannel = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1589,13 +1579,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1604,7 +1594,7 @@ public class TemplatesListTest : TestBase
                             },
                             Rcs = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1613,13 +1603,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1628,7 +1618,7 @@ public class TemplatesListTest : TestBase
                             },
                             Sms = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1637,13 +1627,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1652,7 +1642,7 @@ public class TemplatesListTest : TestBase
                             },
                             Whatsapp = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1661,13 +1651,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1687,10 +1677,14 @@ public class TemplatesListTest : TestBase
                                 Props = new()
                                 {
                                     ActiveFor = 1,
+                                    AutofillText = "autofillText",
                                     CountryCode = "x",
                                     OfferCode = "x",
+                                    OtpType = "otpType",
+                                    PackageName = "packageName",
                                     PhoneNumber = "x",
                                     QuickReplyType = "x",
+                                    SignatureHash = "signatureHash",
                                     Text = "text",
                                     Url = "https://",
                                     UrlType = "x",
@@ -1701,22 +1695,18 @@ public class TemplatesListTest : TestBase
                                             Name = "x",
                                             Props = new()
                                             {
+                                                Alt = "alt",
                                                 MediaType = "x",
+                                                Regex = "regex",
                                                 Sample = "x",
+                                                ShortUrl = "shortUrl",
                                                 Url = "x",
                                                 VariableType = "x",
-                                                Alt = "alt",
-                                                Regex = "regex",
-                                                ShortUrl = "shortUrl",
                                             },
                                             Type = "x",
                                             ID = 0,
                                         },
                                     ],
-                                    AutofillText = "autofillText",
-                                    OtpType = "otpType",
-                                    PackageName = "packageName",
-                                    SignatureHash = "signatureHash",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -1734,13 +1724,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1749,7 +1739,6 @@ public class TemplatesListTest : TestBase
                         },
                         Header = new()
                         {
-                            Template = "template",
                             ExampleUrl = "https://example.com",
                             Location = new()
                             {
@@ -1759,6 +1748,7 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                             },
                             StaticResource = true,
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -1767,13 +1757,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -1784,9 +1774,7 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
-                    Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                    )
+                    Pending = new()
                     {
                         Reason = "reason",
                         Status = "status",
@@ -1911,13 +1899,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1935,7 +1923,7 @@ public class TemplatesListTest : TestBase
                             },
                             MultiChannel = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1944,13 +1932,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1959,7 +1947,7 @@ public class TemplatesListTest : TestBase
                             },
                             Rcs = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1968,13 +1956,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -1983,7 +1971,7 @@ public class TemplatesListTest : TestBase
                             },
                             Sms = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1992,13 +1980,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -2007,7 +1995,7 @@ public class TemplatesListTest : TestBase
                             },
                             Whatsapp = new()
                             {
-                                Template = "x",
+                                Template = "template",
                                 Type = "type",
                                 Variables =
                                 [
@@ -2016,13 +2004,13 @@ public class TemplatesListTest : TestBase
                                         Name = "x",
                                         Props = new()
                                         {
+                                            Alt = "alt",
                                             MediaType = "x",
+                                            Regex = "regex",
                                             Sample = "x",
+                                            ShortUrl = "shortUrl",
                                             Url = "x",
                                             VariableType = "x",
-                                            Alt = "alt",
-                                            Regex = "regex",
-                                            ShortUrl = "shortUrl",
                                         },
                                         Type = "x",
                                         ID = 0,
@@ -2042,10 +2030,14 @@ public class TemplatesListTest : TestBase
                                 Props = new()
                                 {
                                     ActiveFor = 1,
+                                    AutofillText = "autofillText",
                                     CountryCode = "x",
                                     OfferCode = "x",
+                                    OtpType = "otpType",
+                                    PackageName = "packageName",
                                     PhoneNumber = "x",
                                     QuickReplyType = "x",
+                                    SignatureHash = "signatureHash",
                                     Text = "text",
                                     Url = "https://",
                                     UrlType = "x",
@@ -2056,22 +2048,18 @@ public class TemplatesListTest : TestBase
                                             Name = "x",
                                             Props = new()
                                             {
+                                                Alt = "alt",
                                                 MediaType = "x",
+                                                Regex = "regex",
                                                 Sample = "x",
+                                                ShortUrl = "shortUrl",
                                                 Url = "x",
                                                 VariableType = "x",
-                                                Alt = "alt",
-                                                Regex = "regex",
-                                                ShortUrl = "shortUrl",
                                             },
                                             Type = "x",
                                             ID = 0,
                                         },
                                     ],
-                                    AutofillText = "autofillText",
-                                    OtpType = "otpType",
-                                    PackageName = "packageName",
-                                    SignatureHash = "signatureHash",
                                 },
                                 Type = "x",
                                 ID = 0,
@@ -2089,13 +2077,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2104,7 +2092,6 @@ public class TemplatesListTest : TestBase
                         },
                         Header = new()
                         {
-                            Template = "template",
                             ExampleUrl = "https://example.com",
                             Location = new()
                             {
@@ -2114,6 +2101,7 @@ public class TemplatesListTest : TestBase
                                 Name = "x",
                             },
                             StaticResource = true,
+                            Template = "template",
                             Type = "type",
                             Variables =
                             [
@@ -2122,13 +2110,13 @@ public class TemplatesListTest : TestBase
                                     Name = "x",
                                     Props = new()
                                     {
+                                        Alt = "alt",
                                         MediaType = "x",
+                                        Regex = "regex",
                                         Sample = "x",
+                                        ShortUrl = "shortUrl",
                                         Url = "x",
                                         VariableType = "x",
-                                        Alt = "alt",
-                                        Regex = "regex",
-                                        ShortUrl = "shortUrl",
                                     },
                                     Type = "x",
                                     ID = 0,
@@ -2139,9 +2127,7 @@ public class TemplatesListTest : TestBase
                     IsPublished = true,
                     Language = "language",
                     Name = "name",
-                    Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
-
-                    )
+                    Pending = new()
                     {
                         Reason = "reason",
                         Status = "status",

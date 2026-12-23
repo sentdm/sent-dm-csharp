@@ -26,14 +26,20 @@ public sealed record class TemplateBodyContent : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public required string Template {
+    public string? Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "template"
             );
         }
-        init { this._rawData.Set("template", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("template", value);
+        }
     }
 
     /// <summary>
@@ -107,10 +113,6 @@ public sealed record class TemplateBodyContent : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public TemplateBodyContent (string template) : this()
-    { this.Template = template; }
 }
 
 class TemplateBodyContentFromRaw : IFromRawJson<TemplateBodyContent>

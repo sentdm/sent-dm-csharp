@@ -10,55 +10,6 @@ namespace Sentdm.Models.Templates;
 [JsonConverter(typeof(JsonModelConverter<TemplateVariableProps, TemplateVariablePropsFromRaw>))]
 public sealed record class TemplateVariableProps : JsonModel
 {
-    /// <summary>
-    /// Media format. A header media slot can supply a sample without a static URL.
-    /// </summary>
-    public required string MediaType {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "mediaType"
-            );
-        }
-        init { this._rawData.Set("mediaType", value); }
-    }
-
-    /// <summary>
-    /// Example value substituted into the template when previewing it and when submitting
-    /// it to Meta for review. Free text by nature, so the converter accepts a JSON
-    /// number or boolean here and normalizes it — see JsonScalarToStringConverter
-    /// for why — and guarantees it is always serialized back out as a JSON string.
-    /// </summary>
-    public required string Sample {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "sample"
-            );
-        }
-        init { this._rawData.Set("sample", value); }
-    }
-
-    public required string Url {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "url"
-            );
-        }
-        init { this._rawData.Set("url", value); }
-    }
-
-    public required string VariableType {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "variableType"
-            );
-        }
-        init { this._rawData.Set("variableType", value); }
-    }
-
     public string? Alt {
         get {
             this._rawData.Freeze();
@@ -67,6 +18,25 @@ public sealed record class TemplateVariableProps : JsonModel
             );
         }
         init { this._rawData.Set("alt", value); }
+    }
+
+    /// <summary>
+    /// Media format. A header media slot can supply a sample without a static URL.
+    /// </summary>
+    public string? MediaType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "mediaType"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("mediaType", value);
+        }
     }
 
     public string? Regex {
@@ -79,6 +49,28 @@ public sealed record class TemplateVariableProps : JsonModel
         init { this._rawData.Set("regex", value); }
     }
 
+    /// <summary>
+    /// Example value substituted into the template when previewing it and when submitting
+    /// it to Meta for review. Free text by nature, so the converter accepts a JSON
+    /// number or boolean here and normalizes it — see JsonScalarToStringConverter
+    /// for why — and guarantees it is always serialized back out as a JSON string.
+    /// </summary>
+    public string? Sample {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "sample"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("sample", value);
+        }
+    }
+
     public string? ShortUrl {
         get {
             this._rawData.Freeze();
@@ -89,16 +81,48 @@ public sealed record class TemplateVariableProps : JsonModel
         init { this._rawData.Set("shortUrl", value); }
     }
 
+    public string? Url {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("url", value);
+        }
+    }
+
+    public string? VariableType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "variableType"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("variableType", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Alt;
         _ = this.MediaType;
+        _ = this.Regex;
         _ = this.Sample;
+        _ = this.ShortUrl;
         _ = this.Url;
         _ = this.VariableType;
-        _ = this.Alt;
-        _ = this.Regex;
-        _ = this.ShortUrl;
     }
 
     public TemplateVariableProps ()

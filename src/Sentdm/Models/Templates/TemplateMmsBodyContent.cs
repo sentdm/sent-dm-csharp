@@ -8,6 +8,18 @@ using Sentdm.Core;
 
 namespace Sentdm.Models.Templates;
 
+/// <summary>
+/// MMS-specific body content.              Why MMS needs its own type when the other
+/// channels share one: it is the only channel with a subject line and the only one
+/// with attachments. Every other channel's body is text and variables, which is
+/// exactly what TemplateBodyContent already is. Putting Subject and Media on the
+/// shared type instead would give sms, whatsapp and rcs two members none of them
+/// can ever use.              Derives from TemplateBodyContent so that every existing
+/// consumer of a body slot — MessageUtils.ConvertVariableToReadable, TemplateDefinition.GetRequiredVariables,
+/// TemplateDefinitionValidator.ApplyBodyContentRules — reads it with no change.
+/// The two extra members are what the MMS strategy and the provider request need
+/// on top.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateMmsBodyContent, TemplateMmsBodyContentFromRaw>))]
 public sealed record class TemplateMmsBodyContent : JsonModel
 {
@@ -26,14 +38,20 @@ public sealed record class TemplateMmsBodyContent : JsonModel
     /// are glad to have you on board." — two variables, so at least five words are
     /// required, and the copy after the final variable contains letters.
     /// </summary>
-    public required string Template {
+    public string? Template {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "template"
             );
         }
-        init { this._rawData.Set("template", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("template", value);
+        }
     }
 
     /// <summary>
@@ -157,10 +175,6 @@ public sealed record class TemplateMmsBodyContent : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public TemplateMmsBodyContent (string template) : this()
-    { this.Template = template; }
 }
 
 class TemplateMmsBodyContentFromRaw : IFromRawJson<TemplateMmsBodyContent>
@@ -172,8 +186,20 @@ class TemplateMmsBodyContentFromRaw : IFromRawJson<TemplateMmsBodyContent>
     =>TemplateMmsBodyContent.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(JsonModelConverter<TemplateMmsBodyContentIntersectionMember1, TemplateMmsBodyContentIntersectionMember1FromRaw>))]
-public sealed record class TemplateMmsBodyContentIntersectionMember1 : JsonModel
+/// <summary>
+/// MMS-specific body content.              Why MMS needs its own type when the other
+/// channels share one: it is the only channel with a subject line and the only one
+/// with attachments. Every other channel's body is text and variables, which is
+/// exactly what TemplateBodyContent already is. Putting Subject and Media on the
+/// shared type instead would give sms, whatsapp and rcs two members none of them
+/// can ever use.              Derives from TemplateBodyContent so that every existing
+/// consumer of a body slot — MessageUtils.ConvertVariableToReadable, TemplateDefinition.GetRequiredVariables,
+/// TemplateDefinitionValidator.ApplyBodyContentRules — reads it with no change.
+/// The two extra members are what the MMS strategy and the provider request need
+/// on top.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties, SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw>))]
+public sealed record class SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties : JsonModel
 {
     /// <summary>
     /// Attachments carried by every send on this template, in order. A per-send
@@ -212,22 +238,6 @@ public sealed record class TemplateMmsBodyContentIntersectionMember1 : JsonModel
         init { this._rawData.Set("subject", value); }
     }
 
-    public string? Template {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>(
-                "template"
-            );
-        }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("template", value);
-        }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -236,43 +246,42 @@ public sealed record class TemplateMmsBodyContentIntersectionMember1 : JsonModel
             item.Validate();
         }
         _ = this.Subject;
-        _ = this.Template;
     }
 
-    public TemplateMmsBodyContentIntersectionMember1 ()
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties ()
     {  }
 
     #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateMmsBodyContentIntersectionMember1 (
-        TemplateMmsBodyContentIntersectionMember1 templateMmsBodyContentIntersectionMember1
-    ) : base(templateMmsBodyContentIntersectionMember1)
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
+        SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties sentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+    ) : base(sentDmServicesCommonEntitiesTemplateMmsBodyContentProperties)
     {  }
     #pragma warning restore CS8618
 
-    public TemplateMmsBodyContentIntersectionMember1 (
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { this._rawData = new(rawData); }
 
     #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateMmsBodyContentIntersectionMember1 (
+    SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties (
         FrozenDictionary<string, JsonElement> rawData
     )
     { this._rawData = new(rawData); }
     #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TemplateMmsBodyContentIntersectionMember1FromRaw.FromRawUnchecked"/>
-    public static TemplateMmsBodyContentIntersectionMember1 FromRawUnchecked(
+    /// <inheritdoc cref="SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw.FromRawUnchecked"/>
+    public static SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-}class TemplateMmsBodyContentIntersectionMember1FromRaw : IFromRawJson<TemplateMmsBodyContentIntersectionMember1>
+}class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesFromRaw : IFromRawJson<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>
 {
     /// <inheritdoc/>
-    public TemplateMmsBodyContentIntersectionMember1 FromRawUnchecked(
+    public SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    =>TemplateMmsBodyContentIntersectionMember1.FromRawUnchecked(rawData);
+    =>SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties.FromRawUnchecked(rawData);
 }

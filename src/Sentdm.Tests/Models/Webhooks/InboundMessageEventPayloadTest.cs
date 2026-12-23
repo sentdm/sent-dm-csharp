@@ -12,7 +12,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -37,9 +37,7 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
         string expectedCurrency = "currency";
-        FlowResponse expectedFlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-        )
+        FlowResponse expectedFlowResponse = new()
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
             FlowID = "flow_id",
@@ -95,7 +93,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -126,7 +124,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -155,9 +153,7 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
         string expectedCurrency = "currency";
-        FlowResponse expectedFlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-        )
+        FlowResponse expectedFlowResponse = new()
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
             FlowID = "flow_id",
@@ -213,7 +209,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -241,7 +237,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -275,7 +271,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -303,7 +299,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -340,7 +336,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -439,7 +435,7 @@ public class InboundMessageEventPayloadTest : TestBase
     {
         var model = new InboundMessageEventPayload
         {
-            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
+            InboundNumber = "inbound_number",ReceivedAt = "received_at",AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Channel = "channel",Currency = "currency",FlowResponse = new(
 
             )
             {
@@ -468,66 +464,9 @@ public class InboundMessageEventPayloadTest : TestBase
 public class FlowResponseTest : TestBase
 {
     [Fact]
-    public void SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadValidationWorks(
-
-    )
-    {
-        FlowResponse value = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-        )
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-            FlowID = "flow_id",
-            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        FlowResponse value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadSerializationRoundtripWorks(
-
-    )
-    {
-        FlowResponse value = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-        )
-        {
-            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-            FlowID = "flow_id",
-            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        FlowResponse value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayloadTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -547,13 +486,13 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -561,13 +500,13 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -585,7 +524,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -596,7 +535,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -609,7 +548,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -620,7 +559,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -636,7 +575,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
@@ -650,7 +589,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
@@ -665,7 +604,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
@@ -676,7 +615,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
@@ -693,7 +632,7 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
 
@@ -706,12 +645,12 @@ public class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWeb
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload
+        var model = new FlowResponse
         {
             Answers = JsonSerializer.Deserialize<JsonElement>("{}"),FlowID = "flow_id",InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload copied = new(model);
+        FlowResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }

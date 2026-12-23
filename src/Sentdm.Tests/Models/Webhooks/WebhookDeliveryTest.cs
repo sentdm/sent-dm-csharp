@@ -296,73 +296,7 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
-        };
-
-        Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
-        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
-        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventData);
-        Assert.False(model.RawData.ContainsKey("event_data"));Assert.Null(model.EventType);
-        Assert.False(model.RawData.ContainsKey("event_type"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new WebhookDelivery
-        {
-            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new WebhookDelivery
-        {
-            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
-
-            // Null should be interpreted as omitted for these properties
-            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventData = null,EventType = null,
-        };
-
-        Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
-        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
-        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventData);
-        Assert.False(model.RawData.ContainsKey("event_data"));Assert.Null(model.EventType);
-        Assert.False(model.RawData.ContainsKey("event_type"));
-
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new WebhookDelivery
-        {
-            ErrorMessage = "error_message",HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
-
-            // Null should be interpreted as omitted for these properties
-            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventData = null,EventType = null,
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new WebhookDelivery
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
-
-            )
+            ErrorMessage = "error_message",EventData = new MessageEvent()
             {
                 Event = "event",
                 Field = "field",
@@ -392,11 +326,164 @@ public class WebhookDeliveryTest : TestBase
                 },
                 RequestID = "request_id",
                 Timestamp = "timestamp",
-            },EventType = "event_type",
+            },HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
+        };
+
+        Assert.Null(model.ID);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
+        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
+        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("event_type"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new WebhookDelivery
+        {
+            ErrorMessage = "error_message",EventData = new MessageEvent()
+            {
+                Event = "event",
+                Field = "field",
+                Payload = new()
+                {
+                    MessageStatus = "message_status",
+                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AgentID = "agent_id",
+                    Body = "body",
+                    Channel = "channel",
+                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Currency = "currency",
+                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    OutboundNumber = "outbound_number",
+                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Price = 0,
+                    Reason = "reason",
+                    ReasonCode = "reason_code",
+                    ScheduleReason = "schedule_reason",
+                    ScheduledAt = "scheduled_at",
+                    Segments = 0,
+                    SentAgentID = "sent_agent_id",
+                    SentInstanceID = "sent_instance_id",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateName = "template_name",
+                    UpdatedAt = "updated_at",
+                },
+                RequestID = "request_id",
+                Timestamp = "timestamp",
+            },HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new WebhookDelivery
+        {
+            ErrorMessage = "error_message",EventData = new MessageEvent()
+            {
+                Event = "event",
+                Field = "field",
+                Payload = new()
+                {
+                    MessageStatus = "message_status",
+                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AgentID = "agent_id",
+                    Body = "body",
+                    Channel = "channel",
+                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Currency = "currency",
+                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    OutboundNumber = "outbound_number",
+                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Price = 0,
+                    Reason = "reason",
+                    ReasonCode = "reason_code",
+                    ScheduleReason = "schedule_reason",
+                    ScheduledAt = "scheduled_at",
+                    Segments = 0,
+                    SentAgentID = "sent_agent_id",
+                    SentInstanceID = "sent_instance_id",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateName = "template_name",
+                    UpdatedAt = "updated_at",
+                },
+                RequestID = "request_id",
+                Timestamp = "timestamp",
+            },HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
+
+            // Null should be interpreted as omitted for these properties
+            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventType = null,
+        };
+
+        Assert.Null(model.ID);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.DeliveryAttempts);
+        Assert.False(model.RawData.ContainsKey("delivery_attempts"));Assert.Null(model.DeliveryStatus);
+        Assert.False(model.RawData.ContainsKey("delivery_status"));Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("event_type"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new WebhookDelivery
+        {
+            ErrorMessage = "error_message",EventData = new MessageEvent()
+            {
+                Event = "event",
+                Field = "field",
+                Payload = new()
+                {
+                    MessageStatus = "message_status",
+                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AgentID = "agent_id",
+                    Body = "body",
+                    Channel = "channel",
+                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Currency = "currency",
+                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    OutboundNumber = "outbound_number",
+                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Price = 0,
+                    Reason = "reason",
+                    ReasonCode = "reason_code",
+                    ScheduleReason = "schedule_reason",
+                    ScheduledAt = "scheduled_at",
+                    Segments = 0,
+                    SentAgentID = "sent_agent_id",
+                    SentInstanceID = "sent_instance_id",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateName = "template_name",
+                    UpdatedAt = "updated_at",
+                },
+                RequestID = "request_id",
+                Timestamp = "timestamp",
+            },HttpStatusCode = 0,ProcessingCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ProcessingStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),ResponseBody = "response_body",
+
+            // Null should be interpreted as omitted for these properties
+            ID = null,CreatedAt = null,DeliveryAttempts = null,DeliveryStatus = null,EventType = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new WebhookDelivery
+        {
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventType = "event_type",
         };
 
         Assert.Null(model.ErrorMessage);
-        Assert.False(model.RawData.ContainsKey("error_message"));Assert.Null(model.HttpStatusCode);
+        Assert.False(model.RawData.ContainsKey("error_message"));Assert.Null(model.EventData);
+        Assert.False(model.RawData.ContainsKey("event_data"));Assert.Null(model.HttpStatusCode);
         Assert.False(model.RawData.ContainsKey("http_status_code"));Assert.Null(model.ProcessingCompletedAt);
         Assert.False(model.RawData.ContainsKey("processing_completed_at"));Assert.Null(model.ProcessingStartedAt);
         Assert.False(model.RawData.ContainsKey("processing_started_at"));Assert.Null(model.ResponseBody);
@@ -409,39 +496,7 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
-
-            )
-            {
-                Event = "event",
-                Field = "field",
-                Payload = new()
-                {
-                    MessageStatus = "message_status",
-                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AgentID = "agent_id",
-                    Body = "body",
-                    Channel = "channel",
-                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Currency = "currency",
-                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    OutboundNumber = "outbound_number",
-                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Price = 0,
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                    ScheduleReason = "schedule_reason",
-                    ScheduledAt = "scheduled_at",
-                    Segments = 0,
-                    SentAgentID = "sent_agent_id",
-                    SentInstanceID = "sent_instance_id",
-                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    TemplateName = "template_name",
-                    UpdatedAt = "updated_at",
-                },
-                RequestID = "request_id",
-                Timestamp = "timestamp",
-            },EventType = "event_type",
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventType = "event_type",
         };
 
         model.Validate();
@@ -452,45 +507,14 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventType = "event_type",
 
-            )
-            {
-                Event = "event",
-                Field = "field",
-                Payload = new()
-                {
-                    MessageStatus = "message_status",
-                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AgentID = "agent_id",
-                    Body = "body",
-                    Channel = "channel",
-                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Currency = "currency",
-                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    OutboundNumber = "outbound_number",
-                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Price = 0,
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                    ScheduleReason = "schedule_reason",
-                    ScheduledAt = "scheduled_at",
-                    Segments = 0,
-                    SentAgentID = "sent_agent_id",
-                    SentInstanceID = "sent_instance_id",
-                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    TemplateName = "template_name",
-                    UpdatedAt = "updated_at",
-                },
-                RequestID = "request_id",
-                Timestamp = "timestamp",
-            },EventType = "event_type",
-
-            ErrorMessage = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
+            ErrorMessage = null,EventData = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
         };
 
         Assert.Null(model.ErrorMessage);
-        Assert.True(model.RawData.ContainsKey("error_message"));Assert.Null(model.HttpStatusCode);
+        Assert.True(model.RawData.ContainsKey("error_message"));Assert.Null(model.EventData);
+        Assert.True(model.RawData.ContainsKey("event_data"));Assert.Null(model.HttpStatusCode);
         Assert.True(model.RawData.ContainsKey("http_status_code"));Assert.Null(model.ProcessingCompletedAt);
         Assert.True(model.RawData.ContainsKey("processing_completed_at"));Assert.Null(model.ProcessingStartedAt);
         Assert.True(model.RawData.ContainsKey("processing_started_at"));Assert.Null(model.ResponseBody);
@@ -503,41 +527,9 @@ public class WebhookDeliveryTest : TestBase
     {
         var model = new WebhookDelivery
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventData = new MessageEvent(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),DeliveryAttempts = 0,DeliveryStatus = "delivery_status",EventType = "event_type",
 
-            )
-            {
-                Event = "event",
-                Field = "field",
-                Payload = new()
-                {
-                    MessageStatus = "message_status",
-                    AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AgentID = "agent_id",
-                    Body = "body",
-                    Channel = "channel",
-                    ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Currency = "currency",
-                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    OutboundNumber = "outbound_number",
-                    ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Price = 0,
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                    ScheduleReason = "schedule_reason",
-                    ScheduledAt = "scheduled_at",
-                    Segments = 0,
-                    SentAgentID = "sent_agent_id",
-                    SentInstanceID = "sent_instance_id",
-                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    TemplateName = "template_name",
-                    UpdatedAt = "updated_at",
-                },
-                RequestID = "request_id",
-                Timestamp = "timestamp",
-            },EventType = "event_type",
-
-            ErrorMessage = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
+            ErrorMessage = null,EventData = null,HttpStatusCode = null,ProcessingCompletedAt = null,ProcessingStartedAt = null,ResponseBody = null,
         };
 
         model.Validate();
@@ -642,9 +634,7 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -926,9 +916,7 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",

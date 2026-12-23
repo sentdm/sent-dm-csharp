@@ -18,9 +18,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -58,9 +56,7 @@ public class InboundMessageEventTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
-            FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-            )
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flow_id",
@@ -109,9 +105,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -158,9 +152,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -202,9 +194,7 @@ public class InboundMessageEventTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
-            FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-            )
+            FlowResponse = new()
             {
                 Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                 FlowID = "flow_id",
@@ -253,9 +243,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -299,9 +287,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -348,9 +334,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -394,9 +378,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -446,9 +428,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",
@@ -551,9 +531,7 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
-                FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-                )
+                FlowResponse = new()
                 {
                     Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
                     FlowID = "flow_id",

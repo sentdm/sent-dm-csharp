@@ -109,13 +109,7 @@ public sealed record class WebhookDelivery : JsonModel
                 "event_data"
             );
         }
-        init {
-            if (value == null) {
-                return;
-            }
-
-            this._rawData.Set("event_data", value);
-        }
+        init { this._rawData.Set("event_data", value); }
     }
 
     public string? EventType {
@@ -730,7 +724,7 @@ public record class EventData : ModelBase
             _ =>-1
         } ;
     }
-}sealed class EventDataConverter : JsonConverter<EventData>
+}sealed class EventDataConverter : JsonConverter<EventData?>
 {
     public override EventData? Read(
         ref Utf8JsonReader reader,
@@ -850,7 +844,7 @@ public record class EventData : ModelBase
     }
 
     public override void Write(
-        Utf8JsonWriter writer, EventData value, JsonSerializerOptions options
+        Utf8JsonWriter writer, EventData? value, JsonSerializerOptions options
     )
-    { JsonSerializer.Serialize(writer, value.Json, options); }
+    { JsonSerializer.Serialize(writer, value?.Json, options); }
 }
