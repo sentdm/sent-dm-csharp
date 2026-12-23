@@ -19,17 +19,15 @@ namespace Sentdm.Models.Messages;
 [JsonConverter(typeof(JsonModelConverter<Message, MessageFromRaw>))]
 public sealed record class Message : JsonModel
 {
-    public string? ID
-    {
-        get
-        {
+    public string? ID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("id");
+            return this._rawData.GetNullableClass<string>(
+                "id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -37,27 +35,25 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public double? ActiveContactPrice
-    {
-        get
-        {
+    public double? ActiveContactPrice {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>("active_contact_price");
+            return this._rawData.GetNullableStruct<double>(
+                "active_contact_price"
+            );
         }
         init { this._rawData.Set("active_contact_price", value); }
     }
 
-    public string? Channel
-    {
-        get
-        {
+    public string? Channel {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("channel");
+            return this._rawData.GetNullableClass<string>(
+                "channel"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -65,17 +61,15 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? ContactID
-    {
-        get
-        {
+    public string? ContactID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("contact_id");
+            return this._rawData.GetNullableClass<string>(
+                "contact_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -83,17 +77,15 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public DateTimeOffset? CreatedAt
-    {
-        get
-        {
+    public DateTimeOffset? CreatedAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "created_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -101,17 +93,15 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? CustomerID
-    {
-        get
-        {
+    public string? CustomerID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("customer_id");
+            return this._rawData.GetNullableClass<string>(
+                "customer_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -119,17 +109,15 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? Direction
-    {
-        get
-        {
+    public string? Direction {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("direction");
+            return this._rawData.GetNullableClass<string>(
+                "direction"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -137,15 +125,14 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public IReadOnlyList<MessageStatusEvent>? Events
-    {
-        get
-        {
+    public IReadOnlyList<MessageStatusEvent>? Events {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<MessageStatusEvent>>("events");
+            return this._rawData.GetNullableStruct<ImmutableArray<MessageStatusEvent>>(
+                "events"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<MessageStatusEvent>?>(
                 "events",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -163,12 +150,12 @@ public sealed record class Message : JsonModel
     /// implementations and MessageUtils.BuildSegmentBody — has to carry every member,
     /// or that member is silently dropped on whichever path forgot it.
     /// </summary>
-    public MessageBody? MessageBody
-    {
-        get
-        {
+    public MessageBody? MessageBody {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MessageBody>("message_body");
+            return this._rawData.GetNullableClass<MessageBody>(
+                "message_body"
+            );
         }
         init { this._rawData.Set("message_body", value); }
     }
@@ -178,27 +165,25 @@ public sealed record class Message : JsonModel
     /// that original message; null for every other message. Always the first message,
     /// however many sends lie between them.
     /// </summary>
-    public string? ParentMessageID
-    {
-        get
-        {
+    public string? ParentMessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("parent_message_id");
+            return this._rawData.GetNullableClass<string>(
+                "parent_message_id"
+            );
         }
         init { this._rawData.Set("parent_message_id", value); }
     }
 
-    public string? Phone
-    {
-        get
-        {
+    public string? Phone {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("phone");
+            return this._rawData.GetNullableClass<string>(
+                "phone"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -206,17 +191,15 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? PhoneInternational
-    {
-        get
-        {
+    public string? PhoneInternational {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("phone_international");
+            return this._rawData.GetNullableClass<string>(
+                "phone_international"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -224,12 +207,12 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public double? Price
-    {
-        get
-        {
+    public double? Price {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>("price");
+            return this._rawData.GetNullableStruct<double>(
+                "price"
+            );
         }
         init { this._rawData.Set("price", value); }
     }
@@ -238,12 +221,12 @@ public sealed record class Message : JsonModel
     /// A human-readable sentence for reason_code, for example "Insufficient balance".
     /// Omitted whenever reason_code is.
     /// </summary>
-    public string? Reason
-    {
-        get
-        {
+    public string? Reason {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason");
+            return this._rawData.GetNullableClass<string>(
+                "reason"
+            );
         }
         init { this._rawData.Set("reason", value); }
     }
@@ -256,27 +239,25 @@ public sealed record class Message : JsonModel
     /// be improved. It is the platform's classification of the outcome, never a
     /// carrier or vendor code.
     /// </summary>
-    public string? ReasonCode
-    {
-        get
-        {
+    public string? ReasonCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("reason_code");
+            return this._rawData.GetNullableClass<string>(
+                "reason_code"
+            );
         }
         init { this._rawData.Set("reason_code", value); }
     }
 
-    public string? RegionCode
-    {
-        get
-        {
+    public string? RegionCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("region_code");
+            return this._rawData.GetNullableClass<string>(
+                "region_code"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -284,17 +265,34 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? Status
-    {
-        get
-        {
+    /// <summary>
+    /// UTC release time when the message was scheduled. Omitted for immediate sends.
+    /// </summary>
+    public DateTimeOffset? ScheduledAt {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableStruct<DateTimeOffset>(
+                "scheduled_at"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("scheduled_at", value);
+        }
+    }
+
+    public string? Status {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
+        }
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -302,32 +300,32 @@ public sealed record class Message : JsonModel
         }
     }
 
-    public string? TemplateCategory
-    {
-        get
-        {
+    public string? TemplateCategory {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_category");
+            return this._rawData.GetNullableClass<string>(
+                "template_category"
+            );
         }
         init { this._rawData.Set("template_category", value); }
     }
 
-    public string? TemplateID
-    {
-        get
-        {
+    public string? TemplateID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_id");
+            return this._rawData.GetNullableClass<string>(
+                "template_id"
+            );
         }
         init { this._rawData.Set("template_id", value); }
     }
 
-    public string? TemplateName
-    {
-        get
-        {
+    public string? TemplateName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_name");
+            return this._rawData.GetNullableClass<string>(
+                "template_name"
+            );
         }
         init { this._rawData.Set("template_name", value); }
     }
@@ -354,43 +352,43 @@ public sealed record class Message : JsonModel
         _ = this.Reason;
         _ = this.ReasonCode;
         _ = this.RegionCode;
+        _ = this.ScheduledAt;
         _ = this.Status;
         _ = this.TemplateCategory;
         _ = this.TemplateID;
         _ = this.TemplateName;
     }
 
-    public Message() { }
+    public Message ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Message(Message message)
-        : base(message) { }
-#pragma warning restore CS8618
+    public Message (Message message) : base(message)
+    {  }
+    #pragma warning restore CS8618
 
-    public Message(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public Message (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Message(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    Message (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageFromRaw.FromRawUnchecked"/>
-    public static Message FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static Message FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class MessageFromRaw : IFromRawJson<Message>
 {
     /// <inheritdoc/>
-    public Message FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Message.FromRawUnchecked(rawData);
+    public Message FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>Message.FromRawUnchecked(rawData);
 }

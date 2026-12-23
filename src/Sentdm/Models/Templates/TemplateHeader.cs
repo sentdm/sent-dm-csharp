@@ -18,12 +18,12 @@ public sealed record class TemplateHeader : JsonModel
     /// The header template text with optional variable placeholders (e.g., "Welcome
     /// to {{0:variable}}")
     /// </summary>
-    public required string Template
-    {
-        get
-        {
+    public required string Template {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("template");
+            return this._rawData.GetNotNullClass<string>(
+                "template"
+            );
         }
         init { this._rawData.Set("template", value); }
     }
@@ -39,12 +39,12 @@ public sealed record class TemplateHeader : JsonModel
     /// sample, has to outlive every resubmission, and so must be ours. Do not "fix"
     /// one to match the other.
     /// </summary>
-    public string? ExampleUrl
-    {
-        get
-        {
+    public string? ExampleUrl {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("example_url");
+            return this._rawData.GetNullableClass<string>(
+                "example_url"
+            );
         }
         init { this._rawData.Set("example_url", value); }
     }
@@ -55,12 +55,12 @@ public sealed record class TemplateHeader : JsonModel
     /// exist for Sent: a preview, and the default a StaticResource header falls
     /// back to at send.
     /// </summary>
-    public TemplateHeaderLocation? Location
-    {
-        get
-        {
+    public TemplateHeaderLocation? Location {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateHeaderLocation>("location");
+            return this._rawData.GetNullableClass<TemplateHeaderLocation>(
+                "location"
+            );
         }
         init { this._rawData.Set("location", value); }
     }
@@ -74,17 +74,15 @@ public sealed record class TemplateHeader : JsonModel
     /// at send: that lands with the Resumable Upload work, alongside the code that
     /// lets such a template be approved in the first place.
     /// </summary>
-    public bool? StaticResource
-    {
-        get
-        {
+    public bool? StaticResource {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("static_resource");
+            return this._rawData.GetNullableStruct<bool>(
+                "static_resource"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -93,21 +91,23 @@ public sealed record class TemplateHeader : JsonModel
     }
 
     /// <summary>
-    /// The kind of header. One of:              text — up to 60 characters, at most
-    /// one variable. image — png, jpg or jpeg. Needs ExampleUrl. video — mp4. Needs
-    /// ExampleUrl. gif — mp4, max 3.5MB. WhatsApp renders larger files as an ordinary
-    /// video. Needs ExampleUrl. document — pdf or docx; only the first page is shown
-    /// as a thumbnail, so pdf is the practical choice. Needs ExampleUrl. location
-    /// — a map pin, supplied through Location.              Kept lowercase because
-    /// MetaToTemplateConverter writes Meta's format through ToLowerInvariant() into
-    /// this field on import, and the two are compared directly.
+    /// Header kinds supported for Meta submission. Saving a draft can apply text
+    /// rules to an unknown kind; submission rejects unsupported kinds. On creation,
+    /// media headers require an s.dm sample in example_url or the media variable's
+    /// sample. On update it is optional.              text — up to 60 characters,
+    /// at most one variable. image — png, jpg or jpeg. video — mp4. gif — mp4, max
+    /// 3.5MB. WhatsApp renders larger files as an ordinary video. document — pdf
+    /// or docx; only the first page is shown as a thumbnail, so pdf is the practical
+    /// choice. location — a map pin, supplied through Location.              Kept
+    /// lowercase because MetaToTemplateConverter writes Meta's format through ToLowerInvariant()
+    /// into this field on import, and the two are compared directly.
     /// </summary>
-    public string? Type
-    {
-        get
-        {
+    public string? Type {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("type");
+            return this._rawData.GetNullableClass<string>(
+                "type"
+            );
         }
         init { this._rawData.Set("type", value); }
     }
@@ -115,15 +115,14 @@ public sealed record class TemplateHeader : JsonModel
     /// <summary>
     /// List of variables used in the header template
     /// </summary>
-    public IReadOnlyList<TemplateVariable>? Variables
-    {
-        get
-        {
+    public IReadOnlyList<TemplateVariable>? Variables {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>("variables");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVariable>>(
+                "variables"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<TemplateVariable>?>(
                 "variables",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
@@ -145,44 +144,40 @@ public sealed record class TemplateHeader : JsonModel
         }
     }
 
-    public TemplateHeader() { }
+    public TemplateHeader ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateHeader(TemplateHeader templateHeader)
-        : base(templateHeader) { }
-#pragma warning restore CS8618
+    public TemplateHeader (TemplateHeader templateHeader) : base(templateHeader)
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateHeader(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateHeader (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateHeader(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateHeader (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateHeaderFromRaw.FromRawUnchecked"/>
-    public static TemplateHeader FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static TemplateHeader FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 
     [SetsRequiredMembers]
-    public TemplateHeader(string template)
-        : this()
-    {
-        this.Template = template;
-    }
+    public TemplateHeader (string template) : this()
+    { this.Template = template; }
 }
 
 class TemplateHeaderFromRaw : IFromRawJson<TemplateHeader>
 {
     /// <inheritdoc/>
-    public TemplateHeader FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateHeader.FromRawUnchecked(rawData);
+    public TemplateHeader FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>TemplateHeader.FromRawUnchecked(rawData);
 }

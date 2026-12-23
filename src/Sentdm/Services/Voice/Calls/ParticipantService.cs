@@ -15,24 +15,25 @@ public sealed class ParticipantService : IParticipantService
     readonly Lazy<IParticipantServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
-    public IParticipantServiceWithRawResponse WithRawResponse
-    {
+    public IParticipantServiceWithRawResponse WithRawResponse {
         get { return _withRawResponse.Value; }
     }
 
     readonly ISentClient _client;
 
     /// <inheritdoc/>
-    public IParticipantService WithOptions(Func<ClientOptions, ClientOptions> modifier)
-    {
-        return new ParticipantService(this._client.WithOptions(modifier));
-    }
+    public IParticipantService WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    { return new ParticipantService(this._client.WithOptions(modifier)); }
 
-    public ParticipantService(ISentClient client)
+    public ParticipantService (ISentClient client)
     {
-        _client = client;
+        _client =client ;
 
-        _withRawResponse = new(() => new ParticipantServiceWithRawResponse(client.WithRawResponse));
+        _withRawResponse =new(
+            () => new ParticipantServiceWithRawResponse(client.WithRawResponse)
+        ) ;
     }
 
     /// <inheritdoc/>
@@ -42,17 +43,16 @@ public sealed class ParticipantService : IParticipantService
     )
     {
         return this.WithRawResponse.Update(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task Update(
         string participantID,
         ParticipantUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        await this.Update(parameters with { ParticipantID = participantID }, cancellationToken)
-            .ConfigureAwait(false);
+        await this.Update(parameters with{
+            ParticipantID = participantID
+        }, cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -61,13 +61,9 @@ public sealed class ParticipantService : IParticipantService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfListOfCallParticipant> List(
         string id,
         ParticipantListParams? parameters = null,
@@ -76,7 +72,9 @@ public sealed class ParticipantService : IParticipantService
     {
         parameters ??= new();
 
-        return this.List(parameters with { ID = id }, cancellationToken);
+        return this.List(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -85,13 +83,9 @@ public sealed class ParticipantService : IParticipantService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Add(parameters, cancellationToken)
-            .ConfigureAwait(false);
+        using var response = await this.WithRawResponse.Add(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<ApiResponseOfCall> Add(
         string id,
         ParticipantAddParams? parameters = null,
@@ -100,7 +94,9 @@ public sealed class ParticipantService : IParticipantService
     {
         parameters ??= new();
 
-        return this.Add(parameters with { ID = id }, cancellationToken);
+        return this.Add(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -110,17 +106,16 @@ public sealed class ParticipantService : IParticipantService
     )
     {
         return this.WithRawResponse.Remove(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task Remove(
         string participantID,
         ParticipantRemoveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        await this.Remove(parameters with { ParticipantID = participantID }, cancellationToken)
-            .ConfigureAwait(false);
+        await this.Remove(parameters with{
+            ParticipantID = participantID
+        }, cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -130,9 +125,7 @@ public sealed class ParticipantService : IParticipantService
     )
     {
         return this.WithRawResponse.RemoveAll(parameters, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public async Task RemoveAll(
         string id,
         ParticipantRemoveAllParams? parameters = null,
@@ -141,7 +134,9 @@ public sealed class ParticipantService : IParticipantService
     {
         parameters ??= new();
 
-        await this.RemoveAll(parameters with { ID = id }, cancellationToken).ConfigureAwait(false);
+        await this.RemoveAll(parameters with{
+            ID = id
+        }, cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -158,10 +153,8 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
         return new ParticipantServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public ParticipantServiceWithRawResponse(ISentClientWithRawResponse client)
-    {
-        _client = client;
-    }
+    public ParticipantServiceWithRawResponse (ISentClientWithRawResponse client)
+    { _client =client ; }
 
     /// <inheritdoc/>
     public Task<HttpResponse> Update(
@@ -171,7 +164,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         if (parameters.ParticipantID == null)
         {
-            throw new SentInvalidDataException("'parameters.ParticipantID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ParticipantID' cannot be null"
+            );
         }
 
         HttpRequest<ParticipantUpdateParams> request = new()
@@ -180,16 +175,16 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> Update(
         string participantID,
         ParticipantUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.Update(parameters with { ParticipantID = participantID }, cancellationToken);
+        return this.Update(parameters with{
+            ParticipantID = participantID
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -200,7 +195,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<ParticipantListParams> request = new()
@@ -209,23 +206,14 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfListOfCallParticipant = await response
-                    .Deserialize<ApiResponseOfListOfCallParticipant>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfListOfCallParticipant.Validate();
-                }
-                return apiResponseOfListOfCallParticipant;
+        return new(response, async ( token )=>{
+            var apiResponseOfListOfCallParticipant = await response.Deserialize<ApiResponseOfListOfCallParticipant>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfListOfCallParticipant.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfListOfCallParticipant;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfListOfCallParticipant>> List(
         string id,
         ParticipantListParams? parameters = null,
@@ -234,7 +222,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         parameters ??= new();
 
-        return this.List(parameters with { ID = id }, cancellationToken);
+        return this.List(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -245,7 +235,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<ParticipantAddParams> request = new()
@@ -254,23 +246,14 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
-            {
-                var apiResponseOfCall = await response
-                    .Deserialize<ApiResponseOfCall>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    apiResponseOfCall.Validate();
-                }
-                return apiResponseOfCall;
+        return new(response, async ( token )=>{
+            var apiResponseOfCall = await response.Deserialize<ApiResponseOfCall>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation) {
+                apiResponseOfCall.Validate();
             }
-        );
-    }
-
-    /// <inheritdoc/>
+            return apiResponseOfCall;
+        });
+    }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfCall>> Add(
         string id,
         ParticipantAddParams? parameters = null,
@@ -279,7 +262,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         parameters ??= new();
 
-        return this.Add(parameters with { ID = id }, cancellationToken);
+        return this.Add(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -290,7 +275,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         if (parameters.ParticipantID == null)
         {
-            throw new SentInvalidDataException("'parameters.ParticipantID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ParticipantID' cannot be null"
+            );
         }
 
         HttpRequest<ParticipantRemoveParams> request = new()
@@ -299,16 +286,16 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> Remove(
         string participantID,
         ParticipantRemoveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.Remove(parameters with { ParticipantID = participantID }, cancellationToken);
+        return this.Remove(parameters with{
+            ParticipantID = participantID
+        }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -319,7 +306,9 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         if (parameters.ID == null)
         {
-            throw new SentInvalidDataException("'parameters.ID' cannot be null");
+            throw new SentInvalidDataException(
+                "'parameters.ID' cannot be null"
+            );
         }
 
         HttpRequest<ParticipantRemoveAllParams> request = new()
@@ -328,9 +317,7 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
             Params = parameters,
         };
         return this._client.Execute(request, cancellationToken);
-    }
-
-    /// <inheritdoc/>
+    }/// <inheritdoc/>
     public Task<HttpResponse> RemoveAll(
         string id,
         ParticipantRemoveAllParams? parameters = null,
@@ -339,6 +326,8 @@ public sealed class ParticipantServiceWithRawResponse : IParticipantServiceWithR
     {
         parameters ??= new();
 
-        return this.RemoveAll(parameters with { ID = id }, cancellationToken);
+        return this.RemoveAll(parameters with{
+            ID = id
+        }, cancellationToken);
     }
 }

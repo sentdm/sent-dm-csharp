@@ -18,12 +18,12 @@ public sealed record class InboundMedia : JsonModel
     /// what you download against this — sent.dm never reads the bytes, so it is
     /// the only integrity signal available.
     /// </summary>
-    public string? HashSha256
-    {
-        get
-        {
+    public string? HashSha256 {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("hash_sha256");
+            return this._rawData.GetNullableClass<string>(
+                "hash_sha256"
+            );
         }
         init { this._rawData.Set("hash_sha256", value); }
     }
@@ -31,12 +31,12 @@ public sealed record class InboundMedia : JsonModel
     /// <summary>
     /// Content type as the carrier reported it, for example image/jpeg.
     /// </summary>
-    public string? MimeType
-    {
-        get
-        {
+    public string? MimeType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("mime_type");
+            return this._rawData.GetNullableClass<string>(
+                "mime_type"
+            );
         }
         init { this._rawData.Set("mime_type", value); }
     }
@@ -44,12 +44,12 @@ public sealed record class InboundMedia : JsonModel
     /// <summary>
     /// Size in bytes as the carrier declared it. Absent when it declared none.
     /// </summary>
-    public long? SizeBytes
-    {
-        get
-        {
+    public long? SizeBytes {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>("size_bytes");
+            return this._rawData.GetNullableStruct<long>(
+                "size_bytes"
+            );
         }
         init { this._rawData.Set("size_bytes", value); }
     }
@@ -62,12 +62,12 @@ public sealed record class InboundMedia : JsonModel
     /// it lapses. Copy the file on receipt if you need it to outlive that window;
     /// do not store this URL as a permanent reference.
     /// </summary>
-    public string? Url
-    {
-        get
-        {
+    public string? Url {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("url");
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
         }
         init { this._rawData.Set("url", value); }
     }
@@ -81,37 +81,36 @@ public sealed record class InboundMedia : JsonModel
         _ = this.Url;
     }
 
-    public InboundMedia() { }
+    public InboundMedia ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public InboundMedia(InboundMedia inboundMedia)
-        : base(inboundMedia) { }
-#pragma warning restore CS8618
+    public InboundMedia (InboundMedia inboundMedia) : base(inboundMedia)
+    {  }
+    #pragma warning restore CS8618
 
-    public InboundMedia(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public InboundMedia (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    InboundMedia(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    InboundMedia (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="InboundMediaFromRaw.FromRawUnchecked"/>
-    public static InboundMedia FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static InboundMedia FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class InboundMediaFromRaw : IFromRawJson<InboundMedia>
 {
     /// <inheritdoc/>
-    public InboundMedia FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        InboundMedia.FromRawUnchecked(rawData);
+    public InboundMedia FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>InboundMedia.FromRawUnchecked(rawData);
 }

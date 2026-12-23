@@ -12,18 +12,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            StaticResource = true,
-            Type = "type",
-            Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
@@ -45,7 +42,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         string expectedTemplate = "template";
-        string expectedExampleUrl = "example_url";
+        string expectedExampleUrl = "https://example.com";
         TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
@@ -93,18 +90,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            StaticResource = true,
-            Type = "type",
-            Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
@@ -126,10 +120,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -139,18 +130,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            StaticResource = true,
-            Type = "type",
-            Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
@@ -172,14 +160,11 @@ public class TemplateHeaderTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
-        string expectedExampleUrl = "example_url";
+        string expectedExampleUrl = "https://example.com";
         TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
@@ -227,18 +212,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            StaticResource = true,
-            Type = "type",
-            Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {
@@ -267,17 +249,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            Type = "type",
-            Variables =
+            },Type = "type",Variables =
             [
                 new()
                 {
@@ -300,6 +280,7 @@ public class TemplateHeaderTest : TestBase
 
         Assert.Null(model.StaticResource);
         Assert.False(model.RawData.ContainsKey("static_resource"));
+
     }
 
     [Fact]
@@ -307,17 +288,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            Type = "type",
-            Variables =
+            },Type = "type",Variables =
             [
                 new()
                 {
@@ -346,17 +325,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            Type = "type",
-            Variables =
+            },Type = "type",Variables =
             [
                 new()
                 {
@@ -382,6 +359,7 @@ public class TemplateHeaderTest : TestBase
 
         Assert.Null(model.StaticResource);
         Assert.False(model.RawData.ContainsKey("static_resource"));
+
     }
 
     [Fact]
@@ -389,17 +367,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            Type = "type",
-            Variables =
+            },Type = "type",Variables =
             [
                 new()
                 {
@@ -429,22 +405,26 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateHeader { Template = "template", StaticResource = true };
+        var model = new TemplateHeader
+        {
+            Template = "template",StaticResource = true,
+        };
 
         Assert.Null(model.ExampleUrl);
-        Assert.False(model.RawData.ContainsKey("example_url"));
-        Assert.Null(model.Location);
-        Assert.False(model.RawData.ContainsKey("location"));
-        Assert.Null(model.Type);
-        Assert.False(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
+        Assert.False(model.RawData.ContainsKey("example_url"));Assert.Null(model.Location);
+        Assert.False(model.RawData.ContainsKey("location"));Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
         Assert.False(model.RawData.ContainsKey("variables"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateHeader { Template = "template", StaticResource = true };
+        var model = new TemplateHeader
+        {
+            Template = "template",StaticResource = true,
+        };
 
         model.Validate();
     }
@@ -454,23 +434,17 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            StaticResource = true,
+            Template = "template",StaticResource = true,
 
-            ExampleUrl = null,
-            Location = null,
-            Type = null,
-            Variables = null,
+            ExampleUrl = null,Location = null,Type = null,Variables = null,
         };
 
         Assert.Null(model.ExampleUrl);
-        Assert.True(model.RawData.ContainsKey("example_url"));
-        Assert.Null(model.Location);
-        Assert.True(model.RawData.ContainsKey("location"));
-        Assert.Null(model.Type);
-        Assert.True(model.RawData.ContainsKey("type"));
-        Assert.Null(model.Variables);
+        Assert.True(model.RawData.ContainsKey("example_url"));Assert.Null(model.Location);
+        Assert.True(model.RawData.ContainsKey("location"));Assert.Null(model.Type);
+        Assert.True(model.RawData.ContainsKey("type"));Assert.Null(model.Variables);
         Assert.True(model.RawData.ContainsKey("variables"));
+
     }
 
     [Fact]
@@ -478,13 +452,9 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            StaticResource = true,
+            Template = "template",StaticResource = true,
 
-            ExampleUrl = null,
-            Location = null,
-            Type = null,
-            Variables = null,
+            ExampleUrl = null,Location = null,Type = null,Variables = null,
         };
 
         model.Validate();
@@ -495,18 +465,15 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            Template = "template",
-            ExampleUrl = "example_url",
-            Location = new()
+            Template = "template",ExampleUrl = "https://example.com",Location = new(
+
+            )
             {
                 Address = "x",
                 Latitude = "x",
                 Longitude = "x",
                 Name = "x",
-            },
-            StaticResource = true,
-            Type = "type",
-            Variables =
+            },StaticResource = true,Type = "type",Variables =
             [
                 new()
                 {

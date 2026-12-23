@@ -11,12 +11,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Name = "name",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         string expectedBusinessName = "business_name";
@@ -39,19 +34,11 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Name = "name",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandContact>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<BrandContact>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -61,19 +48,11 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Name = "name",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandContact>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<BrandContact>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedBusinessName = "business_name";
@@ -96,12 +75,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Name = "name",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         model.Validate();
@@ -112,15 +86,12 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -128,11 +99,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         model.Validate();
@@ -143,11 +110,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
 
             // Null should be interpreted as omitted for these properties
             Name = null,
@@ -155,6 +118,7 @@ public class BrandContactTest : TestBase
 
         Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+
     }
 
     [Fact]
@@ -162,11 +126,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
 
             // Null should be interpreted as omitted for these properties
             Name = null,
@@ -178,24 +138,27 @@ public class BrandContactTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BrandContact { Name = "name" };
+        var model = new BrandContact
+        {
+            Name = "name",
+        };
 
         Assert.Null(model.BusinessName);
-        Assert.False(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.Email);
-        Assert.False(model.RawData.ContainsKey("email"));
-        Assert.Null(model.Phone);
-        Assert.False(model.RawData.ContainsKey("phone"));
-        Assert.Null(model.PhoneCountryCode);
-        Assert.False(model.RawData.ContainsKey("phone_country_code"));
-        Assert.Null(model.Role);
+        Assert.False(model.RawData.ContainsKey("business_name"));Assert.Null(model.Email);
+        Assert.False(model.RawData.ContainsKey("email"));Assert.Null(model.Phone);
+        Assert.False(model.RawData.ContainsKey("phone"));Assert.Null(model.PhoneCountryCode);
+        Assert.False(model.RawData.ContainsKey("phone_country_code"));Assert.Null(model.Role);
         Assert.False(model.RawData.ContainsKey("role"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BrandContact { Name = "name" };
+        var model = new BrandContact
+        {
+            Name = "name",
+        };
 
         model.Validate();
     }
@@ -207,23 +170,16 @@ public class BrandContactTest : TestBase
         {
             Name = "name",
 
-            BusinessName = null,
-            Email = null,
-            Phone = null,
-            PhoneCountryCode = null,
-            Role = null,
+            BusinessName = null,Email = null,Phone = null,PhoneCountryCode = null,Role = null,
         };
 
         Assert.Null(model.BusinessName);
-        Assert.True(model.RawData.ContainsKey("business_name"));
-        Assert.Null(model.Email);
-        Assert.True(model.RawData.ContainsKey("email"));
-        Assert.Null(model.Phone);
-        Assert.True(model.RawData.ContainsKey("phone"));
-        Assert.Null(model.PhoneCountryCode);
-        Assert.True(model.RawData.ContainsKey("phone_country_code"));
-        Assert.Null(model.Role);
+        Assert.True(model.RawData.ContainsKey("business_name"));Assert.Null(model.Email);
+        Assert.True(model.RawData.ContainsKey("email"));Assert.Null(model.Phone);
+        Assert.True(model.RawData.ContainsKey("phone"));Assert.Null(model.PhoneCountryCode);
+        Assert.True(model.RawData.ContainsKey("phone_country_code"));Assert.Null(model.Role);
         Assert.True(model.RawData.ContainsKey("role"));
+
     }
 
     [Fact]
@@ -233,11 +189,7 @@ public class BrandContactTest : TestBase
         {
             Name = "name",
 
-            BusinessName = null,
-            Email = null,
-            Phone = null,
-            PhoneCountryCode = null,
-            Role = null,
+            BusinessName = null,Email = null,Phone = null,PhoneCountryCode = null,Role = null,
         };
 
         model.Validate();
@@ -248,12 +200,7 @@ public class BrandContactTest : TestBase
     {
         var model = new BrandContact
         {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
+            BusinessName = "business_name",Email = "email",Name = "name",Phone = "phone",PhoneCountryCode = "phone_country_code",Role = "role",
         };
 
         BrandContact copied = new(model);

@@ -18,12 +18,12 @@ public sealed record class CallEvent : JsonModel
     /// The specific event within the family, for example message.delivered, message.received
     /// or contact.opt_out. Absent on events that have no subtype, so treat it as optional.
     /// </summary>
-    public string? Event
-    {
-        get
-        {
+    public string? Event {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("event");
+            return this._rawData.GetNullableClass<string>(
+                "event"
+            );
         }
         init { this._rawData.Set("event", value); }
     }
@@ -32,17 +32,15 @@ public sealed record class CallEvent : JsonModel
     /// The event family, for example message, templates or contact. Route on this
     /// first, then on event for the specific change.
     /// </summary>
-    public string? Field
-    {
-        get
-        {
+    public string? Field {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("field");
+            return this._rawData.GetNullableClass<string>(
+                "field"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -65,25 +63,27 @@ public sealed record class CallEvent : JsonModel
     /// contract is a separate surface and stays camelCase. Nothing here is provider-shaped:
     /// no provider call id, no namespaced identity.
     /// </summary>
-    public CallEventPayload? Payload
-    {
-        get
-        {
+    public CallEventPayload? Payload {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<CallEventPayload>("payload");
+            return this._rawData.GetNullableClass<CallEventPayload>(
+                "payload"
+            );
         }
         init { this._rawData.Set("payload", value); }
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Groups every delivery that came from one action, so a subscriber can batch
+    /// without the feed having to send an aggregate event that averages several states.
+    /// Omitted on families that do not set it.
     /// </summary>
-    public string? RequestID
-    {
-        get
-        {
+    public string? RequestID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("request_id");
+            return this._rawData.GetNullableClass<string>(
+                "request_id"
+            );
         }
         init { this._rawData.Set("request_id", value); }
     }
@@ -93,17 +93,15 @@ public sealed record class CallEvent : JsonModel
     /// time, not the time the underlying change happened. Use the timestamp inside
     /// the payload for the latter.
     /// </summary>
-    public string? Timestamp
-    {
-        get
-        {
+    public string? Timestamp {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("timestamp");
+            return this._rawData.GetNullableClass<string>(
+                "timestamp"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -121,37 +119,36 @@ public sealed record class CallEvent : JsonModel
         _ = this.Timestamp;
     }
 
-    public CallEvent() { }
+    public CallEvent ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CallEvent(CallEvent callEvent)
-        : base(callEvent) { }
-#pragma warning restore CS8618
+    public CallEvent (CallEvent callEvent) : base(callEvent)
+    {  }
+    #pragma warning restore CS8618
 
-    public CallEvent(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public CallEvent (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    CallEvent(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    CallEvent (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="CallEventFromRaw.FromRawUnchecked"/>
-    public static CallEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static CallEvent FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class CallEventFromRaw : IFromRawJson<CallEvent>
 {
     /// <inheritdoc/>
-    public CallEvent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        CallEvent.FromRawUnchecked(rawData);
+    public CallEvent FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>CallEvent.FromRawUnchecked(rawData);
 }

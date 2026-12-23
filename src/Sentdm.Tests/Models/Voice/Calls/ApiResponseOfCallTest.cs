@@ -25,7 +25,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -51,22 +55,29 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Call expectedData = new()
@@ -80,7 +91,11 @@ public class ApiResponseOfCallTest : TestBase
             DurationSeconds = 0,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             FailureReason = "failure_reason",
-            From = new() { Kind = "kind", Value = "value" },
+            From = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
             Legs =
             [
                 new()
@@ -106,12 +121,22 @@ public class ApiResponseOfCallTest : TestBase
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            To = new() { Kind = "kind", Value = "value" },
+            To = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
         };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -145,7 +170,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -171,29 +200,33 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCall>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCall>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -214,7 +247,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -240,29 +277,33 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCall>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCall>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         Call expectedData = new()
@@ -276,7 +317,11 @@ public class ApiResponseOfCallTest : TestBase
             DurationSeconds = 0,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             FailureReason = "failure_reason",
-            From = new() { Kind = "kind", Value = "value" },
+            From = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
             Legs =
             [
                 new()
@@ -302,12 +347,22 @@ public class ApiResponseOfCallTest : TestBase
                     Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            To = new() { Kind = "kind", Value = "value" },
+            To = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
         };
         ErrorDetail expectedError = new()
         {
             Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            Details = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
             DocUrl = "doc_url",
             Message = "message",
         };
@@ -341,7 +396,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -367,22 +426,29 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -404,7 +470,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -430,21 +500,30 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -463,7 +542,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -489,12 +572,21 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
@@ -519,7 +611,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -545,25 +641,33 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
+        Assert.False(model.RawData.ContainsKey("meta"));Assert.Null(model.Success);
         Assert.False(model.RawData.ContainsKey("success"));
+
     }
 
     [Fact]
@@ -582,7 +686,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -608,19 +716,27 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
             },
 
             // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
+            Meta = null,Success = null,
         };
 
         model.Validate();
@@ -636,14 +752,13 @@ public class ApiResponseOfCallTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -656,8 +771,7 @@ public class ApiResponseOfCallTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         model.Validate();
@@ -673,17 +787,15 @@ public class ApiResponseOfCallTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
-        Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("data"));Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
+
     }
 
     [Fact]
@@ -696,11 +808,9 @@ public class ApiResponseOfCallTest : TestBase
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
 
-            Data = null,
-            Error = null,
+            Data = null,Error = null,
         };
 
         model.Validate();
@@ -722,7 +832,11 @@ public class ApiResponseOfCallTest : TestBase
                 DurationSeconds = 0,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 FailureReason = "failure_reason",
-                From = new() { Kind = "kind", Value = "value" },
+                From = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
                 Legs =
                 [
                     new()
@@ -748,22 +862,29 @@ public class ApiResponseOfCallTest : TestBase
                         Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                To = new() { Kind = "kind", Value = "value" },
-            },
-            Error = new()
+                To = new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            },Error = new()
             {
                 Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                Details = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
                 DocUrl = "doc_url",
                 Message = "message",
-            },
-            Meta = new()
+            },Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
-            },
-            Success = true,
+            },Success = true,
         };
 
         ApiResponseOfCall copied = new(model);

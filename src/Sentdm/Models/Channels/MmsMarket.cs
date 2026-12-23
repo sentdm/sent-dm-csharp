@@ -20,12 +20,12 @@ public sealed record class MmsMarket : JsonModel
     /// <summary>
     /// ISO-3166 alpha-2 of the market.
     /// </summary>
-    public string? Country
-    {
-        get
-        {
+    public string? Country {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("country");
+            return this._rawData.GetNullableClass<string>(
+                "country"
+            );
         }
         init { this._rawData.Set("country", value); }
     }
@@ -33,12 +33,12 @@ public sealed record class MmsMarket : JsonModel
     /// <summary>
     /// The sender type the market sends from, mirroring the SMS sender.
     /// </summary>
-    public string? NumberType
-    {
-        get
-        {
+    public string? NumberType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("number_type");
+            return this._rawData.GetNullableClass<string>(
+                "number_type"
+            );
         }
         init { this._rawData.Set("number_type", value); }
     }
@@ -46,12 +46,12 @@ public sealed record class MmsMarket : JsonModel
     /// <summary>
     /// The sending number. Null while the market is still being provisioned.
     /// </summary>
-    public string? SenderValue
-    {
-        get
-        {
+    public string? SenderValue {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("sender_value");
+            return this._rawData.GetNullableClass<string>(
+                "sender_value"
+            );
         }
         init { this._rawData.Set("sender_value", value); }
     }
@@ -59,12 +59,12 @@ public sealed record class MmsMarket : JsonModel
     /// <summary>
     /// Where this market's MMS sender stands. Read-only.
     /// </summary>
-    public string? Status
-    {
-        get
-        {
+    public string? Status {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNullableClass<string>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
@@ -78,37 +78,36 @@ public sealed record class MmsMarket : JsonModel
         _ = this.Status;
     }
 
-    public MmsMarket() { }
+    public MmsMarket ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MmsMarket(MmsMarket mmsMarket)
-        : base(mmsMarket) { }
-#pragma warning restore CS8618
+    public MmsMarket (MmsMarket mmsMarket) : base(mmsMarket)
+    {  }
+    #pragma warning restore CS8618
 
-    public MmsMarket(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public MmsMarket (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MmsMarket(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    MmsMarket (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MmsMarketFromRaw.FromRawUnchecked"/>
-    public static MmsMarket FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    public static MmsMarket FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class MmsMarketFromRaw : IFromRawJson<MmsMarket>
 {
     /// <inheritdoc/>
-    public MmsMarket FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MmsMarket.FromRawUnchecked(rawData);
+    public MmsMarket FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>MmsMarket.FromRawUnchecked(rawData);
 }

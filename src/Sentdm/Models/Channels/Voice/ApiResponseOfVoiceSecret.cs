@@ -11,20 +11,18 @@ namespace Sentdm.Models.Channels.Voice;
 /// <summary>
 /// Standard API response envelope for all v3 endpoints
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<ApiResponseOfVoiceSecret, ApiResponseOfVoiceSecretFromRaw>)
-)]
+[JsonConverter(typeof(JsonModelConverter<ApiResponseOfVoiceSecret, ApiResponseOfVoiceSecretFromRaw>))]
 public sealed record class ApiResponseOfVoiceSecret : JsonModel
 {
     /// <summary>
     /// A freshly rotated callback signing secret
     /// </summary>
-    public VoiceSecret? Data
-    {
-        get
-        {
+    public VoiceSecret? Data {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<VoiceSecret>("data");
+            return this._rawData.GetNullableClass<VoiceSecret>(
+                "data"
+            );
         }
         init { this._rawData.Set("data", value); }
     }
@@ -32,12 +30,12 @@ public sealed record class ApiResponseOfVoiceSecret : JsonModel
     /// <summary>
     /// Error information
     /// </summary>
-    public ErrorDetail? Error
-    {
-        get
-        {
+    public ErrorDetail? Error {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ErrorDetail>("error");
+            return this._rawData.GetNullableClass<ErrorDetail>(
+                "error"
+            );
         }
         init { this._rawData.Set("error", value); }
     }
@@ -45,17 +43,15 @@ public sealed record class ApiResponseOfVoiceSecret : JsonModel
     /// <summary>
     /// Request and response metadata
     /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
+    public ApiMeta? Meta {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
+            return this._rawData.GetNullableClass<ApiMeta>(
+                "meta"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -66,17 +62,15 @@ public sealed record class ApiResponseOfVoiceSecret : JsonModel
     /// <summary>
     /// Indicates whether the request was successful
     /// </summary>
-    public bool? Success
-    {
-        get
-        {
+    public bool? Success {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
+            return this._rawData.GetNullableStruct<bool>(
+                "success"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -93,34 +87,33 @@ public sealed record class ApiResponseOfVoiceSecret : JsonModel
         _ = this.Success;
     }
 
-    public ApiResponseOfVoiceSecret() { }
+    public ApiResponseOfVoiceSecret ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ApiResponseOfVoiceSecret(ApiResponseOfVoiceSecret apiResponseOfVoiceSecret)
-        : base(apiResponseOfVoiceSecret) { }
-#pragma warning restore CS8618
+    public ApiResponseOfVoiceSecret (
+        ApiResponseOfVoiceSecret apiResponseOfVoiceSecret
+    ) : base(apiResponseOfVoiceSecret)
+    {  }
+    #pragma warning restore CS8618
 
-    public ApiResponseOfVoiceSecret(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public ApiResponseOfVoiceSecret (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ApiResponseOfVoiceSecret(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    ApiResponseOfVoiceSecret (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="ApiResponseOfVoiceSecretFromRaw.FromRawUnchecked"/>
     public static ApiResponseOfVoiceSecret FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class ApiResponseOfVoiceSecretFromRaw : IFromRawJson<ApiResponseOfVoiceSecret>
@@ -128,5 +121,6 @@ class ApiResponseOfVoiceSecretFromRaw : IFromRawJson<ApiResponseOfVoiceSecret>
     /// <inheritdoc/>
     public ApiResponseOfVoiceSecret FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ApiResponseOfVoiceSecret.FromRawUnchecked(rawData);
+    )
+    =>ApiResponseOfVoiceSecret.FromRawUnchecked(rawData);
 }

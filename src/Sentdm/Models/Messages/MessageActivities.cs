@@ -18,17 +18,15 @@ public sealed record class MessageActivities : JsonModel
     /// <summary>
     /// List of activity events ordered by most recent first
     /// </summary>
-    public IReadOnlyList<MessageActivity>? Activities
-    {
-        get
-        {
+    public IReadOnlyList<MessageActivity>? Activities {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<MessageActivity>>("activities");
+            return this._rawData.GetNullableStruct<ImmutableArray<MessageActivity>>(
+                "activities"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -42,17 +40,15 @@ public sealed record class MessageActivities : JsonModel
     /// <summary>
     /// The message ID these activities belong to
     /// </summary>
-    public string? MessageID
-    {
-        get
-        {
+    public string? MessageID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNullableClass<string>(
+                "message_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -63,17 +59,15 @@ public sealed record class MessageActivities : JsonModel
     /// <summary>
     /// Pagination metadata for list responses
     /// </summary>
-    public PaginationMeta? Pagination
-    {
-        get
-        {
+    public PaginationMeta? Pagination {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PaginationMeta>("pagination");
+            return this._rawData.GetNullableClass<PaginationMeta>(
+                "pagination"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -92,39 +86,38 @@ public sealed record class MessageActivities : JsonModel
         this.Pagination?.Validate();
     }
 
-    public MessageActivities() { }
+    public MessageActivities ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MessageActivities(MessageActivities messageActivities)
-        : base(messageActivities) { }
-#pragma warning restore CS8618
+    public MessageActivities (MessageActivities messageActivities) : base(
+        messageActivities
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public MessageActivities(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public MessageActivities (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MessageActivities(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    MessageActivities (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MessageActivitiesFromRaw.FromRawUnchecked"/>
     public static MessageActivities FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class MessageActivitiesFromRaw : IFromRawJson<MessageActivities>
 {
     /// <inheritdoc/>
-    public MessageActivities FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MessageActivities.FromRawUnchecked(rawData);
+    public MessageActivities FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>MessageActivities.FromRawUnchecked(rawData);
 }

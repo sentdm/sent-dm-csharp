@@ -12,7 +12,8 @@ namespace Sentdm.Models.Channels.Sms;
 
 /// <summary>
 /// The compliance values a market registers with. `brand` and `campaign` apply to
-/// US `TEN_DLC`; other markets fill this map with the document keys their own requirements name.
+/// US `TEN_DLC`; other markets use keys from their own requirements for answers.
+/// Upload files separately.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<MarketCompliance, MarketComplianceFromRaw>))]
 public sealed record class MarketCompliance : JsonModel
@@ -21,17 +22,15 @@ public sealed record class MarketCompliance : JsonModel
     /// Business identity. The identity the registration is filed against. Omit to
     /// have none; { "inherit": true } to register under your organization's.
     /// </summary>
-    public Brand? Brand
-    {
-        get
-        {
+    public Brand? Brand {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Brand>("brand");
+            return this._rawData.GetNullableClass<Brand>(
+                "brand"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -45,17 +44,15 @@ public sealed record class MarketCompliance : JsonModel
     /// "inherit": true } says so outright. Required when `compliance.campaign.inherit
     /// != true`.
     /// </summary>
-    public Campaign? Campaign
-    {
-        get
-        {
+    public Campaign? Campaign {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Campaign>("campaign");
+            return this._rawData.GetNullableClass<Campaign>(
+                "campaign"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -70,41 +67,40 @@ public sealed record class MarketCompliance : JsonModel
         this.Campaign?.Validate();
     }
 
-    public MarketCompliance() { }
+    public MarketCompliance ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MarketCompliance(MarketCompliance marketCompliance)
-        : base(marketCompliance) { }
-#pragma warning restore CS8618
+    public MarketCompliance (MarketCompliance marketCompliance) : base(
+        marketCompliance
+    )
+    {  }
+    #pragma warning restore CS8618
 
-    public MarketCompliance(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public MarketCompliance (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MarketCompliance(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    MarketCompliance (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="MarketComplianceFromRaw.FromRawUnchecked"/>
     public static MarketCompliance FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class MarketComplianceFromRaw : IFromRawJson<MarketCompliance>
 {
     /// <inheritdoc/>
-    public MarketCompliance FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MarketCompliance.FromRawUnchecked(rawData);
+    public MarketCompliance FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>MarketCompliance.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -119,17 +115,15 @@ public sealed record class Brand : JsonModel
     /// Named for what it holds rather than for TCR's field, which is why it is not
     /// `display_name`. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? BusinessName
-    {
-        get
-        {
+    public string? BusinessName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("business_name");
+            return this._rawData.GetNullableClass<string>(
+                "business_name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -140,17 +134,15 @@ public sealed record class Brand : JsonModel
     /// <summary>
     /// City. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? City
-    {
-        get
-        {
+    public string? City {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("city");
+            return this._rawData.GetNullableClass<string>(
+                "city"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -161,17 +153,15 @@ public sealed record class Brand : JsonModel
     /// <summary>
     /// Contact email. TCR email. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? ContactEmail
-    {
-        get
-        {
+    public string? ContactEmail {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("contact_email");
+            return this._rawData.GetNullableClass<string>(
+                "contact_email"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -184,17 +174,15 @@ public sealed record class Brand : JsonModel
     /// refuses a blank one, so a missing name is reported here rather than thrown
     /// after the profile was written. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? ContactName
-    {
-        get
-        {
+    public string? ContactName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("contact_name");
+            return this._rawData.GetNullableClass<string>(
+                "contact_name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -208,17 +196,15 @@ public sealed record class Brand : JsonModel
     /// on a block that also carries an address. Required when `compliance.brand.inherit
     /// != true`.
     /// </summary>
-    public string? ContactPhone
-    {
-        get
-        {
+    public string? ContactPhone {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("contact_phone");
+            return this._rawData.GetNullableClass<string>(
+                "contact_phone"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -231,17 +217,15 @@ public sealed record class Brand : JsonModel
     /// is accepted too and stored as its code, which is what a read answers with
     /// and what is filed. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? Country
-    {
-        get
-        {
+    public string? Country {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("country");
+            return this._rawData.GetNullableClass<string>(
+                "country"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -255,17 +239,15 @@ public sealed record class Brand : JsonModel
     /// when omitted, which is right for most. Takes the code or the country spelled
     /// out, as `country` does.
     /// </summary>
-    public string? EinIssuingCountry
-    {
-        get
-        {
+    public string? EinIssuingCountry {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("ein_issuing_country");
+            return this._rawData.GetNullableClass<string>(
+                "ein_issuing_country"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -278,17 +260,15 @@ public sealed record class Brand : JsonModel
     /// fixes the campaign fee regardless of volume. Also refused at submission if
     /// absent. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public ApiEnum<string, EntityType>? EntityType
-    {
-        get
-        {
+    public ApiEnum<string, EntityType>? EntityType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, EntityType>>("entity_type");
+            return this._rawData.GetNullableClass<ApiEnum<string, EntityType>>(
+                "entity_type"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -303,17 +283,15 @@ public sealed record class Brand : JsonModel
     /// unless this block supplies identity fields, which says plainly enough that
     /// it wants one of its own.
     /// </summary>
-    public bool? Inherit
-    {
-        get
-        {
+    public bool? Inherit {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -326,17 +304,15 @@ public sealed record class Brand : JsonModel
     /// which is often not the name recipients would recognise. Required when `compliance.brand.inherit
     /// != true`.
     /// </summary>
-    public string? LegalName
-    {
-        get
-        {
+    public string? LegalName {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("legal_name");
+            return this._rawData.GetNullableClass<string>(
+                "legal_name"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -348,17 +324,15 @@ public sealed record class Brand : JsonModel
     /// Postal code. Five digits for a US registration. Required when `compliance.brand.inherit
     /// != true`.
     /// </summary>
-    public string? PostalCode
-    {
-        get
-        {
+    public string? PostalCode {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("postal_code");
+            return this._rawData.GetNullableClass<string>(
+                "postal_code"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -370,17 +344,15 @@ public sealed record class Brand : JsonModel
     /// State or region. TCR state. Two letters for a US registration. Required when
     /// `compliance.brand.inherit != true`.
     /// </summary>
-    public string? State
-    {
-        get
-        {
+    public string? State {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("state");
+            return this._rawData.GetNullableClass<string>(
+                "state"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -391,17 +363,15 @@ public sealed record class Brand : JsonModel
     /// <summary>
     /// Street address. Required when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? Street
-    {
-        get
-        {
+    public string? Street {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("street");
+            return this._rawData.GetNullableClass<string>(
+                "street"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -414,17 +384,15 @@ public sealed record class Brand : JsonModel
     /// without one, so it is wanted here rather than discovered at filing time. Required
     /// when `compliance.brand.inherit != true`.
     /// </summary>
-    public string? TaxID
-    {
-        get
-        {
+    public string? TaxID {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("tax_id");
+            return this._rawData.GetNullableClass<string>(
+                "tax_id"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -437,17 +405,15 @@ public sealed record class Brand : JsonModel
     /// Derived onto the brand form, and not itself sent to TCR. Required when `compliance.brand.inherit
     /// != true`.
     /// </summary>
-    public string? TaxIDType
-    {
-        get
-        {
+    public string? TaxIDType {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("tax_id_type");
+            return this._rawData.GetNullableClass<string>(
+                "tax_id_type"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -462,17 +428,15 @@ public sealed record class Brand : JsonModel
     /// and no longer changeable. Required when `compliance.brand.inherit != true`,
     /// whenever its block is written.
     /// </summary>
-    public string? Website
-    {
-        get
-        {
+    public string? Website {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("website");
+            return this._rawData.GetNullableClass<string>(
+                "website"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -501,42 +465,37 @@ public sealed record class Brand : JsonModel
         _ = this.Website;
     }
 
-    public Brand() { }
+    public Brand ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Brand(Brand brand)
-        : base(brand) { }
-#pragma warning restore CS8618
+    public Brand (Brand brand) : base(brand)
+    {  }
+    #pragma warning restore CS8618
 
-    public Brand(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public Brand (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Brand(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    Brand (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="BrandFromRaw.FromRawUnchecked"/>
-    public static Brand FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class BrandFromRaw : IFromRawJson<Brand>
+    public static Brand FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+}class BrandFromRaw : IFromRawJson<Brand>
 {
     /// <inheritdoc/>
-    public Brand FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Brand.FromRawUnchecked(rawData);
-}
-
-/// <summary>
+    public Brand FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>Brand.FromRawUnchecked(rawData);
+}/// <summary>
 /// Entity type. TCR entityType. Decides which vetting TCR applies and, for SOLE_PROPRIETOR,
 /// fixes the campaign fee regardless of volume. Also refused at submission if absent.
 /// Required when `compliance.brand.inherit != true`.
@@ -544,14 +503,8 @@ class BrandFromRaw : IFromRawJson<Brand>
 [JsonConverter(typeof(EntityTypeConverter))]
 public enum EntityType
 {
-    PrivateProfit,
-    PublicProfit,
-    NonProfit,
-    SoleProprietor,
-    Government,
-}
-
-sealed class EntityTypeConverter : JsonConverter<EntityType>
+    PrivateProfit, PublicProfit, NonProfit, SoleProprietor, Government
+}sealed class EntityTypeConverter : JsonConverter<EntityType>
 {
     public override EntityType Read(
         ref Utf8JsonReader reader,
@@ -561,40 +514,32 @@ sealed class EntityTypeConverter : JsonConverter<EntityType>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "PRIVATE_PROFIT" => EntityType.PrivateProfit,
-            "PUBLIC_PROFIT" => EntityType.PublicProfit,
-            "NON_PROFIT" => EntityType.NonProfit,
-            "SOLE_PROPRIETOR" => EntityType.SoleProprietor,
-            "GOVERNMENT" => EntityType.Government,
-            _ => (EntityType)(-1),
+            "PRIVATE_PROFIT"=>EntityType.PrivateProfit,
+            "PUBLIC_PROFIT"=>EntityType.PublicProfit,
+            "NON_PROFIT"=>EntityType.NonProfit,
+            "SOLE_PROPRIETOR"=>EntityType.SoleProprietor,
+            "GOVERNMENT"=>EntityType.Government,
+            _ =>(EntityType)(-1)
         };
     }
 
     public override void Write(
-        Utf8JsonWriter writer,
-        EntityType value,
-        JsonSerializerOptions options
+        Utf8JsonWriter writer, EntityType value, JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                EntityType.PrivateProfit => "PRIVATE_PROFIT",
-                EntityType.PublicProfit => "PUBLIC_PROFIT",
-                EntityType.NonProfit => "NON_PROFIT",
-                EntityType.SoleProprietor => "SOLE_PROPRIETOR",
-                EntityType.Government => "GOVERNMENT",
-                _ => throw new SentInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value switch
+        {
+            EntityType.PrivateProfit=>"PRIVATE_PROFIT",
+            EntityType.PublicProfit=>"PUBLIC_PROFIT",
+            EntityType.NonProfit=>"NON_PROFIT",
+            EntityType.SoleProprietor=>"SOLE_PROPRIETOR",
+            EntityType.Government=>"GOVERNMENT",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
-}
-
-/// <summary>
+}/// <summary>
 /// Messaging campaign. What the programme sends and how recipients consented. Omit
 /// to run on your organization's; supplying it takes one of your own. { "inherit":
 /// true } says so outright. Required when `compliance.campaign.inherit != true`.
@@ -608,17 +553,15 @@ public sealed record class Campaign : JsonModel
     /// of the programme, which is why it is asked for rather than derived from the
     /// customer's name. Required when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? Description
-    {
-        get
-        {
+    public string? Description {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNullableClass<string>(
+                "description"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -630,17 +573,15 @@ public sealed record class Campaign : JsonModel
     /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required
     /// when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? HelpKeywords
-    {
-        get
-        {
+    public string? HelpKeywords {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("help_keywords");
+            return this._rawData.GetNullableClass<string>(
+                "help_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -652,17 +593,15 @@ public sealed record class Campaign : JsonModel
     /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
     /// when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? HelpMessage
-    {
-        get
-        {
+    public string? HelpMessage {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("help_message");
+            return this._rawData.GetNullableClass<string>(
+                "help_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -677,17 +616,15 @@ public sealed record class Campaign : JsonModel
     /// is refused — a campaign is filed against an identity registration, and chk_tcr_inheritance
     /// forbids that pairing outright.
     /// </summary>
-    public bool? Inherit
-    {
-        get
-        {
+    public bool? Inherit {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("inherit");
+            return this._rawData.GetNullableStruct<bool>(
+                "inherit"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -701,17 +638,15 @@ public sealed record class Campaign : JsonModel
     /// opt-in happens, that the box is unchecked by default, and that consent is
     /// not a condition of purchase. Required when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? MessageFlow
-    {
-        get
-        {
+    public string? MessageFlow {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_flow");
+            return this._rawData.GetNullableClass<string>(
+                "message_flow"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -723,17 +658,15 @@ public sealed record class Campaign : JsonModel
     /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
     /// when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? OptInKeywords
-    {
-        get
-        {
+    public string? OptInKeywords {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("opt_in_keywords");
+            return this._rawData.GetNullableClass<string>(
+                "opt_in_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -746,17 +679,15 @@ public sealed record class Campaign : JsonModel
     /// that rates may apply. Its presence is what sets subscriberOptin. Required
     /// when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? OptInMessage
-    {
-        get
-        {
+    public string? OptInMessage {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("opt_in_message");
+            return this._rawData.GetNullableClass<string>(
+                "opt_in_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -769,17 +700,15 @@ public sealed record class Campaign : JsonModel
     /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required
     /// when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? OptOutKeywords
-    {
-        get
-        {
+    public string? OptOutKeywords {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("opt_out_keywords");
+            return this._rawData.GetNullableClass<string>(
+                "opt_out_keywords"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -791,17 +720,15 @@ public sealed record class Campaign : JsonModel
     /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
     /// Required when `compliance.campaign.inherit != true`.
     /// </summary>
-    public string? OptOutMessage
-    {
-        get
-        {
+    public string? OptOutMessage {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("opt_out_message");
+            return this._rawData.GetNullableClass<string>(
+                "opt_out_message"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -813,17 +740,15 @@ public sealed record class Campaign : JsonModel
     /// Privacy policy URL. TCR privacyPolicyLink. Required when `compliance.campaign.inherit
     /// != true`.
     /// </summary>
-    public string? PrivacyPolicyLink
-    {
-        get
-        {
+    public string? PrivacyPolicyLink {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("privacy_policy_link");
+            return this._rawData.GetNullableClass<string>(
+                "privacy_policy_link"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -835,17 +760,15 @@ public sealed record class Campaign : JsonModel
     /// Terms and conditions URL. TCR termsAndConditionsLink. Required when `compliance.campaign.inherit
     /// != true`.
     /// </summary>
-    public string? TermsAndConditionsLink
-    {
-        get
-        {
+    public string? TermsAndConditionsLink {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("terms_and_conditions_link");
+            return this._rawData.GetNullableClass<string>(
+                "terms_and_conditions_link"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -858,17 +781,15 @@ public sealed record class Campaign : JsonModel
     /// how they register is decided by volume, never declared. Required when `compliance.campaign.inherit
     /// != true`.
     /// </summary>
-    public IReadOnlyList<UseCase>? UseCases
-    {
-        get
-        {
+    public IReadOnlyList<UseCase>? UseCases {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<UseCase>>("use_cases");
+            return this._rawData.GetNullableStruct<ImmutableArray<UseCase>>(
+                "use_cases"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -880,24 +801,22 @@ public sealed record class Campaign : JsonModel
     }
 
     /// <summary>
-    /// Expected monthly volume. Required whenever the campaign's fields are written.
-    /// A whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-    /// and which fee tier applies: below the low-volume threshold it registers as
-    /// LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-    /// it registers the campaign at the higher-fee standard tier. Required when
-    /// `compliance.campaign.inherit != true`, whenever its block is written.
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED. Required when `compliance.campaign.inherit
+    /// != true`, whenever its block is written.
     /// </summary>
-    public string? Volume
-    {
-        get
-        {
+    public string? Volume {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("volume");
+            return this._rawData.GetNullableClass<string>(
+                "volume"
+            );
         }
-        init
-        {
-            if (value == null)
-            {
+        init {
+            if (value == null) {
                 return;
             }
 
@@ -926,42 +845,37 @@ public sealed record class Campaign : JsonModel
         _ = this.Volume;
     }
 
-    public Campaign() { }
+    public Campaign ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Campaign(Campaign campaign)
-        : base(campaign) { }
-#pragma warning restore CS8618
+    public Campaign (Campaign campaign) : base(campaign)
+    {  }
+    #pragma warning restore CS8618
 
-    public Campaign(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public Campaign (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Campaign(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    Campaign (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="CampaignFromRaw.FromRawUnchecked"/>
-    public static Campaign FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class CampaignFromRaw : IFromRawJson<Campaign>
+    public static Campaign FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+}class CampaignFromRaw : IFromRawJson<Campaign>
 {
     /// <inheritdoc/>
-    public Campaign FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Campaign.FromRawUnchecked(rawData);
-}
-
-[JsonConverter(typeof(JsonModelConverter<UseCase, UseCaseFromRaw>))]
+    public Campaign FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>Campaign.FromRawUnchecked(rawData);
+}[JsonConverter(typeof(JsonModelConverter<UseCase, UseCaseFromRaw>))]
 public sealed record class UseCase : JsonModel
 {
     /// <summary>
@@ -970,15 +884,14 @@ public sealed record class UseCase : JsonModel
     /// At most five across the campaign, and at least two when a high-volume campaign
     /// has a single use case.
     /// </summary>
-    public required IReadOnlyList<JsonElement> SampleMessages
-    {
-        get
-        {
+    public required IReadOnlyList<JsonElement> SampleMessages {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<JsonElement>>("sample_messages");
+            return this._rawData.GetNotNullStruct<ImmutableArray<JsonElement>>(
+                "sample_messages"
+            );
         }
-        init
-        {
+        init {
             this._rawData.Set<ImmutableArray<JsonElement>>(
                 "sample_messages",
                 ImmutableArray.ToImmutableArray(value)
@@ -990,12 +903,12 @@ public sealed record class UseCase : JsonModel
     /// Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
     /// decides those.
     /// </summary>
-    public required ApiEnum<string, UseCaseUseCase> UseCaseValue
-    {
-        get
-        {
+    public required ApiEnum<string, UseCaseUseCase> UseCaseValue {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, UseCaseUseCase>>("use_case");
+            return this._rawData.GetNotNullClass<ApiEnum<string, UseCaseUseCase>>(
+                "use_case"
+            );
         }
         init { this._rawData.Set("use_case", value); }
     }
@@ -1007,42 +920,37 @@ public sealed record class UseCase : JsonModel
         this.UseCaseValue.Validate();
     }
 
-    public UseCase() { }
+    public UseCase ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public UseCase(UseCase useCase)
-        : base(useCase) { }
-#pragma warning restore CS8618
+    public UseCase (UseCase useCase) : base(useCase)
+    {  }
+    #pragma warning restore CS8618
 
-    public UseCase(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public UseCase (IReadOnlyDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    UseCase(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    UseCase (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="UseCaseFromRaw.FromRawUnchecked"/>
-    public static UseCase FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class UseCaseFromRaw : IFromRawJson<UseCase>
+    public static UseCase FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+}class UseCaseFromRaw : IFromRawJson<UseCase>
 {
     /// <inheritdoc/>
-    public UseCase FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        UseCase.FromRawUnchecked(rawData);
-}
-
-/// <summary>
+    public UseCase FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    =>UseCase.FromRawUnchecked(rawData);
+}/// <summary>
 /// Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume decides those.
 /// </summary>
 [JsonConverter(typeof(UseCaseUseCaseConverter))]
@@ -1058,10 +966,8 @@ public enum UseCaseUseCase
     M2M,
     HigherEducation,
     PollingVoting,
-    PublicServiceAnnouncement,
-}
-
-sealed class UseCaseUseCaseConverter : JsonConverter<UseCaseUseCase>
+    PublicServiceAnnouncement
+}sealed class UseCaseUseCaseConverter : JsonConverter<UseCaseUseCase>
 {
     public override UseCaseUseCase Read(
         ref Utf8JsonReader reader,
@@ -1071,18 +977,18 @@ sealed class UseCaseUseCaseConverter : JsonConverter<UseCaseUseCase>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "MARKETING" => UseCaseUseCase.Marketing,
-            "ACCOUNT_NOTIFICATION" => UseCaseUseCase.AccountNotification,
-            "CUSTOMER_CARE" => UseCaseUseCase.CustomerCare,
-            "FRAUD_ALERT" => UseCaseUseCase.FraudAlert,
-            "2FA" => UseCaseUseCase.V2Fa,
-            "DELIVERY_NOTIFICATION" => UseCaseUseCase.DeliveryNotification,
-            "SECURITY_ALERT" => UseCaseUseCase.SecurityAlert,
-            "M2M" => UseCaseUseCase.M2M,
-            "HIGHER_EDUCATION" => UseCaseUseCase.HigherEducation,
-            "POLLING_VOTING" => UseCaseUseCase.PollingVoting,
-            "PUBLIC_SERVICE_ANNOUNCEMENT" => UseCaseUseCase.PublicServiceAnnouncement,
-            _ => (UseCaseUseCase)(-1),
+            "MARKETING"=>UseCaseUseCase.Marketing,
+            "ACCOUNT_NOTIFICATION"=>UseCaseUseCase.AccountNotification,
+            "CUSTOMER_CARE"=>UseCaseUseCase.CustomerCare,
+            "FRAUD_ALERT"=>UseCaseUseCase.FraudAlert,
+            "2FA"=>UseCaseUseCase.V2Fa,
+            "DELIVERY_NOTIFICATION"=>UseCaseUseCase.DeliveryNotification,
+            "SECURITY_ALERT"=>UseCaseUseCase.SecurityAlert,
+            "M2M"=>UseCaseUseCase.M2M,
+            "HIGHER_EDUCATION"=>UseCaseUseCase.HigherEducation,
+            "POLLING_VOTING"=>UseCaseUseCase.PollingVoting,
+            "PUBLIC_SERVICE_ANNOUNCEMENT"=>UseCaseUseCase.PublicServiceAnnouncement,
+            _ =>(UseCaseUseCase)(-1)
         };
     }
 
@@ -1092,26 +998,22 @@ sealed class UseCaseUseCaseConverter : JsonConverter<UseCaseUseCase>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                UseCaseUseCase.Marketing => "MARKETING",
-                UseCaseUseCase.AccountNotification => "ACCOUNT_NOTIFICATION",
-                UseCaseUseCase.CustomerCare => "CUSTOMER_CARE",
-                UseCaseUseCase.FraudAlert => "FRAUD_ALERT",
-                UseCaseUseCase.V2Fa => "2FA",
-                UseCaseUseCase.DeliveryNotification => "DELIVERY_NOTIFICATION",
-                UseCaseUseCase.SecurityAlert => "SECURITY_ALERT",
-                UseCaseUseCase.M2M => "M2M",
-                UseCaseUseCase.HigherEducation => "HIGHER_EDUCATION",
-                UseCaseUseCase.PollingVoting => "POLLING_VOTING",
-                UseCaseUseCase.PublicServiceAnnouncement => "PUBLIC_SERVICE_ANNOUNCEMENT",
-                _ => throw new SentInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value switch
+        {
+            UseCaseUseCase.Marketing=>"MARKETING",
+            UseCaseUseCase.AccountNotification=>"ACCOUNT_NOTIFICATION",
+            UseCaseUseCase.CustomerCare=>"CUSTOMER_CARE",
+            UseCaseUseCase.FraudAlert=>"FRAUD_ALERT",
+            UseCaseUseCase.V2Fa=>"2FA",
+            UseCaseUseCase.DeliveryNotification=>"DELIVERY_NOTIFICATION",
+            UseCaseUseCase.SecurityAlert=>"SECURITY_ALERT",
+            UseCaseUseCase.M2M=>"M2M",
+            UseCaseUseCase.HigherEducation=>"HIGHER_EDUCATION",
+            UseCaseUseCase.PollingVoting=>"POLLING_VOTING",
+            UseCaseUseCase.PublicServiceAnnouncement=>"PUBLIC_SERVICE_ANNOUNCEMENT",
+            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
+            value,
+            nameof(value)))
+        }, options);
     }
 }

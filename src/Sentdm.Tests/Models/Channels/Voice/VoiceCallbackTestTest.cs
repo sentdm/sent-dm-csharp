@@ -12,22 +12,26 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CallID = "call_id",
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),CallID = "call_id",Error = new(
+
+            )
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Outcome = "outcome",
-            Request = new()
+            },Outcome = "outcome",Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         JsonElement expectedAnswer = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -45,7 +49,11 @@ public class VoiceCallbackTestTest : TestBase
             Headers = new Dictionary<string, string>() { { "foo", "string" } },
             Url = "url",
         };
-        VoiceCallbackTestResponseInfo expectedResponse = new() { Body = "body", StatusCode = 0 };
+        VoiceCallbackTestResponseInfo expectedResponse = new()
+        {
+            Body = "body",
+            StatusCode = 0,
+        };
 
         Assert.NotNull(model.Answer);
         Assert.True(JsonElement.DeepEquals(expectedAnswer, model.Answer.Value));
@@ -61,29 +69,30 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CallID = "call_id",
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),CallID = "call_id",Error = new(
+
+            )
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Outcome = "outcome",
-            Request = new()
+            },Outcome = "outcome",Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTest>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTest>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -93,29 +102,30 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CallID = "call_id",
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),CallID = "call_id",Error = new(
+
+            )
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Outcome = "outcome",
-            Request = new()
+            },Outcome = "outcome",Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTest>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceCallbackTest>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         JsonElement expectedAnswer = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -133,7 +143,11 @@ public class VoiceCallbackTestTest : TestBase
             Headers = new Dictionary<string, string>() { { "foo", "string" } },
             Url = "url",
         };
-        VoiceCallbackTestResponseInfo expectedResponse = new() { Body = "body", StatusCode = 0 };
+        VoiceCallbackTestResponseInfo expectedResponse = new()
+        {
+            Body = "body",
+            StatusCode = 0,
+        };
 
         Assert.NotNull(deserialized.Answer);
         Assert.True(JsonElement.DeepEquals(expectedAnswer, deserialized.Answer.Value));
@@ -149,22 +163,26 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CallID = "call_id",
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),CallID = "call_id",Error = new(
+
+            )
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Outcome = "outcome",
-            Request = new()
+            },Outcome = "outcome",Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         model.Validate();
@@ -175,26 +193,30 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),Error = new()
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Request = new()
+            },Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         Assert.Null(model.CallID);
-        Assert.False(model.RawData.ContainsKey("call_id"));
-        Assert.Null(model.Outcome);
+        Assert.False(model.RawData.ContainsKey("call_id"));Assert.Null(model.Outcome);
         Assert.False(model.RawData.ContainsKey("outcome"));
+
     }
 
     [Fact]
@@ -202,20 +224,24 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),Error = new()
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Request = new()
+            },Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         model.Validate();
@@ -226,30 +252,33 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),Error = new()
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Request = new()
+            },Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
 
             // Null should be interpreted as omitted for these properties
-            CallID = null,
-            Outcome = null,
+            CallID = null,Outcome = null,
         };
 
         Assert.Null(model.CallID);
-        Assert.False(model.RawData.ContainsKey("call_id"));
-        Assert.Null(model.Outcome);
+        Assert.False(model.RawData.ContainsKey("call_id"));Assert.Null(model.Outcome);
         Assert.False(model.RawData.ContainsKey("outcome"));
+
     }
 
     [Fact]
@@ -257,24 +286,27 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),Error = new()
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Request = new()
+            },Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
 
             // Null should be interpreted as omitted for these properties
-            CallID = null,
-            Outcome = null,
+            CallID = null,Outcome = null,
         };
 
         model.Validate();
@@ -283,22 +315,26 @@ public class VoiceCallbackTestTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new VoiceCallbackTest { CallID = "call_id", Outcome = "outcome" };
+        var model = new VoiceCallbackTest
+        {
+            CallID = "call_id",Outcome = "outcome",
+        };
 
         Assert.Null(model.Answer);
-        Assert.False(model.RawData.ContainsKey("answer"));
-        Assert.Null(model.Error);
-        Assert.False(model.RawData.ContainsKey("error"));
-        Assert.Null(model.Request);
-        Assert.False(model.RawData.ContainsKey("request"));
-        Assert.Null(model.Response);
+        Assert.False(model.RawData.ContainsKey("answer"));Assert.Null(model.Error);
+        Assert.False(model.RawData.ContainsKey("error"));Assert.Null(model.Request);
+        Assert.False(model.RawData.ContainsKey("request"));Assert.Null(model.Response);
         Assert.False(model.RawData.ContainsKey("response"));
+
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new VoiceCallbackTest { CallID = "call_id", Outcome = "outcome" };
+        var model = new VoiceCallbackTest
+        {
+            CallID = "call_id",Outcome = "outcome",
+        };
 
         model.Validate();
     }
@@ -308,23 +344,17 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            CallID = "call_id",
-            Outcome = "outcome",
+            CallID = "call_id",Outcome = "outcome",
 
-            Answer = null,
-            Error = null,
-            Request = null,
-            Response = null,
+            Answer = null,Error = null,Request = null,Response = null,
         };
 
         Assert.Null(model.Answer);
-        Assert.True(model.RawData.ContainsKey("answer"));
-        Assert.Null(model.Error);
-        Assert.True(model.RawData.ContainsKey("error"));
-        Assert.Null(model.Request);
-        Assert.True(model.RawData.ContainsKey("request"));
-        Assert.Null(model.Response);
+        Assert.True(model.RawData.ContainsKey("answer"));Assert.Null(model.Error);
+        Assert.True(model.RawData.ContainsKey("error"));Assert.Null(model.Request);
+        Assert.True(model.RawData.ContainsKey("request"));Assert.Null(model.Response);
         Assert.True(model.RawData.ContainsKey("response"));
+
     }
 
     [Fact]
@@ -332,13 +362,9 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            CallID = "call_id",
-            Outcome = "outcome",
+            CallID = "call_id",Outcome = "outcome",
 
-            Answer = null,
-            Error = null,
-            Request = null,
-            Response = null,
+            Answer = null,Error = null,Request = null,Response = null,
         };
 
         model.Validate();
@@ -349,22 +375,26 @@ public class VoiceCallbackTestTest : TestBase
     {
         var model = new VoiceCallbackTest
         {
-            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CallID = "call_id",
-            Error = new()
+            Answer = JsonSerializer.Deserialize<JsonElement>("{}"),CallID = "call_id",Error = new(
+
+            )
             {
                 Message = "message",
                 Path = "path",
                 Reason = "reason",
-            },
-            Outcome = "outcome",
-            Request = new()
+            },Outcome = "outcome",Request = new()
             {
                 Body = "body",
-                Headers = new Dictionary<string, string>() { { "foo", "string" } },
+                Headers = new Dictionary<string, string>()
+                {
+                    { "foo", "string" }
+                },
                 Url = "url",
+            },Response = new()
+            {
+                Body = "body",
+                StatusCode = 0,
             },
-            Response = new() { Body = "body", StatusCode = 0 },
         };
 
         VoiceCallbackTest copied = new(model);

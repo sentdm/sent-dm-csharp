@@ -15,42 +15,42 @@ namespace Sentdm.Models.Templates;
 [JsonConverter(typeof(JsonModelConverter<TemplateHeaderLocation, TemplateHeaderLocationFromRaw>))]
 public sealed record class TemplateHeaderLocation : JsonModel
 {
-    public required string Address
-    {
-        get
-        {
+    public required string Address {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("address");
+            return this._rawData.GetNotNullClass<string>(
+                "address"
+            );
         }
         init { this._rawData.Set("address", value); }
     }
 
-    public required string Latitude
-    {
-        get
-        {
+    public required string Latitude {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("latitude");
+            return this._rawData.GetNotNullClass<string>(
+                "latitude"
+            );
         }
         init { this._rawData.Set("latitude", value); }
     }
 
-    public required string Longitude
-    {
-        get
-        {
+    public required string Longitude {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("longitude");
+            return this._rawData.GetNotNullClass<string>(
+                "longitude"
+            );
         }
         init { this._rawData.Set("longitude", value); }
     }
 
-    public required string Name
-    {
-        get
-        {
+    public required string Name {
+        get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("name");
+            return this._rawData.GetNotNullClass<string>(
+                "name"
+            );
         }
         init { this._rawData.Set("name", value); }
     }
@@ -64,34 +64,33 @@ public sealed record class TemplateHeaderLocation : JsonModel
         _ = this.Name;
     }
 
-    public TemplateHeaderLocation() { }
+    public TemplateHeaderLocation ()
+    {  }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateHeaderLocation(TemplateHeaderLocation templateHeaderLocation)
-        : base(templateHeaderLocation) { }
-#pragma warning restore CS8618
+    public TemplateHeaderLocation (
+        TemplateHeaderLocation templateHeaderLocation
+    ) : base(templateHeaderLocation)
+    {  }
+    #pragma warning restore CS8618
 
-    public TemplateHeaderLocation(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
+    public TemplateHeaderLocation (
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    { this._rawData = new(rawData); }
 
-#pragma warning disable CS8618
+    #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateHeaderLocation(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
+    TemplateHeaderLocation (FrozenDictionary<string, JsonElement> rawData)
+    { this._rawData = new(rawData); }
+    #pragma warning restore CS8618
 
     /// <inheritdoc cref="TemplateHeaderLocationFromRaw.FromRawUnchecked"/>
     public static TemplateHeaderLocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
 }
 
 class TemplateHeaderLocationFromRaw : IFromRawJson<TemplateHeaderLocation>
@@ -99,5 +98,6 @@ class TemplateHeaderLocationFromRaw : IFromRawJson<TemplateHeaderLocation>
     /// <inheritdoc/>
     public TemplateHeaderLocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TemplateHeaderLocation.FromRawUnchecked(rawData);
+    )
+    =>TemplateHeaderLocation.FromRawUnchecked(rawData);
 }

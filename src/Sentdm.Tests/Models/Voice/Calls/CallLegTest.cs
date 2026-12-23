@@ -11,11 +11,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
-            Number = "number",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",Number = "number",
         };
 
         int expectedBilledMinutes = 0;
@@ -36,11 +32,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
-            Number = "number",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",Number = "number",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -54,18 +46,11 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
-            Number = "number",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",Number = "number",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallLeg>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<CallLeg>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         int expectedBilledMinutes = 0;
@@ -86,11 +71,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
-            Number = "number",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",Number = "number",
         };
 
         model.Validate();
@@ -99,22 +80,26 @@ public class CallLegTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CallLeg { Number = "number" };
+        var model = new CallLeg
+        {
+            Number = "number",
+        };
 
         Assert.Null(model.BilledMinutes);
-        Assert.False(model.RawData.ContainsKey("billed_minutes"));
-        Assert.Null(model.Cost);
-        Assert.False(model.RawData.ContainsKey("cost"));
-        Assert.Null(model.Currency);
-        Assert.False(model.RawData.ContainsKey("currency"));
-        Assert.Null(model.Direction);
+        Assert.False(model.RawData.ContainsKey("billed_minutes"));Assert.Null(model.Cost);
+        Assert.False(model.RawData.ContainsKey("cost"));Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));Assert.Null(model.Direction);
         Assert.False(model.RawData.ContainsKey("direction"));
+
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CallLeg { Number = "number" };
+        var model = new CallLeg
+        {
+            Number = "number",
+        };
 
         model.Validate();
     }
@@ -127,20 +112,15 @@ public class CallLegTest : TestBase
             Number = "number",
 
             // Null should be interpreted as omitted for these properties
-            BilledMinutes = null,
-            Cost = null,
-            Currency = null,
-            Direction = null,
+            BilledMinutes = null,Cost = null,Currency = null,Direction = null,
         };
 
         Assert.Null(model.BilledMinutes);
-        Assert.False(model.RawData.ContainsKey("billed_minutes"));
-        Assert.Null(model.Cost);
-        Assert.False(model.RawData.ContainsKey("cost"));
-        Assert.Null(model.Currency);
-        Assert.False(model.RawData.ContainsKey("currency"));
-        Assert.Null(model.Direction);
+        Assert.False(model.RawData.ContainsKey("billed_minutes"));Assert.Null(model.Cost);
+        Assert.False(model.RawData.ContainsKey("cost"));Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));Assert.Null(model.Direction);
         Assert.False(model.RawData.ContainsKey("direction"));
+
     }
 
     [Fact]
@@ -151,10 +131,7 @@ public class CallLegTest : TestBase
             Number = "number",
 
             // Null should be interpreted as omitted for these properties
-            BilledMinutes = null,
-            Cost = null,
-            Currency = null,
-            Direction = null,
+            BilledMinutes = null,Cost = null,Currency = null,Direction = null,
         };
 
         model.Validate();
@@ -165,14 +142,12 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",
         };
 
         Assert.Null(model.Number);
         Assert.False(model.RawData.ContainsKey("number"));
+
     }
 
     [Fact]
@@ -180,10 +155,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",
         };
 
         model.Validate();
@@ -194,16 +166,14 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",
 
             Number = null,
         };
 
         Assert.Null(model.Number);
         Assert.True(model.RawData.ContainsKey("number"));
+
     }
 
     [Fact]
@@ -211,10 +181,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",
 
             Number = null,
         };
@@ -227,11 +194,7 @@ public class CallLegTest : TestBase
     {
         var model = new CallLeg
         {
-            BilledMinutes = 0,
-            Cost = 0,
-            Currency = "currency",
-            Direction = "direction",
-            Number = "number",
+            BilledMinutes = 0,Cost = 0,Currency = "currency",Direction = "direction",Number = "number",
         };
 
         CallLeg copied = new(model);

@@ -18,17 +18,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -40,39 +40,34 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
+            },Country = "country",NumberType = "number_type",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         SuppliedCompliance expectedCompliance = new()
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -93,6 +88,7 @@ public class ChannelMarketTest : TestBase
             {
                 AreaCode = "area_code",
                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SenderValue = "sender_value",
                 Status = "status",
             },
@@ -124,17 +120,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -146,29 +142,21 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
+            },Country = "country",NumberType = "number_type",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelMarket>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelMarket>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -182,17 +170,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -204,46 +192,38 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
+            },Country = "country",NumberType = "number_type",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelMarket>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ChannelMarket>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         SuppliedCompliance expectedCompliance = new()
         {
             Brand = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaign = new Dictionary<string, JsonElement>()
             {
-                { "foo", JsonSerializer.SerializeToElement("bar") },
+                { "foo", JsonSerializer.SerializeToElement("bar") }
             },
             Campaigns =
             [
                 new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
             ],
             Documents =
@@ -264,6 +244,7 @@ public class ChannelMarketTest : TestBase
             {
                 AreaCode = "area_code",
                 CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SenderValue = "sender_value",
                 Status = "status",
             },
@@ -295,17 +276,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -317,22 +298,17 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
+            },Country = "country",NumberType = "number_type",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         model.Validate();
@@ -347,17 +323,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -369,16 +345,12 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            },Country = "country",NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         Assert.Null(model.Numbers);
         Assert.False(model.RawData.ContainsKey("numbers"));
+
     }
 
     [Fact]
@@ -390,17 +362,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -412,12 +384,7 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            },Country = "country",NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         model.Validate();
@@ -432,17 +399,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -454,12 +421,7 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            },Country = "country",NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
 
             // Null should be interpreted as omitted for these properties
             Numbers = null,
@@ -467,6 +429,7 @@ public class ChannelMarketTest : TestBase
 
         Assert.Null(model.Numbers);
         Assert.False(model.RawData.ContainsKey("numbers"));
+
     }
 
     [Fact]
@@ -478,17 +441,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -500,12 +463,7 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            },Country = "country",NumberType = "number_type",Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
 
             // Null should be interpreted as omitted for these properties
             Numbers = null,
@@ -525,6 +483,7 @@ public class ChannelMarketTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
@@ -532,17 +491,13 @@ public class ChannelMarketTest : TestBase
         };
 
         Assert.Null(model.Compliance);
-        Assert.False(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
-        Assert.Null(model.NumberType);
-        Assert.False(model.RawData.ContainsKey("number_type"));
-        Assert.Null(model.Reason);
-        Assert.False(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.False(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("compliance"));Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));Assert.Null(model.NumberType);
+        Assert.False(model.RawData.ContainsKey("number_type"));Assert.Null(model.Reason);
+        Assert.False(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.False(model.RawData.ContainsKey("reason_code"));Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
+
     }
 
     [Fact]
@@ -556,6 +511,7 @@ public class ChannelMarketTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
@@ -576,31 +532,23 @@ public class ChannelMarketTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
             ],
 
-            Compliance = null,
-            Country = null,
-            NumberType = null,
-            Reason = null,
-            ReasonCode = null,
-            Status = null,
+            Compliance = null,Country = null,NumberType = null,Reason = null,ReasonCode = null,Status = null,
         };
 
         Assert.Null(model.Compliance);
-        Assert.True(model.RawData.ContainsKey("compliance"));
-        Assert.Null(model.Country);
-        Assert.True(model.RawData.ContainsKey("country"));
-        Assert.Null(model.NumberType);
-        Assert.True(model.RawData.ContainsKey("number_type"));
-        Assert.Null(model.Reason);
-        Assert.True(model.RawData.ContainsKey("reason"));
-        Assert.Null(model.ReasonCode);
-        Assert.True(model.RawData.ContainsKey("reason_code"));
-        Assert.Null(model.Status);
+        Assert.True(model.RawData.ContainsKey("compliance"));Assert.Null(model.Country);
+        Assert.True(model.RawData.ContainsKey("country"));Assert.Null(model.NumberType);
+        Assert.True(model.RawData.ContainsKey("number_type"));Assert.Null(model.Reason);
+        Assert.True(model.RawData.ContainsKey("reason"));Assert.Null(model.ReasonCode);
+        Assert.True(model.RawData.ContainsKey("reason_code"));Assert.Null(model.Status);
         Assert.True(model.RawData.ContainsKey("status"));
+
     }
 
     [Fact]
@@ -614,17 +562,13 @@ public class ChannelMarketTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
             ],
 
-            Compliance = null,
-            Country = null,
-            NumberType = null,
-            Reason = null,
-            ReasonCode = null,
-            Status = null,
+            Compliance = null,Country = null,NumberType = null,Reason = null,ReasonCode = null,Status = null,
         };
 
         model.Validate();
@@ -639,17 +583,17 @@ public class ChannelMarketTest : TestBase
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaign = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", JsonSerializer.SerializeToElement("bar") },
+                    { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
                 Campaigns =
                 [
                     new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                        { "foo", JsonSerializer.SerializeToElement("bar") }
                     },
                 ],
                 Documents =
@@ -661,22 +605,17 @@ public class ChannelMarketTest : TestBase
                         Key = "key",
                     },
                 ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
+            },Country = "country",NumberType = "number_type",Numbers =
             [
                 new()
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
+            ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
         ChannelMarket copied = new(model);
@@ -687,12 +626,7 @@ public class ChannelMarketTest : TestBase
 
 public class StatusTest : TestBase
 {
-    [Theory]
-    [InlineData(Status.Provisioning)]
-    [InlineData(Status.ActionNeeded)]
-    [InlineData(Status.PendingReview)]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Inactive)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)][InlineData(Status.Inactive)]
     public void Validation_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -703,31 +637,20 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<SentInvalidDataException>(() => value.Validate());
     }
 
-    [Theory]
-    [InlineData(Status.Provisioning)]
-    [InlineData(Status.ActionNeeded)]
-    [InlineData(Status.PendingReview)]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Inactive)]
+    [Theory][InlineData(Status.Provisioning)][InlineData(Status.ActionNeeded)][InlineData(Status.PendingReview)][InlineData(Status.Active)][InlineData(Status.Inactive)]
     public void SerializationRoundtrip_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
         ApiEnum<string, Status> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -735,15 +658,9 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

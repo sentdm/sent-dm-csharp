@@ -13,41 +13,62 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            Audio = new() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            Limits = new()
+            ID = "id",Audio = new()
             {
-                AllowedCountries = ["string"],
+                SampleRate = 0
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
+
+            )
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",Limits = new()
+            {
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         string expectedID = "id";
         VoiceAgentAudio expectedAudio = new() { SampleRate = 0 };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        VoiceAgentParty expectedFallback = new() { Kind = "kind", Value = "value" };
+        VoiceAgentParty expectedFallback = new()
+        {
+            Kind = "kind",
+            Value = "value",
+        };
         string expectedGreeting = "greeting";
         VoiceAgentLimits expectedLimits = new()
         {
-            AllowedCountries = ["string"],
+            AllowedCountries =
+            [
+                "string"
+            ],
             MaxCallSeconds = 0,
             MaxConcurrentCalls = 0,
         };
@@ -60,9 +81,23 @@ public class VoiceAgentTest : TestBase
             Setting = "setting",
             Voice = "voice",
         };
-        List<string> expectedTools = ["string"];
-        VoiceAgentTranscripts expectedTranscripts = new() { RetentionDays = 0, Store = true };
-        List<VoiceAgentParty> expectedTransferTargets = [new() { Kind = "kind", Value = "value" }];
+        List<string> expectedTools =
+        [
+            "string"
+        ];
+        VoiceAgentTranscripts expectedTranscripts = new()
+        {
+            RetentionDays = 0,
+            Store = true,
+        };
+        List<VoiceAgentParty> expectedTransferTargets =
+        [
+            new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
+        ];
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedWebsocketUrl = "websocket_url";
 
@@ -98,38 +133,49 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            Audio = new() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            Limits = new()
+            ID = "id",Audio = new()
             {
-                AllowedCountries = ["string"],
+                SampleRate = 0
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
+
+            )
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",Limits = new()
+            {
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgent>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgent>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -139,48 +185,66 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            Audio = new() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            Limits = new()
+            ID = "id",Audio = new()
             {
-                AllowedCountries = ["string"],
+                SampleRate = 0
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
+
+            )
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",Limits = new()
+            {
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgent>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<VoiceAgent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
         VoiceAgentAudio expectedAudio = new() { SampleRate = 0 };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        VoiceAgentParty expectedFallback = new() { Kind = "kind", Value = "value" };
+        VoiceAgentParty expectedFallback = new()
+        {
+            Kind = "kind",
+            Value = "value",
+        };
         string expectedGreeting = "greeting";
         VoiceAgentLimits expectedLimits = new()
         {
-            AllowedCountries = ["string"],
+            AllowedCountries =
+            [
+                "string"
+            ],
             MaxCallSeconds = 0,
             MaxConcurrentCalls = 0,
         };
@@ -193,9 +257,23 @@ public class VoiceAgentTest : TestBase
             Setting = "setting",
             Voice = "voice",
         };
-        List<string> expectedTools = ["string"];
-        VoiceAgentTranscripts expectedTranscripts = new() { RetentionDays = 0, Store = true };
-        List<VoiceAgentParty> expectedTransferTargets = [new() { Kind = "kind", Value = "value" }];
+        List<string> expectedTools =
+        [
+            "string"
+        ];
+        VoiceAgentTranscripts expectedTranscripts = new()
+        {
+            RetentionDays = 0,
+            Store = true,
+        };
+        List<VoiceAgentParty> expectedTransferTargets =
+        [
+            new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },
+        ];
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedWebsocketUrl = "websocket_url";
 
@@ -231,31 +309,45 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            Audio = new() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            Limits = new()
+            ID = "id",Audio = new()
             {
-                AllowedCountries = ["string"],
+                SampleRate = 0
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
+
+            )
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",Limits = new()
+            {
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         model.Validate();
@@ -266,36 +358,30 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new() { SampleRate = 0 },
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            Audio = new() { SampleRate = 0 },Fallback = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.Limits);
-        Assert.False(model.RawData.ContainsKey("limits"));
-        Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));
-        Assert.Null(model.SessionType);
-        Assert.False(model.RawData.ContainsKey("session_type"));
-        Assert.Null(model.Tools);
-        Assert.False(model.RawData.ContainsKey("tools"));
-        Assert.Null(model.Transcripts);
-        Assert.False(model.RawData.ContainsKey("transcripts"));
-        Assert.Null(model.TransferTargets);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Limits);
+        Assert.False(model.RawData.ContainsKey("limits"));Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.SessionType);
+        Assert.False(model.RawData.ContainsKey("session_type"));Assert.Null(model.Tools);
+        Assert.False(model.RawData.ContainsKey("tools"));Assert.Null(model.Transcripts);
+        Assert.False(model.RawData.ContainsKey("transcripts"));Assert.Null(model.TransferTargets);
         Assert.False(model.RawData.ContainsKey("transfer_targets"));
+
     }
 
     [Fact]
@@ -303,18 +389,18 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new() { SampleRate = 0 },
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            Audio = new() { SampleRate = 0 },Fallback = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         model.Validate();
@@ -325,46 +411,33 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new() { SampleRate = 0 },
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            Audio = new() { SampleRate = 0 },Fallback = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            Limits = null,
-            Name = null,
-            SessionType = null,
-            Tools = null,
-            Transcripts = null,
-            TransferTargets = null,
+            ID = null,CreatedAt = null,Limits = null,Name = null,SessionType = null,Tools = null,Transcripts = null,TransferTargets = null,
         };
 
         Assert.Null(model.ID);
-        Assert.False(model.RawData.ContainsKey("id"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.Limits);
-        Assert.False(model.RawData.ContainsKey("limits"));
-        Assert.Null(model.Name);
-        Assert.False(model.RawData.ContainsKey("name"));
-        Assert.Null(model.SessionType);
-        Assert.False(model.RawData.ContainsKey("session_type"));
-        Assert.Null(model.Tools);
-        Assert.False(model.RawData.ContainsKey("tools"));
-        Assert.Null(model.Transcripts);
-        Assert.False(model.RawData.ContainsKey("transcripts"));
-        Assert.Null(model.TransferTargets);
+        Assert.False(model.RawData.ContainsKey("id"));Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("created_at"));Assert.Null(model.Limits);
+        Assert.False(model.RawData.ContainsKey("limits"));Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));Assert.Null(model.SessionType);
+        Assert.False(model.RawData.ContainsKey("session_type"));Assert.Null(model.Tools);
+        Assert.False(model.RawData.ContainsKey("tools"));Assert.Null(model.Transcripts);
+        Assert.False(model.RawData.ContainsKey("transcripts"));Assert.Null(model.TransferTargets);
         Assert.False(model.RawData.ContainsKey("transfer_targets"));
+
     }
 
     [Fact]
@@ -372,28 +445,21 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new() { SampleRate = 0 },
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            Audio = new() { SampleRate = 0 },Fallback = new()
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
 
             // Null should be interpreted as omitted for these properties
-            ID = null,
-            CreatedAt = null,
-            Limits = null,
-            Name = null,
-            SessionType = null,
-            Tools = null,
-            Transcripts = null,
-            TransferTargets = null,
+            ID = null,CreatedAt = null,Limits = null,Name = null,SessionType = null,Tools = null,Transcripts = null,TransferTargets = null,
         };
 
         model.Validate();
@@ -404,35 +470,42 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Limits = new()
+            ID = "id",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Limits = new(
+
+            )
             {
-                AllowedCountries = ["string"],
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            },Name = "name",SessionType = "session_type",Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],
         };
 
         Assert.Null(model.Audio);
-        Assert.False(model.RawData.ContainsKey("audio"));
-        Assert.Null(model.Fallback);
-        Assert.False(model.RawData.ContainsKey("fallback"));
-        Assert.Null(model.Greeting);
-        Assert.False(model.RawData.ContainsKey("greeting"));
-        Assert.Null(model.SigningSecret);
-        Assert.False(model.RawData.ContainsKey("signing_secret"));
-        Assert.Null(model.Speech);
-        Assert.False(model.RawData.ContainsKey("speech"));
-        Assert.Null(model.UpdatedAt);
-        Assert.False(model.RawData.ContainsKey("updated_at"));
-        Assert.Null(model.WebsocketUrl);
+        Assert.False(model.RawData.ContainsKey("audio"));Assert.Null(model.Fallback);
+        Assert.False(model.RawData.ContainsKey("fallback"));Assert.Null(model.Greeting);
+        Assert.False(model.RawData.ContainsKey("greeting"));Assert.Null(model.SigningSecret);
+        Assert.False(model.RawData.ContainsKey("signing_secret"));Assert.Null(model.Speech);
+        Assert.False(model.RawData.ContainsKey("speech"));Assert.Null(model.UpdatedAt);
+        Assert.False(model.RawData.ContainsKey("updated_at"));Assert.Null(model.WebsocketUrl);
         Assert.False(model.RawData.ContainsKey("websocket_url"));
+
     }
 
     [Fact]
@@ -440,19 +513,31 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Limits = new()
+            ID = "id",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Limits = new(
+
+            )
             {
-                AllowedCountries = ["string"],
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            },Name = "name",SessionType = "session_type",Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],
         };
 
         model.Validate();
@@ -463,43 +548,44 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Limits = new()
+            ID = "id",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Limits = new(
+
+            )
             {
-                AllowedCountries = ["string"],
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            },Name = "name",SessionType = "session_type",Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],
 
-            Audio = null,
-            Fallback = null,
-            Greeting = null,
-            SigningSecret = null,
-            Speech = null,
-            UpdatedAt = null,
-            WebsocketUrl = null,
+            Audio = null,Fallback = null,Greeting = null,SigningSecret = null,Speech = null,UpdatedAt = null,WebsocketUrl = null,
         };
 
         Assert.Null(model.Audio);
-        Assert.True(model.RawData.ContainsKey("audio"));
-        Assert.Null(model.Fallback);
-        Assert.True(model.RawData.ContainsKey("fallback"));
-        Assert.Null(model.Greeting);
-        Assert.True(model.RawData.ContainsKey("greeting"));
-        Assert.Null(model.SigningSecret);
-        Assert.True(model.RawData.ContainsKey("signing_secret"));
-        Assert.Null(model.Speech);
-        Assert.True(model.RawData.ContainsKey("speech"));
-        Assert.Null(model.UpdatedAt);
-        Assert.True(model.RawData.ContainsKey("updated_at"));
-        Assert.Null(model.WebsocketUrl);
+        Assert.True(model.RawData.ContainsKey("audio"));Assert.Null(model.Fallback);
+        Assert.True(model.RawData.ContainsKey("fallback"));Assert.Null(model.Greeting);
+        Assert.True(model.RawData.ContainsKey("greeting"));Assert.Null(model.SigningSecret);
+        Assert.True(model.RawData.ContainsKey("signing_secret"));Assert.Null(model.Speech);
+        Assert.True(model.RawData.ContainsKey("speech"));Assert.Null(model.UpdatedAt);
+        Assert.True(model.RawData.ContainsKey("updated_at"));Assert.Null(model.WebsocketUrl);
         Assert.True(model.RawData.ContainsKey("websocket_url"));
+
     }
 
     [Fact]
@@ -507,27 +593,33 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Limits = new()
+            ID = "id",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Limits = new(
+
+            )
             {
-                AllowedCountries = ["string"],
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
+            },Name = "name",SessionType = "session_type",Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],
 
-            Audio = null,
-            Fallback = null,
-            Greeting = null,
-            SigningSecret = null,
-            Speech = null,
-            UpdatedAt = null,
-            WebsocketUrl = null,
+            Audio = null,Fallback = null,Greeting = null,SigningSecret = null,Speech = null,UpdatedAt = null,WebsocketUrl = null,
         };
 
         model.Validate();
@@ -538,31 +630,45 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",
-            Audio = new() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new() { Kind = "kind", Value = "value" },
-            Greeting = "greeting",
-            Limits = new()
+            ID = "id",Audio = new()
             {
-                AllowedCountries = ["string"],
+                SampleRate = 0
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
+
+            )
+            {
+                Kind = "kind",
+                Value = "value",
+            },Greeting = "greeting",Limits = new()
+            {
+                AllowedCountries =
+                [
+                    "string"
+                ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new()
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
+
+            )
             {
                 Language = "language",
                 Setting = "setting",
                 Voice = "voice",
-            },
-            Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
-            TransferTargets = [new() { Kind = "kind", Value = "value" }],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
+            },Tools =
+            [
+                "string"
+            ],Transcripts = new()
+            {
+                RetentionDays = 0,
+                Store = true,
+            },TransferTargets =
+            [
+                new()
+                {
+                    Kind = "kind",
+                    Value = "value",
+                },
+            ],UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),WebsocketUrl = "websocket_url",
         };
 
         VoiceAgent copied = new(model);
