@@ -18,12 +18,12 @@ namespace Sentdm.Models.SenderProfiles;
 [JsonConverter(typeof(JsonModelConverter<SenderProfileRcs, SenderProfileRcsFromRaw>))]
 public sealed record class SenderProfileRcs : JsonModel
 {
-    public required string? Description
+    public required string Description
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("description");
+            return this._rawData.GetNotNullClass<string>("description");
         }
         init { this._rawData.Set("description", value); }
     }
@@ -372,7 +372,7 @@ public sealed record class SenderProfileRcs : JsonModel
     }
 
     [SetsRequiredMembers]
-    public SenderProfileRcs(string? description)
+    public SenderProfileRcs(string description)
         : this()
     {
         this.Description = description;
