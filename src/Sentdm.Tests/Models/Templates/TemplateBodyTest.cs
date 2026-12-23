@@ -12,125 +12,259 @@ public class TemplateBodyTest : TestBase
     {
         var model = new TemplateBody
         {
-            Mms = new MmsTemplate(
-                "P"
-            ),MultiChannel = new TemplatesTemplateBodyContent()
+            Mms = new()
             {
-                Template = "x",
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Rcs = new RcsTemplatesTemplateBodyContent()
-            {
-                Template = "x",
-                Type = "type",
-                Variables =
+                Media =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
                     },
                 ],
-            },Sms = new SmsTemplatesTemplateBodyContent()
+                Subject = "subject",
+            },MultiChannel = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Whatsapp = new WhatsappTemplatesTemplateBodyContent()
+            },Rcs = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Sms = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Whatsapp = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
         };
 
-        Mms expectedMms = new MmsTemplate("P");
-        MultiChannel expectedMultiChannel = new TemplatesTemplateBodyContent()
+        TemplateMmsBodyContent expectedMms = new()
+        {
+            Template = "template",
+            Type = "type",
+            Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],
+            Subject = "subject",
+        };
+        MultiChannel expectedMultiChannel = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Rcs expectedRcs = new RcsTemplatesTemplateBodyContent()
+        Rcs expectedRcs = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Sms expectedSms = new SmsTemplatesTemplateBodyContent()
+        Sms expectedSms = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Whatsapp expectedWhatsapp = new WhatsappTemplatesTemplateBodyContent()
+        Whatsapp expectedWhatsapp = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -147,62 +281,128 @@ public class TemplateBodyTest : TestBase
     {
         var model = new TemplateBody
         {
-            Mms = new MmsTemplate(
-                "P"
-            ),MultiChannel = new TemplatesTemplateBodyContent()
+            Mms = new()
             {
-                Template = "x",
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Rcs = new RcsTemplatesTemplateBodyContent()
-            {
-                Template = "x",
-                Type = "type",
-                Variables =
+                Media =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
                     },
                 ],
-            },Sms = new SmsTemplatesTemplateBodyContent()
+                Subject = "subject",
+            },MultiChannel = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Whatsapp = new WhatsappTemplatesTemplateBodyContent()
+            },Rcs = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Sms = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Whatsapp = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -219,62 +419,128 @@ public class TemplateBodyTest : TestBase
     {
         var model = new TemplateBody
         {
-            Mms = new MmsTemplate(
-                "P"
-            ),MultiChannel = new TemplatesTemplateBodyContent()
+            Mms = new()
             {
-                Template = "x",
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Rcs = new RcsTemplatesTemplateBodyContent()
-            {
-                Template = "x",
-                Type = "type",
-                Variables =
+                Media =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
                     },
                 ],
-            },Sms = new SmsTemplatesTemplateBodyContent()
+                Subject = "subject",
+            },MultiChannel = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Whatsapp = new WhatsappTemplatesTemplateBodyContent()
+            },Rcs = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Sms = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Whatsapp = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -284,64 +550,132 @@ public class TemplateBodyTest : TestBase
         var deserialized = JsonSerializer.Deserialize<TemplateBody>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Mms expectedMms = new MmsTemplate("P");
-        MultiChannel expectedMultiChannel = new TemplatesTemplateBodyContent()
+        TemplateMmsBodyContent expectedMms = new()
+        {
+            Template = "template",
+            Type = "type",
+            Variables =
+            [
+                new()
+                {
+                    Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+            Media =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    Url = "https://example.com",
+                },
+            ],
+            Subject = "subject",
+        };
+        MultiChannel expectedMultiChannel = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Rcs expectedRcs = new RcsTemplatesTemplateBodyContent()
+        Rcs expectedRcs = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Sms expectedSms = new SmsTemplatesTemplateBodyContent()
+        Sms expectedSms = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
-        Whatsapp expectedWhatsapp = new WhatsappTemplatesTemplateBodyContent()
+        Whatsapp expectedWhatsapp = new()
         {
             Template = "x",
             Type = "type",
             Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -358,62 +692,128 @@ public class TemplateBodyTest : TestBase
     {
         var model = new TemplateBody
         {
-            Mms = new MmsTemplate(
-                "P"
-            ),MultiChannel = new TemplatesTemplateBodyContent()
+            Mms = new()
             {
-                Template = "x",
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Rcs = new RcsTemplatesTemplateBodyContent()
-            {
-                Template = "x",
-                Type = "type",
-                Variables =
+                Media =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
                     },
                 ],
-            },Sms = new SmsTemplatesTemplateBodyContent()
+                Subject = "subject",
+            },MultiChannel = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Whatsapp = new WhatsappTemplatesTemplateBodyContent()
+            },Rcs = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Sms = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Whatsapp = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -487,62 +887,128 @@ public class TemplateBodyTest : TestBase
     {
         var model = new TemplateBody
         {
-            Mms = new MmsTemplate(
-                "P"
-            ),MultiChannel = new TemplatesTemplateBodyContent()
+            Mms = new()
             {
-                Template = "x",
+                Template = "template",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Rcs = new RcsTemplatesTemplateBodyContent()
-            {
-                Template = "x",
-                Type = "type",
-                Variables =
+                Media =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
+                        MediaType = "mediaType",
+                        Url = "https://example.com",
                     },
                 ],
-            },Sms = new SmsTemplatesTemplateBodyContent()
+                Subject = "subject",
+            },MultiChannel = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
-            },Whatsapp = new WhatsappTemplatesTemplateBodyContent()
+            },Rcs = new()
             {
                 Template = "x",
                 Type = "type",
                 Variables =
                 [
-                    new TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Sms = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },Whatsapp = new()
+            {
+                Template = "x",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -554,321 +1020,30 @@ public class TemplateBodyTest : TestBase
     }
 }
 
-public class MmsTest : TestBase
-{
-    [Fact]
-    public void MmsTemplateValidationWorks()
-    {
-        Mms value = new MmsTemplate("P");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MediaValidationWorks()
-    {
-        Mms value = new Media(
-
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ]
-        );
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Mms value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MmsTemplateSerializationRoundtripWorks()
-    {
-        Mms value = new MmsTemplate("P");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Mms>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void MediaSerializationRoundtripWorks()
-    {
-        Mms value = new Media(
-
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ]
-        );
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Mms>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Mms value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Mms>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class MmsTemplateTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new MmsTemplate
-        {
-            Template = "P",
-        };
-
-        string expectedTemplate = "P";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new MmsTemplate
-        {
-            Template = "P",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MmsTemplate>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new MmsTemplate
-        {
-            Template = "P",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MmsTemplate>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "P";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new MmsTemplate
-        {
-            Template = "P",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new MmsTemplate
-        {
-            Template = "P",
-        };
-
-        MmsTemplate copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class MediaTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new Media
-        {
-            MediaValue =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        List<JsonElement> expectedMediaValue =
-        [
-            JsonSerializer.Deserialize<JsonElement>("{}")
-        ];
-
-        Assert.Equal(expectedMediaValue.Count, model.MediaValue.Count);
-        for (int i = 0; i < expectedMediaValue.Count; i++)
-        {
-            Assert.True(JsonElement.DeepEquals(expectedMediaValue[i], model.MediaValue[i]));
-        }
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new Media
-        {
-            MediaValue =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Media>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new Media
-        {
-            MediaValue =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Media>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        List<JsonElement> expectedMediaValue =
-        [
-            JsonSerializer.Deserialize<JsonElement>("{}")
-        ];
-
-        Assert.Equal(expectedMediaValue.Count, deserialized.MediaValue.Count);
-        for (int i = 0; i < expectedMediaValue.Count; i++)
-        {
-            Assert.True(JsonElement.DeepEquals(expectedMediaValue[i], deserialized.MediaValue[i]));
-        }
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new Media
-        {
-            MediaValue =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new Media
-        {
-            MediaValue =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        Media copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
 public class MultiChannelTest : TestBase
 {
     [Fact]
-    public void TemplatesTemplateBodyContentValidationWorks()
-    {
-        MultiChannel value = new TemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void MultiChannelTemplateValidationWorks()
-    {
-        MultiChannel value = new MultiChannelTemplate("x");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplatesTemplateBodyContentSerializationRoundtripWorks()
-    {
-        MultiChannel value = new TemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MultiChannel>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void MultiChannelTemplateSerializationRoundtripWorks()
-    {
-        MultiChannel value = new MultiChannelTemplate("x");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MultiChannel>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class TemplatesTemplateBodyContentTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -877,12 +1052,21 @@ public class TemplatesTemplateBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -899,22 +1083,31 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplatesTemplateBodyContent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MultiChannel>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -922,34 +1115,52 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplatesTemplateBodyContent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MultiChannel>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -966,16 +1177,25 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -986,16 +1206,25 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1008,16 +1237,25 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1028,16 +1266,25 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -1053,16 +1300,25 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -1076,7 +1332,7 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",
         };
@@ -1090,7 +1346,7 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",
         };
@@ -1101,7 +1357,7 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",
 
@@ -1117,7 +1373,7 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",
 
@@ -1130,21 +1386,30 @@ public class TemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplatesTemplateBodyContent
+        var model = new MultiChannel
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
-        TemplatesTemplateBodyContent copied = new(model);
+        MultiChannel copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -1221,157 +1486,30 @@ public class IntersectionMember1Test : TestBase
     }
 }
 
-public class MultiChannelTemplateTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new MultiChannelTemplate
-        {
-            Template = "x",
-        };
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new MultiChannelTemplate
-        {
-            Template = "x",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MultiChannelTemplate>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new MultiChannelTemplate
-        {
-            Template = "x",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MultiChannelTemplate>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new MultiChannelTemplate
-        {
-            Template = "x",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new MultiChannelTemplate
-        {
-            Template = "x",
-        };
-
-        MultiChannelTemplate copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
 public class RcsTest : TestBase
 {
     [Fact]
-    public void TemplatesTemplateBodyContentValidationWorks()
-    {
-        Rcs value = new RcsTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void RcsTemplateValidationWorks()
-    {
-        Rcs value = new RcsTemplate("x");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplatesTemplateBodyContentSerializationRoundtripWorks()
-    {
-        Rcs value = new RcsTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Rcs>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void RcsTemplateSerializationRoundtripWorks()
-    {
-        Rcs value = new RcsTemplate("x");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Rcs>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class RcsTemplatesTemplateBodyContentTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1380,12 +1518,21 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -1402,22 +1549,31 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplatesTemplateBodyContent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Rcs>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -1425,34 +1581,52 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplatesTemplateBodyContent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Rcs>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -1469,16 +1643,25 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1489,16 +1672,25 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1511,16 +1703,25 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1531,16 +1732,25 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -1556,16 +1766,25 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -1579,7 +1798,7 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",
         };
@@ -1593,7 +1812,7 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",
         };
@@ -1604,7 +1823,7 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",
 
@@ -1620,7 +1839,7 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",
 
@@ -1633,32 +1852,41 @@ public class RcsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContent
+        var model = new Rcs
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
-        RcsTemplatesTemplateBodyContent copied = new(model);
+        Rcs copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class RcsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
+public class RcsIntersectionMember1Test : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new RcsIntersectionMember1
         {
             Template = "x",
         };
@@ -1671,13 +1899,13 @@ public class RcsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new RcsIntersectionMember1
         {
             Template = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplatesTemplateBodyContentIntersectionMember1>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<RcsIntersectionMember1>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -1685,13 +1913,13 @@ public class RcsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new RcsIntersectionMember1
         {
             Template = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplatesTemplateBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<RcsIntersectionMember1>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "x";
@@ -1702,7 +1930,7 @@ public class RcsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new RcsIntersectionMember1
         {
             Template = "x",
         };
@@ -1713,83 +1941,12 @@ public class RcsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new RcsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new RcsIntersectionMember1
         {
             Template = "x",
         };
 
-        RcsTemplatesTemplateBodyContentIntersectionMember1 copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class RcsTemplateTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new RcsTemplate
-        {
-            Template = "x",
-        };
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new RcsTemplate
-        {
-            Template = "x",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplate>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new RcsTemplate
-        {
-            Template = "x",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<RcsTemplate>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new RcsTemplate
-        {
-            Template = "x",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new RcsTemplate
-        {
-            Template = "x",
-        };
-
-        RcsTemplate copied = new(model);
+        RcsIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -1798,83 +1955,27 @@ public class RcsTemplateTest : TestBase
 public class SmsTest : TestBase
 {
     [Fact]
-    public void TemplatesTemplateBodyContentValidationWorks()
-    {
-        Sms value = new SmsTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void SmsTemplateValidationWorks()
-    {
-        Sms value = new SmsTemplate("x");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplatesTemplateBodyContentSerializationRoundtripWorks()
-    {
-        Sms value = new SmsTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Sms>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void SmsTemplateSerializationRoundtripWorks()
-    {
-        Sms value = new SmsTemplate("x");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Sms>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SmsTemplatesTemplateBodyContentTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1883,12 +1984,21 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -1905,22 +2015,31 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplatesTemplateBodyContent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Sms>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -1928,34 +2047,52 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplatesTemplateBodyContent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Sms>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -1972,16 +2109,25 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -1992,16 +2138,25 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2014,16 +2169,25 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2034,16 +2198,25 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -2059,16 +2232,25 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -2082,7 +2264,7 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",
         };
@@ -2096,7 +2278,7 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",
         };
@@ -2107,7 +2289,7 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",
 
@@ -2123,7 +2305,7 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",
 
@@ -2136,32 +2318,41 @@ public class SmsTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContent
+        var model = new Sms
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
-        SmsTemplatesTemplateBodyContent copied = new(model);
+        Sms copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class SmsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
+public class SmsIntersectionMember1Test : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new SmsIntersectionMember1
         {
             Template = "x",
         };
@@ -2174,13 +2365,13 @@ public class SmsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new SmsIntersectionMember1
         {
             Template = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplatesTemplateBodyContentIntersectionMember1>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SmsIntersectionMember1>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -2188,13 +2379,13 @@ public class SmsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new SmsIntersectionMember1
         {
             Template = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplatesTemplateBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SmsIntersectionMember1>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "x";
@@ -2205,7 +2396,7 @@ public class SmsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new SmsIntersectionMember1
         {
             Template = "x",
         };
@@ -2216,83 +2407,12 @@ public class SmsTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SmsTemplatesTemplateBodyContentIntersectionMember1
+        var model = new SmsIntersectionMember1
         {
             Template = "x",
         };
 
-        SmsTemplatesTemplateBodyContentIntersectionMember1 copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class SmsTemplateTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new SmsTemplate
-        {
-            Template = "x",
-        };
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new SmsTemplate
-        {
-            Template = "x",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplate>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new SmsTemplate
-        {
-            Template = "x",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SmsTemplate>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new SmsTemplate
-        {
-            Template = "x",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new SmsTemplate
-        {
-            Template = "x",
-        };
-
-        SmsTemplate copied = new(model);
+        SmsIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -2301,83 +2421,27 @@ public class SmsTemplateTest : TestBase
 public class WhatsappTest : TestBase
 {
     [Fact]
-    public void TemplatesTemplateBodyContentValidationWorks()
-    {
-        Whatsapp value = new WhatsappTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void WhatsappTemplateValidationWorks()
-    {
-        Whatsapp value = new WhatsappTemplate("x");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplatesTemplateBodyContentSerializationRoundtripWorks()
-    {
-        Whatsapp value = new WhatsappTemplatesTemplateBodyContent()
-        {
-            Template = "x",
-            Type = "type",
-            Variables =
-            [
-                new TemplateVariableUnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
-                    Name = "x",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Whatsapp>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void WhatsappTemplateSerializationRoundtripWorks()
-    {
-        Whatsapp value = new WhatsappTemplate("x");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Whatsapp>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class WhatsappTemplatesTemplateBodyContentTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2386,12 +2450,21 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -2408,22 +2481,31 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplatesTemplateBodyContent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Whatsapp>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -2431,34 +2513,52 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplatesTemplateBodyContent>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Whatsapp>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "template";
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -2475,16 +2575,25 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2495,16 +2604,25 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2517,16 +2635,25 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -2537,16 +2664,25 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -2562,16 +2698,25 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -2585,7 +2730,7 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",
         };
@@ -2599,7 +2744,7 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",
         };
@@ -2610,7 +2755,7 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",
 
@@ -2626,7 +2771,7 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",
 
@@ -2639,32 +2784,41 @@ public class WhatsappTemplatesTemplateBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContent
+        var model = new Whatsapp
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
-        WhatsappTemplatesTemplateBodyContent copied = new(model);
+        Whatsapp copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class WhatsappTemplatesTemplateBodyContentIntersectionMember1Test : TestBase
+public class WhatsappIntersectionMember1Test : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContentIntersectionMember1
+        var model = new WhatsappIntersectionMember1
         {
             Template = "x",
         };
@@ -2677,13 +2831,13 @@ public class WhatsappTemplatesTemplateBodyContentIntersectionMember1Test : TestB
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContentIntersectionMember1
+        var model = new WhatsappIntersectionMember1
         {
             Template = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplatesTemplateBodyContentIntersectionMember1>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WhatsappIntersectionMember1>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -2691,13 +2845,13 @@ public class WhatsappTemplatesTemplateBodyContentIntersectionMember1Test : TestB
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContentIntersectionMember1
+        var model = new WhatsappIntersectionMember1
         {
             Template = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplatesTemplateBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WhatsappIntersectionMember1>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedTemplate = "x";
@@ -2708,7 +2862,7 @@ public class WhatsappTemplatesTemplateBodyContentIntersectionMember1Test : TestB
     [Fact]
     public void Validation_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContentIntersectionMember1
+        var model = new WhatsappIntersectionMember1
         {
             Template = "x",
         };
@@ -2719,83 +2873,12 @@ public class WhatsappTemplatesTemplateBodyContentIntersectionMember1Test : TestB
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new WhatsappTemplatesTemplateBodyContentIntersectionMember1
+        var model = new WhatsappIntersectionMember1
         {
             Template = "x",
         };
 
-        WhatsappTemplatesTemplateBodyContentIntersectionMember1 copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class WhatsappTemplateTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new WhatsappTemplate
-        {
-            Template = "x",
-        };
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new WhatsappTemplate
-        {
-            Template = "x",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplate>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new WhatsappTemplate
-        {
-            Template = "x",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappTemplate>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "x";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new WhatsappTemplate
-        {
-            Template = "x",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new WhatsappTemplate
-        {
-            Template = "x",
-        };
-
-        WhatsappTemplate copied = new(model);
+        WhatsappIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }

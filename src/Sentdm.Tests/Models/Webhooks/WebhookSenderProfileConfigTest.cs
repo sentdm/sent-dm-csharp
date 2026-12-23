@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Webhooks;
@@ -21,7 +20,7 @@ public class WebhookSenderProfileConfigTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -32,9 +31,9 @@ public class WebhookSenderProfileConfigTest : TestBase
                 "string"
             ] },
         };
-        List<ApiEnum<string, WebhookSenderProfileConfigEventType>> expectedEventTypes =
+        List<string> expectedEventTypes =
         [
-            WebhookSenderProfileConfigEventType.Agent
+            "string"
         ];
 
         Assert.NotNull(model.EventFilters);
@@ -70,7 +69,7 @@ public class WebhookSenderProfileConfigTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -93,7 +92,7 @@ public class WebhookSenderProfileConfigTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -108,9 +107,9 @@ public class WebhookSenderProfileConfigTest : TestBase
                 "string"
             ] },
         };
-        List<ApiEnum<string, WebhookSenderProfileConfigEventType>> expectedEventTypes =
+        List<string> expectedEventTypes =
         [
-            WebhookSenderProfileConfigEventType.Agent
+            "string"
         ];
 
         Assert.NotNull(deserialized.EventFilters);
@@ -146,7 +145,7 @@ public class WebhookSenderProfileConfigTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -238,7 +237,7 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -254,7 +253,7 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
@@ -268,7 +267,7 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
 
             EventFilters = null,
@@ -286,7 +285,7 @@ public class WebhookSenderProfileConfigTest : TestBase
         {
             EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
 
             EventFilters = null,
@@ -308,56 +307,12 @@ public class WebhookSenderProfileConfigTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookSenderProfileConfigEventType.Agent
+                "string"
             ],
         };
 
         WebhookSenderProfileConfig copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class WebhookSenderProfileConfigEventTypeTest : TestBase
-{
-    [Theory][InlineData(WebhookSenderProfileConfigEventType.Agent)][InlineData(WebhookSenderProfileConfigEventType.Call)][InlineData(WebhookSenderProfileConfigEventType.Channel)][InlineData(WebhookSenderProfileConfigEventType.Contact)][InlineData(WebhookSenderProfileConfigEventType.Link)][InlineData(WebhookSenderProfileConfigEventType.Message)][InlineData(WebhookSenderProfileConfigEventType.Templates)]
-    public void Validation_Works(WebhookSenderProfileConfigEventType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, WebhookSenderProfileConfigEventType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(WebhookSenderProfileConfigEventType.Agent)][InlineData(WebhookSenderProfileConfigEventType.Call)][InlineData(WebhookSenderProfileConfigEventType.Channel)][InlineData(WebhookSenderProfileConfigEventType.Contact)][InlineData(WebhookSenderProfileConfigEventType.Link)][InlineData(WebhookSenderProfileConfigEventType.Message)][InlineData(WebhookSenderProfileConfigEventType.Templates)]
-    public void SerializationRoundtrip_Works(
-        WebhookSenderProfileConfigEventType rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, WebhookSenderProfileConfigEventType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookSenderProfileConfigEventType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -1,9 +1,6 @@
 using System;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
-using Calls = Sentdm.Models.Voice.Calls;
+using Sentdm.Models.Voice.Calls;
 
 namespace Sentdm.Tests.Models.Voice.Calls;
 
@@ -14,13 +11,13 @@ public class CallRecordParamsTest : TestBase
     {
 
 
-        var parameters = new Calls::CallRecordParams
+        var parameters = new CallRecordParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",Action = Calls::Action.Start,Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",Action = "start",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "call_9f2ab000-0000-4000-8000-000000000001";
-        ApiEnum<string, Calls::Action> expectedAction = Calls::Action.Start;
+        string expectedAction = "start";
         bool expectedSandbox = false;
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -37,7 +34,7 @@ public class CallRecordParamsTest : TestBase
     {
 
 
-        var parameters = new Calls::CallRecordParams
+        var parameters = new CallRecordParams
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
         };
@@ -55,7 +52,7 @@ public class CallRecordParamsTest : TestBase
     {
 
 
-        var parameters = new Calls::CallRecordParams
+        var parameters = new CallRecordParams
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
 
@@ -74,7 +71,7 @@ public class CallRecordParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        Calls::CallRecordParams parameters = new()
+        CallRecordParams parameters = new()
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001"
         };
@@ -93,7 +90,7 @@ public class CallRecordParamsTest : TestBase
     public void AddHeadersToRequest_Works()
     {
         HttpRequestMessage requestMessage = new();
-        Calls::CallRecordParams parameters = new()
+        CallRecordParams parameters = new()
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
             IdempotencyKey = "req_abc123_retry1",
@@ -114,59 +111,17 @@ public class CallRecordParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new Calls::CallRecordParams
+        var parameters = new CallRecordParams
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
-            Action = Calls::Action.Start,
+            Action = "start",
             Sandbox = false,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        Calls::CallRecordParams copied = new(parameters);
+        CallRecordParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class ActionTest : TestBase
-{
-    [Theory][InlineData(Calls::Action.Start)][InlineData(Calls::Action.Stop)]
-    public void Validation_Works(Calls::Action rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Calls::Action> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Calls::Action>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Calls::Action.Start)][InlineData(Calls::Action.Stop)]
-    public void SerializationRoundtrip_Works(Calls::Action rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Calls::Action> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Calls::Action>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Calls::Action>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Calls::Action>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

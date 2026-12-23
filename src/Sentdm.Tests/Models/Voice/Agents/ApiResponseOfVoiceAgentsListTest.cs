@@ -14,16 +14,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -41,7 +41,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -70,7 +70,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -81,7 +81,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -101,16 +101,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfVoiceAgentsListData expectedData = new VoiceAgentsList()
+        VoiceAgentsList expectedData = new()
         {
             Agents =
             [
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -128,7 +128,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -157,7 +157,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -169,7 +169,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfVoiceAgentsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -201,16 +201,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -228,7 +228,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -257,7 +257,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -268,7 +268,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -299,16 +299,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -326,7 +326,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -355,7 +355,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -366,7 +366,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -390,16 +390,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfVoiceAgentsListData expectedData = new VoiceAgentsList()
+        VoiceAgentsList expectedData = new()
         {
             Agents =
             [
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -417,7 +417,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -446,7 +446,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -458,7 +458,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfVoiceAgentsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -490,16 +490,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -517,7 +517,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -546,7 +546,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -557,7 +557,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -585,16 +585,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -612,7 +612,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -641,7 +641,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -652,7 +652,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -678,16 +678,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -705,7 +705,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -734,7 +734,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -745,7 +745,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -768,16 +768,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -795,7 +795,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -824,7 +824,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -835,7 +835,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -864,16 +864,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -891,7 +891,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -920,7 +920,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -931,7 +931,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1031,16 +1031,16 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentsList
         {
-            Data = new VoiceAgentsList()
+            Data = new()
             {
                 Agents =
                 [
                     new()
                     {
                         ID = "id",
-                        Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                        Audio = new() { SampleRate = 0 },
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Fallback = new VoiceAgentParty()
+                        Fallback = new()
                         {
                             Kind = "kind",
                             Value = "value",
@@ -1058,7 +1058,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                         Name = "name",
                         SessionType = "session_type",
                         SigningSecret = "signing_secret",
-                        Speech = new AgentVoiceAgentSpeech()
+                        Speech = new()
                         {
                             Language = "language",
                             Setting = "setting",
@@ -1087,7 +1087,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -1098,7 +1098,7 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1121,237 +1121,5 @@ public class ApiResponseOfVoiceAgentsListTest : TestBase
         ApiResponseOfVoiceAgentsList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfVoiceAgentsListDataTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentsListValidationWorks()
-    {
-        ApiResponseOfVoiceAgentsListData value = new VoiceAgentsList()
-        {
-            Agents =
-            [
-                new()
-                {
-                    ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                    Greeting = "greeting",
-                    Limits = new()
-                    {
-                        AllowedCountries =
-                        [
-                            "string"
-                        ],
-                        MaxCallSeconds = 0,
-                        MaxConcurrentCalls = 0,
-                    },
-                    Name = "name",
-                    SessionType = "session_type",
-                    SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
-                    {
-                        Language = "language",
-                        Setting = "setting",
-                        Voice = "voice",
-                    },
-                    Tools =
-                    [
-                        "string"
-                    ],
-                    Transcripts = new()
-                    {
-                        RetentionDays = 0,
-                        Store = true,
-                    },
-                    TransferTargets =
-                    [
-                        new()
-                        {
-                            Kind = "kind",
-                            Value = "value",
-                        },
-                    ],
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    WebsocketUrl = "websocket_url",
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceAgentsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentsListSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentsListData value = new VoiceAgentsList()
-        {
-            Agents =
-            [
-                new()
-                {
-                    ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                    Greeting = "greeting",
-                    Limits = new()
-                    {
-                        AllowedCountries =
-                        [
-                            "string"
-                        ],
-                        MaxCallSeconds = 0,
-                        MaxConcurrentCalls = 0,
-                    },
-                    Name = "name",
-                    SessionType = "session_type",
-                    SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
-                    {
-                        Language = "language",
-                        Setting = "setting",
-                        Voice = "voice",
-                    },
-                    Tools =
-                    [
-                        "string"
-                    ],
-                    Transcripts = new()
-                    {
-                        RetentionDays = 0,
-                        Store = true,
-                    },
-                    TransferTargets =
-                    [
-                        new()
-                        {
-                            Kind = "kind",
-                            Value = "value",
-                        },
-                    ],
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    WebsocketUrl = "websocket_url",
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfVoiceAgentsListErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfVoiceAgentsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceAgentsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -11,14 +11,14 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",PhoneNumberID = "x",
+            PhoneNumberID = "x",WabaID = "P",
         };
 
-        string expectedWabaID = "P";
         string expectedPhoneNumberID = "x";
+        string expectedWabaID = "P";
 
-        Assert.Equal(expectedWabaID, model.WabaID);
         Assert.Equal(expectedPhoneNumberID, model.PhoneNumberID);
+        Assert.Equal(expectedWabaID, model.WabaID);
     }
 
     [Fact]
@@ -26,7 +26,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",PhoneNumberID = "x",
+            PhoneNumberID = "x",WabaID = "P",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -40,18 +40,18 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",PhoneNumberID = "x",
+            PhoneNumberID = "x",WabaID = "P",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        string expectedWabaID = "P";
         string expectedPhoneNumberID = "x";
+        string expectedWabaID = "P";
 
-        Assert.Equal(expectedWabaID, deserialized.WabaID);
         Assert.Equal(expectedPhoneNumberID, deserialized.PhoneNumberID);
+        Assert.Equal(expectedWabaID, deserialized.WabaID);
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",PhoneNumberID = "x",
+            PhoneNumberID = "x",WabaID = "P",
         };
 
         model.Validate();
@@ -70,11 +70,12 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",
+
         };
 
         Assert.Null(model.PhoneNumberID);
-        Assert.False(model.RawData.ContainsKey("phone_number_id"));
+        Assert.False(model.RawData.ContainsKey("phone_number_id"));Assert.Null(model.WabaID);
+        Assert.False(model.RawData.ContainsKey("waba_id"));
 
     }
 
@@ -83,7 +84,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",
+
         };
 
         model.Validate();
@@ -94,13 +95,14 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",
 
-            PhoneNumberID = null,
+
+            PhoneNumberID = null,WabaID = null,
         };
 
         Assert.Null(model.PhoneNumberID);
-        Assert.True(model.RawData.ContainsKey("phone_number_id"));
+        Assert.True(model.RawData.ContainsKey("phone_number_id"));Assert.Null(model.WabaID);
+        Assert.True(model.RawData.ContainsKey("waba_id"));
 
     }
 
@@ -109,9 +111,9 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",
 
-            PhoneNumberID = null,
+
+            PhoneNumberID = null,WabaID = null,
         };
 
         model.Validate();
@@ -122,7 +124,7 @@ public class SenderProfileWhatsappTest : TestBase
     {
         var model = new SenderProfileWhatsapp
         {
-            WabaID = "P",PhoneNumberID = "x",
+            PhoneNumberID = "x",WabaID = "P",
         };
 
         SenderProfileWhatsapp copied = new(model);

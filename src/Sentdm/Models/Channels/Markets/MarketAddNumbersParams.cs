@@ -1,4 +1,4 @@
-using System = System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,9 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Channels.Sms;
 
 namespace Sentdm.Models.Channels.Markets;
@@ -52,13 +50,11 @@ public record class MarketAddNumbersParams : ParamsBase
         get { return this._rawBodyData.Freeze(); }
     }
 
-    public required ApiEnum<string, MarketAddNumbersParamsChannel> Channel {
-        get; init;
-    }
+    public required string Channel { get; init; }
 
     public required string Country { get; init; }
 
-    public ApiEnum<string, MarketAddNumbersParamsType>? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>
     /// The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity":
@@ -178,9 +174,9 @@ public record class MarketAddNumbersParams : ParamsBase
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
-        ApiEnum<string, MarketAddNumbersParamsChannel> channel,
+        string channel,
         string country,
-        ApiEnum<string, MarketAddNumbersParamsType> type
+        string type
     )
     {
         this._rawHeaderData = new(rawHeaderData);
@@ -197,9 +193,9 @@ public record class MarketAddNumbersParams : ParamsBase
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData,
-        ApiEnum<string, MarketAddNumbersParamsChannel> channel,
+        string channel,
         string country,
-        ApiEnum<string, MarketAddNumbersParamsType> type
+        string type
     )
     {
         return new(
@@ -236,13 +232,13 @@ public record class MarketAddNumbersParams : ParamsBase
         ) ;
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(
+        return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}/{1}/{2}/numbers",
-            this.Channel.Raw(),
+            this.Channel,
             this.Country,
-            this.Type?.Raw())
+            this.Type)
         )
         {
             Query = this.QueryString(options)
@@ -271,90 +267,4 @@ public record class MarketAddNumbersParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-[JsonConverter(typeof(MarketAddNumbersParamsChannelConverter))]
-public enum MarketAddNumbersParamsChannel
-{
-    Sms
-}
-
-sealed class MarketAddNumbersParamsChannelConverter : JsonConverter<MarketAddNumbersParamsChannel>
-{
-    public override MarketAddNumbersParamsChannel Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "sms"=>MarketAddNumbersParamsChannel.Sms,
-            _ =>(MarketAddNumbersParamsChannel)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        MarketAddNumbersParamsChannel value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            MarketAddNumbersParamsChannel.Sms=>"sms",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}
-
-[JsonConverter(typeof(MarketAddNumbersParamsTypeConverter))]
-public enum MarketAddNumbersParamsType
-{
-    Local, TollFree, ShortCode, Alphanumeric, TenDlc, Mobile, V10Dlc
-}
-
-sealed class MarketAddNumbersParamsTypeConverter : JsonConverter<MarketAddNumbersParamsType>
-{
-    public override MarketAddNumbersParamsType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "LOCAL"=>MarketAddNumbersParamsType.Local,
-            "TOLL_FREE"=>MarketAddNumbersParamsType.TollFree,
-            "SHORT_CODE"=>MarketAddNumbersParamsType.ShortCode,
-            "ALPHANUMERIC"=>MarketAddNumbersParamsType.Alphanumeric,
-            "TEN_DLC"=>MarketAddNumbersParamsType.TenDlc,
-            "MOBILE"=>MarketAddNumbersParamsType.Mobile,
-            "10DLC"=>MarketAddNumbersParamsType.V10Dlc,
-            _ =>(MarketAddNumbersParamsType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        MarketAddNumbersParamsType value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            MarketAddNumbersParamsType.Local=>"LOCAL",
-            MarketAddNumbersParamsType.TollFree=>"TOLL_FREE",
-            MarketAddNumbersParamsType.ShortCode=>"SHORT_CODE",
-            MarketAddNumbersParamsType.Alphanumeric=>"ALPHANUMERIC",
-            MarketAddNumbersParamsType.TenDlc=>"TEN_DLC",
-            MarketAddNumbersParamsType.Mobile=>"MOBILE",
-            MarketAddNumbersParamsType.V10Dlc=>"10DLC",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

@@ -12,9 +12,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -22,18 +20,27 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },StaticResource = true,Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
 
         string expectedExampleUrl = "https://example.com";
-        Location expectedLocation = new TemplateHeaderLocation()
+        TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
             Latitude = "x",
@@ -45,12 +52,21 @@ public class TemplateHeaderTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -72,9 +88,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -82,12 +96,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },StaticResource = true,Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -103,9 +126,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -113,12 +134,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },StaticResource = true,Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -128,7 +158,7 @@ public class TemplateHeaderTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedExampleUrl = "https://example.com";
-        Location expectedLocation = new TemplateHeaderLocation()
+        TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
             Latitude = "x",
@@ -140,12 +170,21 @@ public class TemplateHeaderTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -167,9 +206,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -177,12 +214,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },StaticResource = true,Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -195,9 +241,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -205,12 +249,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -226,9 +279,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -236,12 +287,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -254,9 +314,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -264,12 +322,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -288,9 +355,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -298,12 +363,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -377,9 +451,7 @@ public class TemplateHeaderTest : TestBase
     {
         var model = new TemplateHeader
         {
-            ExampleUrl = "https://example.com",Location = new TemplateHeaderLocation(
-
-            )
+            ExampleUrl = "https://example.com",Location = new()
             {
                 Address = "x",
                 Latitude = "x",
@@ -387,12 +459,21 @@ public class TemplateHeaderTest : TestBase
                 Name = "x",
             },StaticResource = true,Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -400,54 +481,5 @@ public class TemplateHeaderTest : TestBase
         TemplateHeader copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class LocationTest : TestBase
-{
-    [Fact]
-    public void TemplateHeaderValidationWorks()
-    {
-        Location value = new TemplateHeaderLocation()
-        {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Location value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplateHeaderSerializationRoundtripWorks()
-    {
-        Location value = new TemplateHeaderLocation()
-        {
-            Address = "x",
-            Latitude = "x",
-            Longitude = "x",
-            Name = "x",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Location value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Location>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

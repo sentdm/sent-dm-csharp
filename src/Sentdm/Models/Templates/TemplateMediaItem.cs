@@ -1,11 +1,9 @@
-using System = System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Templates;
 
@@ -16,36 +14,42 @@ namespace Sentdm.Models.Templates;
 public sealed record class TemplateMediaItem : JsonModel
 {
     /// <summary>
-    /// Public HTTPS URL with a DNS hostname. IP literals are refused.
-    /// </summary>
-    public required string Url {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "url"
-            );
-        }
-        init { this._rawData.Set("url", value); }
-    }
-
-    /// <summary>
     /// Optional, case-insensitive: image, video, document or contact.
     /// </summary>
-    public ApiEnum<string, MediaType>? MediaType {
+    public string? MediaType {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, MediaType>>(
+            return this._rawData.GetNullableClass<string>(
                 "mediaType"
             );
         }
         init { this._rawData.Set("mediaType", value); }
     }
 
+    /// <summary>
+    /// Public HTTPS URL with a DNS hostname. IP literals are refused.
+    /// </summary>
+    public string? Url {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "url"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("url", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.MediaType;
         _ = this.Url;
-        this.MediaType?.Validate();
     }
 
     public TemplateMediaItem ()
@@ -73,10 +77,6 @@ public sealed record class TemplateMediaItem : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public TemplateMediaItem (string url) : this()
-    { this.Url = url; }
 }
 
 class TemplateMediaItemFromRaw : IFromRawJson<TemplateMediaItem>
@@ -86,46 +86,4 @@ class TemplateMediaItemFromRaw : IFromRawJson<TemplateMediaItem>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>TemplateMediaItem.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// Optional, case-insensitive: image, video, document or contact.
-/// </summary>
-[JsonConverter(typeof(MediaTypeConverter))]
-public enum MediaType
-{
-    Image, Video, Document, Contact
-}sealed class MediaTypeConverter : JsonConverter<MediaType>
-{
-    public override MediaType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "image"=>MediaType.Image,
-            "video"=>MediaType.Video,
-            "document"=>MediaType.Document,
-            "contact"=>MediaType.Contact,
-            _ =>(MediaType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, MediaType value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            MediaType.Image=>"image",
-            MediaType.Video=>"video",
-            MediaType.Document=>"document",
-            MediaType.Contact=>"contact",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

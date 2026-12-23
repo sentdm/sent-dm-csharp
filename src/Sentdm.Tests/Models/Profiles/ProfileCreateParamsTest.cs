@@ -2,7 +2,6 @@ using System;
 using System.Net.Http;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Profiles;
 
 namespace Sentdm.Tests.Models.Profiles;
@@ -16,7 +15,7 @@ public class ProfileCreateParamsTest : TestBase
 
         var parameters = new ProfileCreateParams
         {
-            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new BillingContactInfo(
+            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
             {
@@ -24,7 +23,7 @@ public class ProfileCreateParamsTest : TestBase
                 Name = "Acme Corp",
                 Address = "123 Main Street, New York, NY 10001, US",
                 Phone = "+12025551234",
-            },BillingModel = BillingModel.Profile,Brand = new BrandsBrandData()
+            },BillingModel = "profile",Brand = new()
             {
                 Compliance = new()
                 {
@@ -51,7 +50,7 @@ public class ProfileCreateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -65,7 +64,15 @@ public class ProfileCreateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,Name = "Sales Team",PaymentDetails = null,Sandbox = false,ShortName = "SALES",WhatsappBusinessAccount = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
+            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,Name = "Sales Team",PaymentDetails = new(
+
+            )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },Sandbox = false,ShortName = "SALES",WhatsappBusinessAccount = new(
 
             )
             {
@@ -75,15 +82,15 @@ public class ProfileCreateParamsTest : TestBase
             },IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        BillingContact expectedBillingContact = new BillingContactInfo()
+        BillingContactInfo expectedBillingContact = new()
         {
             Email = "billing@acmecorp.com",
             Name = "Acme Corp",
             Address = "123 Main Street, New York, NY 10001, US",
             Phone = "+12025551234",
         };
-        ApiEnum<string, BillingModel> expectedBillingModel = BillingModel.Profile;
-        Brand expectedBrand = new BrandsBrandData()
+        string expectedBillingModel = "profile";
+        BrandsBrandData expectedBrand = new()
         {
             Compliance = new()
             {
@@ -110,7 +117,7 @@ public class ProfileCreateParamsTest : TestBase
                 PhoneCountryCode = "1",
                 Role = "CEO",
             },
-            Business = new BrandBusinessInfo()
+            Business = new()
             {
                 City = "New York",
                 Country = "US",
@@ -130,11 +137,16 @@ public class ProfileCreateParamsTest : TestBase
         bool expectedInheritTcrBrand = false;
         bool expectedInheritTcrCampaign = false;
         string expectedName = "Sales Team";
+        PaymentDetails expectedPaymentDetails = new()
+        {
+            CardNumber = "3216699102256101",
+            Cvc = "3216",
+            Expiry = "11/66",
+            ZipCode = "x",
+        };
         bool expectedSandbox = false;
         string expectedShortName = "SALES";
-        WhatsappBusinessAccount expectedWhatsappBusinessAccount = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
-
-        )
+        WhatsappBusinessAccount expectedWhatsappBusinessAccount = new()
         {
             AccessToken = "EAAxxxxxxxxxxxxxxx",
             WabaID = "123456789012345",
@@ -155,7 +167,7 @@ public class ProfileCreateParamsTest : TestBase
         Assert.Equal(expectedInheritTcrCampaign, parameters.InheritTcrCampaign);
         Assert.Null(parameters.InheritTemplates);
         Assert.Equal(expectedName, parameters.Name);
-        Assert.Null(parameters.PaymentDetails);
+        Assert.Equal(expectedPaymentDetails, parameters.PaymentDetails);
         Assert.Equal(expectedSandbox, parameters.Sandbox);
         Assert.Equal(expectedShortName, parameters.ShortName);
         Assert.Equal(expectedWhatsappBusinessAccount, parameters.WhatsappBusinessAccount);
@@ -170,7 +182,7 @@ public class ProfileCreateParamsTest : TestBase
 
         var parameters = new ProfileCreateParams
         {
-            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new BillingContactInfo(
+            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
             {
@@ -178,7 +190,7 @@ public class ProfileCreateParamsTest : TestBase
                 Name = "Acme Corp",
                 Address = "123 Main Street, New York, NY 10001, US",
                 Phone = "+12025551234",
-            },BillingModel = BillingModel.Profile,Brand = new BrandsBrandData()
+            },BillingModel = "profile",Brand = new()
             {
                 Compliance = new()
                 {
@@ -205,7 +217,7 @@ public class ProfileCreateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -219,9 +231,15 @@ public class ProfileCreateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,PaymentDetails = null,ShortName = "SALES",WhatsappBusinessAccount = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
+            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,PaymentDetails = new(
 
             )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },ShortName = "SALES",WhatsappBusinessAccount = new()
             {
                 AccessToken = "EAAxxxxxxxxxxxxxxx",
                 WabaID = "123456789012345",
@@ -244,7 +262,7 @@ public class ProfileCreateParamsTest : TestBase
 
         var parameters = new ProfileCreateParams
         {
-            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new BillingContactInfo(
+            AllowContactSharing = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
             {
@@ -252,7 +270,7 @@ public class ProfileCreateParamsTest : TestBase
                 Name = "Acme Corp",
                 Address = "123 Main Street, New York, NY 10001, US",
                 Phone = "+12025551234",
-            },BillingModel = BillingModel.Profile,Brand = new BrandsBrandData()
+            },BillingModel = "profile",Brand = new()
             {
                 Compliance = new()
                 {
@@ -279,7 +297,7 @@ public class ProfileCreateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -293,9 +311,15 @@ public class ProfileCreateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,PaymentDetails = null,ShortName = "SALES",WhatsappBusinessAccount = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
+            },Description = "Sales department sender profile",Icon = "https://example.com/sales-icon.png",InheritContacts = null,InheritTcrBrand = false,InheritTcrCampaign = false,InheritTemplates = null,PaymentDetails = new(
 
             )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },ShortName = "SALES",WhatsappBusinessAccount = new()
             {
                 AccessToken = "EAAxxxxxxxxxxxxxxx",
                 WabaID = "123456789012345",
@@ -415,15 +439,15 @@ public class ProfileCreateParamsTest : TestBase
         {
             AllowContactSharing = null,
             AllowTemplateSharing = null,
-            BillingContact = new BillingContactInfo()
+            BillingContact = new()
             {
                 Email = "billing@acmecorp.com",
                 Name = "Acme Corp",
                 Address = "123 Main Street, New York, NY 10001, US",
                 Phone = "+12025551234",
             },
-            BillingModel = BillingModel.Profile,
-            Brand = new BrandsBrandData()
+            BillingModel = "profile",
+            Brand = new()
             {
                 Compliance = new()
                 {
@@ -450,7 +474,7 @@ public class ProfileCreateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -472,12 +496,16 @@ public class ProfileCreateParamsTest : TestBase
             InheritTcrCampaign = false,
             InheritTemplates = null,
             Name = "Sales Team",
-            PaymentDetails = null,
+            PaymentDetails = new()
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },
             Sandbox = false,
             ShortName = "SALES",
-            WhatsappBusinessAccount = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
-
-            )
+            WhatsappBusinessAccount = new()
             {
                 AccessToken = "EAAxxxxxxxxxxxxxxx",
                 WabaID = "123456789012345",
@@ -493,333 +521,19 @@ public class ProfileCreateParamsTest : TestBase
     }
 }
 
-public class BillingContactTest : TestBase
-{
-    [Fact]
-    public void InfoValidationWorks()
-    {
-        BillingContact value = new BillingContactInfo()
-        {
-            Email = "dev@stainless.com",
-            Name = "x",
-            Address = "address",
-            Phone = "phone",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        BillingContact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void InfoSerializationRoundtripWorks()
-    {
-        BillingContact value = new BillingContactInfo()
-        {
-            Email = "dev@stainless.com",
-            Name = "x",
-            Address = "address",
-            Phone = "phone",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BillingContact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        BillingContact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BillingContact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class BillingModelTest : TestBase
-{
-    [Theory][InlineData(BillingModel.Profile)][InlineData(BillingModel.Organization)][InlineData(BillingModel.ProfileAndOrganization)]
-    public void Validation_Works(BillingModel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BillingModel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BillingModel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(BillingModel.Profile)][InlineData(BillingModel.Organization)][InlineData(BillingModel.ProfileAndOrganization)]
-    public void SerializationRoundtrip_Works(BillingModel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BillingModel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BillingModel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BillingModel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BillingModel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class BrandTest : TestBase
-{
-    [Fact]
-    public void BrandsBrandDataValidationWorks()
-    {
-        Brand value = new BrandsBrandData()
-        {
-            Compliance = new()
-            {
-                BrandRelationship = TcrBrandRelationship.BasicAccount,
-                Vertical = TcrVertical.Professional,
-                DestinationCountries =
-                [
-                    new()
-                    {
-                        ID = "id",
-                        IsMain = true,
-                    },
-                ],
-                IsTcrApplication = true,
-                Notes = "notes",
-                PhoneNumberPrefix = "phoneNumberPrefix",
-            },
-            Contact = new()
-            {
-                Name = "x",
-                BusinessName = "businessName",
-                Email = "dev@stainless.com",
-                Phone = "phone",
-                PhoneCountryCode = "phoneCountryCode",
-                Role = "role",
-            },
-            Business = new BrandBusinessInfo()
-            {
-                City = "city",
-                Country = "country",
-                CountryOfRegistration = "countryOfRegistration",
-                EntityType = EntityType.PrivateProfit,
-                LegalName = "legalName",
-                PostalCode = "postalCode",
-                State = "state",
-                Street = "street",
-                TaxID = "taxId",
-                TaxIDType = "taxIdType",
-                Url = "https://example.com",
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Brand value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandsBrandDataSerializationRoundtripWorks()
-    {
-        Brand value = new BrandsBrandData()
-        {
-            Compliance = new()
-            {
-                BrandRelationship = TcrBrandRelationship.BasicAccount,
-                Vertical = TcrVertical.Professional,
-                DestinationCountries =
-                [
-                    new()
-                    {
-                        ID = "id",
-                        IsMain = true,
-                    },
-                ],
-                IsTcrApplication = true,
-                Notes = "notes",
-                PhoneNumberPrefix = "phoneNumberPrefix",
-            },
-            Contact = new()
-            {
-                Name = "x",
-                BusinessName = "businessName",
-                Email = "dev@stainless.com",
-                Phone = "phone",
-                PhoneCountryCode = "phoneCountryCode",
-                Role = "role",
-            },
-            Business = new BrandBusinessInfo()
-            {
-                City = "city",
-                Country = "country",
-                CountryOfRegistration = "countryOfRegistration",
-                EntityType = EntityType.PrivateProfit,
-                LegalName = "legalName",
-                PostalCode = "postalCode",
-                State = "state",
-                Street = "street",
-                TaxID = "taxId",
-                TaxIDType = "taxIdType",
-                Url = "https://example.com",
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Brand>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Brand value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Brand>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class PaymentDetailsTest : TestBase
-{
-    [Fact]
-    public void PaymentDetailsValidationWorks()
-    {
-        PaymentDetails value = new ProfilePaymentDetails()
-        {
-            CardNumber = "3216699102256101",
-            Cvc = "3216",
-            Expiry = "11/66",
-            ZipCode = "x",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        PaymentDetails value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void PaymentDetailsSerializationRoundtripWorks()
-    {
-        PaymentDetails value = new ProfilePaymentDetails()
-        {
-            CardNumber = "3216699102256101",
-            Cvc = "3216",
-            Expiry = "11/66",
-            ZipCode = "x",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentDetails>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        PaymentDetails value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentDetails>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
 public class WhatsappBusinessAccountTest : TestBase
-{
-    [Fact]
-    public void SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentialsValidationWorks(
-
-    )
-    {
-        WhatsappBusinessAccount value = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
-
-        )
-        {
-            AccessToken = "x",
-            WabaID = "x",
-            PhoneNumberID = "phone_number_id",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        WhatsappBusinessAccount value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentialsSerializationRoundtripWorks(
-
-    )
-    {
-        WhatsappBusinessAccount value = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials(
-
-        )
-        {
-            AccessToken = "x",
-            WabaID = "x",
-            PhoneNumberID = "phone_number_id",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappBusinessAccount>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        WhatsappBusinessAccount value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WhatsappBusinessAccount>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentialsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",PhoneNumberID = "phone_number_id",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",PhoneNumberID = "987654321098765",
         };
 
-        string expectedAccessToken = "x";
-        string expectedWabaID = "x";
-        string expectedPhoneNumberID = "phone_number_id";
+        string expectedAccessToken = "EAAxxxxxxxxxxxxxxx";
+        string expectedWabaID = "123456789012345";
+        string expectedPhoneNumberID = "987654321098765";
 
         Assert.Equal(expectedAccessToken, model.AccessToken);
         Assert.Equal(expectedWabaID, model.WabaID);
@@ -829,13 +543,13 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",PhoneNumberID = "phone_number_id",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",PhoneNumberID = "987654321098765",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WhatsappBusinessAccount>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -843,18 +557,18 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",PhoneNumberID = "phone_number_id",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",PhoneNumberID = "987654321098765",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WhatsappBusinessAccount>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        string expectedAccessToken = "x";
-        string expectedWabaID = "x";
-        string expectedPhoneNumberID = "phone_number_id";
+        string expectedAccessToken = "EAAxxxxxxxxxxxxxxx";
+        string expectedWabaID = "123456789012345";
+        string expectedPhoneNumberID = "987654321098765";
 
         Assert.Equal(expectedAccessToken, deserialized.AccessToken);
         Assert.Equal(expectedWabaID, deserialized.WabaID);
@@ -864,9 +578,9 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",PhoneNumberID = "phone_number_id",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",PhoneNumberID = "987654321098765",
         };
 
         model.Validate();
@@ -875,9 +589,9 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",
         };
 
         Assert.Null(model.PhoneNumberID);
@@ -888,9 +602,9 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",
         };
 
         model.Validate();
@@ -899,9 +613,9 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",
 
             PhoneNumberID = null,
         };
@@ -914,9 +628,9 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",
 
             PhoneNumberID = null,
         };
@@ -927,12 +641,12 @@ public class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusines
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials
+        var model = new WhatsappBusinessAccount
         {
-            AccessToken = "x",WabaID = "x",PhoneNumberID = "phone_number_id",
+            AccessToken = "EAAxxxxxxxxxxxxxxx",WabaID = "123456789012345",PhoneNumberID = "987654321098765",
         };
 
-        SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials copied = new(model);
+        WhatsappBusinessAccount copied = new(model);
 
         Assert.Equal(model, copied);
     }

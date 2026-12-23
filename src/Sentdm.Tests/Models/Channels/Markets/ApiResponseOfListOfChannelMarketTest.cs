@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels.Markets;
-using Sentdm.Models.Channels.Sms;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Channels.Markets;
@@ -19,7 +18,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -63,7 +62,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -87,7 +86,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
         [
             new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -132,7 +131,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 Status = Status.Provisioning,
             },
         ];
-        ApiResponseOfListOfChannelMarketError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -173,7 +172,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -217,7 +216,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -252,7 +251,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -296,7 +295,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -324,7 +323,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
         [
             new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -369,7 +368,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                 Status = Status.Provisioning,
             },
         ];
-        ApiResponseOfListOfChannelMarketError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -410,7 +409,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -454,7 +453,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -486,7 +485,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -530,7 +529,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -560,7 +559,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -604,7 +603,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -631,7 +630,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -675,7 +674,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -708,7 +707,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -752,7 +751,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -856,7 +855,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -900,7 +899,7 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
                     ReasonCode = "reason_code",
                     Status = Status.Provisioning,
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -923,66 +922,5 @@ public class ApiResponseOfListOfChannelMarketTest : TestBase
         ApiResponseOfListOfChannelMarket copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfListOfChannelMarketErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfListOfChannelMarketError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfListOfChannelMarketError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfListOfChannelMarketError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarketError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfListOfChannelMarketError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfChannelMarketError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

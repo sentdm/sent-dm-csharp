@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels.Sms.TenDlc;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Channels.Sms.TenDlc;
 
@@ -20,7 +20,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -47,7 +47,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") }
             },
         ];
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -60,7 +60,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -96,7 +96,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -133,7 +133,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -164,7 +164,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") }
             },
         ];
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -177,7 +177,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -213,7 +213,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -247,7 +247,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -279,7 +279,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -308,7 +308,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -343,7 +343,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -449,7 +449,7 @@ public class TenDlcListCampaignsResponseTest : TestBase
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") }
                 },
-            ],Error = new Webhooks::ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -472,66 +472,5 @@ public class TenDlcListCampaignsResponseTest : TestBase
         TenDlcListCampaignsResponse copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

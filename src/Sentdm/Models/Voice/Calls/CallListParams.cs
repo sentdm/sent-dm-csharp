@@ -4,9 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Voice.Calls;
 
@@ -41,10 +39,10 @@ public record class CallListParams : ParamsBase
     /// Optional direction filter: outbound for calls placed from your app, inbound
     /// for calls to one of your numbers
     /// </summary>
-    public ApiEnum<string, Direction>? Direction {
+    public string? Direction {
         get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<ApiEnum<string, Direction>>(
+            return this._rawQueryData.GetNullableClass<string>(
                 "direction"
             );
         }
@@ -74,10 +72,10 @@ public record class CallListParams : ParamsBase
     /// Optional mode filter: inapp for calls routed by your number's callback URL,
     /// agent for calls one of your voice agents answered
     /// </summary>
-    public ApiEnum<string, Mode>? Mode {
+    public string? Mode {
         get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<ApiEnum<string, Mode>>(
+            return this._rawQueryData.GetNullableClass<string>(
                 "mode"
             );
         }
@@ -146,10 +144,10 @@ public record class CallListParams : ParamsBase
     /// Optional status filter: initiated, ringing, answered, completed, failed,
     /// no_answer or rejected
     /// </summary>
-    public ApiEnum<string, Status>? Status {
+    public string? Status {
         get {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<ApiEnum<string, Status>>(
+            return this._rawQueryData.GetNullableClass<string>(
                 "status"
             );
         }
@@ -274,133 +272,4 @@ public record class CallListParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-/// <summary>
-/// Optional direction filter: outbound for calls placed from your app, inbound for
-/// calls to one of your numbers
-/// </summary>
-[JsonConverter(typeof(DirectionConverter))]
-public enum Direction
-{
-    Outbound, Inbound
-}
-
-sealed class DirectionConverter : JsonConverter<Direction>
-{
-    public override Direction Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "outbound"=>Direction.Outbound,
-            "inbound"=>Direction.Inbound,
-            _ =>(Direction)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Direction value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Direction.Outbound=>"outbound",
-            Direction.Inbound=>"inbound",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}
-
-/// <summary>
-/// Optional mode filter: inapp for calls routed by your number's callback URL, agent
-/// for calls one of your voice agents answered
-/// </summary>
-[JsonConverter(typeof(ModeConverter))]
-public enum Mode
-{
-    Inapp, Agent
-}
-
-sealed class ModeConverter : JsonConverter<Mode>
-{
-    public override Mode Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        { "inapp"=>Mode.Inapp, "agent"=>Mode.Agent, _ =>(Mode)(-1) };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Mode value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Mode.Inapp=>"inapp",
-            Mode.Agent=>"agent",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}
-
-/// <summary>
-/// Optional status filter: initiated, ringing, answered, completed, failed, no_answer
-/// or rejected
-/// </summary>
-[JsonConverter(typeof(StatusConverter))]
-public enum Status
-{
-    Initiated, Ringing, Answered, Completed, Failed, NoAnswer, Rejected
-}
-
-sealed class StatusConverter : JsonConverter<Status>
-{
-    public override Status Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "INITIATED"=>Status.Initiated,
-            "RINGING"=>Status.Ringing,
-            "ANSWERED"=>Status.Answered,
-            "COMPLETED"=>Status.Completed,
-            "FAILED"=>Status.Failed,
-            "NO_ANSWER"=>Status.NoAnswer,
-            "REJECTED"=>Status.Rejected,
-            _ =>(Status)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Status value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Status.Initiated=>"INITIATED",
-            Status.Ringing=>"RINGING",
-            Status.Answered=>"ANSWERED",
-            Status.Completed=>"COMPLETED",
-            Status.Failed=>"FAILED",
-            Status.NoAnswer=>"NO_ANSWER",
-            Status.Rejected=>"REJECTED",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

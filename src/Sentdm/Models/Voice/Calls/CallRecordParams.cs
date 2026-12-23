@@ -5,9 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Voice.Calls;
 
@@ -33,10 +31,10 @@ public record class CallRecordParams : ParamsBase
     /// <summary>
     /// start or stop, trimmed and matched ignoring case.
     /// </summary>
-    public ApiEnum<string, global::Sentdm.Models.Voice.Calls.Action>? Action {
+    public string? Action {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, global::Sentdm.Models.Voice.Calls.Action>>(
+            return this._rawBodyData.GetNullableClass<string>(
                 "action"
             );
         }
@@ -214,46 +212,4 @@ public record class CallRecordParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-/// <summary>
-/// start or stop, trimmed and matched ignoring case.
-/// </summary>
-[JsonConverter(typeof(ActionConverter))]
-public enum Action
-{
-    Start, Stop
-}
-
-sealed class ActionConverter : JsonConverter<global::Sentdm.Models.Voice.Calls.Action>
-{
-    public override global::Sentdm.Models.Voice.Calls.Action Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "start"=>global::Sentdm.Models.Voice.Calls.Action.Start,
-            "stop"=>global::Sentdm.Models.Voice.Calls.Action.Stop,
-            _ =>(global::Sentdm.Models.Voice.Calls.Action)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Sentdm.Models.Voice.Calls.Action value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            global::Sentdm.Models.Voice.Calls.Action.Start=>"start",
-            global::Sentdm.Models.Voice.Calls.Action.Stop=>"stop",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

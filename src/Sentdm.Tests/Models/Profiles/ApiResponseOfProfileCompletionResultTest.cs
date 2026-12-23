@@ -14,11 +14,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -38,16 +38,12 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfProfileCompletionResultData expectedData = new ProfileCompletionResult(
-
-        )
+        ProfileCompletionResult expectedData = new()
         {
             Message = "message",
             Status = "status",
         };
-        ApiResponseOfProfileCompletionResultError expectedError = new ErrorDetail(
-
-        )
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -79,11 +75,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -114,11 +110,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -142,16 +138,12 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResult>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfProfileCompletionResultData expectedData = new ProfileCompletionResult(
-
-        )
+        ProfileCompletionResult expectedData = new()
         {
             Message = "message",
             Status = "status",
         };
-        ApiResponseOfProfileCompletionResultError expectedError = new ErrorDetail(
-
-        )
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -183,11 +175,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -215,11 +207,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -245,11 +237,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -272,11 +264,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -305,11 +297,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -409,11 +401,11 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
     {
         var model = new ApiResponseOfProfileCompletionResult
         {
-            Data = new ProfileCompletionResult()
+            Data = new()
             {
                 Message = "message",
                 Status = "status",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -436,115 +428,5 @@ public class ApiResponseOfProfileCompletionResultTest : TestBase
         ApiResponseOfProfileCompletionResult copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfProfileCompletionResultDataTest : TestBase
-{
-    [Fact]
-    public void ProfileCompletionResultValidationWorks()
-    {
-        ApiResponseOfProfileCompletionResultData value = new ProfileCompletionResult(
-
-        )
-        {
-            Message = "message",
-            Status = "status",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfProfileCompletionResultData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ProfileCompletionResultSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileCompletionResultData value = new ProfileCompletionResult(
-
-        )
-        {
-            Message = "message",
-            Status = "status",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResultData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileCompletionResultData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResultData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfProfileCompletionResultErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfProfileCompletionResultError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfProfileCompletionResultError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileCompletionResultError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResultError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileCompletionResultError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileCompletionResultError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

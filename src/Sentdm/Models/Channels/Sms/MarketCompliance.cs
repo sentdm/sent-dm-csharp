@@ -884,15 +884,15 @@ public sealed record class UseCase : JsonModel
     /// At most five across the campaign, and at least two when a high-volume campaign
     /// has a single use case.
     /// </summary>
-    public required IReadOnlyList<string> SampleMessages {
+    public required IReadOnlyList<JsonElement> SampleMessages {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<string>>(
+            return this._rawData.GetNotNullStruct<ImmutableArray<JsonElement>>(
                 "sample_messages"
             );
         }
         init {
-            this._rawData.Set<ImmutableArray<string>>(
+            this._rawData.Set<ImmutableArray<JsonElement>>(
                 "sample_messages",
                 ImmutableArray.ToImmutableArray(value)
             );

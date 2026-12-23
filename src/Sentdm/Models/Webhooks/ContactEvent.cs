@@ -1,11 +1,9 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Webhooks;
 
@@ -51,7 +49,22 @@ public sealed record class ContactEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Body of a contact.opt_in, contact.opt_out, contact.help or contact.custom_keyword
+    /// event. Delivered when a contact signals a consent change, asks for help,
+    /// or sends one of your own auto-reply keywords.              These events state
+    /// the signal outright, so you do not have to recognise keywords in the text
+    /// of a message.received event. They also cover cases that produce no inbound
+    /// message at all, such as a network handling an opt-out on your behalf.
+    ///           Two of the four change consent and two do not: contact.help and
+    /// contact.custom_keyword report the state the contact already had. Read opt_out
+    /// for the state and the envelope's event for what happened, rather than inferring
+    /// one from the other.              Fields are ordered identity → resulting state
+    /// → provenance → join keys. The two parties are from and to. Note that the message
+    /// family has not moved to those names yet — message.received still calls the
+    /// same two parties inbound_number and outbound_number. Nothing here restates
+    /// the envelope: which signal occurred is the envelope's event, and when it
+    /// was emitted is its timestamp. Retries carry the same X-Webhook-Event-ID header,
+    /// which is what to deduplicate on.
     /// </summary>
     public ContactEventPayload? Payload {
         get {
@@ -141,240 +154,4 @@ class ContactEventFromRaw : IFromRawJson<ContactEvent>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>ContactEvent.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// The event-specific body.
-/// </summary>
-[JsonConverter(typeof(ContactEventPayloadConverter))]
-public record class ContactEventPayload : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public ContactEventPayload (
-        WebhookContactEventPayload value, JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ContactEventPayload (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="WebhookContactEventPayload"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickContactEvent(out var value)) {
-///     // `value` is of type `WebhookContactEventPayload`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickContactEvent(
-        [NotNullWhen(true)] out WebhookContactEventPayload? value
-    )
-    {
-        value =this.Value as WebhookContactEventPayload ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (WebhookContactEventPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<WebhookContactEventPayload> contactEvent,
-        Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case WebhookContactEventPayload value:
-                contactEvent(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of ContactEventPayload");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (WebhookContactEventPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (
-        Func<WebhookContactEventPayload, T> contactEvent,
-        Func<JsonElement, T> jsonElement
-    )
-    {
-        return this.Value switch
-        {
-            WebhookContactEventPayload value=>contactEvent(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of ContactEventPayload")
-        } ;
-    }
-
-    public static implicit operator ContactEventPayload (
-        WebhookContactEventPayload value
-    )=> new(value) ;
-
-    public static implicit operator ContactEventPayload (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of ContactEventPayload");
-        }
-        this.Switch((contactEvent) => contactEvent.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(ContactEventPayload? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { WebhookContactEventPayload _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}sealed class ContactEventPayloadConverter : JsonConverter<ContactEventPayload?>
-{
-    public override ContactEventPayload? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<WebhookContactEventPayload>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        ContactEventPayload? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
 }

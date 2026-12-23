@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
+using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
 
 namespace Sentdm.Tests.Models.Profiles.Campaigns;
@@ -14,7 +14,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
             [
                 new()
                 {
@@ -52,7 +52,7 @@ public class BrandCampaignTest : TestBase
         string expectedOptoutKeywords = "optoutKeywords";
         string expectedOptoutMessage = "optoutMessage";
         string expectedPrivacyPolicyLink = "privacyPolicyLink";
-        ApiEnum<string, Status> expectedStatus = Status.SentCreated;
+        ApiEnum<string, TcrCampaignStatus> expectedStatus = TcrCampaignStatus.SentCreated;
         DateTimeOffset expectedSubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedSubmittedToTcr = true;
         string expectedTcrCampaignID = "tcrCampaignId";
@@ -120,7 +120,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
             [
                 new()
                 {
@@ -149,7 +149,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
             [
                 new()
                 {
@@ -191,7 +191,7 @@ public class BrandCampaignTest : TestBase
         string expectedOptoutKeywords = "optoutKeywords";
         string expectedOptoutMessage = "optoutMessage";
         string expectedPrivacyPolicyLink = "privacyPolicyLink";
-        ApiEnum<string, Status> expectedStatus = Status.SentCreated;
+        ApiEnum<string, TcrCampaignStatus> expectedStatus = TcrCampaignStatus.SentCreated;
         DateTimeOffset expectedSubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedSubmittedToTcr = true;
         string expectedTcrCampaignID = "tcrCampaignId";
@@ -259,7 +259,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
             [
                 new()
                 {
@@ -285,7 +285,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
+            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
         };
 
         Assert.Null(model.ID);
@@ -307,7 +307,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
+            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
         };
 
         model.Validate();
@@ -318,7 +318,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
+            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
 
             // Null should be interpreted as omitted for these properties
             ID = null,CreatedAt = null,CustomerID = null,Description = null,HasSubmissionTransaction = null,IsInherited = null,Name = null,SubmittedToTcr = null,Type = null,UseCases = null,
@@ -343,7 +343,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
+            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",MessageFlow = "messageFlow",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Volume = "volume",
 
             // Null should be interpreted as omitted for these properties
             ID = null,CreatedAt = null,CustomerID = null,Description = null,HasSubmissionTransaction = null,IsInherited = null,Name = null,SubmittedToTcr = null,Type = null,UseCases = null,
@@ -507,7 +507,7 @@ public class BrandCampaignTest : TestBase
     {
         var model = new BrandCampaign
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = Status.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Cost = 0,CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",DcaElectionsComplete = true,DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Description = "description",HasSubmissionTransaction = true,HelpKeywords = "helpKeywords",HelpMessage = "helpMessage",IsInherited = true,MessageFlow = "messageFlow",Name = "name",OptinKeywords = "optinKeywords",OptinMessage = "optinMessage",OptoutKeywords = "optoutKeywords",OptoutMessage = "optoutMessage",PrivacyPolicyLink = "privacyPolicyLink",Status = TcrCampaignStatus.SentCreated,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrCampaignID = "tcrCampaignId",TcrSyncError = "tcrSyncError",TermsAndConditionsLink = "termsAndConditionsLink",Type = "type",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),UseCases =
             [
                 new()
                 {
@@ -528,47 +528,5 @@ public class BrandCampaignTest : TestBase
         BrandCampaign copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class StatusTest : TestBase
-{
-    [Theory][InlineData(Status.SentCreated)][InlineData(Status.Active)][InlineData(Status.Expired)]
-    public void Validation_Works(Status rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Status.SentCreated)][InlineData(Status.Active)][InlineData(Status.Expired)]
-    public void SerializationRoundtrip_Works(Status rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

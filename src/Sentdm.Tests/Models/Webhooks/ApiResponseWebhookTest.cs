@@ -13,7 +13,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -58,7 +58,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -78,7 +78,7 @@ public class ApiResponseWebhookTest : TestBase
             },Success = true,
         };
 
-        ApiResponseWebhookData expectedData = new WebhookResponse()
+        WebhookResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -122,7 +122,7 @@ public class ApiResponseWebhookTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WebhookVersion = 0,
         };
-        ApiResponseWebhookError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -154,7 +154,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -199,7 +199,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -230,7 +230,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -275,7 +275,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -299,7 +299,7 @@ public class ApiResponseWebhookTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseWebhook>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseWebhookData expectedData = new WebhookResponse()
+        WebhookResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -343,7 +343,7 @@ public class ApiResponseWebhookTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WebhookVersion = 0,
         };
-        ApiResponseWebhookError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -375,7 +375,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -420,7 +420,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -448,7 +448,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -493,7 +493,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -519,7 +519,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -564,7 +564,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -587,7 +587,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -632,7 +632,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -661,7 +661,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -706,7 +706,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -806,7 +806,7 @@ public class ApiResponseWebhookTest : TestBase
     {
         var model = new ApiResponseWebhook
         {
-            Data = new WebhookResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -851,7 +851,7 @@ public class ApiResponseWebhookTest : TestBase
                 TimeoutSeconds = 0,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebhookVersion = 0,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -874,189 +874,5 @@ public class ApiResponseWebhookTest : TestBase
         ApiResponseWebhook copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseWebhookDataTest : TestBase
-{
-    [Fact]
-    public void WebhookResponseValidationWorks()
-    {
-        ApiResponseWebhookData value = new WebhookResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ConsecutiveFailures = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DisplayName = "display_name",
-            EndpointUrl = "endpoint_url",
-            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            EventTypes =
-            [
-                "string"
-            ],
-            IsActive = true,
-            IsInheritable = true,
-            LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            RetryCount = 0,
-            SenderProfile = new()
-            {
-                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
-                EventTypes =
-                [
-                    "string"
-                ],
-            },
-            SigningSecret = "signing_secret",
-            TimeoutSeconds = 0,
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebhookVersion = 0,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseWebhookData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void WebhookResponseSerializationRoundtripWorks()
-    {
-        ApiResponseWebhookData value = new WebhookResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ConsecutiveFailures = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DisplayName = "display_name",
-            EndpointUrl = "endpoint_url",
-            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            EventTypes =
-            [
-                "string"
-            ],
-            IsActive = true,
-            IsInheritable = true,
-            LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            RetryCount = 0,
-            SenderProfile = new()
-            {
-                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-                {
-                    { "foo",
-                    [
-                        "string"
-                    ] },
-                },
-                EventTypes =
-                [
-                    "string"
-                ],
-            },
-            SigningSecret = "signing_secret",
-            TimeoutSeconds = 0,
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebhookVersion = 0,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseWebhookData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseWebhookData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseWebhookData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseWebhookErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseWebhookError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseWebhookError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseWebhookError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseWebhookError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseWebhookError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseWebhookError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

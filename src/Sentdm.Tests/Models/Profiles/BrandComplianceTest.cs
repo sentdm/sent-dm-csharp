@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Profiles;
 
 namespace Sentdm.Tests.Models.Profiles;
@@ -13,17 +12,17 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,DestinationCountries =
+            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
             [
                 new()
                 {
                     ID = "id",
                     IsMain = true,
                 },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
-        ApiEnum<string, BrandRelationship> expectedBrandRelationship = BrandRelationship.BasicAccount;
+        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship = TcrBrandRelationship.BasicAccount;
         List<DestinationCountry> expectedDestinationCountries =
         [
             new()
@@ -36,7 +35,7 @@ public class BrandComplianceTest : TestBase
         string expectedNotes = "notes";
         string expectedPhoneNumberPrefix = "phone_number_prefix";
         string expectedPrimaryUseCase = "primary_use_case";
-        ApiEnum<string, Vertical> expectedVertical = Vertical.Professional;
+        ApiEnum<string, TcrVertical> expectedVertical = TcrVertical.Professional;
 
         Assert.Equal(expectedBrandRelationship, model.BrandRelationship);
         Assert.NotNull(model.DestinationCountries);
@@ -57,14 +56,14 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,DestinationCountries =
+            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
             [
                 new()
                 {
                     ID = "id",
                     IsMain = true,
                 },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -78,21 +77,21 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,DestinationCountries =
+            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
             [
                 new()
                 {
                     ID = "id",
                     IsMain = true,
                 },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BrandCompliance>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, BrandRelationship> expectedBrandRelationship = BrandRelationship.BasicAccount;
+        ApiEnum<string, TcrBrandRelationship> expectedBrandRelationship = TcrBrandRelationship.BasicAccount;
         List<DestinationCountry> expectedDestinationCountries =
         [
             new()
@@ -105,7 +104,7 @@ public class BrandComplianceTest : TestBase
         string expectedNotes = "notes";
         string expectedPhoneNumberPrefix = "phone_number_prefix";
         string expectedPrimaryUseCase = "primary_use_case";
-        ApiEnum<string, Vertical> expectedVertical = Vertical.Professional;
+        ApiEnum<string, TcrVertical> expectedVertical = TcrVertical.Professional;
 
         Assert.Equal(expectedBrandRelationship, deserialized.BrandRelationship);
         Assert.NotNull(deserialized.DestinationCountries);
@@ -126,14 +125,14 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,DestinationCountries =
+            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
             [
                 new()
                 {
                     ID = "id",
                     IsMain = true,
                 },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         model.Validate();
@@ -144,7 +143,7 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         Assert.Null(model.DestinationCountries);
@@ -158,7 +157,7 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         model.Validate();
@@ -169,7 +168,7 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
 
             // Null should be interpreted as omitted for these properties
             DestinationCountries = null,IsTcrApplication = null,
@@ -186,7 +185,7 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
 
             // Null should be interpreted as omitted for these properties
             DestinationCountries = null,IsTcrApplication = null,
@@ -288,102 +287,18 @@ public class BrandComplianceTest : TestBase
     {
         var model = new BrandCompliance
         {
-            BrandRelationship = BrandRelationship.BasicAccount,DestinationCountries =
+            BrandRelationship = TcrBrandRelationship.BasicAccount,DestinationCountries =
             [
                 new()
                 {
                     ID = "id",
                     IsMain = true,
                 },
-            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = Vertical.Professional,
+            ],IsTcrApplication = true,Notes = "notes",PhoneNumberPrefix = "phone_number_prefix",PrimaryUseCase = "primary_use_case",Vertical = TcrVertical.Professional,
         };
 
         BrandCompliance copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class BrandRelationshipTest : TestBase
-{
-    [Theory][InlineData(BrandRelationship.BasicAccount)][InlineData(BrandRelationship.MediumAccount)][InlineData(BrandRelationship.LargeAccount)][InlineData(BrandRelationship.SmallAccount)][InlineData(BrandRelationship.KeyAccount)]
-    public void Validation_Works(BrandRelationship rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BrandRelationship> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BrandRelationship>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(BrandRelationship.BasicAccount)][InlineData(BrandRelationship.MediumAccount)][InlineData(BrandRelationship.LargeAccount)][InlineData(BrandRelationship.SmallAccount)][InlineData(BrandRelationship.KeyAccount)]
-    public void SerializationRoundtrip_Works(BrandRelationship rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BrandRelationship> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BrandRelationship>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BrandRelationship>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BrandRelationship>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class VerticalTest : TestBase
-{
-    [Theory][InlineData(Vertical.Professional)][InlineData(Vertical.RealEstate)][InlineData(Vertical.Healthcare)][InlineData(Vertical.HumanResources)][InlineData(Vertical.Energy)][InlineData(Vertical.Entertainment)][InlineData(Vertical.Retail)][InlineData(Vertical.Transportation)][InlineData(Vertical.Agriculture)][InlineData(Vertical.Insurance)][InlineData(Vertical.Postal)][InlineData(Vertical.Education)][InlineData(Vertical.Hospitality)][InlineData(Vertical.Financial)][InlineData(Vertical.Political)][InlineData(Vertical.Gambling)][InlineData(Vertical.Legal)][InlineData(Vertical.Construction)][InlineData(Vertical.Ngo)][InlineData(Vertical.Manufacturing)][InlineData(Vertical.Government)][InlineData(Vertical.Technology)][InlineData(Vertical.Communication)]
-    public void Validation_Works(Vertical rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Vertical> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Vertical>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Vertical.Professional)][InlineData(Vertical.RealEstate)][InlineData(Vertical.Healthcare)][InlineData(Vertical.HumanResources)][InlineData(Vertical.Energy)][InlineData(Vertical.Entertainment)][InlineData(Vertical.Retail)][InlineData(Vertical.Transportation)][InlineData(Vertical.Agriculture)][InlineData(Vertical.Insurance)][InlineData(Vertical.Postal)][InlineData(Vertical.Education)][InlineData(Vertical.Hospitality)][InlineData(Vertical.Financial)][InlineData(Vertical.Political)][InlineData(Vertical.Gambling)][InlineData(Vertical.Legal)][InlineData(Vertical.Construction)][InlineData(Vertical.Ngo)][InlineData(Vertical.Manufacturing)][InlineData(Vertical.Government)][InlineData(Vertical.Technology)][InlineData(Vertical.Communication)]
-    public void SerializationRoundtrip_Works(Vertical rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Vertical> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Vertical>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Vertical>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Vertical>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

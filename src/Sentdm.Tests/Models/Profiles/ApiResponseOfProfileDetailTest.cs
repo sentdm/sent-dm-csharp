@@ -14,13 +14,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -28,10 +28,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -45,9 +45,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -60,9 +60,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -73,9 +73,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -96,11 +96,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -120,13 +120,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfProfileDetailData expectedData = new ProfileDetail()
+        ProfileDetail expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AllowContactSharing = true,
             AllowNumberChangeDuringOnboarding = true,
             AllowTemplateSharing = true,
-            BillingContact = new ProfileBillingContact()
+            BillingContact = new()
             {
                 Address = "address",
                 Email = "email",
@@ -134,10 +134,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 Phone = "phone",
             },
             BillingModel = "billing_model",
-            Brand = new BrandWithKyc()
+            Brand = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Business = new BrandBusiness()
+                Business = new()
                 {
                     City = "city",
                     Country = "country",
@@ -151,9 +151,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     TaxIDType = "tax_id_type",
                     Url = "url",
                 },
-                Compliance = new BrandCompliance()
+                Compliance = new()
                 {
-                    BrandRelationship = BrandRelationship.BasicAccount,
+                    BrandRelationship = TcrBrandRelationship.BasicAccount,
                     DestinationCountries =
                     [
                         new()
@@ -166,9 +166,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Notes = "notes",
                     PhoneNumberPrefix = "phone_number_prefix",
                     PrimaryUseCase = "primary_use_case",
-                    Vertical = Vertical.Professional,
+                    Vertical = TcrVertical.Professional,
                 },
-                Contact = new BrandContact()
+                Contact = new()
                 {
                     BusinessName = "business_name",
                     Email = "email",
@@ -179,9 +179,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CspID = "csp_id",
-                IdentityStatus = IdentityStatus.SelfDeclared,
+                IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                 IsInherited = true,
-                Status = Status.Active,
+                Status = TcrBrandStatus.Active,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrBrandID = "tcr_brand_id",
@@ -202,12 +202,12 @@ public class ApiResponseOfProfileDetailTest : TestBase
             SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ShortName = "short_name",
-            Status = ProfileDetailStatus.Incomplete,
+            Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WabaID = "waba_id",
             WhatsappPhoneNumber = "whatsapp_phone_number",
         };
-        ApiResponseOfProfileDetailError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -239,13 +239,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -253,10 +253,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -270,9 +270,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -285,9 +285,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -298,9 +298,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -321,11 +321,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -356,13 +356,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -370,10 +370,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -387,9 +387,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -402,9 +402,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -415,9 +415,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -438,11 +438,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -466,13 +466,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileDetail>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfProfileDetailData expectedData = new ProfileDetail()
+        ProfileDetail expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AllowContactSharing = true,
             AllowNumberChangeDuringOnboarding = true,
             AllowTemplateSharing = true,
-            BillingContact = new ProfileBillingContact()
+            BillingContact = new()
             {
                 Address = "address",
                 Email = "email",
@@ -480,10 +480,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 Phone = "phone",
             },
             BillingModel = "billing_model",
-            Brand = new BrandWithKyc()
+            Brand = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Business = new BrandBusiness()
+                Business = new()
                 {
                     City = "city",
                     Country = "country",
@@ -497,9 +497,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     TaxIDType = "tax_id_type",
                     Url = "url",
                 },
-                Compliance = new BrandCompliance()
+                Compliance = new()
                 {
-                    BrandRelationship = BrandRelationship.BasicAccount,
+                    BrandRelationship = TcrBrandRelationship.BasicAccount,
                     DestinationCountries =
                     [
                         new()
@@ -512,9 +512,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Notes = "notes",
                     PhoneNumberPrefix = "phone_number_prefix",
                     PrimaryUseCase = "primary_use_case",
-                    Vertical = Vertical.Professional,
+                    Vertical = TcrVertical.Professional,
                 },
-                Contact = new BrandContact()
+                Contact = new()
                 {
                     BusinessName = "business_name",
                     Email = "email",
@@ -525,9 +525,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CspID = "csp_id",
-                IdentityStatus = IdentityStatus.SelfDeclared,
+                IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                 IsInherited = true,
-                Status = Status.Active,
+                Status = TcrBrandStatus.Active,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrBrandID = "tcr_brand_id",
@@ -548,12 +548,12 @@ public class ApiResponseOfProfileDetailTest : TestBase
             SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ShortName = "short_name",
-            Status = ProfileDetailStatus.Incomplete,
+            Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WabaID = "waba_id",
             WhatsappPhoneNumber = "whatsapp_phone_number",
         };
-        ApiResponseOfProfileDetailError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -585,13 +585,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -599,10 +599,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -616,9 +616,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -631,9 +631,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -644,9 +644,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -667,11 +667,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -699,13 +699,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -713,10 +713,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -730,9 +730,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -745,9 +745,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -758,9 +758,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -781,11 +781,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -811,13 +811,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -825,10 +825,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -842,9 +842,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -857,9 +857,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -870,9 +870,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -893,11 +893,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -920,13 +920,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -934,10 +934,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -951,9 +951,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -966,9 +966,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -979,9 +979,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -1002,11 +1002,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1035,13 +1035,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -1049,10 +1049,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1066,9 +1066,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -1081,9 +1081,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -1094,9 +1094,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -1117,11 +1117,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1221,13 +1221,13 @@ public class ApiResponseOfProfileDetailTest : TestBase
     {
         var model = new ApiResponseOfProfileDetail
         {
-            Data = new ProfileDetail()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AllowContactSharing = true,
                 AllowNumberChangeDuringOnboarding = true,
                 AllowTemplateSharing = true,
-                BillingContact = new ProfileBillingContact()
+                BillingContact = new()
                 {
                     Address = "address",
                     Email = "email",
@@ -1235,10 +1235,10 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     Phone = "phone",
                 },
                 BillingModel = "billing_model",
-                Brand = new BrandWithKyc()
+                Brand = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Business = new BrandBusiness()
+                    Business = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1252,9 +1252,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         TaxIDType = "tax_id_type",
                         Url = "url",
                     },
-                    Compliance = new BrandCompliance()
+                    Compliance = new()
                     {
-                        BrandRelationship = BrandRelationship.BasicAccount,
+                        BrandRelationship = TcrBrandRelationship.BasicAccount,
                         DestinationCountries =
                         [
                             new()
@@ -1267,9 +1267,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                         Notes = "notes",
                         PhoneNumberPrefix = "phone_number_prefix",
                         PrimaryUseCase = "primary_use_case",
-                        Vertical = Vertical.Professional,
+                        Vertical = TcrVertical.Professional,
                     },
-                    Contact = new BrandContact()
+                    Contact = new()
                     {
                         BusinessName = "business_name",
                         Email = "email",
@@ -1280,9 +1280,9 @@ public class ApiResponseOfProfileDetailTest : TestBase
                     },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CspID = "csp_id",
-                    IdentityStatus = IdentityStatus.SelfDeclared,
+                    IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,
                     IsInherited = true,
-                    Status = Status.Active,
+                    Status = TcrBrandStatus.Active,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrBrandID = "tcr_brand_id",
@@ -1303,11 +1303,11 @@ public class ApiResponseOfProfileDetailTest : TestBase
                 SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ShortName = "short_name",
-                Status = ProfileDetailStatus.Incomplete,
+                Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WabaID = "waba_id",
                 WhatsappPhoneNumber = "whatsapp_phone_number",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1330,275 +1330,5 @@ public class ApiResponseOfProfileDetailTest : TestBase
         ApiResponseOfProfileDetail copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfProfileDetailDataTest : TestBase
-{
-    [Fact]
-    public void ProfileDetailValidationWorks()
-    {
-        ApiResponseOfProfileDetailData value = new ProfileDetail()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AllowContactSharing = true,
-            AllowNumberChangeDuringOnboarding = true,
-            AllowTemplateSharing = true,
-            BillingContact = new ProfileBillingContact()
-            {
-                Address = "address",
-                Email = "email",
-                Name = "name",
-                Phone = "phone",
-            },
-            BillingModel = "billing_model",
-            Brand = new BrandWithKyc()
-            {
-                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Business = new BrandBusiness()
-                {
-                    City = "city",
-                    Country = "country",
-                    CountryOfRegistration = "country_of_registration",
-                    EntityType = "entity_type",
-                    LegalName = "legal_name",
-                    PostalCode = "postal_code",
-                    State = "state",
-                    Street = "street",
-                    TaxID = "tax_id",
-                    TaxIDType = "tax_id_type",
-                    Url = "url",
-                },
-                Compliance = new BrandCompliance()
-                {
-                    BrandRelationship = BrandRelationship.BasicAccount,
-                    DestinationCountries =
-                    [
-                        new()
-                        {
-                            ID = "id",
-                            IsMain = true,
-                        },
-                    ],
-                    IsTcrApplication = true,
-                    Notes = "notes",
-                    PhoneNumberPrefix = "phone_number_prefix",
-                    PrimaryUseCase = "primary_use_case",
-                    Vertical = Vertical.Professional,
-                },
-                Contact = new BrandContact()
-                {
-                    BusinessName = "business_name",
-                    Email = "email",
-                    Name = "name",
-                    Phone = "phone",
-                    PhoneCountryCode = "phone_country_code",
-                    Role = "role",
-                },
-                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                CspID = "csp_id",
-                IdentityStatus = IdentityStatus.SelfDeclared,
-                IsInherited = true,
-                Status = Status.Active,
-                SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                SubmittedToTcr = true,
-                TcrBrandID = "tcr_brand_id",
-                UniversalEin = "universal_ein",
-                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Email = "email",
-            Icon = "icon",
-            InheritContacts = true,
-            InheritTcrBrand = true,
-            InheritTcrCampaign = true,
-            InheritTemplates = true,
-            Name = "name",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            SendingPhoneNumber = "sending_phone_number",
-            SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
-            Status = ProfileDetailStatus.Incomplete,
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WabaID = "waba_id",
-            WhatsappPhoneNumber = "whatsapp_phone_number",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfProfileDetailData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ProfileDetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileDetailData value = new ProfileDetail()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AllowContactSharing = true,
-            AllowNumberChangeDuringOnboarding = true,
-            AllowTemplateSharing = true,
-            BillingContact = new ProfileBillingContact()
-            {
-                Address = "address",
-                Email = "email",
-                Name = "name",
-                Phone = "phone",
-            },
-            BillingModel = "billing_model",
-            Brand = new BrandWithKyc()
-            {
-                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                Business = new BrandBusiness()
-                {
-                    City = "city",
-                    Country = "country",
-                    CountryOfRegistration = "country_of_registration",
-                    EntityType = "entity_type",
-                    LegalName = "legal_name",
-                    PostalCode = "postal_code",
-                    State = "state",
-                    Street = "street",
-                    TaxID = "tax_id",
-                    TaxIDType = "tax_id_type",
-                    Url = "url",
-                },
-                Compliance = new BrandCompliance()
-                {
-                    BrandRelationship = BrandRelationship.BasicAccount,
-                    DestinationCountries =
-                    [
-                        new()
-                        {
-                            ID = "id",
-                            IsMain = true,
-                        },
-                    ],
-                    IsTcrApplication = true,
-                    Notes = "notes",
-                    PhoneNumberPrefix = "phone_number_prefix",
-                    PrimaryUseCase = "primary_use_case",
-                    Vertical = Vertical.Professional,
-                },
-                Contact = new BrandContact()
-                {
-                    BusinessName = "business_name",
-                    Email = "email",
-                    Name = "name",
-                    Phone = "phone",
-                    PhoneCountryCode = "phone_country_code",
-                    Role = "role",
-                },
-                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                CspID = "csp_id",
-                IdentityStatus = IdentityStatus.SelfDeclared,
-                IsInherited = true,
-                Status = Status.Active,
-                SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                SubmittedToTcr = true,
-                TcrBrandID = "tcr_brand_id",
-                UniversalEin = "universal_ein",
-                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            Email = "email",
-            Icon = "icon",
-            InheritContacts = true,
-            InheritTcrBrand = true,
-            InheritTcrCampaign = true,
-            InheritTemplates = true,
-            Name = "name",
-            OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            SendingPhoneNumber = "sending_phone_number",
-            SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            SendingWhatsappNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ShortName = "short_name",
-            Status = ProfileDetailStatus.Incomplete,
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WabaID = "waba_id",
-            WhatsappPhoneNumber = "whatsapp_phone_number",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileDetailData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileDetailData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileDetailData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfProfileDetailErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfProfileDetailError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfProfileDetailError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileDetailError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileDetailError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfProfileDetailError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfProfileDetailError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

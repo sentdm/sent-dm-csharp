@@ -14,12 +14,21 @@ public class TemplateFooterTest : TestBase
         {
             Template = "P",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -28,12 +37,21 @@ public class TemplateFooterTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -54,12 +72,21 @@ public class TemplateFooterTest : TestBase
         {
             Template = "P",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -77,12 +104,21 @@ public class TemplateFooterTest : TestBase
         {
             Template = "P",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -95,12 +131,21 @@ public class TemplateFooterTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -121,12 +166,21 @@ public class TemplateFooterTest : TestBase
         {
             Template = "P",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -195,12 +249,21 @@ public class TemplateFooterTest : TestBase
         {
             Template = "P",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };

@@ -1,8 +1,6 @@
 using System;
 using System.Net.Http;
 using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Sms;
 
@@ -17,9 +15,7 @@ public class MarketUpdateParamsTest : TestBase
 
         var parameters = new MarketUpdateParams
         {
-            Channel = MarketUpdateParamsChannel.Sms,Country = "US",Type = MarketUpdateParamsType.TenDlc,Compliance = new(
-
-            )
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Compliance = new()
             {
                 Brand = new()
                 {
@@ -59,7 +55,7 @@ public class MarketUpdateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
@@ -69,9 +65,9 @@ public class MarketUpdateParamsTest : TestBase
             },Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        ApiEnum<string, MarketUpdateParamsChannel> expectedChannel = MarketUpdateParamsChannel.Sms;
+        string expectedChannel = "sms";
         string expectedCountry = "US";
-        ApiEnum<string, MarketUpdateParamsType> expectedType = MarketUpdateParamsType.TenDlc;
+        string expectedType = "TEN_DLC";
         MarketCompliance expectedCompliance = new()
         {
             Brand = new()
@@ -112,7 +108,7 @@ public class MarketUpdateParamsTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -140,7 +136,7 @@ public class MarketUpdateParamsTest : TestBase
 
         var parameters = new MarketUpdateParams
         {
-            Channel = MarketUpdateParamsChannel.Sms,Country = "US",Type = MarketUpdateParamsType.TenDlc,
+            Channel = "sms",Country = "US",Type = "TEN_DLC",
         };
 
         Assert.Null(parameters.Compliance);
@@ -158,7 +154,7 @@ public class MarketUpdateParamsTest : TestBase
 
         var parameters = new MarketUpdateParams
         {
-            Channel = MarketUpdateParamsChannel.Sms,Country = "US",Type = MarketUpdateParamsType.TenDlc,
+            Channel = "sms",Country = "US",Type = "TEN_DLC",
 
             // Null should be interpreted as omitted for these properties
             Compliance = null,Sandbox = null,IdempotencyKey = null,XProfileID = null,
@@ -177,9 +173,9 @@ public class MarketUpdateParamsTest : TestBase
     {
         MarketUpdateParams parameters = new()
         {
-            Channel = MarketUpdateParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketUpdateParamsType.TenDlc,
+            Type = "TEN_DLC",
         };
 
         var url = parameters.Url(
@@ -198,9 +194,9 @@ public class MarketUpdateParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         MarketUpdateParams parameters = new()
         {
-            Channel = MarketUpdateParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketUpdateParamsType.TenDlc,
+            Type = "TEN_DLC",
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -221,9 +217,9 @@ public class MarketUpdateParamsTest : TestBase
     {
         var parameters = new MarketUpdateParams
         {
-            Channel = MarketUpdateParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketUpdateParamsType.TenDlc,
+            Type = "TEN_DLC",
             Compliance = new()
             {
                 Brand = new()
@@ -264,7 +260,7 @@ public class MarketUpdateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
@@ -280,89 +276,5 @@ public class MarketUpdateParamsTest : TestBase
         MarketUpdateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class MarketUpdateParamsChannelTest : TestBase
-{
-    [Theory][InlineData(MarketUpdateParamsChannel.Sms)]
-    public void Validation_Works(MarketUpdateParamsChannel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketUpdateParamsChannel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MarketUpdateParamsChannel.Sms)]
-    public void SerializationRoundtrip_Works(MarketUpdateParamsChannel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketUpdateParamsChannel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class MarketUpdateParamsTypeTest : TestBase
-{
-    [Theory][InlineData(MarketUpdateParamsType.Local)][InlineData(MarketUpdateParamsType.TollFree)][InlineData(MarketUpdateParamsType.ShortCode)][InlineData(MarketUpdateParamsType.Alphanumeric)][InlineData(MarketUpdateParamsType.TenDlc)][InlineData(MarketUpdateParamsType.Mobile)][InlineData(MarketUpdateParamsType.V10Dlc)]
-    public void Validation_Works(MarketUpdateParamsType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketUpdateParamsType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MarketUpdateParamsType.Local)][InlineData(MarketUpdateParamsType.TollFree)][InlineData(MarketUpdateParamsType.ShortCode)][InlineData(MarketUpdateParamsType.Alphanumeric)][InlineData(MarketUpdateParamsType.TenDlc)][InlineData(MarketUpdateParamsType.Mobile)][InlineData(MarketUpdateParamsType.V10Dlc)]
-    public void SerializationRoundtrip_Works(MarketUpdateParamsType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketUpdateParamsType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketUpdateParamsType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

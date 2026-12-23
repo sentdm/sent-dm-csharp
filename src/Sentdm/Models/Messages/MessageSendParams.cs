@@ -6,10 +6,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
-using Templates = Sentdm.Models.Templates;
+using Sentdm.Models.Templates;
 
 namespace Sentdm.Models.Messages;
 
@@ -93,15 +91,15 @@ public record class MessageSendParams : ParamsBase
     /// a separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
     /// (auto-detect) if omitted.
     /// </summary>
-    public IReadOnlyList<ApiEnum<string, Channel>>? Channel {
+    public IReadOnlyList<string>? Channel {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<ImmutableArray<ApiEnum<string, Channel>>>(
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<string>>(
                 "channel"
             );
         }
         init {
-            this._rawBodyData.Set<ImmutableArray<ApiEnum<string, Channel>>?>(
+            this._rawBodyData.Set<ImmutableArray<string>?>(
                 "channel",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -237,13 +235,13 @@ public record class MessageSendParams : ParamsBase
     }
 
     /// <summary>
-    /// Supply exactly one of template and text. Identify a template by exactly one
-    /// of id, slug or name.
+    /// SDK-style template reference: resolve by id, by slug or by name (exactly
+    /// one), with optional parameters.
     /// </summary>
-    public Template? Template {
+    public TemplateRef? Template {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<Template>(
+            return this._rawBodyData.GetNullableClass<TemplateRef>(
                 "template"
             );
         }
@@ -421,276 +419,4 @@ public record class MessageSendParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-[JsonConverter(typeof(ChannelConverter))]
-public enum Channel
-{
-    Sent, Sms, Whatsapp, Rcs, Mms
-}
-
-sealed class ChannelConverter : JsonConverter<Channel>
-{
-    public override Channel Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "sent"=>Channel.Sent,
-            "sms"=>Channel.Sms,
-            "whatsapp"=>Channel.Whatsapp,
-            "rcs"=>Channel.Rcs,
-            "mms"=>Channel.Mms,
-            _ =>(Channel)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Channel value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Channel.Sent=>"sent",
-            Channel.Sms=>"sms",
-            Channel.Whatsapp=>"whatsapp",
-            Channel.Rcs=>"rcs",
-            Channel.Mms=>"mms",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}
-
-/// <summary>
-/// Supply exactly one of template and text. Identify a template by exactly one of
-/// id, slug or name.
-/// </summary>
-[JsonConverter(typeof(TemplateConverter))]
-public record class Template : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public Template (Templates::TemplateRef value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public Template (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="Templates::TemplateRef"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickRef(out var value)) {
-///     // `value` is of type `Templates::TemplateRef`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickRef(
-        [NotNullWhen(true)] out Templates::TemplateRef? value
-    )
-    {
-        value =this.Value as Templates::TemplateRef ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (Templates::TemplateRef value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<Templates::TemplateRef> ref_, Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case Templates::TemplateRef value:
-                ref_(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of Template");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (Templates::TemplateRef value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (Func<Templates::TemplateRef, T> ref_, Func<JsonElement, T> jsonElement)
-    {
-        return this.Value switch
-        {
-            Templates::TemplateRef value=>ref_(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of Template")
-        } ;
-    }
-
-    public static implicit operator Template (
-        Templates::TemplateRef value
-    )=> new(value) ;
-
-    public static implicit operator Template (JsonElement value)=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of Template");
-        }
-        this.Switch((ref_) => ref_.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(Template? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { Templates::TemplateRef _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}
-
-sealed class TemplateConverter : JsonConverter<Template?>
-{
-    public override Template? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<Templates::TemplateRef>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Template? value, JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
 }

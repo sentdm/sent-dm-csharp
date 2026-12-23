@@ -11,9 +11,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookInboundMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -53,9 +51,7 @@ public class InboundMessageEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        InboundMessageEventPayload expectedPayload = new WebhookInboundMessageEventPayload(
-
-        )
+        InboundMessageEventPayload expectedPayload = new()
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
@@ -106,9 +102,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookInboundMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -157,9 +151,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookInboundMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -203,9 +195,7 @@ public class InboundMessageEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        InboundMessageEventPayload expectedPayload = new WebhookInboundMessageEventPayload(
-
-        )
+        InboundMessageEventPayload expectedPayload = new()
         {
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
@@ -256,9 +246,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookInboundMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -304,7 +292,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Payload = new WebhookInboundMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -353,7 +341,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Payload = new WebhookInboundMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -399,7 +387,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Payload = new WebhookInboundMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -451,7 +439,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Payload = new WebhookInboundMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -556,9 +544,7 @@ public class InboundMessageEventTest : TestBase
     {
         var model = new InboundMessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookInboundMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 InboundNumber = "inbound_number",
                 ReceivedAt = "received_at",
@@ -599,116 +585,5 @@ public class InboundMessageEventTest : TestBase
         InboundMessageEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class InboundMessageEventPayloadTest : TestBase
-{
-    [Fact]
-    public void InboundMessageEventValidationWorks()
-    {
-        InboundMessageEventPayload value = new WebhookInboundMessageEventPayload(
-
-        )
-        {
-            InboundNumber = "inbound_number",
-            ReceivedAt = "received_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Currency = "currency",
-            FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-            )
-            {
-                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                FlowID = "flow_id",
-                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },
-            Media =
-            [
-                new()
-                {
-                    HashSha256 = "hash_sha256",
-                    MimeType = "mime_type",
-                    SizeBytes = 0,
-                    Url = "url",
-                },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OutboundNumber = "outbound_number",
-            Price = 0,
-            Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Segments = 0,
-            SentAgentID = "sent_agent_id",
-            SentInstanceID = "sent_instance_id",
-            Text = "text",
-            UpdatedAt = "updated_at",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        InboundMessageEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void InboundMessageEventSerializationRoundtripWorks()
-    {
-        InboundMessageEventPayload value = new WebhookInboundMessageEventPayload(
-
-        )
-        {
-            InboundNumber = "inbound_number",
-            ReceivedAt = "received_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Currency = "currency",
-            FlowResponse = new SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload(
-
-            )
-            {
-                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                FlowID = "flow_id",
-                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },
-            Media =
-            [
-                new()
-                {
-                    HashSha256 = "hash_sha256",
-                    MimeType = "mime_type",
-                    SizeBytes = 0,
-                    Url = "url",
-                },
-            ],
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OutboundNumber = "outbound_number",
-            Price = 0,
-            Referral = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Segments = 0,
-            SentAgentID = "sent_agent_id",
-            SentInstanceID = "sent_instance_id",
-            Text = "text",
-            UpdatedAt = "updated_at",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<InboundMessageEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        InboundMessageEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<InboundMessageEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

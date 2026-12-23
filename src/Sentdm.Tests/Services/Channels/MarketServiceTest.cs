@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Sentdm.Models.Channels.Markets;
 
 namespace Sentdm.Tests.Services.Channels;
 
@@ -8,10 +7,10 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task Retrieve_Works()
     {
-        var apiResponseOfChannelMarket = await this.client.Channels.Markets.Retrieve(Type.TenDlc,
+        var apiResponseOfChannelMarket = await this.client.Channels.Markets.Retrieve("TEN_DLC",
         new()
         {
-            Channel = Channel.Sms,
+            Channel = "sms",
             Country = "US",
         }, TestContext.Current.CancellationToken);
         apiResponseOfChannelMarket.Validate();
@@ -20,10 +19,10 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task Update_Works()
     {
-        var apiResponseOfChannelMarket = await this.client.Channels.Markets.Update(MarketUpdateParamsType.TenDlc,
+        var apiResponseOfChannelMarket = await this.client.Channels.Markets.Update("TEN_DLC",
         new()
         {
-            Channel = MarketUpdateParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
         }, TestContext.Current.CancellationToken);
         apiResponseOfChannelMarket.Validate();
@@ -32,7 +31,7 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task List_Works()
     {
-        var apiResponseOfListOfChannelMarket = await this.client.Channels.Markets.List(MarketListParamsChannel.Sms,
+        var apiResponseOfListOfChannelMarket = await this.client.Channels.Markets.List("channel",
         new(), TestContext.Current.CancellationToken);
         apiResponseOfListOfChannelMarket.Validate();
     }
@@ -40,10 +39,10 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task AddNumbers_Works()
     {
-        var apiResponseOfChannelMarket = await this.client.Channels.Markets.AddNumbers(MarketAddNumbersParamsType.TenDlc,
+        var apiResponseOfChannelMarket = await this.client.Channels.Markets.AddNumbers("TEN_DLC",
         new()
         {
-            Channel = MarketAddNumbersParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
             Numbers =
             [
@@ -66,10 +65,10 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task ListNumbers_Works()
     {
-        var apiResponseOfMarketNumbers = await this.client.Channels.Markets.ListNumbers(MarketListNumbersParamsType.Local,
+        var apiResponseOfMarketNumbers = await this.client.Channels.Markets.ListNumbers("type",
         new()
         {
-            Channel = MarketListNumbersParamsChannel.Sms,
+            Channel = "channel",
             Country = "se",
         }, TestContext.Current.CancellationToken);
         apiResponseOfMarketNumbers.Validate();
@@ -78,10 +77,10 @@ public class MarketServiceTest : TestBase
     [Fact(Skip = "Mock server tests are disabled")]
     public async Task ReplaceNumbers_Works()
     {
-        var apiResponseOfChannelMarket = await this.client.Channels.Markets.ReplaceNumbers(MarketReplaceNumbersParamsType.TenDlc,
+        var apiResponseOfChannelMarket = await this.client.Channels.Markets.ReplaceNumbers("TEN_DLC",
         new()
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
             Numbers =
             [

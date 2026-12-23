@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
@@ -12,7 +11,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = VariableType.Text,
+            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = "x",
         };
 
         string expectedAlt = "alt";
@@ -21,7 +20,7 @@ public class TemplateVariablePropsTest : TestBase
         string expectedSample = "x";
         string expectedShortUrl = "shortUrl";
         string expectedUrl = "x";
-        ApiEnum<string, VariableType> expectedVariableType = VariableType.Text;
+        string expectedVariableType = "x";
 
         Assert.Equal(expectedAlt, model.Alt);
         Assert.Equal(expectedMediaType, model.MediaType);
@@ -37,7 +36,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = VariableType.Text,
+            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -51,7 +50,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = VariableType.Text,
+            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -64,7 +63,7 @@ public class TemplateVariablePropsTest : TestBase
         string expectedSample = "x";
         string expectedShortUrl = "shortUrl";
         string expectedUrl = "x";
-        ApiEnum<string, VariableType> expectedVariableType = VariableType.Text;
+        string expectedVariableType = "x";
 
         Assert.Equal(expectedAlt, deserialized.Alt);
         Assert.Equal(expectedMediaType, deserialized.MediaType);
@@ -80,7 +79,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = VariableType.Text,
+            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = "x",
         };
 
         model.Validate();
@@ -151,7 +150,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            MediaType = "x",Sample = "x",Url = "x",VariableType = VariableType.Text,
+            MediaType = "x",Sample = "x",Url = "x",VariableType = "x",
         };
 
         Assert.Null(model.Alt);
@@ -166,7 +165,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            MediaType = "x",Sample = "x",Url = "x",VariableType = VariableType.Text,
+            MediaType = "x",Sample = "x",Url = "x",VariableType = "x",
         };
 
         model.Validate();
@@ -177,7 +176,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            MediaType = "x",Sample = "x",Url = "x",VariableType = VariableType.Text,
+            MediaType = "x",Sample = "x",Url = "x",VariableType = "x",
 
             Alt = null,Regex = null,ShortUrl = null,
         };
@@ -194,7 +193,7 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            MediaType = "x",Sample = "x",Url = "x",VariableType = VariableType.Text,
+            MediaType = "x",Sample = "x",Url = "x",VariableType = "x",
 
             Alt = null,Regex = null,ShortUrl = null,
         };
@@ -207,53 +206,11 @@ public class TemplateVariablePropsTest : TestBase
     {
         var model = new TemplateVariableProps
         {
-            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = VariableType.Text,
+            Alt = "alt",MediaType = "x",Regex = "regex",Sample = "x",ShortUrl = "shortUrl",Url = "x",VariableType = "x",
         };
 
         TemplateVariableProps copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class VariableTypeTest : TestBase
-{
-    [Theory][InlineData(VariableType.Text)][InlineData(VariableType.Link)][InlineData(VariableType.Image)][InlineData(VariableType.File)]
-    public void Validation_Works(VariableType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, VariableType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, VariableType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(VariableType.Text)][InlineData(VariableType.Link)][InlineData(VariableType.Image)][InlineData(VariableType.File)]
-    public void SerializationRoundtrip_Works(VariableType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, VariableType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, VariableType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, VariableType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, VariableType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

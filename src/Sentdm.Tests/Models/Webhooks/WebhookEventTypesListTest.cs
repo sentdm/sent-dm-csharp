@@ -28,7 +28,7 @@ public class WebhookEventTypesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -58,7 +58,7 @@ public class WebhookEventTypesListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -100,7 +100,7 @@ public class WebhookEventTypesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -140,7 +140,7 @@ public class WebhookEventTypesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -174,7 +174,7 @@ public class WebhookEventTypesListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -216,7 +216,7 @@ public class WebhookEventTypesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -309,7 +309,7 @@ public class WebhookEventTypesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

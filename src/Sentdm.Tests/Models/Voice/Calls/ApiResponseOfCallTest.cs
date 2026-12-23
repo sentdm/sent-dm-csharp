@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Voice.Calls;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Voice.Calls;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -60,7 +60,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -80,7 +80,7 @@ public class ApiResponseOfCallTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new Call()
+        Call expectedData = new()
         {
             ID = "id",
             AgentID = "agent_id",
@@ -127,7 +127,7 @@ public class ApiResponseOfCallTest : TestBase
                 Value = "value",
             },
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -140,7 +140,7 @@ public class ApiResponseOfCallTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -159,7 +159,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -205,7 +205,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -236,7 +236,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -282,7 +282,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -306,7 +306,7 @@ public class ApiResponseOfCallTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfCall>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new Call()
+        Call expectedData = new()
         {
             ID = "id",
             AgentID = "agent_id",
@@ -353,7 +353,7 @@ public class ApiResponseOfCallTest : TestBase
                 Value = "value",
             },
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -366,7 +366,7 @@ public class ApiResponseOfCallTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -385,7 +385,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -431,7 +431,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -459,7 +459,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -505,7 +505,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -531,7 +531,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -577,7 +577,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -600,7 +600,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -646,7 +646,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -675,7 +675,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -721,7 +721,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -821,7 +821,7 @@ public class ApiResponseOfCallTest : TestBase
     {
         var model = new ApiResponseOfCall
         {
-            Data = new Call()
+            Data = new()
             {
                 ID = "id",
                 AgentID = "agent_id",
@@ -867,7 +867,7 @@ public class ApiResponseOfCallTest : TestBase
                     Kind = "kind",
                     Value = "value",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -890,195 +890,5 @@ public class ApiResponseOfCallTest : TestBase
         ApiResponseOfCall copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void CallValidationWorks()
-    {
-        Data value = new Call()
-        {
-            ID = "id",
-            AgentID = "agent_id",
-            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CallerIDUsed = "caller_id_used",
-            ConnectedNumber = "connected_number",
-            Direction = "direction",
-            DurationSeconds = 0,
-            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            FailureReason = "failure_reason",
-            From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-            Legs =
-            [
-                new()
-                {
-                    BilledMinutes = 0,
-                    Cost = 0,
-                    Currency = "currency",
-                    Direction = "direction",
-                    Number = "number",
-                },
-            ],
-            Mode = "mode",
-            Number = "number",
-            Price = 0,
-            RecordingAvailable = true,
-            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timeline =
-            [
-                new()
-                {
-                    Status = "status",
-                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void CallSerializationRoundtripWorks()
-    {
-        Data value = new Call()
-        {
-            ID = "id",
-            AgentID = "agent_id",
-            AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CallerIDUsed = "caller_id_used",
-            ConnectedNumber = "connected_number",
-            Direction = "direction",
-            DurationSeconds = 0,
-            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            FailureReason = "failure_reason",
-            From = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-            Legs =
-            [
-                new()
-                {
-                    BilledMinutes = 0,
-                    Cost = 0,
-                    Currency = "currency",
-                    Direction = "direction",
-                    Number = "number",
-                },
-            ],
-            Mode = "mode",
-            Number = "number",
-            Price = 0,
-            RecordingAvailable = true,
-            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            Timeline =
-            [
-                new()
-                {
-                    Status = "status",
-                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            To = new()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

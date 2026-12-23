@@ -14,7 +14,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -34,7 +34,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -89,7 +89,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -120,7 +120,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -140,7 +140,7 @@ public class ApiResponseOfMessageTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfMessageData expectedData = new Message()
+        Message expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ActiveContactPrice = 0,
@@ -160,7 +160,7 @@ public class ApiResponseOfMessageTest : TestBase
                     ReasonCode = "reason_code",
                 },
             ],
-            MessageBody = new MessageMessageBody()
+            MessageBody = new()
             {
                 Buttons =
                 [
@@ -215,7 +215,7 @@ public class ApiResponseOfMessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -247,7 +247,7 @@ public class ApiResponseOfMessageTest : TestBase
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
         };
-        ApiResponseOfMessageError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -279,7 +279,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -299,7 +299,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -354,7 +354,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -385,7 +385,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -416,7 +416,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -436,7 +436,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -491,7 +491,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -522,7 +522,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -546,7 +546,7 @@ public class ApiResponseOfMessageTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessage>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfMessageData expectedData = new Message()
+        Message expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ActiveContactPrice = 0,
@@ -566,7 +566,7 @@ public class ApiResponseOfMessageTest : TestBase
                     ReasonCode = "reason_code",
                 },
             ],
-            MessageBody = new MessageMessageBody()
+            MessageBody = new()
             {
                 Buttons =
                 [
@@ -621,7 +621,7 @@ public class ApiResponseOfMessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -653,7 +653,7 @@ public class ApiResponseOfMessageTest : TestBase
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
         };
-        ApiResponseOfMessageError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -685,7 +685,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -705,7 +705,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -760,7 +760,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -791,7 +791,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -819,7 +819,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -839,7 +839,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -894,7 +894,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -925,7 +925,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -951,7 +951,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -971,7 +971,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -1026,7 +1026,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -1057,7 +1057,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1080,7 +1080,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -1100,7 +1100,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -1155,7 +1155,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -1186,7 +1186,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1215,7 +1215,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -1235,7 +1235,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -1290,7 +1290,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -1321,7 +1321,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1421,7 +1421,7 @@ public class ApiResponseOfMessageTest : TestBase
     {
         var model = new ApiResponseOfMessage
         {
-            Data = new Message()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ActiveContactPrice = 0,
@@ -1441,7 +1441,7 @@ public class ApiResponseOfMessageTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -1496,7 +1496,7 @@ public class ApiResponseOfMessageTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -1527,7 +1527,7 @@ public class ApiResponseOfMessageTest : TestBase
                 TemplateCategory = "template_category",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1550,315 +1550,5 @@ public class ApiResponseOfMessageTest : TestBase
         ApiResponseOfMessage copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfMessageDataTest : TestBase
-{
-    [Fact]
-    public void MessageValidationWorks()
-    {
-        ApiResponseOfMessageData value = new Message()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ActiveContactPrice = 0,
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Direction = "direction",
-            Events =
-            [
-                new()
-                {
-                    Status = "status",
-                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Description = "description",
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                },
-            ],
-            MessageBody = new MessageMessageBody()
-            {
-                Buttons =
-                [
-                    new()
-                    {
-                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                        )
-                        {
-                            Description = "description",
-                            End = "end",
-                            Start = "start",
-                            Title = "title",
-                        },
-                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                        )
-                        {
-                            Label = "label",
-                            Latitude = "latitude",
-                            Longitude = "longitude",
-                        },
-                        PostbackData = "postbackData",
-                        Text = "text",
-                        Type = "type",
-                        Value = "value",
-                        Webview = "webview",
-                    },
-                ],
-                CardCount = 0,
-                CardMedia =
-                [
-                    new()
-                    {
-                        MediaType = "mediaType",
-                        MimeType = "mimeType",
-                        SizeBytes = 0,
-                        SourceHashSha256 = "sourceHashSha256",
-                        ThumbnailUrl = "thumbnailUrl",
-                        Url = "url",
-                    },
-                ],
-                Content = "content",
-                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                )
-                {
-                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    FlowID = "flowId",
-                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                },
-                Footer = "footer",
-                Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
-                {
-                    Type = "type",
-                    Url = "url",
-                },
-                Media =
-                [
-                    new()
-                    {
-                        MediaType = "mediaType",
-                        MimeType = "mimeType",
-                        SizeBytes = 0,
-                        SourceHashSha256 = "sourceHashSha256",
-                        ThumbnailUrl = "thumbnailUrl",
-                        Url = "url",
-                    },
-                ],
-                Subject = "subject",
-            },
-            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Phone = "phone",
-            PhoneInternational = "phone_international",
-            Price = 0,
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            RegionCode = "region_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            TemplateCategory = "template_category",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfMessageData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MessageSerializationRoundtripWorks()
-    {
-        ApiResponseOfMessageData value = new Message()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            ActiveContactPrice = 0,
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Direction = "direction",
-            Events =
-            [
-                new()
-                {
-                    Status = "status",
-                    Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Description = "description",
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                },
-            ],
-            MessageBody = new MessageMessageBody()
-            {
-                Buttons =
-                [
-                    new()
-                    {
-                        Event = new SentDmServicesCommonEntitiesMessageButtonEvent(
-
-                        )
-                        {
-                            Description = "description",
-                            End = "end",
-                            Start = "start",
-                            Title = "title",
-                        },
-                        Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                        )
-                        {
-                            Label = "label",
-                            Latitude = "latitude",
-                            Longitude = "longitude",
-                        },
-                        PostbackData = "postbackData",
-                        Text = "text",
-                        Type = "type",
-                        Value = "value",
-                        Webview = "webview",
-                    },
-                ],
-                CardCount = 0,
-                CardMedia =
-                [
-                    new()
-                    {
-                        MediaType = "mediaType",
-                        MimeType = "mimeType",
-                        SizeBytes = 0,
-                        SourceHashSha256 = "sourceHashSha256",
-                        ThumbnailUrl = "thumbnailUrl",
-                        Url = "url",
-                    },
-                ],
-                Content = "content",
-                FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse(
-
-                )
-                {
-                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    FlowID = "flowId",
-                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                },
-                Footer = "footer",
-                Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
-                {
-                    Type = "type",
-                    Url = "url",
-                },
-                Media =
-                [
-                    new()
-                    {
-                        MediaType = "mediaType",
-                        MimeType = "mimeType",
-                        SizeBytes = 0,
-                        SourceHashSha256 = "sourceHashSha256",
-                        ThumbnailUrl = "thumbnailUrl",
-                        Url = "url",
-                    },
-                ],
-                Subject = "subject",
-            },
-            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Phone = "phone",
-            PhoneInternational = "phone_international",
-            Price = 0,
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            RegionCode = "region_code",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            TemplateCategory = "template_category",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessageData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfMessageData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessageData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfMessageErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfMessageError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfMessageError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfMessageError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessageError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfMessageError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMessageError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

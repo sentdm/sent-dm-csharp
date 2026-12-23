@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Users;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Users;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -26,7 +26,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -46,7 +46,7 @@ public class ApiResponseOfUserTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new UserResponse()
+        UserResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -59,7 +59,7 @@ public class ApiResponseOfUserTest : TestBase
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -72,7 +72,7 @@ public class ApiResponseOfUserTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -91,7 +91,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -103,7 +103,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -134,7 +134,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -146,7 +146,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -170,7 +170,7 @@ public class ApiResponseOfUserTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfUser>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new UserResponse()
+        UserResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -183,7 +183,7 @@ public class ApiResponseOfUserTest : TestBase
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -196,7 +196,7 @@ public class ApiResponseOfUserTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -215,7 +215,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -227,7 +227,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -255,7 +255,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -267,7 +267,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -293,7 +293,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -305,7 +305,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -328,7 +328,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -340,7 +340,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -369,7 +369,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -381,7 +381,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -481,7 +481,7 @@ public class ApiResponseOfUserTest : TestBase
     {
         var model = new ApiResponseOfUser
         {
-            Data = new UserResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -493,7 +493,7 @@ public class ApiResponseOfUserTest : TestBase
                 Role = "role",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -516,127 +516,5 @@ public class ApiResponseOfUserTest : TestBase
         ApiResponseOfUser copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void UserResponseValidationWorks()
-    {
-        Data value = new UserResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Email = "email",
-            InvitedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastLoginAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
-            Role = "role",
-            Status = "status",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void UserResponseSerializationRoundtripWorks()
-    {
-        Data value = new UserResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Email = "email",
-            InvitedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastLoginAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Name = "name",
-            Role = "role",
-            Status = "status",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

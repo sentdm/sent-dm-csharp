@@ -14,7 +14,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -68,7 +68,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -79,7 +79,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -99,7 +99,7 @@ public class ApiResponseOfCallsListTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfCallsListData expectedData = new CallsList()
+        CallsList expectedData = new()
         {
             Calls =
             [
@@ -153,7 +153,7 @@ public class ApiResponseOfCallsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -165,7 +165,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfCallsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -197,7 +197,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -251,7 +251,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -262,7 +262,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -293,7 +293,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -347,7 +347,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -358,7 +358,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -382,7 +382,7 @@ public class ApiResponseOfCallsListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfCallsListData expectedData = new CallsList()
+        CallsList expectedData = new()
         {
             Calls =
             [
@@ -436,7 +436,7 @@ public class ApiResponseOfCallsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -448,7 +448,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfCallsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -480,7 +480,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -534,7 +534,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -545,7 +545,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -573,7 +573,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -627,7 +627,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -638,7 +638,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -664,7 +664,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -718,7 +718,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -729,7 +729,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -752,7 +752,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -806,7 +806,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -817,7 +817,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -846,7 +846,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -900,7 +900,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -911,7 +911,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1011,7 +1011,7 @@ public class ApiResponseOfCallsListTest : TestBase
     {
         var model = new ApiResponseOfCallsList
         {
-            Data = new CallsList()
+            Data = new()
             {
                 Calls =
                 [
@@ -1065,7 +1065,7 @@ public class ApiResponseOfCallsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -1076,7 +1076,7 @@ public class ApiResponseOfCallsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1099,233 +1099,5 @@ public class ApiResponseOfCallsListTest : TestBase
         ApiResponseOfCallsList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfCallsListDataTest : TestBase
-{
-    [Fact]
-    public void CallsListValidationWorks()
-    {
-        ApiResponseOfCallsListData value = new CallsList()
-        {
-            Calls =
-            [
-                new()
-                {
-                    ID = "id",
-                    AgentID = "agent_id",
-                    AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CallerIDUsed = "caller_id_used",
-                    ConnectedNumber = "connected_number",
-                    Direction = "direction",
-                    DurationSeconds = 0,
-                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                    Legs =
-                    [
-                        new()
-                        {
-                            BilledMinutes = 0,
-                            Cost = 0,
-                            Currency = "currency",
-                            Direction = "direction",
-                            Number = "number",
-                        },
-                    ],
-                    Mode = "mode",
-                    Number = "number",
-                    Price = 0,
-                    RecordingAvailable = true,
-                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = "status",
-                    Timeline =
-                    [
-                        new()
-                        {
-                            Status = "status",
-                            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        },
-                    ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfCallsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void CallsListSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallsListData value = new CallsList()
-        {
-            Calls =
-            [
-                new()
-                {
-                    ID = "id",
-                    AgentID = "agent_id",
-                    AnsweredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CallerIDUsed = "caller_id_used",
-                    ConnectedNumber = "connected_number",
-                    Direction = "direction",
-                    DurationSeconds = 0,
-                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    FailureReason = "failure_reason",
-                    From = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                    Legs =
-                    [
-                        new()
-                        {
-                            BilledMinutes = 0,
-                            Cost = 0,
-                            Currency = "currency",
-                            Direction = "direction",
-                            Number = "number",
-                        },
-                    ],
-                    Mode = "mode",
-                    Number = "number",
-                    Price = 0,
-                    RecordingAvailable = true,
-                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = "status",
-                    Timeline =
-                    [
-                        new()
-                        {
-                            Status = "status",
-                            Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        },
-                    ],
-                    To = new()
-                    {
-                        Kind = "kind",
-                        Value = "value",
-                    },
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfCallsListErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfCallsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfCallsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

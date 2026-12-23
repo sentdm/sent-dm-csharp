@@ -1,4 +1,3 @@
-using System = System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,7 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Templates;
 
@@ -107,10 +105,10 @@ public sealed record class TemplateButtonProps : JsonModel
         }
     }
 
-    public ApiEnum<string, QuickReplyType>? QuickReplyType {
+    public string? QuickReplyType {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, QuickReplyType>>(
+            return this._rawData.GetNullableClass<string>(
                 "quickReplyType"
             );
         }
@@ -178,10 +176,10 @@ public sealed record class TemplateButtonProps : JsonModel
         }
     }
 
-    public ApiEnum<string, TemplateButtonPropsUrlType>? UrlType {
+    public string? UrlType {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, TemplateButtonPropsUrlType>>(
+            return this._rawData.GetNullableClass<string>(
                 "urlType"
             );
         }
@@ -228,11 +226,11 @@ public sealed record class TemplateButtonProps : JsonModel
         _ = this.OtpType;
         _ = this.PackageName;
         _ = this.PhoneNumber;
-        this.QuickReplyType?.Validate();
+        _ = this.QuickReplyType;
         _ = this.SignatureHash;
         _ = this.Text;
         _ = this.Url;
-        this.UrlType?.Validate();
+        _ = this.UrlType;
         foreach (var item in this.Variables ?? [])
         {
             item.Validate();
@@ -275,76 +273,4 @@ class TemplateButtonPropsFromRaw : IFromRawJson<TemplateButtonProps>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>TemplateButtonProps.FromRawUnchecked(rawData);
-}
-
-[JsonConverter(typeof(QuickReplyTypeConverter))]
-public enum QuickReplyType
-{
-    Custom, PreConfigured
-}sealed class QuickReplyTypeConverter : JsonConverter<QuickReplyType>
-{
-    public override QuickReplyType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "custom"=>QuickReplyType.Custom,
-            "pre-configured"=>QuickReplyType.PreConfigured,
-            _ =>(QuickReplyType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        QuickReplyType value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            QuickReplyType.Custom=>"custom",
-            QuickReplyType.PreConfigured=>"pre-configured",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}[JsonConverter(typeof(TemplateButtonPropsUrlTypeConverter))]
-public enum TemplateButtonPropsUrlType
-{
-    Static, Dynamic
-}sealed class TemplateButtonPropsUrlTypeConverter : JsonConverter<TemplateButtonPropsUrlType>
-{
-    public override TemplateButtonPropsUrlType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "static"=>TemplateButtonPropsUrlType.Static,
-            "dynamic"=>TemplateButtonPropsUrlType.Dynamic,
-            _ =>(TemplateButtonPropsUrlType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        TemplateButtonPropsUrlType value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            TemplateButtonPropsUrlType.Static=>"static",
-            TemplateButtonPropsUrlType.Dynamic=>"dynamic",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

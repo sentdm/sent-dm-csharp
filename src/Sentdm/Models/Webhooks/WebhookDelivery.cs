@@ -109,7 +109,13 @@ public sealed record class WebhookDelivery : JsonModel
                 "event_data"
             );
         }
-        init { this._rawData.Set("event_data", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("event_data", value);
+        }
     }
 
     public string? EventType {
@@ -258,8 +264,7 @@ public record class EventData : ModelBase
             contactEvent: ( x )=>x.Event,
             linkEvent: ( x )=>x.Event,
             callEvent: ( x )=>x.Event,
-            agentEvent: ( x )=>x.Event,
-            jsonElement: ( _ )=>null);
+            agentEvent: ( x )=>x.Event);
         }
     }
 
@@ -272,8 +277,7 @@ public record class EventData : ModelBase
             contactEvent: ( x )=>x.Field,
             linkEvent: ( x )=>x.Field,
             callEvent: ( x )=>x.Field,
-            agentEvent: ( x )=>x.Field,
-            jsonElement: ( _ )=>null);
+            agentEvent: ( x )=>x.Field);
         }
     }
 
@@ -286,8 +290,7 @@ public record class EventData : ModelBase
             contactEvent: ( x )=>x.RequestID,
             linkEvent: ( x )=>x.RequestID,
             callEvent: ( x )=>x.RequestID,
-            agentEvent: ( x )=>x.RequestID,
-            jsonElement: ( _ )=>null);
+            agentEvent: ( x )=>x.RequestID);
         }
     }
 
@@ -300,8 +303,7 @@ public record class EventData : ModelBase
             contactEvent: ( x )=>x.Timestamp,
             linkEvent: ( x )=>x.Timestamp,
             callEvent: ( x )=>x.Timestamp,
-            agentEvent: ( x )=>x.Timestamp,
-            jsonElement: ( _ )=>null);
+            agentEvent: ( x )=>x.Timestamp);
         }
     }
 
@@ -354,10 +356,7 @@ public record class EventData : ModelBase
     }
 
     public EventData (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
+    { this._element = element; }
 
     /// <summary>
 /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
@@ -532,27 +531,6 @@ public record class EventData : ModelBase
     }
 
     /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
 /// Calls the function parameter corresponding to the variant the instance was constructed with.
 /// 
 /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -573,8 +551,7 @@ public record class EventData : ModelBase
 ///     (ContactEvent value) =&gt; {...},
 ///     (LinkEvent value) =&gt; {...},
 ///     (CallEvent value) =&gt; {...},
-///     (AgentEvent value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
+///     (AgentEvent value) =&gt; {...}
 /// );
 /// </code>
 /// </example>
@@ -587,8 +564,7 @@ public record class EventData : ModelBase
         Action<ContactEvent> contactEvent,
         Action<LinkEvent> linkEvent,
         Action<CallEvent> callEvent,
-        Action<AgentEvent> agentEvent,
-        Action<JsonElement> jsonElement
+        Action<AgentEvent> agentEvent
     )
     {
         switch (this.Value)
@@ -616,9 +592,6 @@ public record class EventData : ModelBase
                 break;
             case AgentEvent value:
                 agentEvent(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
                 break;
             default:
                 throw new SentInvalidDataException("Data did not match any variant of EventData");
@@ -648,8 +621,7 @@ public record class EventData : ModelBase
 ///     (ContactEvent value) =&gt; {...},
 ///     (LinkEvent value) =&gt; {...},
 ///     (CallEvent value) =&gt; {...},
-///     (AgentEvent value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
+///     (AgentEvent value) =&gt; {...}
 /// );
 /// </code>
 /// </example>
@@ -663,8 +635,7 @@ public record class EventData : ModelBase
         Func<ContactEvent, T> contactEvent,
         Func<LinkEvent, T> linkEvent,
         Func<CallEvent, T> callEvent,
-        Func<AgentEvent, T> agentEvent,
-        Func<JsonElement, T> jsonElement
+        Func<AgentEvent, T> agentEvent
     )
     {
         return this.Value switch
@@ -677,7 +648,6 @@ public record class EventData : ModelBase
             LinkEvent value=>linkEvent(value),
             CallEvent value=>callEvent(value),
             AgentEvent value=>agentEvent(value),
-            JsonElement value=>jsonElement(value),
             _ =>throw new SentInvalidDataException("Data did not match any variant of EventData")
         } ;
     }
@@ -708,8 +678,6 @@ public record class EventData : ModelBase
 
     public static implicit operator EventData (AgentEvent value)=> new(value) ;
 
-    public static implicit operator EventData (JsonElement value)=> new(value) ;
-
     /// <summary>
 /// Validates that the instance was constructed with a known variant and that this variant is valid
 /// (based on its own <c>Validate</c> method).
@@ -733,8 +701,7 @@ public record class EventData : ModelBase
         (contactEvent) => contactEvent.Validate(),
         (linkEvent) => linkEvent.Validate(),
         (callEvent) => callEvent.Validate(),
-        (agentEvent) => agentEvent.Validate(),
-        (_) => {});
+        (agentEvent) => agentEvent.Validate());
     }
 
     public virtual bool Equals(EventData? other)
@@ -760,11 +727,10 @@ public record class EventData : ModelBase
             LinkEvent _=>5,
             CallEvent _=>6,
             AgentEvent _=>7,
-            JsonElement _=>8,
             _ =>-1
         } ;
     }
-}sealed class EventDataConverter : JsonConverter<EventData?>
+}sealed class EventDataConverter : JsonConverter<EventData>
 {
     public override EventData? Read(
         ref Utf8JsonReader reader,
@@ -880,20 +846,11 @@ public record class EventData : ModelBase
             // ignore
         }
 
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
         return new(element);
     }
 
     public override void Write(
-        Utf8JsonWriter writer, EventData? value, JsonSerializerOptions options
+        Utf8JsonWriter writer, EventData value, JsonSerializerOptions options
     )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
+    { JsonSerializer.Serialize(writer, value.Json, options); }
 }

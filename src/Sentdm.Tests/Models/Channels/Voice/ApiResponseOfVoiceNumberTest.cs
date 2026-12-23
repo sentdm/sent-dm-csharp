@@ -14,7 +14,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -25,7 +25,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -45,7 +45,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfVoiceNumberData expectedData = new VoiceNumber()
+        VoiceNumber expectedData = new()
         {
             AgentID = "agent_id",
             CallbackUrl = "callback_url",
@@ -57,7 +57,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        ApiResponseOfVoiceNumberError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -89,7 +89,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -100,7 +100,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -131,7 +131,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -142,7 +142,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -166,7 +166,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumber>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfVoiceNumberData expectedData = new VoiceNumber()
+        VoiceNumber expectedData = new()
         {
             AgentID = "agent_id",
             CallbackUrl = "callback_url",
@@ -178,7 +178,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        ApiResponseOfVoiceNumberError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -210,7 +210,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -221,7 +221,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -249,7 +249,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -260,7 +260,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -286,7 +286,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -297,7 +297,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -320,7 +320,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -331,7 +331,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -360,7 +360,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -371,7 +371,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -471,7 +471,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
     {
         var model = new ApiResponseOfVoiceNumber
         {
-            Data = new VoiceNumber()
+            Data = new()
             {
                 AgentID = "agent_id",
                 CallbackUrl = "callback_url",
@@ -482,7 +482,7 @@ public class ApiResponseOfVoiceNumberTest : TestBase
                 SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -505,125 +505,5 @@ public class ApiResponseOfVoiceNumberTest : TestBase
         ApiResponseOfVoiceNumber copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfVoiceNumberDataTest : TestBase
-{
-    [Fact]
-    public void VoiceNumberValidationWorks()
-    {
-        ApiResponseOfVoiceNumberData value = new VoiceNumber()
-        {
-            AgentID = "agent_id",
-            CallbackUrl = "callback_url",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DefaultForAppCalls = true,
-            Number = "number",
-            RoutesTo = "routes_to",
-            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Status = "status",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceNumberData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceNumberSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceNumberData value = new VoiceNumber()
-        {
-            AgentID = "agent_id",
-            CallbackUrl = "callback_url",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DefaultForAppCalls = true,
-            Number = "number",
-            RoutesTo = "routes_to",
-            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Status = "status",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceNumberData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfVoiceNumberErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfVoiceNumberError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceNumberError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceNumberError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceNumberError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceNumberError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

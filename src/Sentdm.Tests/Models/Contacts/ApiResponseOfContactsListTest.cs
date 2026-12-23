@@ -14,7 +14,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -39,7 +39,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -50,7 +50,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -70,7 +70,7 @@ public class ApiResponseOfContactsListTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfContactsListData expectedData = new ContactsList()
+        ContactsList expectedData = new()
         {
             Contacts =
             [
@@ -95,7 +95,7 @@ public class ApiResponseOfContactsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -107,7 +107,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfContactsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -139,7 +139,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -164,7 +164,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -175,7 +175,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -206,7 +206,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -231,7 +231,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -242,7 +242,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -266,7 +266,7 @@ public class ApiResponseOfContactsListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactsList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfContactsListData expectedData = new ContactsList()
+        ContactsList expectedData = new()
         {
             Contacts =
             [
@@ -291,7 +291,7 @@ public class ApiResponseOfContactsListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -303,7 +303,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 TotalPages = 0,
             },
         };
-        ApiResponseOfContactsListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -335,7 +335,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -360,7 +360,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -371,7 +371,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -399,7 +399,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -424,7 +424,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -435,7 +435,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -461,7 +461,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -486,7 +486,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -497,7 +497,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -520,7 +520,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -545,7 +545,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -556,7 +556,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -585,7 +585,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -610,7 +610,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -621,7 +621,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -721,7 +721,7 @@ public class ApiResponseOfContactsListTest : TestBase
     {
         var model = new ApiResponseOfContactsList
         {
-            Data = new ContactsList()
+            Data = new()
             {
                 Contacts =
                 [
@@ -746,7 +746,7 @@ public class ApiResponseOfContactsListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -757,7 +757,7 @@ public class ApiResponseOfContactsListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -780,175 +780,5 @@ public class ApiResponseOfContactsListTest : TestBase
         ApiResponseOfContactsList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfContactsListDataTest : TestBase
-{
-    [Fact]
-    public void ContactsListValidationWorks()
-    {
-        ApiResponseOfContactsListData value = new ContactsList()
-        {
-            Contacts =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AvailableChannels = "available_channels",
-                    CountryCode = "country_code",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    DefaultChannel = "default_channel",
-                    FormatE164 = "format_e164",
-                    FormatInternational = "format_international",
-                    FormatNational = "format_national",
-                    FormatRfc = "format_rfc",
-                    IsInherited = true,
-                    OptOut = true,
-                    PhoneNumber = "phone_number",
-                    RegionCode = "region_code",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfContactsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ContactsListSerializationRoundtripWorks()
-    {
-        ApiResponseOfContactsListData value = new ContactsList()
-        {
-            Contacts =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AvailableChannels = "available_channels",
-                    CountryCode = "country_code",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    DefaultChannel = "default_channel",
-                    FormatE164 = "format_e164",
-                    FormatInternational = "format_international",
-                    FormatNational = "format_national",
-                    FormatRfc = "format_rfc",
-                    IsInherited = true,
-                    OptOut = true,
-                    PhoneNumber = "phone_number",
-                    RegionCode = "region_code",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfContactsListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactsListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfContactsListErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfContactsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfContactsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfContactsListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfContactsListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfContactsListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

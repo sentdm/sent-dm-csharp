@@ -13,50 +13,50 @@ namespace Sentdm.Models.Channels.Rcs;
 [JsonConverter(typeof(JsonModelConverter<RcsAddress, RcsAddressFromRaw>))]
 public sealed record class RcsAddress : JsonModel
 {
-    public required string City {
+    public string? City {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "city"
             );
         }
         init { this._rawData.Set("city", value); }
     }
 
-    public required string Country {
+    public string? Country {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "country"
             );
         }
         init { this._rawData.Set("country", value); }
     }
 
-    public required string PostalCode {
+    public string? PostalCode {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "postal_code"
             );
         }
         init { this._rawData.Set("postal_code", value); }
     }
 
-    public required string State {
+    public string? State {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "state"
             );
         }
         init { this._rawData.Set("state", value); }
     }
 
-    public required string Street {
+    public string? Street {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "street"
             );
         }

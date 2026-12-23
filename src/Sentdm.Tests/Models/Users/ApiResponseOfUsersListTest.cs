@@ -14,11 +14,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -45,7 +45,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -65,11 +65,11 @@ public class ApiResponseOfUsersListTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfUsersListData expectedData = new UsersList()
+        UsersList expectedData = new()
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -97,7 +97,7 @@ public class ApiResponseOfUsersListTest : TestBase
                 },
             ],
         };
-        ApiResponseOfUsersListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -129,11 +129,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -160,7 +160,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -191,11 +191,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -222,7 +222,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -246,11 +246,11 @@ public class ApiResponseOfUsersListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfUsersList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfUsersListData expectedData = new UsersList()
+        UsersList expectedData = new()
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -278,7 +278,7 @@ public class ApiResponseOfUsersListTest : TestBase
                 },
             ],
         };
-        ApiResponseOfUsersListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -310,11 +310,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -341,7 +341,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -369,11 +369,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -400,7 +400,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -426,11 +426,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -457,7 +457,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -480,11 +480,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -511,7 +511,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -540,11 +540,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -571,7 +571,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -671,11 +671,11 @@ public class ApiResponseOfUsersListTest : TestBase
     {
         var model = new ApiResponseOfUsersList
         {
-            Data = new UsersList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -702,7 +702,7 @@ public class ApiResponseOfUsersListTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -725,165 +725,5 @@ public class ApiResponseOfUsersListTest : TestBase
         ApiResponseOfUsersList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfUsersListDataTest : TestBase
-{
-    [Fact]
-    public void UsersListValidationWorks()
-    {
-        ApiResponseOfUsersListData value = new UsersList()
-        {
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-            Users =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Email = "email",
-                    InvitedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    LastLoginAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Name = "name",
-                    Role = "role",
-                    Status = "status",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfUsersListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void UsersListSerializationRoundtripWorks()
-    {
-        ApiResponseOfUsersListData value = new UsersList()
-        {
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-            Users =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Email = "email",
-                    InvitedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    LastLoginAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Name = "name",
-                    Role = "role",
-                    Status = "status",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfUsersListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfUsersListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfUsersListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfUsersListErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfUsersListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfUsersListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfUsersListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfUsersListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfUsersListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfUsersListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

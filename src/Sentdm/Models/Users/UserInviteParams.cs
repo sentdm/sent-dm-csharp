@@ -5,9 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Users;
 
@@ -70,10 +68,10 @@ public record class UserInviteParams : ParamsBase
     /// <summary>
     /// User role: admin, billing, or developer (required)
     /// </summary>
-    public ApiEnum<string, Role>? Role {
+    public string? Role {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, Role>>(
+            return this._rawBodyData.GetNullableClass<string>(
                 "role"
             );
         }
@@ -241,46 +239,4 @@ public record class UserInviteParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-/// <summary>
-/// User role: admin, billing, or developer (required)
-/// </summary>
-[JsonConverter(typeof(RoleConverter))]
-public enum Role
-{
-    Admin, Billing, Developer
-}
-
-sealed class RoleConverter : JsonConverter<Role>
-{
-    public override Role Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "admin"=>Role.Admin,
-            "billing"=>Role.Billing,
-            "developer"=>Role.Developer,
-            _ =>(Role)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Role value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Role.Admin=>"admin",
-            Role.Billing=>"billing",
-            Role.Developer=>"developer",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

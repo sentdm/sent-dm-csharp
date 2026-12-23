@@ -32,21 +32,6 @@ namespace Sentdm.Models.SenderProfiles;
 public sealed record class SenderProfileWhatsapp : JsonModel
 {
     /// <summary>
-    /// WhatsApp Business Account id — one of the accounts shared into your organization.
-    /// Required: the organization holds one per client, and nothing but the caller
-    /// says which belongs to this profile.
-    /// </summary>
-    public required string WabaID {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
-                "waba_id"
-            );
-        }
-        init { this._rawData.Set("waba_id", value); }
-    }
-
-    /// <summary>
     /// The Meta phone-number id this profile sends from. Must already be registered
     /// under WabaId.              Optional. Omit it to attach the account now and
     /// settle the number later: the channel reads as ACTION_NEEDED with CHANNEL_007,
@@ -63,11 +48,26 @@ public sealed record class SenderProfileWhatsapp : JsonModel
         init { this._rawData.Set("phone_number_id", value); }
     }
 
+    /// <summary>
+    /// WhatsApp Business Account id — one of the accounts shared into your organization.
+    /// Required: the organization holds one per client, and nothing but the caller
+    /// says which belongs to this profile.
+    /// </summary>
+    public string? WabaID {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "waba_id"
+            );
+        }
+        init { this._rawData.Set("waba_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.WabaID;
         _ = this.PhoneNumberID;
+        _ = this.WabaID;
     }
 
     public SenderProfileWhatsapp ()
@@ -97,10 +97,6 @@ public sealed record class SenderProfileWhatsapp : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public SenderProfileWhatsapp (string wabaID) : this()
-    { this.WabaID = wabaID; }
 }
 
 class SenderProfileWhatsappFromRaw : IFromRawJson<SenderProfileWhatsapp>

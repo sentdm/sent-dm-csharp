@@ -13,11 +13,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -79,7 +79,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -99,11 +99,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfWebhooksListData expectedData = new WebhooksList()
+        WebhooksList expectedData = new()
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -166,7 +166,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                 },
             ],
         };
-        ApiResponseOfWebhooksListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -198,11 +198,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -264,7 +264,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -295,11 +295,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -361,7 +361,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -385,11 +385,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhooksList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfWebhooksListData expectedData = new WebhooksList()
+        WebhooksList expectedData = new()
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -452,7 +452,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                 },
             ],
         };
-        ApiResponseOfWebhooksListError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -484,11 +484,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -550,7 +550,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -578,11 +578,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -644,7 +644,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -670,11 +670,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -736,7 +736,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -759,11 +759,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -825,7 +825,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -854,11 +854,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -920,7 +920,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1020,11 +1020,11 @@ public class ApiResponseOfWebhooksListTest : TestBase
     {
         var model = new ApiResponseOfWebhooksList
         {
-            Data = new WebhooksList()
+            Data = new()
             {
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -1086,7 +1086,7 @@ public class ApiResponseOfWebhooksListTest : TestBase
                         WebhookVersion = 0,
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1109,235 +1109,5 @@ public class ApiResponseOfWebhooksListTest : TestBase
         ApiResponseOfWebhooksList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfWebhooksListDataTest : TestBase
-{
-    [Fact]
-    public void WebhooksListValidationWorks()
-    {
-        ApiResponseOfWebhooksListData value = new WebhooksList()
-        {
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-            Webhooks =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    ConsecutiveFailures = 0,
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    DisplayName = "display_name",
-                    EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
-                    {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
-                    },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
-                    IsActive = true,
-                    IsInheritable = true,
-                    LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    RetryCount = 0,
-                    SenderProfile = new()
-                    {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
-                        {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
-                        },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
-                    },
-                    SigningSecret = "signing_secret",
-                    TimeoutSeconds = 0,
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    WebhookVersion = 0,
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfWebhooksListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void WebhooksListSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhooksListData value = new WebhooksList()
-        {
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-            Webhooks =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    ConsecutiveFailures = 0,
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    DisplayName = "display_name",
-                    EndpointUrl = "endpoint_url",
-                    EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                    )
-                    {
-                        { "foo",
-                        [
-                            "string"
-                        ] },
-                    },
-                    EventTypes =
-                    [
-                        "string"
-                    ],
-                    IsActive = true,
-                    IsInheritable = true,
-                    LastDeliveryAttemptAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    LastSuccessfulDeliveryAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    RetryCount = 0,
-                    SenderProfile = new()
-                    {
-                        EventFilters = new Dictionary<string, IReadOnlyList<string>>(
-
-                        )
-                        {
-                            { "foo",
-                            [
-                                "string"
-                            ] },
-                        },
-                        EventTypes =
-                        [
-                            "string"
-                        ],
-                    },
-                    SigningSecret = "signing_secret",
-                    TimeoutSeconds = 0,
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    WebhookVersion = 0,
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhooksListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhooksListData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhooksListData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfWebhooksListErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfWebhooksListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfWebhooksListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhooksListError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhooksListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhooksListError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhooksListError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -1,8 +1,5 @@
 using System;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Profiles;
 
 namespace Sentdm.Tests.Models.Profiles;
@@ -16,9 +13,15 @@ public class ProfileUpdateParamsTest : TestBase
 
         var parameters = new ProfileUpdateParams
         {
-            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = null,BillingModel = ProfileUpdateParamsBillingModel.Organization,Brand = new BrandsBrandData(
+            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
+            {
+                Email = "dev@stainless.com",
+                Name = "x",
+                Address = "address",
+                Phone = "phone",
+            },BillingModel = "organization",Brand = new()
             {
                 Compliance = new()
                 {
@@ -45,7 +48,7 @@ public class ProfileUpdateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -59,12 +62,27 @@ public class ProfileUpdateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = null,Sandbox = false,SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = new(
+
+            )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },Sandbox = false,SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedProfileID = "770e8400-e29b-41d4-a716-446655440002";
-        ApiEnum<string, ProfileUpdateParamsBillingModel> expectedBillingModel = ProfileUpdateParamsBillingModel.Organization;
-        ProfileUpdateParamsBrand expectedBrand = new BrandsBrandData()
+        BillingContactInfo expectedBillingContact = new()
+        {
+            Email = "dev@stainless.com",
+            Name = "x",
+            Address = "address",
+            Phone = "phone",
+        };
+        string expectedBillingModel = "organization";
+        BrandsBrandData expectedBrand = new()
         {
             Compliance = new()
             {
@@ -91,7 +109,7 @@ public class ProfileUpdateParamsTest : TestBase
                 PhoneCountryCode = "1",
                 Role = "CEO",
             },
-            Business = new BrandBusinessInfo()
+            Business = new()
             {
                 City = "New York",
                 Country = "US",
@@ -108,6 +126,13 @@ public class ProfileUpdateParamsTest : TestBase
         };
         string expectedDescription = "Updated sales department sender profile";
         string expectedName = "Sales Team - Updated";
+        PaymentDetails expectedPaymentDetails = new()
+        {
+            CardNumber = "3216699102256101",
+            Cvc = "3216",
+            Expiry = "11/66",
+            ZipCode = "x",
+        };
         bool expectedSandbox = false;
         string expectedShortName = "SALES";
         string expectedIdempotencyKey = "req_abc123_retry1";
@@ -117,7 +142,7 @@ public class ProfileUpdateParamsTest : TestBase
         Assert.Null(parameters.AllowContactSharing);
         Assert.Null(parameters.AllowNumberChangeDuringOnboarding);
         Assert.Null(parameters.AllowTemplateSharing);
-        Assert.Null(parameters.BillingContact);
+        Assert.Equal(expectedBillingContact, parameters.BillingContact);
         Assert.Equal(expectedBillingModel, parameters.BillingModel);
         Assert.Equal(expectedBrand, parameters.Brand);
         Assert.Equal(expectedDescription, parameters.Description);
@@ -127,7 +152,7 @@ public class ProfileUpdateParamsTest : TestBase
         Assert.Null(parameters.InheritTcrCampaign);
         Assert.Null(parameters.InheritTemplates);
         Assert.Equal(expectedName, parameters.Name);
-        Assert.Null(parameters.PaymentDetails);
+        Assert.Equal(expectedPaymentDetails, parameters.PaymentDetails);
         Assert.Equal(expectedSandbox, parameters.Sandbox);
         Assert.Null(parameters.SendingPhoneNumber);
         Assert.Null(parameters.SendingPhoneNumberProfileID);
@@ -145,9 +170,15 @@ public class ProfileUpdateParamsTest : TestBase
 
         var parameters = new ProfileUpdateParams
         {
-            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = null,BillingModel = ProfileUpdateParamsBillingModel.Organization,Brand = new BrandsBrandData(
+            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
+            {
+                Email = "dev@stainless.com",
+                Name = "x",
+                Address = "address",
+                Phone = "phone",
+            },BillingModel = "organization",Brand = new()
             {
                 Compliance = new()
                 {
@@ -174,7 +205,7 @@ public class ProfileUpdateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -188,7 +219,15 @@ public class ProfileUpdateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = null,SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,
+            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = new(
+
+            )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,
         };
 
         Assert.Null(parameters.Sandbox);
@@ -205,9 +244,15 @@ public class ProfileUpdateParamsTest : TestBase
 
         var parameters = new ProfileUpdateParams
         {
-            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = null,BillingModel = ProfileUpdateParamsBillingModel.Organization,Brand = new BrandsBrandData(
+            ProfileID = "770e8400-e29b-41d4-a716-446655440002",AllowContactSharing = null,AllowNumberChangeDuringOnboarding = null,AllowTemplateSharing = null,BillingContact = new(
 
             )
+            {
+                Email = "dev@stainless.com",
+                Name = "x",
+                Address = "address",
+                Phone = "phone",
+            },BillingModel = "organization",Brand = new()
             {
                 Compliance = new()
                 {
@@ -234,7 +279,7 @@ public class ProfileUpdateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -248,7 +293,15 @@ public class ProfileUpdateParamsTest : TestBase
                     TaxIDType = "us_ein",
                     Url = "https://acmecorp.com",
                 },
-            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = null,SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,
+            },Description = "Updated sales department sender profile",Icon = null,InheritContacts = null,InheritTcrBrand = null,InheritTcrCampaign = null,InheritTemplates = null,Name = "Sales Team - Updated",PaymentDetails = new(
+
+            )
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },SendingPhoneNumber = null,SendingPhoneNumberProfileID = null,SendingWhatsappNumberProfileID = null,ShortName = "SALES",WhatsappPhoneNumber = null,
 
             // Null should be interpreted as omitted for these properties
             Sandbox = null,IdempotencyKey = null,XProfileID = null,
@@ -378,9 +431,15 @@ public class ProfileUpdateParamsTest : TestBase
             AllowContactSharing = null,
             AllowNumberChangeDuringOnboarding = null,
             AllowTemplateSharing = null,
-            BillingContact = null,
-            BillingModel = ProfileUpdateParamsBillingModel.Organization,
-            Brand = new BrandsBrandData()
+            BillingContact = new()
+            {
+                Email = "dev@stainless.com",
+                Name = "x",
+                Address = "address",
+                Phone = "phone",
+            },
+            BillingModel = "organization",
+            Brand = new()
             {
                 Compliance = new()
                 {
@@ -407,7 +466,7 @@ public class ProfileUpdateParamsTest : TestBase
                     PhoneCountryCode = "1",
                     Role = "CEO",
                 },
-                Business = new BrandBusinessInfo()
+                Business = new()
                 {
                     City = "New York",
                     Country = "US",
@@ -429,7 +488,13 @@ public class ProfileUpdateParamsTest : TestBase
             InheritTcrCampaign = null,
             InheritTemplates = null,
             Name = "Sales Team - Updated",
-            PaymentDetails = null,
+            PaymentDetails = new()
+            {
+                CardNumber = "3216699102256101",
+                Cvc = "3216",
+                Expiry = "11/66",
+                ZipCode = "x",
+            },
             Sandbox = false,
             SendingPhoneNumber = null,
             SendingPhoneNumberProfileID = null,
@@ -443,266 +508,5 @@ public class ProfileUpdateParamsTest : TestBase
         ProfileUpdateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class ProfileUpdateParamsBillingContactTest : TestBase
-{
-    [Fact]
-    public void InfoValidationWorks()
-    {
-        ProfileUpdateParamsBillingContact value = new BillingContactInfo()
-        {
-            Email = "dev@stainless.com",
-            Name = "x",
-            Address = "address",
-            Phone = "phone",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ProfileUpdateParamsBillingContact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void InfoSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsBillingContact value = new BillingContactInfo()
-        {
-            Email = "dev@stainless.com",
-            Name = "x",
-            Address = "address",
-            Phone = "phone",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsBillingContact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsBillingContact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsBillingContact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ProfileUpdateParamsBillingModelTest : TestBase
-{
-    [Theory][InlineData(ProfileUpdateParamsBillingModel.Profile)][InlineData(ProfileUpdateParamsBillingModel.Organization)][InlineData(ProfileUpdateParamsBillingModel.ProfileAndOrganization)]
-    public void Validation_Works(ProfileUpdateParamsBillingModel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, ProfileUpdateParamsBillingModel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, ProfileUpdateParamsBillingModel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(ProfileUpdateParamsBillingModel.Profile)][InlineData(ProfileUpdateParamsBillingModel.Organization)][InlineData(ProfileUpdateParamsBillingModel.ProfileAndOrganization)]
-    public void SerializationRoundtrip_Works(
-        ProfileUpdateParamsBillingModel rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, ProfileUpdateParamsBillingModel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ProfileUpdateParamsBillingModel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, ProfileUpdateParamsBillingModel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ProfileUpdateParamsBillingModel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ProfileUpdateParamsBrandTest : TestBase
-{
-    [Fact]
-    public void BrandsBrandDataValidationWorks()
-    {
-        ProfileUpdateParamsBrand value = new BrandsBrandData()
-        {
-            Compliance = new()
-            {
-                BrandRelationship = TcrBrandRelationship.BasicAccount,
-                Vertical = TcrVertical.Professional,
-                DestinationCountries =
-                [
-                    new()
-                    {
-                        ID = "id",
-                        IsMain = true,
-                    },
-                ],
-                IsTcrApplication = true,
-                Notes = "notes",
-                PhoneNumberPrefix = "phoneNumberPrefix",
-            },
-            Contact = new()
-            {
-                Name = "x",
-                BusinessName = "businessName",
-                Email = "dev@stainless.com",
-                Phone = "phone",
-                PhoneCountryCode = "phoneCountryCode",
-                Role = "role",
-            },
-            Business = new BrandBusinessInfo()
-            {
-                City = "city",
-                Country = "country",
-                CountryOfRegistration = "countryOfRegistration",
-                EntityType = EntityType.PrivateProfit,
-                LegalName = "legalName",
-                PostalCode = "postalCode",
-                State = "state",
-                Street = "street",
-                TaxID = "taxId",
-                TaxIDType = "taxIdType",
-                Url = "https://example.com",
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ProfileUpdateParamsBrand value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandsBrandDataSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsBrand value = new BrandsBrandData()
-        {
-            Compliance = new()
-            {
-                BrandRelationship = TcrBrandRelationship.BasicAccount,
-                Vertical = TcrVertical.Professional,
-                DestinationCountries =
-                [
-                    new()
-                    {
-                        ID = "id",
-                        IsMain = true,
-                    },
-                ],
-                IsTcrApplication = true,
-                Notes = "notes",
-                PhoneNumberPrefix = "phoneNumberPrefix",
-            },
-            Contact = new()
-            {
-                Name = "x",
-                BusinessName = "businessName",
-                Email = "dev@stainless.com",
-                Phone = "phone",
-                PhoneCountryCode = "phoneCountryCode",
-                Role = "role",
-            },
-            Business = new BrandBusinessInfo()
-            {
-                City = "city",
-                Country = "country",
-                CountryOfRegistration = "countryOfRegistration",
-                EntityType = EntityType.PrivateProfit,
-                LegalName = "legalName",
-                PostalCode = "postalCode",
-                State = "state",
-                Street = "street",
-                TaxID = "taxId",
-                TaxIDType = "taxIdType",
-                Url = "https://example.com",
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsBrand>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsBrand value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsBrand>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ProfileUpdateParamsPaymentDetailsTest : TestBase
-{
-    [Fact]
-    public void PaymentDetailsValidationWorks()
-    {
-        ProfileUpdateParamsPaymentDetails value = new ProfilePaymentDetails()
-        {
-            CardNumber = "3216699102256101",
-            Cvc = "3216",
-            Expiry = "11/66",
-            ZipCode = "x",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ProfileUpdateParamsPaymentDetails value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void PaymentDetailsSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsPaymentDetails value = new ProfilePaymentDetails()
-        {
-            CardNumber = "3216699102256101",
-            Cvc = "3216",
-            Expiry = "11/66",
-            ZipCode = "x",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsPaymentDetails>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ProfileUpdateParamsPaymentDetails value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProfileUpdateParamsPaymentDetails>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

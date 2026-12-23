@@ -1,11 +1,9 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Webhooks;
 
@@ -51,7 +49,23 @@ public sealed record class LinkEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Body of a link event: something happened to a tracked link Sent published
+    /// on the customer's behalf. A link points either at a URL the customer supplied
+    /// or at a file Sent hosts for them; LinkKind says which. Delivered when an eligible
+    /// request is served, or when a published link reaches the end of its life.
+    ///              A click is a request, not a read receipt. link.clicked means
+    /// the redirect was served; link.downloaded means bytes went out. Neither proves
+    /// a person saw anything — messaging providers and link scanners fetch URLs
+    /// on their own, which is what TrafficClass exists to tell apart. Filter on it
+    /// before reporting a click-through rate; treat likely_human as a hint, never
+    /// as delivery confirmation.              RecordId identifies the link; the X-Webhook-Event-ID
+    /// header identifies the delivery. One link is hit many times, so those are the
+    /// two keys a subscriber needs: group by the first, deduplicate on the second
+    /// — exactly as on every other family. The payload carries no event identifier
+    /// of its own, for the same reason none of the others do.              Nothing
+    /// here identifies the visitor. No IP address and no visitor token crosses this
+    /// boundary. Country, Device and Browser are coarse buckets derived at the edge
+    /// and are absent whenever the request did not supply enough to derive them.
     /// </summary>
     public LinkEventPayload? Payload {
         get {
@@ -141,240 +155,4 @@ class LinkEventFromRaw : IFromRawJson<LinkEvent>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>LinkEvent.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// The event-specific body.
-/// </summary>
-[JsonConverter(typeof(LinkEventPayloadConverter))]
-public record class LinkEventPayload : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public LinkEventPayload (
-        WebhookLinkEventPayload value, JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public LinkEventPayload (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="WebhookLinkEventPayload"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickLinkEvent(out var value)) {
-///     // `value` is of type `WebhookLinkEventPayload`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickLinkEvent(
-        [NotNullWhen(true)] out WebhookLinkEventPayload? value
-    )
-    {
-        value =this.Value as WebhookLinkEventPayload ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (WebhookLinkEventPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<WebhookLinkEventPayload> linkEvent,
-        Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case WebhookLinkEventPayload value:
-                linkEvent(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of LinkEventPayload");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (WebhookLinkEventPayload value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (
-        Func<WebhookLinkEventPayload, T> linkEvent,
-        Func<JsonElement, T> jsonElement
-    )
-    {
-        return this.Value switch
-        {
-            WebhookLinkEventPayload value=>linkEvent(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of LinkEventPayload")
-        } ;
-    }
-
-    public static implicit operator LinkEventPayload (
-        WebhookLinkEventPayload value
-    )=> new(value) ;
-
-    public static implicit operator LinkEventPayload (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of LinkEventPayload");
-        }
-        this.Switch((linkEvent) => linkEvent.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(LinkEventPayload? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { WebhookLinkEventPayload _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}sealed class LinkEventPayloadConverter : JsonConverter<LinkEventPayload?>
-{
-    public override LinkEventPayload? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<WebhookLinkEventPayload>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        LinkEventPayload? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
 }

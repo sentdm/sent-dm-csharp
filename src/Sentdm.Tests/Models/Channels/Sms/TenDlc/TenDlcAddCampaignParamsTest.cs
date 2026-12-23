@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using Sentdm.Models.Channels.Sms.TenDlc;
 
 namespace Sentdm.Tests.Models.Channels.Sms.TenDlc;
@@ -20,7 +21,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -43,7 +44,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
             {
                 SampleMessages =
                 [
-                    "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                    JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                 ],
                 UseCase = UseCase.AccountNotification,
             },
@@ -87,7 +88,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -113,7 +114,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -150,7 +151,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -191,7 +192,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },
@@ -233,7 +234,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },

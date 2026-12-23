@@ -16,27 +16,6 @@ namespace Sentdm.Models.Messages;
 public sealed record class MessageChannelOptions : JsonModel
 {
     /// <summary>
-    /// Sender numbers in E.164. Each must be an active sender on your account for
-    /// this channel. That is account state rather than request shape, so it is decided
-    /// per message: the request is accepted with 202 and a message naming an unusable
-    /// number is recorded BLOCKED with error code BUSINESS_029.
-    /// </summary>
-    public required IReadOnlyList<string> From {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<string>>(
-                "from"
-            );
-        }
-        init {
-            this._rawData.Set<ImmutableArray<string>>(
-                "from",
-                ImmutableArray.ToImmutableArray(value)
-            );
-        }
-    }
-
-    /// <summary>
     /// Recipient country this entry is meant for (ISO 3166-1 alpha-2, e.g. US).
     /// Optional. Accepted and stored, not acted on yet.
     /// </summary>
@@ -48,6 +27,27 @@ public sealed record class MessageChannelOptions : JsonModel
             );
         }
         init { this._rawData.Set("country", value); }
+    }
+
+    /// <summary>
+    /// Sender numbers in E.164. Each must be an active sender on your account for
+    /// this channel. That is account state rather than request shape, so it is decided
+    /// per message: the request is accepted with 202 and a message naming an unusable
+    /// number is recorded BLOCKED with error code BUSINESS_029.
+    /// </summary>
+    public IReadOnlyList<string>? From {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
+                "from"
+            );
+        }
+        init {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "from",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
     }
 
     /// <summary>
@@ -67,8 +67,8 @@ public sealed record class MessageChannelOptions : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.From;
         _ = this.Country;
+        _ = this.From;
         _ = this.Strategy;
     }
 
@@ -99,10 +99,6 @@ public sealed record class MessageChannelOptions : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
-
-    [SetsRequiredMembers]
-    public MessageChannelOptions (IReadOnlyList<string> from) : this()
-    { this.From = from; }
 }
 
 class MessageChannelOptionsFromRaw : IFromRawJson<MessageChannelOptions>

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Templates = Sentdm.Models.Templates;
+using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -11,115 +11,223 @@ public class TemplateTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
             [
                 "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new Templates::TemplateTemplateDefinition(
+            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
 
             )
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -131,16 +239,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },IsPublished = true,Language = "language",Name = "name",Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -166,108 +283,216 @@ public class TemplateTest : TestBase
         ];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        Templates::TemplateDefinition expectedDefinition = new Templates::TemplateTemplateDefinition(
-
-        )
+        TemplateDefinition expectedDefinition = new()
         {
             Body = new()
             {
-                Mms = new Templates::MmsTemplate("P"),
-                MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                Mms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
+                    Subject = "subject",
+                },
+                MultiChannel = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                Rcs = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                Sms = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent()
+                Whatsapp = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
             },
-            AuthenticationConfig = new Templates::AuthenticationConfig()
+            AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
             },
             Buttons =
             [
-                new Templates::UnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = Templates::Type.QuickReply,
+                    Props = new()
+                    {
+                        ActiveFor = 1,
+                        AutofillText = "autofillText",
+                        CountryCode = "x",
+                        OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
+                        PhoneNumber = "x",
+                        QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
+                        Text = "text",
+                        Url = "https://",
+                        UrlType = "x",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Type = "x",
                     ID = 0,
                 },
             ],
             DefinitionVersion = "definitionVersion",
-            Footer = new Templates::TemplateFooter()
+            Footer = new()
             {
                 Template = "P",
                 Type = "type",
                 Variables =
                 [
-                    new Templates::TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
-            Header = new Templates::TemplateHeader()
+            Header = new()
             {
                 ExampleUrl = "https://example.com",
-                Location = new Templates::TemplateHeaderLocation()
+                Location = new()
                 {
                     Address = "x",
                     Latitude = "x",
@@ -279,12 +504,21 @@ public class TemplateTest : TestBase
                 Type = "type",
                 Variables =
                 [
-                    new Templates::TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -292,7 +526,7 @@ public class TemplateTest : TestBase
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
-        Templates::Pending expectedPending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+        Pending expectedPending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
         )
         {
@@ -342,115 +576,223 @@ public class TemplateTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
             [
                 "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new Templates::TemplateTemplateDefinition(
+            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
 
             )
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -462,16 +804,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },IsPublished = true,Language = "language",Name = "name",Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -485,7 +836,7 @@ public class TemplateTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::Template>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Template>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -493,115 +844,223 @@ public class TemplateTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
             [
                 "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new Templates::TemplateTemplateDefinition(
+            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
 
             )
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -613,16 +1072,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },IsPublished = true,Language = "language",Name = "name",Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -636,7 +1104,7 @@ public class TemplateTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::Template>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Template>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -652,108 +1120,216 @@ public class TemplateTest : TestBase
         ];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        Templates::TemplateDefinition expectedDefinition = new Templates::TemplateTemplateDefinition(
-
-        )
+        TemplateDefinition expectedDefinition = new()
         {
             Body = new()
             {
-                Mms = new Templates::MmsTemplate("P"),
-                MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                Mms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                    Media =
+                    [
+                        new()
+                        {
+                            MediaType = "mediaType",
+                            Url = "https://example.com",
+                        },
+                    ],
+                    Subject = "subject",
+                },
+                MultiChannel = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                Rcs = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                Sms = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent()
+                Whatsapp = new()
                 {
                     Template = "x",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
             },
-            AuthenticationConfig = new Templates::AuthenticationConfig()
+            AuthenticationConfig = new()
             {
                 AddSecurityRecommendation = true,
                 CodeExpirationMinutes = 0,
             },
             Buttons =
             [
-                new Templates::UnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = Templates::Type.QuickReply,
+                    Props = new()
+                    {
+                        ActiveFor = 1,
+                        AutofillText = "autofillText",
+                        CountryCode = "x",
+                        OfferCode = "x",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
+                        PhoneNumber = "x",
+                        QuickReplyType = "x",
+                        SignatureHash = "signatureHash",
+                        Text = "text",
+                        Url = "https://",
+                        UrlType = "x",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Type = "x",
                     ID = 0,
                 },
             ],
             DefinitionVersion = "definitionVersion",
-            Footer = new Templates::TemplateFooter()
+            Footer = new()
             {
                 Template = "P",
                 Type = "type",
                 Variables =
                 [
-                    new Templates::TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
-            Header = new Templates::TemplateHeader()
+            Header = new()
             {
                 ExampleUrl = "https://example.com",
-                Location = new Templates::TemplateHeaderLocation()
+                Location = new()
                 {
                     Address = "x",
                     Latitude = "x",
@@ -765,12 +1341,21 @@ public class TemplateTest : TestBase
                 Type = "type",
                 Variables =
                 [
-                    new Templates::TemplateVariableUnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
                         Name = "x",
+                        Props = new()
+                        {
+                            Alt = "alt",
+                            MediaType = "x",
+                            Regex = "regex",
+                            Sample = "x",
+                            ShortUrl = "shortUrl",
+                            Url = "x",
+                            VariableType = "x",
+                        },
+                        Type = "x",
+                        ID = 0,
                     },
                 ],
             },
@@ -778,7 +1363,7 @@ public class TemplateTest : TestBase
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
-        Templates::Pending expectedPending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+        Pending expectedPending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
         )
         {
@@ -828,115 +1413,223 @@ public class TemplateTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
             [
                 "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new Templates::TemplateTemplateDefinition(
+            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
 
             )
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -948,16 +1641,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },IsPublished = true,Language = "language",Name = "name",Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -976,113 +1678,221 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
             [
                 "string"
-            ],Definition = new Templates::TemplateTemplateDefinition()
+            ],Definition = new()
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -1094,16 +1904,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -1131,113 +1950,221 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
             [
                 "string"
-            ],Definition = new Templates::TemplateTemplateDefinition()
+            ],Definition = new()
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -1249,16 +2176,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -1277,113 +2213,221 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
             [
                 "string"
-            ],Definition = new Templates::TemplateTemplateDefinition()
+            ],Definition = new()
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -1395,16 +2439,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -1435,113 +2488,221 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Channels =
             [
                 "string"
-            ],Definition = new Templates::TemplateTemplateDefinition()
+            ],Definition = new()
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -1553,16 +2714,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -1584,7 +2754,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
         };
@@ -1606,7 +2776,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
         };
@@ -1617,7 +2787,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
 
@@ -1641,7 +2811,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Category = "category",ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),IsPublished = true,Language = "language",Name = "name",Status = "status",
 
@@ -1654,115 +2824,223 @@ public class TemplateTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Templates::Template
+        var model = new Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AutoReplyAction = "auto_reply_action",AutoReplyChannel = "auto_reply_channel",AutoReplyNumberType = "auto_reply_number_type",AutoReplySender = "auto_reply_sender",Category = "category",Channels =
             [
                 "string"
-            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new Templates::TemplateTemplateDefinition(
+            ],ContentFormat = "content_format",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Definition = new(
 
             )
             {
                 Body = new()
                 {
-                    Mms = new Templates::MmsTemplate("P"),
-                    MultiChannel = new Templates::TemplatesTemplateBodyContent()
+                    Mms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        Media =
+                        [
+                            new()
+                            {
+                                MediaType = "mediaType",
+                                Url = "https://example.com",
+                            },
+                        ],
+                        Subject = "subject",
+                    },
+                    MultiChannel = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Rcs = new Templates::RcsTemplatesTemplateBodyContent()
+                    Rcs = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Sms = new Templates::SmsTemplatesTemplateBodyContent()
+                    Sms = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
-                    Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent(
-
-                    )
+                    Whatsapp = new()
                     {
                         Template = "x",
                         Type = "type",
                         Variables =
                         [
-                            new Templates::TemplateVariableUnionMember0()
+                            new()
                             {
-                                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                                Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                                ID = 0,
                                 Name = "x",
+                                Props = new()
+                                {
+                                    Alt = "alt",
+                                    MediaType = "x",
+                                    Regex = "regex",
+                                    Sample = "x",
+                                    ShortUrl = "shortUrl",
+                                    Url = "x",
+                                    VariableType = "x",
+                                },
+                                Type = "x",
+                                ID = 0,
                             },
                         ],
                     },
                 },
-                AuthenticationConfig = new Templates::AuthenticationConfig()
+                AuthenticationConfig = new()
                 {
                     AddSecurityRecommendation = true,
                     CodeExpirationMinutes = 0,
                 },
                 Buttons =
                 [
-                    new Templates::UnionMember0()
+                    new()
                     {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::Type.QuickReply,
+                        Props = new()
+                        {
+                            ActiveFor = 1,
+                            AutofillText = "autofillText",
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            SignatureHash = "signatureHash",
+                            Text = "text",
+                            Url = "https://",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        Alt = "alt",
+                                        MediaType = "x",
+                                        Regex = "regex",
+                                        Sample = "x",
+                                        ShortUrl = "shortUrl",
+                                        Url = "x",
+                                        VariableType = "x",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                        },
+                        Type = "x",
                         ID = 0,
                     },
                 ],
                 DefinitionVersion = "definitionVersion",
-                Footer = new Templates::TemplateFooter()
+                Footer = new()
                 {
                     Template = "P",
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-                Header = new Templates::TemplateHeader()
+                Header = new()
                 {
                     ExampleUrl = "https://example.com",
-                    Location = new Templates::TemplateHeaderLocation()
+                    Location = new()
                     {
                         Address = "x",
                         Latitude = "x",
@@ -1774,16 +3052,25 @@ public class TemplateTest : TestBase
                     Type = "type",
                     Variables =
                     [
-                        new Templates::TemplateVariableUnionMember0()
+                        new()
                         {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
                             Name = "x",
+                            Props = new()
+                            {
+                                Alt = "alt",
+                                MediaType = "x",
+                                Regex = "regex",
+                                Sample = "x",
+                                ShortUrl = "shortUrl",
+                                Url = "x",
+                                VariableType = "x",
+                            },
+                            Type = "x",
+                            ID = 0,
                         },
                     ],
                 },
-            },IsPublished = true,Language = "language",Name = "name",Pending = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+            },IsPublished = true,Language = "language",Name = "name",Pending = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
             )
             {
@@ -1796,290 +3083,9 @@ public class TemplateTest : TestBase
             ],
         };
 
-        Templates::Template copied = new(model);
+        Template copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class TemplateDefinitionTest : TestBase
-{
-    [Fact]
-    public void TemplateValidationWorks()
-    {
-        Templates::TemplateDefinition value = new Templates::TemplateTemplateDefinition(
-
-        )
-        {
-            Body = new()
-            {
-                Mms = new Templates::MmsTemplate("P"),
-                MultiChannel = new Templates::TemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Rcs = new Templates::RcsTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Sms = new Templates::SmsTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new Templates::AuthenticationConfig()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new Templates::UnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = Templates::Type.QuickReply,
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new Templates::TemplateFooter()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new Templates::TemplateVariableUnionMember0()
-                    {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
-                    },
-                ],
-            },
-            Header = new Templates::TemplateHeader()
-            {
-                ExampleUrl = "https://example.com",
-                Location = new Templates::TemplateHeaderLocation()
-                {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
-                },
-                StaticResource = true,
-                Template = "template",
-                Type = "type",
-                Variables =
-                [
-                    new Templates::TemplateVariableUnionMember0()
-                    {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
-                    },
-                ],
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Templates::TemplateDefinition value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplateSerializationRoundtripWorks()
-    {
-        Templates::TemplateDefinition value = new Templates::TemplateTemplateDefinition(
-
-        )
-        {
-            Body = new()
-            {
-                Mms = new Templates::MmsTemplate("P"),
-                MultiChannel = new Templates::TemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Rcs = new Templates::RcsTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Sms = new Templates::SmsTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-                Whatsapp = new Templates::WhatsappTemplatesTemplateBodyContent()
-                {
-                    Template = "x",
-                    Type = "type",
-                    Variables =
-                    [
-                        new Templates::TemplateVariableUnionMember0()
-                        {
-                            Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                            Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                            ID = 0,
-                            Name = "x",
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new Templates::AuthenticationConfig()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new Templates::UnionMember0()
-                {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = Templates::Type.QuickReply,
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new Templates::TemplateFooter()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new Templates::TemplateVariableUnionMember0()
-                    {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
-                    },
-                ],
-            },
-            Header = new Templates::TemplateHeader()
-            {
-                ExampleUrl = "https://example.com",
-                Location = new Templates::TemplateHeaderLocation()
-                {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
-                },
-                StaticResource = true,
-                Template = "template",
-                Type = "type",
-                Variables =
-                [
-                    new Templates::TemplateVariableUnionMember0()
-                    {
-                        Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                        Type = Templates::TemplateVariableUnionMember0Type.Variable,
-                        ID = 0,
-                        Name = "x",
-                    },
-                ],
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Templates::TemplateDefinition value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }
 
@@ -2090,7 +3096,7 @@ public class PendingTest : TestBase
 
     )
     {
-        Templates::Pending value = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+        Pending value = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
         )
         {
@@ -2104,7 +3110,7 @@ public class PendingTest : TestBase
     [Fact]
     public void JsonElementValidationWorks()
     {
-        Templates::Pending value = JsonSerializer.Deserialize<JsonElement>("{}");
+        Pending value = JsonSerializer.Deserialize<JsonElement>("{}");
         value.Validate();
     }
 
@@ -2113,7 +3119,7 @@ public class PendingTest : TestBase
 
     )
     {
-        Templates::Pending value = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
+        Pending value = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse(
 
         )
         {
@@ -2122,7 +3128,7 @@ public class PendingTest : TestBase
             Version = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::Pending>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Pending>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2130,9 +3136,9 @@ public class PendingTest : TestBase
     [Fact]
     public void JsonElementSerializationRoundtripWorks()
     {
-        Templates::Pending value = JsonSerializer.Deserialize<JsonElement>("{}");
+        Pending value = JsonSerializer.Deserialize<JsonElement>("{}");
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::Pending>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Pending>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2143,7 +3149,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",Status = "status",Version = 0,
         };
@@ -2160,13 +3166,13 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",Status = "status",Version = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -2174,13 +3180,13 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",Status = "status",Version = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedReason = "reason";
@@ -2195,7 +3201,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void Validation_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",Status = "status",Version = 0,
         };
@@ -2206,7 +3212,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",
         };
@@ -2220,7 +3226,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",
         };
@@ -2231,7 +3237,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",
 
@@ -2248,7 +3254,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",
 
@@ -2262,7 +3268,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Status = "status",Version = 0,
         };
@@ -2275,7 +3281,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Status = "status",Version = 0,
         };
@@ -2286,7 +3292,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Status = "status",Version = 0,
 
@@ -2301,7 +3307,7 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Status = "status",Version = 0,
 
@@ -2314,12 +3320,12 @@ public class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendi
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
+        var model = new SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse
         {
             Reason = "reason",Status = "status",Version = 0,
         };
 
-        Templates::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse copied = new(model);
+        SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }

@@ -34,7 +34,7 @@ public class BrandsBrandDataTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phoneCountryCode",
                 Role = "role",
-            },Business = new BrandBusinessInfo()
+            },Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -75,7 +75,7 @@ public class BrandsBrandDataTest : TestBase
             PhoneCountryCode = "phoneCountryCode",
             Role = "role",
         };
-        BrandsBrandDataBusiness expectedBusiness = new BrandBusinessInfo()
+        BrandBusinessInfo expectedBusiness = new()
         {
             City = "city",
             Country = "country",
@@ -123,7 +123,7 @@ public class BrandsBrandDataTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phoneCountryCode",
                 Role = "role",
-            },Business = new BrandBusinessInfo()
+            },Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -173,7 +173,7 @@ public class BrandsBrandDataTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phoneCountryCode",
                 Role = "role",
-            },Business = new BrandBusinessInfo()
+            },Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -218,7 +218,7 @@ public class BrandsBrandDataTest : TestBase
             PhoneCountryCode = "phoneCountryCode",
             Role = "role",
         };
-        BrandsBrandDataBusiness expectedBusiness = new BrandBusinessInfo()
+        BrandBusinessInfo expectedBusiness = new()
         {
             City = "city",
             Country = "country",
@@ -266,7 +266,7 @@ public class BrandsBrandDataTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phoneCountryCode",
                 Role = "role",
-            },Business = new BrandBusinessInfo()
+            },Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -457,7 +457,7 @@ public class BrandsBrandDataTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phoneCountryCode",
                 Role = "role",
-            },Business = new BrandBusinessInfo()
+            },Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -476,68 +476,5 @@ public class BrandsBrandDataTest : TestBase
         BrandsBrandData copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class BrandsBrandDataBusinessTest : TestBase
-{
-    [Fact]
-    public void BrandBusinessInfoValidationWorks()
-    {
-        BrandsBrandDataBusiness value = new BrandBusinessInfo()
-        {
-            City = "city",
-            Country = "country",
-            CountryOfRegistration = "countryOfRegistration",
-            EntityType = EntityType.PrivateProfit,
-            LegalName = "legalName",
-            PostalCode = "postalCode",
-            State = "state",
-            Street = "street",
-            TaxID = "taxId",
-            TaxIDType = "taxIdType",
-            Url = "https://example.com",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        BrandsBrandDataBusiness value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandBusinessInfoSerializationRoundtripWorks()
-    {
-        BrandsBrandDataBusiness value = new BrandBusinessInfo()
-        {
-            City = "city",
-            Country = "country",
-            CountryOfRegistration = "countryOfRegistration",
-            EntityType = EntityType.PrivateProfit,
-            LegalName = "legalName",
-            PostalCode = "postalCode",
-            State = "state",
-            Street = "street",
-            TaxID = "taxId",
-            TaxIDType = "taxIdType",
-            Url = "https://example.com",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandsBrandDataBusiness>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        BrandsBrandDataBusiness value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandsBrandDataBusiness>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

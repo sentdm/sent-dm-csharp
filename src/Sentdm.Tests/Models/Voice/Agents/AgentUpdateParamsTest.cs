@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Voice.Agents;
 
 namespace Sentdm.Tests.Models.Voice.Agents;
@@ -17,14 +14,11 @@ public class AgentUpdateParamsTest : TestBase
 
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new VoiceAgentAudioSpec()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentPartySpec()
+            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",Limits = new VoiceAgentLimitsSpec()
+            },Greeting = "greeting",Limits = new()
             {
                 AllowedCountries =
                 [
@@ -32,7 +26,7 @@ public class AgentUpdateParamsTest : TestBase
                 ],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Name = "P",Sandbox = false,SessionType = AgentUpdateParamsSessionType.Text,Speech = new VoiceAgentSpeechSpec(
+            },Name = "P",Sandbox = false,SessionType = "session_type",Speech = new(
 
             )
             {
@@ -42,7 +36,7 @@ public class AgentUpdateParamsTest : TestBase
             },Tools =
             [
                 "string"
-            ],Transcripts = new VoiceAgentTranscriptsSpec()
+            ],Transcripts = new()
             {
                 RetentionDays = 1,
                 Store = true,
@@ -57,17 +51,14 @@ public class AgentUpdateParamsTest : TestBase
         };
 
         string expectedID = "id";
-        AgentUpdateParamsAudio expectedAudio = new VoiceAgentAudioSpec()
-        {
-            SampleRate = 0
-        };
-        AgentUpdateParamsFallback expectedFallback = new VoiceAgentPartySpec()
+        VoiceAgentAudioSpec expectedAudio = new() { SampleRate = 0 };
+        VoiceAgentPartySpec expectedFallback = new()
         {
             Kind = "kind",
             Value = "value",
         };
         string expectedGreeting = "greeting";
-        AgentUpdateParamsLimits expectedLimits = new VoiceAgentLimitsSpec()
+        VoiceAgentLimitsSpec expectedLimits = new()
         {
             AllowedCountries =
             [
@@ -78,8 +69,8 @@ public class AgentUpdateParamsTest : TestBase
         };
         string expectedName = "P";
         bool expectedSandbox = false;
-        ApiEnum<string, AgentUpdateParamsSessionType> expectedSessionType = AgentUpdateParamsSessionType.Text;
-        AgentUpdateParamsSpeech expectedSpeech = new VoiceAgentSpeechSpec()
+        string expectedSessionType = "session_type";
+        VoiceAgentSpeechSpec expectedSpeech = new()
         {
             Language = "language",
             Setting = "setting",
@@ -89,9 +80,7 @@ public class AgentUpdateParamsTest : TestBase
         [
             "string"
         ];
-        AgentUpdateParamsTranscripts expectedTranscripts = new VoiceAgentTranscriptsSpec(
-
-        )
+        VoiceAgentTranscriptsSpec expectedTranscripts = new()
         {
             RetentionDays = 1,
             Store = true,
@@ -142,14 +131,11 @@ public class AgentUpdateParamsTest : TestBase
 
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new VoiceAgentAudioSpec()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentPartySpec()
+            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",Limits = new VoiceAgentLimitsSpec()
+            },Greeting = "greeting",Limits = new()
             {
                 AllowedCountries =
                 [
@@ -157,7 +143,7 @@ public class AgentUpdateParamsTest : TestBase
                 ],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Speech = new VoiceAgentSpeechSpec()
+            },Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
@@ -165,7 +151,7 @@ public class AgentUpdateParamsTest : TestBase
             },Tools =
             [
                 "string"
-            ],Transcripts = new VoiceAgentTranscriptsSpec()
+            ],Transcripts = new()
             {
                 RetentionDays = 1,
                 Store = true,
@@ -195,14 +181,11 @@ public class AgentUpdateParamsTest : TestBase
 
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Audio = new VoiceAgentAudioSpec()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentPartySpec()
+            ID = "id",Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",Limits = new VoiceAgentLimitsSpec()
+            },Greeting = "greeting",Limits = new()
             {
                 AllowedCountries =
                 [
@@ -210,7 +193,7 @@ public class AgentUpdateParamsTest : TestBase
                 ],
                 MaxCallSeconds = 60,
                 MaxConcurrentCalls = 1,
-            },Speech = new VoiceAgentSpeechSpec()
+            },Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
@@ -218,7 +201,7 @@ public class AgentUpdateParamsTest : TestBase
             },Tools =
             [
                 "string"
-            ],Transcripts = new VoiceAgentTranscriptsSpec()
+            ],Transcripts = new()
             {
                 RetentionDays = 1,
                 Store = true,
@@ -251,7 +234,7 @@ public class AgentUpdateParamsTest : TestBase
 
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Name = "P",Sandbox = false,SessionType = AgentUpdateParamsSessionType.Text,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "id",Name = "P",Sandbox = false,SessionType = "session_type",IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.Audio);
@@ -274,7 +257,7 @@ public class AgentUpdateParamsTest : TestBase
 
         var parameters = new AgentUpdateParams
         {
-            ID = "id",Name = "P",Sandbox = false,SessionType = AgentUpdateParamsSessionType.Text,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ID = "id",Name = "P",Sandbox = false,SessionType = "session_type",IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Audio = null,Fallback = null,Greeting = null,Limits = null,Speech = null,Tools = null,Transcripts = null,TransferTargets = null,WebsocketUrl = null,
         };
@@ -335,14 +318,14 @@ public class AgentUpdateParamsTest : TestBase
         var parameters = new AgentUpdateParams
         {
             ID = "id",
-            Audio = new VoiceAgentAudioSpec() { SampleRate = 0 },
-            Fallback = new VoiceAgentPartySpec()
+            Audio = new() { SampleRate = 0 },
+            Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
             },
             Greeting = "greeting",
-            Limits = new VoiceAgentLimitsSpec()
+            Limits = new()
             {
                 AllowedCountries =
                 [
@@ -353,8 +336,8 @@ public class AgentUpdateParamsTest : TestBase
             },
             Name = "P",
             Sandbox = false,
-            SessionType = AgentUpdateParamsSessionType.Text,
-            Speech = new VoiceAgentSpeechSpec()
+            SessionType = "session_type",
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
@@ -364,7 +347,7 @@ public class AgentUpdateParamsTest : TestBase
             [
                 "string"
             ],
-            Transcripts = new VoiceAgentTranscriptsSpec()
+            Transcripts = new()
             {
                 RetentionDays = 1,
                 Store = true,
@@ -385,282 +368,5 @@ public class AgentUpdateParamsTest : TestBase
         AgentUpdateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class AgentUpdateParamsAudioTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentAudioSpecValidationWorks()
-    {
-        AgentUpdateParamsAudio value = new VoiceAgentAudioSpec()
-        {
-            SampleRate = 0
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        AgentUpdateParamsAudio value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentAudioSpecSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsAudio value = new VoiceAgentAudioSpec()
-        {
-            SampleRate = 0
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsAudio>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsAudio value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsAudio>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class AgentUpdateParamsFallbackTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentPartySpecValidationWorks()
-    {
-        AgentUpdateParamsFallback value = new VoiceAgentPartySpec()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        AgentUpdateParamsFallback value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentPartySpecSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsFallback value = new VoiceAgentPartySpec()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsFallback>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsFallback value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsFallback>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class AgentUpdateParamsLimitsTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentLimitsSpecValidationWorks()
-    {
-        AgentUpdateParamsLimits value = new VoiceAgentLimitsSpec()
-        {
-            AllowedCountries =
-            [
-                "string"
-            ],
-            MaxCallSeconds = 60,
-            MaxConcurrentCalls = 1,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        AgentUpdateParamsLimits value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentLimitsSpecSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsLimits value = new VoiceAgentLimitsSpec()
-        {
-            AllowedCountries =
-            [
-                "string"
-            ],
-            MaxCallSeconds = 60,
-            MaxConcurrentCalls = 1,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsLimits>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsLimits value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsLimits>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class AgentUpdateParamsSessionTypeTest : TestBase
-{
-    [Theory][InlineData(AgentUpdateParamsSessionType.Text)][InlineData(AgentUpdateParamsSessionType.Audio)]
-    public void Validation_Works(AgentUpdateParamsSessionType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, AgentUpdateParamsSessionType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, AgentUpdateParamsSessionType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(AgentUpdateParamsSessionType.Text)][InlineData(AgentUpdateParamsSessionType.Audio)]
-    public void SerializationRoundtrip_Works(
-        AgentUpdateParamsSessionType rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, AgentUpdateParamsSessionType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, AgentUpdateParamsSessionType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, AgentUpdateParamsSessionType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, AgentUpdateParamsSessionType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class AgentUpdateParamsSpeechTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentSpeechSpecValidationWorks()
-    {
-        AgentUpdateParamsSpeech value = new VoiceAgentSpeechSpec()
-        {
-            Language = "language",
-            Setting = "setting",
-            Voice = "voice",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        AgentUpdateParamsSpeech value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentSpeechSpecSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsSpeech value = new VoiceAgentSpeechSpec()
-        {
-            Language = "language",
-            Setting = "setting",
-            Voice = "voice",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsSpeech>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsSpeech value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsSpeech>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class AgentUpdateParamsTranscriptsTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentTranscriptsSpecValidationWorks()
-    {
-        AgentUpdateParamsTranscripts value = new VoiceAgentTranscriptsSpec()
-        {
-            RetentionDays = 1,
-            Store = true,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        AgentUpdateParamsTranscripts value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentTranscriptsSpecSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsTranscripts value = new VoiceAgentTranscriptsSpec()
-        {
-            RetentionDays = 1,
-            Store = true,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsTranscripts>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        AgentUpdateParamsTranscripts value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<AgentUpdateParamsTranscripts>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

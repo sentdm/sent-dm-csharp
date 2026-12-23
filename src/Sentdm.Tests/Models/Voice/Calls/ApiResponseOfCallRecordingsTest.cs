@@ -14,7 +14,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -25,7 +25,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -45,7 +45,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfCallRecordingsData expectedData = new CallRecordings()
+        CallRecordings expectedData = new()
         {
             Recordings =
             [
@@ -57,7 +57,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                 },
             ],
         };
-        ApiResponseOfCallRecordingsError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -89,7 +89,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -100,7 +100,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -131,7 +131,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -142,7 +142,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -166,7 +166,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallRecordings>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfCallRecordingsData expectedData = new CallRecordings()
+        CallRecordings expectedData = new()
         {
             Recordings =
             [
@@ -178,7 +178,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                 },
             ],
         };
-        ApiResponseOfCallRecordingsError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -210,7 +210,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -221,7 +221,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -249,7 +249,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -260,7 +260,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -286,7 +286,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -297,7 +297,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -320,7 +320,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -331,7 +331,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -360,7 +360,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -371,7 +371,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -471,7 +471,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
     {
         var model = new ApiResponseOfCallRecordings
         {
-            Data = new CallRecordings()
+            Data = new()
             {
                 Recordings =
                 [
@@ -482,7 +482,7 @@ public class ApiResponseOfCallRecordingsTest : TestBase
                         UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -505,125 +505,5 @@ public class ApiResponseOfCallRecordingsTest : TestBase
         ApiResponseOfCallRecordings copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfCallRecordingsDataTest : TestBase
-{
-    [Fact]
-    public void CallRecordingsValidationWorks()
-    {
-        ApiResponseOfCallRecordingsData value = new CallRecordings()
-        {
-            Recordings =
-            [
-                new()
-                {
-                    DownloadUrl = "download_url",
-                    RecordingID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfCallRecordingsData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void CallRecordingsSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallRecordingsData value = new CallRecordings()
-        {
-            Recordings =
-            [
-                new()
-                {
-                    DownloadUrl = "download_url",
-                    RecordingID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    UrlExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallRecordingsData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallRecordingsData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallRecordingsData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfCallRecordingsErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfCallRecordingsError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfCallRecordingsError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallRecordingsError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallRecordingsError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfCallRecordingsError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfCallRecordingsError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -11,9 +11,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookCallEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -32,7 +30,7 @@ public class CallEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        CallEventPayload expectedPayload = new WebhookCallEventPayload()
+        CallEventPayload expectedPayload = new()
         {
             CallID = "call_id",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -62,9 +60,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookCallEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -92,9 +88,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookCallEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -117,7 +111,7 @@ public class CallEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        CallEventPayload expectedPayload = new WebhookCallEventPayload()
+        CallEventPayload expectedPayload = new()
         {
             CallID = "call_id",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -147,9 +141,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookCallEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -174,7 +166,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Payload = new WebhookCallEventPayload()
+            Event = "event",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -202,7 +194,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Payload = new WebhookCallEventPayload()
+            Event = "event",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -227,7 +219,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Payload = new WebhookCallEventPayload()
+            Event = "event",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -258,7 +250,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Payload = new WebhookCallEventPayload()
+            Event = "event",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -342,9 +334,7 @@ public class CallEventTest : TestBase
     {
         var model = new CallEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookCallEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 CallID = "call_id",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -364,70 +354,5 @@ public class CallEventTest : TestBase
         CallEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class CallEventPayloadTest : TestBase
-{
-    [Fact]
-    public void CallEventValidationWorks()
-    {
-        CallEventPayload value = new WebhookCallEventPayload()
-        {
-            CallID = "call_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            Currency = "currency",
-            DurationSeconds = 0,
-            Mode = "mode",
-            Number = "number",
-            Price = 0,
-            Reason = "reason",
-            RecordingID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            UpdatedAt = "updated_at",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        CallEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void CallEventSerializationRoundtripWorks()
-    {
-        CallEventPayload value = new WebhookCallEventPayload()
-        {
-            CallID = "call_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            Currency = "currency",
-            DurationSeconds = 0,
-            Mode = "mode",
-            Number = "number",
-            Price = 0,
-            Reason = "reason",
-            RecordingID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            UpdatedAt = "updated_at",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        CallEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CallEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

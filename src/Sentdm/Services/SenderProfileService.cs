@@ -80,10 +80,12 @@ public sealed class SenderProfileService : ISenderProfileService
     }/// <inheritdoc/>
     public Task<ApiResponseOfSenderProfile> Update(
         string id,
-        SenderProfileUpdateParams parameters,
+        SenderProfileUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.Update(parameters with{
             ID = id
         }, cancellationToken);
@@ -231,10 +233,12 @@ public sealed class SenderProfileServiceWithRawResponse : ISenderProfileServiceW
     }/// <inheritdoc/>
     public Task<HttpResponse<ApiResponseOfSenderProfile>> Update(
         string id,
-        SenderProfileUpdateParams parameters,
+        SenderProfileUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.Update(parameters with{
             ID = id
         }, cancellationToken);

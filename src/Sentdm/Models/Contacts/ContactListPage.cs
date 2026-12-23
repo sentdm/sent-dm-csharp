@@ -17,7 +17,7 @@ ApiResponseOfContactsList response) : IPage<ContactResponse>
 {
     /// <inheritdoc/>
     public IReadOnlyList<ContactResponse> Items {
-        get { return response.Data ?? []; }
+        get { return response.Data?.Contacts ?? []; }
     }
 
     /// <inheritdoc/>

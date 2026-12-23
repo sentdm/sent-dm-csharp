@@ -16,7 +16,9 @@ CallListParams parameters,
 ApiResponseOfCallsList response) : IPage<Call>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<Call> Items { get { return response.Data ?? []; } }
+    public IReadOnlyList<Call> Items {
+        get { return response.Data?.Calls ?? []; }
+    }
 
     /// <inheritdoc/>
     public bool HasNext()

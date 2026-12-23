@@ -37,7 +37,7 @@ public class ConversationMessagesListTest : TestBase
                             ReasonCode = "reason_code",
                         },
                     ],
-                    MessageBody = new MessageMessageBody()
+                    MessageBody = new()
                     {
                         Buttons =
                         [
@@ -92,7 +92,7 @@ public class ConversationMessagesListTest : TestBase
                         },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new MessageHeaderMedia()
+                        HeaderMedia = new()
                         {
                             Type = "type",
                             Url = "url",
@@ -126,7 +126,7 @@ public class ConversationMessagesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -161,7 +161,7 @@ public class ConversationMessagesListTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -216,7 +216,7 @@ public class ConversationMessagesListTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -251,7 +251,7 @@ public class ConversationMessagesListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -299,7 +299,7 @@ public class ConversationMessagesListTest : TestBase
                             ReasonCode = "reason_code",
                         },
                     ],
-                    MessageBody = new MessageMessageBody()
+                    MessageBody = new()
                     {
                         Buttons =
                         [
@@ -354,7 +354,7 @@ public class ConversationMessagesListTest : TestBase
                         },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new MessageHeaderMedia()
+                        HeaderMedia = new()
                         {
                             Type = "type",
                             Url = "url",
@@ -388,7 +388,7 @@ public class ConversationMessagesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -434,7 +434,7 @@ public class ConversationMessagesListTest : TestBase
                             ReasonCode = "reason_code",
                         },
                     ],
-                    MessageBody = new MessageMessageBody()
+                    MessageBody = new()
                     {
                         Buttons =
                         [
@@ -489,7 +489,7 @@ public class ConversationMessagesListTest : TestBase
                         },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new MessageHeaderMedia()
+                        HeaderMedia = new()
                         {
                             Type = "type",
                             Url = "url",
@@ -523,7 +523,7 @@ public class ConversationMessagesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -562,7 +562,7 @@ public class ConversationMessagesListTest : TestBase
                         ReasonCode = "reason_code",
                     },
                 ],
-                MessageBody = new MessageMessageBody()
+                MessageBody = new()
                 {
                     Buttons =
                     [
@@ -617,7 +617,7 @@ public class ConversationMessagesListTest : TestBase
                     },
                     Footer = "footer",
                     Header = "header",
-                    HeaderMedia = new MessageHeaderMedia()
+                    HeaderMedia = new()
                     {
                         Type = "type",
                         Url = "url",
@@ -652,7 +652,7 @@ public class ConversationMessagesListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -700,7 +700,7 @@ public class ConversationMessagesListTest : TestBase
                             ReasonCode = "reason_code",
                         },
                     ],
-                    MessageBody = new MessageMessageBody()
+                    MessageBody = new()
                     {
                         Buttons =
                         [
@@ -755,7 +755,7 @@ public class ConversationMessagesListTest : TestBase
                         },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new MessageHeaderMedia()
+                        HeaderMedia = new()
                         {
                             Type = "type",
                             Url = "url",
@@ -789,7 +789,7 @@ public class ConversationMessagesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -888,7 +888,7 @@ public class ConversationMessagesListTest : TestBase
                             ReasonCode = "reason_code",
                         },
                     ],
-                    MessageBody = new MessageMessageBody()
+                    MessageBody = new()
                     {
                         Buttons =
                         [
@@ -943,7 +943,7 @@ public class ConversationMessagesListTest : TestBase
                         },
                         Footer = "footer",
                         Header = "header",
-                        HeaderMedia = new MessageHeaderMedia()
+                        HeaderMedia = new()
                         {
                             Type = "type",
                             Url = "url",
@@ -977,7 +977,7 @@ public class ConversationMessagesListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

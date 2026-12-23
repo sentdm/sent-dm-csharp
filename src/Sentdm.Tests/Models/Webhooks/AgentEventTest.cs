@@ -11,7 +11,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new AgentEventPayload()
+            Event = "event",Field = "field",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -30,7 +30,7 @@ public class AgentEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        Payload expectedPayload = new AgentEventPayload()
+        AgentEventPayload expectedPayload = new()
         {
             EventID = "event_id",
             OccurredAt = "occurred_at",
@@ -60,7 +60,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new AgentEventPayload()
+            Event = "event",Field = "field",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -88,7 +88,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new AgentEventPayload()
+            Event = "event",Field = "field",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -111,7 +111,7 @@ public class AgentEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        Payload expectedPayload = new AgentEventPayload()
+        AgentEventPayload expectedPayload = new()
         {
             EventID = "event_id",
             OccurredAt = "occurred_at",
@@ -141,7 +141,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new AgentEventPayload()
+            Event = "event",Field = "field",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -166,7 +166,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new AgentEventPayload()
+            Event = "event",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -194,7 +194,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new AgentEventPayload()
+            Event = "event",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -219,7 +219,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new AgentEventPayload()
+            Event = "event",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -250,7 +250,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Payload = new AgentEventPayload()
+            Event = "event",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -334,7 +334,7 @@ public class AgentEventTest : TestBase
     {
         var model = new AgentEvent
         {
-            Event = "event",Field = "field",Payload = new AgentEventPayload()
+            Event = "event",Field = "field",Payload = new()
             {
                 EventID = "event_id",
                 OccurredAt = "occurred_at",
@@ -354,70 +354,5 @@ public class AgentEventTest : TestBase
         AgentEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class PayloadTest : TestBase
-{
-    [Fact]
-    public void AgentEventValidationWorks()
-    {
-        Payload value = new AgentEventPayload()
-        {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Payload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void AgentEventSerializationRoundtripWorks()
-    {
-        Payload value = new AgentEventPayload()
-        {
-            EventID = "event_id",
-            OccurredAt = "occurred_at",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Actor = "actor",
-            AgentID = "agent_id",
-            AgentName = "agent_name",
-            AgentVersion = 0,
-            ContactID = "contact_id",
-            ContactPhoneNumber = "contact_phone_number",
-            Data = JsonSerializer.Deserialize<JsonElement>("{}"),
-            InstanceID = "instance_id",
-            Sequence = 0,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Payload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Payload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Payload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

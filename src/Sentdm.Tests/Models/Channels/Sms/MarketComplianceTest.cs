@@ -50,7 +50,7 @@ public class MarketComplianceTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -97,7 +97,7 @@ public class MarketComplianceTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -151,7 +151,7 @@ public class MarketComplianceTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -208,7 +208,7 @@ public class MarketComplianceTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -259,7 +259,7 @@ public class MarketComplianceTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -313,7 +313,7 @@ public class MarketComplianceTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -423,7 +423,7 @@ public class MarketComplianceTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -708,7 +708,7 @@ public class CampaignTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -732,7 +732,7 @@ public class CampaignTest : TestBase
             {
                 SampleMessages =
                 [
-                    "xxxxxxxxxxxxxxxxxxxx"
+                    JsonSerializer.Deserialize<JsonElement>("{}")
                 ],
                 UseCaseValue = UseCaseUseCase.Marketing,
             },
@@ -770,7 +770,7 @@ public class CampaignTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -794,7 +794,7 @@ public class CampaignTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -822,7 +822,7 @@ public class CampaignTest : TestBase
             {
                 SampleMessages =
                 [
-                    "xxxxxxxxxxxxxxxxxxxx"
+                    JsonSerializer.Deserialize<JsonElement>("{}")
                 ],
                 UseCaseValue = UseCaseUseCase.Marketing,
             },
@@ -860,7 +860,7 @@ public class CampaignTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -959,7 +959,7 @@ public class CampaignTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCaseValue = UseCaseUseCase.Marketing,
                 },
@@ -981,20 +981,20 @@ public class UseCaseTest : TestBase
         {
             SampleMessages =
             [
-                "xxxxxxxxxxxxxxxxxxxx"
+                JsonSerializer.Deserialize<JsonElement>("{}")
             ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
-        List<string> expectedSampleMessages =
+        List<JsonElement> expectedSampleMessages =
         [
-            "xxxxxxxxxxxxxxxxxxxx"
+            JsonSerializer.Deserialize<JsonElement>("{}")
         ];
         ApiEnum<string, UseCaseUseCase> expectedUseCaseValue = UseCaseUseCase.Marketing;
 
         Assert.Equal(expectedSampleMessages.Count, model.SampleMessages.Count);
         for (int i = 0; i < expectedSampleMessages.Count; i++)
         {
-            Assert.Equal(expectedSampleMessages[i], model.SampleMessages[i]);
+            Assert.True(JsonElement.DeepEquals(expectedSampleMessages[i], model.SampleMessages[i]));
         }
         Assert.Equal(expectedUseCaseValue, model.UseCaseValue);
     }
@@ -1006,7 +1006,7 @@ public class UseCaseTest : TestBase
         {
             SampleMessages =
             [
-                "xxxxxxxxxxxxxxxxxxxx"
+                JsonSerializer.Deserialize<JsonElement>("{}")
             ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
@@ -1023,7 +1023,7 @@ public class UseCaseTest : TestBase
         {
             SampleMessages =
             [
-                "xxxxxxxxxxxxxxxxxxxx"
+                JsonSerializer.Deserialize<JsonElement>("{}")
             ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
@@ -1031,16 +1031,16 @@ public class UseCaseTest : TestBase
         var deserialized = JsonSerializer.Deserialize<UseCase>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        List<string> expectedSampleMessages =
+        List<JsonElement> expectedSampleMessages =
         [
-            "xxxxxxxxxxxxxxxxxxxx"
+            JsonSerializer.Deserialize<JsonElement>("{}")
         ];
         ApiEnum<string, UseCaseUseCase> expectedUseCaseValue = UseCaseUseCase.Marketing;
 
         Assert.Equal(expectedSampleMessages.Count, deserialized.SampleMessages.Count);
         for (int i = 0; i < expectedSampleMessages.Count; i++)
         {
-            Assert.Equal(expectedSampleMessages[i], deserialized.SampleMessages[i]);
+            Assert.True(JsonElement.DeepEquals(expectedSampleMessages[i], deserialized.SampleMessages[i]));
         }
         Assert.Equal(expectedUseCaseValue, deserialized.UseCaseValue);
     }
@@ -1052,7 +1052,7 @@ public class UseCaseTest : TestBase
         {
             SampleMessages =
             [
-                "xxxxxxxxxxxxxxxxxxxx"
+                JsonSerializer.Deserialize<JsonElement>("{}")
             ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 
@@ -1066,7 +1066,7 @@ public class UseCaseTest : TestBase
         {
             SampleMessages =
             [
-                "xxxxxxxxxxxxxxxxxxxx"
+                JsonSerializer.Deserialize<JsonElement>("{}")
             ],UseCaseValue = UseCaseUseCase.Marketing,
         };
 

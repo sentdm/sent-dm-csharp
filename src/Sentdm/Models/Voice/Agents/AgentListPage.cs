@@ -17,7 +17,7 @@ ApiResponseOfVoiceAgentsList response) : IPage<VoiceAgent>
 {
     /// <inheritdoc/>
     public IReadOnlyList<VoiceAgent> Items {
-        get { return response.Data ?? []; }
+        get { return response.Data?.Agents ?? []; }
     }
 
     /// <inheritdoc/>

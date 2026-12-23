@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Profiles.Campaigns;
 
@@ -14,7 +15,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -36,7 +37,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -61,7 +62,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -81,7 +82,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new BrandCampaign()
+        BrandCampaign expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -103,7 +104,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             OptoutKeywords = "optoutKeywords",
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "privacyPolicyLink",
-            Status = Status.SentCreated,
+            Status = TcrCampaignStatus.SentCreated,
             SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubmittedToTcr = true,
             TcrCampaignID = "tcrCampaignId",
@@ -129,7 +130,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             ],
             Volume = "volume",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -142,7 +143,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -161,7 +162,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -183,7 +184,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -208,7 +209,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -239,7 +240,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -261,7 +262,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -286,7 +287,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -310,7 +311,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfBrandCampaign>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new BrandCampaign()
+        BrandCampaign expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -332,7 +333,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             OptoutKeywords = "optoutKeywords",
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "privacyPolicyLink",
-            Status = Status.SentCreated,
+            Status = TcrCampaignStatus.SentCreated,
             SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubmittedToTcr = true,
             TcrCampaignID = "tcrCampaignId",
@@ -358,7 +359,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             ],
             Volume = "volume",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -371,7 +372,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -390,7 +391,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -412,7 +413,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -437,7 +438,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -465,7 +466,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -487,7 +488,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -512,7 +513,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -538,7 +539,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -560,7 +561,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -585,7 +586,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -608,7 +609,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -630,7 +631,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -655,7 +656,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -684,7 +685,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -706,7 +707,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -731,7 +732,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -831,7 +832,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
     {
         var model = new ApiResponseOfBrandCampaign
         {
-            Data = new BrandCampaign()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -853,7 +854,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -878,7 +879,7 @@ public class ApiResponseOfBrandCampaignTest : TestBase
                     },
                 ],
                 Volume = "volume",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -901,197 +902,5 @@ public class ApiResponseOfBrandCampaignTest : TestBase
         ApiResponseOfBrandCampaign copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void BrandCampaignValidationWorks()
-    {
-        Data value = new BrandCampaign()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Cost = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DcaElectionsComplete = true,
-            DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            HasSubmissionTransaction = true,
-            HelpKeywords = "helpKeywords",
-            HelpMessage = "helpMessage",
-            IsInherited = true,
-            MessageFlow = "messageFlow",
-            Name = "name",
-            OptinKeywords = "optinKeywords",
-            OptinMessage = "optinMessage",
-            OptoutKeywords = "optoutKeywords",
-            OptoutMessage = "optoutMessage",
-            PrivacyPolicyLink = "privacyPolicyLink",
-            Status = Status.SentCreated,
-            SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            SubmittedToTcr = true,
-            TcrCampaignID = "tcrCampaignId",
-            TcrSyncError = "tcrSyncError",
-            TermsAndConditionsLink = "termsAndConditionsLink",
-            Type = "type",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            UseCases =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    MessagingUseCaseUs = MessagingUseCaseUs.Marketing,
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Volume = "volume",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandCampaignSerializationRoundtripWorks()
-    {
-        Data value = new BrandCampaign()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            BilledDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            BrandID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Cost = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DcaElectionsComplete = true,
-            DcaElectionsCompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Description = "description",
-            HasSubmissionTransaction = true,
-            HelpKeywords = "helpKeywords",
-            HelpMessage = "helpMessage",
-            IsInherited = true,
-            MessageFlow = "messageFlow",
-            Name = "name",
-            OptinKeywords = "optinKeywords",
-            OptinMessage = "optinMessage",
-            OptoutKeywords = "optoutKeywords",
-            OptoutMessage = "optoutMessage",
-            PrivacyPolicyLink = "privacyPolicyLink",
-            Status = Status.SentCreated,
-            SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            SubmittedToTcr = true,
-            TcrCampaignID = "tcrCampaignId",
-            TcrSyncError = "tcrSyncError",
-            TermsAndConditionsLink = "termsAndConditionsLink",
-            Type = "type",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            UseCases =
-            [
-                new()
-                {
-                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    MessagingUseCaseUs = MessagingUseCaseUs.Marketing,
-                    SampleMessages =
-                    [
-                        "string"
-                    ],
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Volume = "volume",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

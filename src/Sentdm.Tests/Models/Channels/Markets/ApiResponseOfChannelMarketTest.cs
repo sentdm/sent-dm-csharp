@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels.Markets;
-using Sentdm.Models.Channels.Sms;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Channels.Markets;
 
@@ -15,9 +14,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -60,7 +59,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -80,9 +79,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new ChannelMarket()
+        ChannelMarket expectedData = new()
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -126,7 +125,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
             ReasonCode = "reason_code",
             Status = Status.Provisioning,
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -139,7 +138,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -158,9 +157,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -203,7 +202,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -234,9 +233,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -279,7 +278,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -303,9 +302,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfChannelMarket>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new ChannelMarket()
+        ChannelMarket expectedData = new()
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -349,7 +348,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
             ReasonCode = "reason_code",
             Status = Status.Provisioning,
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -362,7 +361,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -381,9 +380,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -426,7 +425,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -454,9 +453,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -499,7 +498,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -525,9 +524,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -570,7 +569,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -593,9 +592,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -638,7 +637,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -667,9 +666,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -712,7 +711,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -812,9 +811,9 @@ public class ApiResponseOfChannelMarketTest : TestBase
     {
         var model = new ApiResponseOfChannelMarket
         {
-            Data = new ChannelMarket()
+            Data = new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -857,7 +856,7 @@ public class ApiResponseOfChannelMarketTest : TestBase
                 Reason = "reason",
                 ReasonCode = "reason_code",
                 Status = Status.Provisioning,
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -880,193 +879,5 @@ public class ApiResponseOfChannelMarketTest : TestBase
         ApiResponseOfChannelMarket copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void ChannelMarketValidationWorks()
-    {
-        Data value = new ChannelMarket()
-        {
-            Compliance = new SuppliedCompliance()
-            {
-                Brand = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaign = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaigns =
-                [
-                    new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
-                    },
-                ],
-                Documents =
-                [
-                    new()
-                    {
-                        DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        FileName = "file_name",
-                        Key = "key",
-                    },
-                ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
-            [
-                new()
-                {
-                    AreaCode = "area_code",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ChannelMarketSerializationRoundtripWorks()
-    {
-        Data value = new ChannelMarket()
-        {
-            Compliance = new SuppliedCompliance()
-            {
-                Brand = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaign = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaigns =
-                [
-                    new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
-                    },
-                ],
-                Documents =
-                [
-                    new()
-                    {
-                        DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        FileName = "file_name",
-                        Key = "key",
-                    },
-                ],
-            },
-            Country = "country",
-            NumberType = "number_type",
-            Numbers =
-            [
-                new()
-                {
-                    AreaCode = "area_code",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                },
-            ],
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            Status = Status.Provisioning,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

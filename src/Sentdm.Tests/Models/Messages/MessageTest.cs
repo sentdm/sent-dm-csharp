@@ -23,7 +23,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -78,7 +78,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -117,7 +117,7 @@ public class MessageTest : TestBase
                 ReasonCode = "reason_code",
             },
         ];
-        MessageBody expectedMessageBody = new MessageMessageBody()
+        MessageBody expectedMessageBody = new()
         {
             Buttons =
             [
@@ -168,7 +168,7 @@ public class MessageTest : TestBase
             },
             Footer = "footer",
             Header = "header",
-            HeaderMedia = new MessageHeaderMedia()
+            HeaderMedia = new()
             {
                 Type = "type",
                 Url = "url",
@@ -243,7 +243,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -298,7 +298,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -340,7 +340,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -395,7 +395,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -438,7 +438,7 @@ public class MessageTest : TestBase
                 ReasonCode = "reason_code",
             },
         ];
-        MessageBody expectedMessageBody = new MessageMessageBody()
+        MessageBody expectedMessageBody = new()
         {
             Buttons =
             [
@@ -489,7 +489,7 @@ public class MessageTest : TestBase
             },
             Footer = "footer",
             Header = "header",
-            HeaderMedia = new MessageHeaderMedia()
+            HeaderMedia = new()
             {
                 Type = "type",
                 Url = "url",
@@ -564,7 +564,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -619,7 +619,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -658,7 +658,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -713,7 +713,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -764,7 +764,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -819,7 +819,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -858,7 +858,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -913,7 +913,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -967,7 +967,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -1022,7 +1022,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -1134,7 +1134,7 @@ public class MessageTest : TestBase
                     Reason = "reason",
                     ReasonCode = "reason_code",
                 },
-            ],MessageBody = new MessageMessageBody()
+            ],MessageBody = new()
             {
                 Buttons =
                 [
@@ -1189,7 +1189,7 @@ public class MessageTest : TestBase
                 },
                 Footer = "footer",
                 Header = "header",
-                HeaderMedia = new MessageHeaderMedia()
+                HeaderMedia = new()
                 {
                     Type = "type",
                     Url = "url",
@@ -1213,180 +1213,5 @@ public class MessageTest : TestBase
         Message copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class MessageBodyTest : TestBase
-{
-    [Fact]
-    public void MessageBodyValidationWorks()
-    {
-        MessageBody value = new MessageMessageBody()
-        {
-            Buttons =
-            [
-                new()
-                {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
-                    {
-                        Description = "description",
-                        End = "end",
-                        Start = "start",
-                        Title = "title",
-                    },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
-                    {
-                        Label = "label",
-                        Latitude = "latitude",
-                        Longitude = "longitude",
-                    },
-                    PostbackData = "postbackData",
-                    Text = "text",
-                    Type = "type",
-                    Value = "value",
-                    Webview = "webview",
-                },
-            ],
-            CardCount = 0,
-            CardMedia =
-            [
-                new()
-                {
-                    MediaType = "mediaType",
-                    MimeType = "mimeType",
-                    SizeBytes = 0,
-                    SourceHashSha256 = "sourceHashSha256",
-                    ThumbnailUrl = "thumbnailUrl",
-                    Url = "url",
-                },
-            ],
-            Content = "content",
-            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse()
-            {
-                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                FlowID = "flowId",
-                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },
-            Footer = "footer",
-            Header = "header",
-            HeaderMedia = new MessageHeaderMedia()
-            {
-                Type = "type",
-                Url = "url",
-            },
-            Media =
-            [
-                new()
-                {
-                    MediaType = "mediaType",
-                    MimeType = "mimeType",
-                    SizeBytes = 0,
-                    SourceHashSha256 = "sourceHashSha256",
-                    ThumbnailUrl = "thumbnailUrl",
-                    Url = "url",
-                },
-            ],
-            Subject = "subject",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        MessageBody value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MessageBodySerializationRoundtripWorks()
-    {
-        MessageBody value = new MessageMessageBody()
-        {
-            Buttons =
-            [
-                new()
-                {
-                    Event = new SentDmServicesCommonEntitiesMessageButtonEvent()
-                    {
-                        Description = "description",
-                        End = "end",
-                        Start = "start",
-                        Title = "title",
-                    },
-                    Location = new SentDmServicesCommonEntitiesMessageButtonLocation(
-
-                    )
-                    {
-                        Label = "label",
-                        Latitude = "latitude",
-                        Longitude = "longitude",
-                    },
-                    PostbackData = "postbackData",
-                    Text = "text",
-                    Type = "type",
-                    Value = "value",
-                    Webview = "webview",
-                },
-            ],
-            CardCount = 0,
-            CardMedia =
-            [
-                new()
-                {
-                    MediaType = "mediaType",
-                    MimeType = "mimeType",
-                    SizeBytes = 0,
-                    SourceHashSha256 = "sourceHashSha256",
-                    ThumbnailUrl = "thumbnailUrl",
-                    Url = "url",
-                },
-            ],
-            Content = "content",
-            FlowResponse = new SentDmServicesCommonEntitiesMessageFlowResponse()
-            {
-                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
-                FlowID = "flowId",
-                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            },
-            Footer = "footer",
-            Header = "header",
-            HeaderMedia = new MessageHeaderMedia()
-            {
-                Type = "type",
-                Url = "url",
-            },
-            Media =
-            [
-                new()
-                {
-                    MediaType = "mediaType",
-                    MimeType = "mimeType",
-                    SizeBytes = 0,
-                    SourceHashSha256 = "sourceHashSha256",
-                    ThumbnailUrl = "thumbnailUrl",
-                    Url = "url",
-                },
-            ],
-            Subject = "subject",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageBody>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        MessageBody value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageBody>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

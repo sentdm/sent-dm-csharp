@@ -14,7 +14,7 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new(
 
             )
             {
@@ -45,7 +45,7 @@ public class RcsAgentTest : TestBase
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
         string expectedHelpMessage = "help_message";
-        OfficialAddress expectedOfficialAddress = new RcsAddress()
+        RcsAddress expectedOfficialAddress = new()
         {
             City = "city",
             Country = "country",
@@ -108,7 +108,7 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new(
 
             )
             {
@@ -134,7 +134,7 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new(
 
             )
             {
@@ -169,7 +169,7 @@ public class RcsAgentTest : TestBase
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
         string expectedHelpMessage = "help_message";
-        OfficialAddress expectedOfficialAddress = new RcsAddress()
+        RcsAddress expectedOfficialAddress = new()
         {
             City = "city",
             Country = "country",
@@ -232,7 +232,7 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new(
 
             )
             {
@@ -361,7 +361,7 @@ public class RcsAgentTest : TestBase
     {
         var model = new RcsAgent
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new RcsAddress(
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",AgentUseCase = "agent_use_case",BrandColor = "brand_color",BrandEmail = "brand_email",BrandName = "brand_name",BrandPhoneNumber = "brand_phone_number",BriefCompanyDescription = "brief_company_description",CompanyEin = "company_ein",ContactNameAndTitle = "contact_name_and_title",CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CustomerSupportEmail = "customer_support_email",CustomerSupportPhoneNumber = "customer_support_phone_number",Description = "description",DisplayName = "display_name",EntityType = "entity_type",HelpMessage = "help_message",OfficialAddress = new(
 
             )
             {
@@ -379,57 +379,6 @@ public class RcsAgentTest : TestBase
         RcsAgent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class OfficialAddressTest : TestBase
-{
-    [Fact]
-    public void RcsValidationWorks()
-    {
-        OfficialAddress value = new RcsAddress()
-        {
-            City = "city",
-            Country = "country",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        OfficialAddress value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void RcsSerializationRoundtripWorks()
-    {
-        OfficialAddress value = new RcsAddress()
-        {
-            City = "city",
-            Country = "country",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<OfficialAddress>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        OfficialAddress value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<OfficialAddress>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }
 

@@ -12,8 +12,7 @@ public class SmsServiceTest : TestBase
 
         )
         {
-            Country = "US",
-            NumberType = NumberType.TenDlc,
+            NumberType = NumberType.TenDlc
         }, TestContext.Current.CancellationToken);
         apiResponseOfChannelMarket.Validate();
     }

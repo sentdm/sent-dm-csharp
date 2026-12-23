@@ -2,13 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Channels;
 using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
-using Sentdm.Models.Channels.Sms;
-using ChannelsWhatsapp = Sentdm.Models.Channels.Whatsapp;
+using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 using Sentdm.Models.SenderProfiles;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.SenderProfiles;
 
@@ -21,7 +19,7 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new Webhooks::PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -39,11 +37,8 @@ public class SenderProfilesListTest : TestBase
                     AgentError = "agent_error",
                     AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     ApiKey = "api_key",
-                    Billing = new SenderProfileSenderProfileBilling()
-                    {
-                        Inherit = true
-                    },
-                    Channels = new ChannelsState()
+                    Billing = new() { Inherit = true },
+                    Channels = new()
                     {
                         CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Mms =
@@ -56,7 +51,7 @@ public class SenderProfilesListTest : TestBase
                                 Status = "status",
                             },
                         ],
-                        Rcs = new RcsAgent()
+                        Rcs = new()
                         {
                             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             AgentUseCase = "agent_use_case",
@@ -74,7 +69,7 @@ public class SenderProfilesListTest : TestBase
                             DisplayName = "display_name",
                             EntityType = "entity_type",
                             HelpMessage = "help_message",
-                            OfficialAddress = new RcsAddress()
+                            OfficialAddress = new()
                             {
                                 City = "city",
                                 Country = "country",
@@ -101,7 +96,7 @@ public class SenderProfilesListTest : TestBase
                         [
                             new()
                             {
-                                Compliance = new SuppliedCompliance()
+                                Compliance = new()
                                 {
                                     Brand = new Dictionary<string, JsonElement>(
 
@@ -165,18 +160,18 @@ public class SenderProfilesListTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                        Whatsapp = new()
                         {
                             OwnerBusinessID = "owner_business_id",
                             PhoneNumberID = "phone_number_id",
                             Reason = "reason",
                             ReasonCode = "reason_code",
                             SolutionID = "solution_id",
-                            Status = ChannelsWhatsapp::Status.Provisioning,
+                            Status = Whatsapp::Status.Provisioning,
                             WabaID = "waba_id",
                         },
                     },
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -213,9 +208,9 @@ public class SenderProfilesListTest : TestBase
             ],
         };
 
-        Webhooks::PaginationMeta expectedPagination = new()
+        PaginationMeta expectedPagination = new()
         {
-            Cursors = new Webhooks::PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -234,11 +229,8 @@ public class SenderProfilesListTest : TestBase
                 AgentError = "agent_error",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ApiKey = "api_key",
-                Billing = new SenderProfileSenderProfileBilling()
-                {
-                    Inherit = true
-                },
-                Channels = new ChannelsState()
+                Billing = new() { Inherit = true },
+                Channels = new()
                 {
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     Mms =
@@ -251,7 +243,7 @@ public class SenderProfilesListTest : TestBase
                             Status = "status",
                         },
                     ],
-                    Rcs = new RcsAgent()
+                    Rcs = new()
                     {
                         ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         AgentUseCase = "agent_use_case",
@@ -269,7 +261,7 @@ public class SenderProfilesListTest : TestBase
                         DisplayName = "display_name",
                         EntityType = "entity_type",
                         HelpMessage = "help_message",
-                        OfficialAddress = new RcsAddress()
+                        OfficialAddress = new()
                         {
                             City = "city",
                             Country = "country",
@@ -296,7 +288,7 @@ public class SenderProfilesListTest : TestBase
                     [
                         new()
                         {
-                            Compliance = new SuppliedCompliance()
+                            Compliance = new()
                             {
                                 Brand = new Dictionary<string, JsonElement>()
                                 {
@@ -356,18 +348,18 @@ public class SenderProfilesListTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                    Whatsapp = new()
                     {
                         OwnerBusinessID = "owner_business_id",
                         PhoneNumberID = "phone_number_id",
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         SolutionID = "solution_id",
-                        Status = ChannelsWhatsapp::Status.Provisioning,
+                        Status = Whatsapp::Status.Provisioning,
                         WabaID = "waba_id",
                     },
                 },
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -419,7 +411,7 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new Webhooks::PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -437,11 +429,8 @@ public class SenderProfilesListTest : TestBase
                     AgentError = "agent_error",
                     AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     ApiKey = "api_key",
-                    Billing = new SenderProfileSenderProfileBilling()
-                    {
-                        Inherit = true
-                    },
-                    Channels = new ChannelsState()
+                    Billing = new() { Inherit = true },
+                    Channels = new()
                     {
                         CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Mms =
@@ -454,7 +443,7 @@ public class SenderProfilesListTest : TestBase
                                 Status = "status",
                             },
                         ],
-                        Rcs = new RcsAgent()
+                        Rcs = new()
                         {
                             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             AgentUseCase = "agent_use_case",
@@ -472,7 +461,7 @@ public class SenderProfilesListTest : TestBase
                             DisplayName = "display_name",
                             EntityType = "entity_type",
                             HelpMessage = "help_message",
-                            OfficialAddress = new RcsAddress()
+                            OfficialAddress = new()
                             {
                                 City = "city",
                                 Country = "country",
@@ -499,7 +488,7 @@ public class SenderProfilesListTest : TestBase
                         [
                             new()
                             {
-                                Compliance = new SuppliedCompliance()
+                                Compliance = new()
                                 {
                                     Brand = new Dictionary<string, JsonElement>(
 
@@ -563,18 +552,18 @@ public class SenderProfilesListTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                        Whatsapp = new()
                         {
                             OwnerBusinessID = "owner_business_id",
                             PhoneNumberID = "phone_number_id",
                             Reason = "reason",
                             ReasonCode = "reason_code",
                             SolutionID = "solution_id",
-                            Status = ChannelsWhatsapp::Status.Provisioning,
+                            Status = Whatsapp::Status.Provisioning,
                             WabaID = "waba_id",
                         },
                     },
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -624,7 +613,7 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new Webhooks::PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -642,11 +631,8 @@ public class SenderProfilesListTest : TestBase
                     AgentError = "agent_error",
                     AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     ApiKey = "api_key",
-                    Billing = new SenderProfileSenderProfileBilling()
-                    {
-                        Inherit = true
-                    },
-                    Channels = new ChannelsState()
+                    Billing = new() { Inherit = true },
+                    Channels = new()
                     {
                         CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Mms =
@@ -659,7 +645,7 @@ public class SenderProfilesListTest : TestBase
                                 Status = "status",
                             },
                         ],
-                        Rcs = new RcsAgent()
+                        Rcs = new()
                         {
                             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             AgentUseCase = "agent_use_case",
@@ -677,7 +663,7 @@ public class SenderProfilesListTest : TestBase
                             DisplayName = "display_name",
                             EntityType = "entity_type",
                             HelpMessage = "help_message",
-                            OfficialAddress = new RcsAddress()
+                            OfficialAddress = new()
                             {
                                 City = "city",
                                 Country = "country",
@@ -704,7 +690,7 @@ public class SenderProfilesListTest : TestBase
                         [
                             new()
                             {
-                                Compliance = new SuppliedCompliance()
+                                Compliance = new()
                                 {
                                     Brand = new Dictionary<string, JsonElement>(
 
@@ -768,18 +754,18 @@ public class SenderProfilesListTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                        Whatsapp = new()
                         {
                             OwnerBusinessID = "owner_business_id",
                             PhoneNumberID = "phone_number_id",
                             Reason = "reason",
                             ReasonCode = "reason_code",
                             SolutionID = "solution_id",
-                            Status = ChannelsWhatsapp::Status.Provisioning,
+                            Status = Whatsapp::Status.Provisioning,
                             WabaID = "waba_id",
                         },
                     },
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -820,9 +806,9 @@ public class SenderProfilesListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<SenderProfilesList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Webhooks::PaginationMeta expectedPagination = new()
+        PaginationMeta expectedPagination = new()
         {
-            Cursors = new Webhooks::PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -841,11 +827,8 @@ public class SenderProfilesListTest : TestBase
                 AgentError = "agent_error",
                 AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 ApiKey = "api_key",
-                Billing = new SenderProfileSenderProfileBilling()
-                {
-                    Inherit = true
-                },
-                Channels = new ChannelsState()
+                Billing = new() { Inherit = true },
+                Channels = new()
                 {
                     CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     Mms =
@@ -858,7 +841,7 @@ public class SenderProfilesListTest : TestBase
                             Status = "status",
                         },
                     ],
-                    Rcs = new RcsAgent()
+                    Rcs = new()
                     {
                         ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         AgentUseCase = "agent_use_case",
@@ -876,7 +859,7 @@ public class SenderProfilesListTest : TestBase
                         DisplayName = "display_name",
                         EntityType = "entity_type",
                         HelpMessage = "help_message",
-                        OfficialAddress = new RcsAddress()
+                        OfficialAddress = new()
                         {
                             City = "city",
                             Country = "country",
@@ -903,7 +886,7 @@ public class SenderProfilesListTest : TestBase
                     [
                         new()
                         {
-                            Compliance = new SuppliedCompliance()
+                            Compliance = new()
                             {
                                 Brand = new Dictionary<string, JsonElement>()
                                 {
@@ -963,18 +946,18 @@ public class SenderProfilesListTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                    Whatsapp = new()
                     {
                         OwnerBusinessID = "owner_business_id",
                         PhoneNumberID = "phone_number_id",
                         Reason = "reason",
                         ReasonCode = "reason_code",
                         SolutionID = "solution_id",
-                        Status = ChannelsWhatsapp::Status.Provisioning,
+                        Status = Whatsapp::Status.Provisioning,
                         WabaID = "waba_id",
                     },
                 },
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -1026,7 +1009,7 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new Webhooks::PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -1044,11 +1027,8 @@ public class SenderProfilesListTest : TestBase
                     AgentError = "agent_error",
                     AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     ApiKey = "api_key",
-                    Billing = new SenderProfileSenderProfileBilling()
-                    {
-                        Inherit = true
-                    },
-                    Channels = new ChannelsState()
+                    Billing = new() { Inherit = true },
+                    Channels = new()
                     {
                         CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Mms =
@@ -1061,7 +1041,7 @@ public class SenderProfilesListTest : TestBase
                                 Status = "status",
                             },
                         ],
-                        Rcs = new RcsAgent()
+                        Rcs = new()
                         {
                             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             AgentUseCase = "agent_use_case",
@@ -1079,7 +1059,7 @@ public class SenderProfilesListTest : TestBase
                             DisplayName = "display_name",
                             EntityType = "entity_type",
                             HelpMessage = "help_message",
-                            OfficialAddress = new RcsAddress()
+                            OfficialAddress = new()
                             {
                                 City = "city",
                                 Country = "country",
@@ -1106,7 +1086,7 @@ public class SenderProfilesListTest : TestBase
                         [
                             new()
                             {
-                                Compliance = new SuppliedCompliance()
+                                Compliance = new()
                                 {
                                     Brand = new Dictionary<string, JsonElement>(
 
@@ -1170,18 +1150,18 @@ public class SenderProfilesListTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                        Whatsapp = new()
                         {
                             OwnerBusinessID = "owner_business_id",
                             PhoneNumberID = "phone_number_id",
                             Reason = "reason",
                             ReasonCode = "reason_code",
                             SolutionID = "solution_id",
-                            Status = ChannelsWhatsapp::Status.Provisioning,
+                            Status = Whatsapp::Status.Provisioning,
                             WabaID = "waba_id",
                         },
                     },
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1284,7 +1264,7 @@ public class SenderProfilesListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new Webhooks::PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -1302,11 +1282,8 @@ public class SenderProfilesListTest : TestBase
                     AgentError = "agent_error",
                     AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     ApiKey = "api_key",
-                    Billing = new SenderProfileSenderProfileBilling()
-                    {
-                        Inherit = true
-                    },
-                    Channels = new ChannelsState()
+                    Billing = new() { Inherit = true },
+                    Channels = new()
                     {
                         CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         Mms =
@@ -1319,7 +1296,7 @@ public class SenderProfilesListTest : TestBase
                                 Status = "status",
                             },
                         ],
-                        Rcs = new RcsAgent()
+                        Rcs = new()
                         {
                             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             AgentUseCase = "agent_use_case",
@@ -1337,7 +1314,7 @@ public class SenderProfilesListTest : TestBase
                             DisplayName = "display_name",
                             EntityType = "entity_type",
                             HelpMessage = "help_message",
-                            OfficialAddress = new RcsAddress()
+                            OfficialAddress = new()
                             {
                                 City = "city",
                                 Country = "country",
@@ -1364,7 +1341,7 @@ public class SenderProfilesListTest : TestBase
                         [
                             new()
                             {
-                                Compliance = new SuppliedCompliance()
+                                Compliance = new()
                                 {
                                     Brand = new Dictionary<string, JsonElement>(
 
@@ -1428,18 +1405,18 @@ public class SenderProfilesListTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Whatsapp = new ChannelsWhatsapp::WhatsappChannel()
+                        Whatsapp = new()
                         {
                             OwnerBusinessID = "owner_business_id",
                             PhoneNumberID = "phone_number_id",
                             Reason = "reason",
                             ReasonCode = "reason_code",
                             SolutionID = "solution_id",
-                            Status = ChannelsWhatsapp::Status.Provisioning,
+                            Status = Whatsapp::Status.Provisioning,
                             WabaID = "waba_id",
                         },
                     },
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {

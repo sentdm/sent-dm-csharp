@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Threading.Tasks;
 using Sentdm.Models.Channels.Sms.TenDlc;
 
@@ -28,7 +29,7 @@ public class TenDlcServiceTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out.",
+                        JsonSerializer.SerializeToElement("Reminder: your appointment is tomorrow at 10:00. Reply STOP to opt out."),
                     ],
                     UseCase = UseCase.AccountNotification,
                 },

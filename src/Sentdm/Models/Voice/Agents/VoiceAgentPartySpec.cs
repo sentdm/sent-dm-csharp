@@ -13,10 +13,10 @@ public sealed record class VoiceAgentPartySpec : JsonModel
     /// <summary>
     /// number, user or agent.
     /// </summary>
-    public required string Kind {
+    public string? Kind {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "kind"
             );
         }
@@ -26,10 +26,10 @@ public sealed record class VoiceAgentPartySpec : JsonModel
     /// <summary>
     /// The E.164 number, the app user's identity, or the agent id (agent_…).
     /// </summary>
-    public required string Value {
+    public string? Value {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>(
+            return this._rawData.GetNullableClass<string>(
                 "value"
             );
         }

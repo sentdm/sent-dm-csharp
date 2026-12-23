@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Sentdm.Models.SenderProfiles;
 
 namespace Sentdm.Tests.Services;
 
@@ -24,17 +23,7 @@ public class SenderProfileServiceTest : TestBase
     public async Task Update_Works()
     {
         var apiResponseOfSenderProfile = await this.client.SenderProfiles.Update("770e8400-e29b-41d4-a716-446655440002",
-        new()
-        {
-            Body = new()
-            {
-                Sandbox = false,
-                Name = "Example Retail Renamed",
-                ShortName = "EXMPL",
-                Notifications = SentDmServicesEndpointsCustomerApIv3SenderProfilesRequestsPatchSenderProfileRequestPropertiesNotifications.Organization,
-                Description = null,
-            },
-        }, TestContext.Current.CancellationToken);
+        new(), TestContext.Current.CancellationToken);
         apiResponseOfSenderProfile.Validate();
     }
 

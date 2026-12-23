@@ -17,7 +17,7 @@ ApiResponseOfSenderProfilesList response) : IPage<SenderProfile>
 {
     /// <inheritdoc/>
     public IReadOnlyList<SenderProfile> Items {
-        get { return response.Data ?? []; }
+        get { return response.Data?.SenderProfiles ?? []; }
     }
 
     /// <inheritdoc/>

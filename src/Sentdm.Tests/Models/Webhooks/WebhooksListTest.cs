@@ -15,7 +15,7 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -80,7 +80,7 @@ public class WebhooksListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -157,7 +157,7 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -233,7 +233,7 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -302,7 +302,7 @@ public class WebhooksListTest : TestBase
 
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -379,7 +379,7 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -508,7 +508,7 @@ public class WebhooksListTest : TestBase
         {
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

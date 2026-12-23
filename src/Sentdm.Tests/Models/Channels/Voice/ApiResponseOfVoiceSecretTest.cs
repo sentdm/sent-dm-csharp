@@ -14,10 +14,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -37,11 +34,8 @@ public class ApiResponseOfVoiceSecretTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfVoiceSecretData expectedData = new VoiceSecret()
-        {
-            CallbackSecret = "callback_secret"
-        };
-        ApiResponseOfVoiceSecretError expectedError = new ErrorDetail()
+        VoiceSecret expectedData = new() { CallbackSecret = "callback_secret" };
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -73,10 +67,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -107,10 +98,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -134,11 +122,8 @@ public class ApiResponseOfVoiceSecretTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfVoiceSecretData expectedData = new VoiceSecret()
-        {
-            CallbackSecret = "callback_secret"
-        };
-        ApiResponseOfVoiceSecretError expectedError = new ErrorDetail()
+        VoiceSecret expectedData = new() { CallbackSecret = "callback_secret" };
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -170,10 +155,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -201,10 +183,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -230,10 +209,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -256,10 +232,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -288,10 +261,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -391,10 +361,7 @@ public class ApiResponseOfVoiceSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceSecret
         {
-            Data = new VoiceSecret()
-            {
-                CallbackSecret = "callback_secret"
-            },Error = new ErrorDetail()
+            Data = new() { CallbackSecret = "callback_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -417,109 +384,5 @@ public class ApiResponseOfVoiceSecretTest : TestBase
         ApiResponseOfVoiceSecret copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfVoiceSecretDataTest : TestBase
-{
-    [Fact]
-    public void VoiceSecretValidationWorks()
-    {
-        ApiResponseOfVoiceSecretData value = new VoiceSecret()
-        {
-            CallbackSecret = "callback_secret"
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceSecretSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceSecretData value = new VoiceSecret()
-        {
-            CallbackSecret = "callback_secret"
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfVoiceSecretErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfVoiceSecretError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceSecretError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceSecretError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -5,7 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Profiles;
 
@@ -82,12 +81,12 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Legacy field. Live profile responses leave it unset for every billing model.
+    /// Billing contact info returned in profile responses
     /// </summary>
-    public ProfileDetailBillingContact? BillingContact {
+    public BillingContact? BillingContact {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProfileDetailBillingContact>(
+            return this._rawData.GetNullableClass<BillingContact>(
                 "billing_contact"
             );
         }
@@ -114,13 +113,13 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Brand associated with this profile. Null if no brand has been configured
-    /// yet. Includes KYC information and TCR registration status.
+    /// Brand response with nested contact, business, and compliance sections — mirrors
+    /// the request structure.
     /// </summary>
-    public ProfileDetailBrand? Brand {
+    public BrandWithKyc? Brand {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProfileDetailBrand>(
+            return this._rawData.GetNullableClass<BrandWithKyc>(
                 "brand"
             );
         }
@@ -353,10 +352,10 @@ public sealed record class ProfileDetail : JsonModel
     /// <summary>
     /// Profile setup status: incomplete, processing, pending_review or approved.
     /// </summary>
-    public ApiEnum<string, ProfileDetailStatus>? Status {
+    public string? Status {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, ProfileDetailStatus>>(
+            return this._rawData.GetNullableClass<string>(
                 "status"
             );
         }
@@ -433,7 +432,7 @@ public sealed record class ProfileDetail : JsonModel
         _ = this.SendingPhoneNumberProfileID;
         _ = this.SendingWhatsappNumberProfileID;
         _ = this.ShortName;
-        this.Status?.Validate();
+        _ = this.Status;
         _ = this.UpdatedAt;
         _ = this.WabaID;
         _ = this.WhatsappPhoneNumber;
@@ -471,509 +470,4 @@ class ProfileDetailFromRaw : IFromRawJson<ProfileDetail>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>ProfileDetail.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// Legacy field. Live profile responses leave it unset for every billing model.
-/// </summary>
-[JsonConverter(typeof(ProfileDetailBillingContactConverter))]
-public record class ProfileDetailBillingContact : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public ProfileDetailBillingContact (
-        ProfileBillingContact value, JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ProfileDetailBillingContact (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="ProfileBillingContact"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickBillingContact(out var value)) {
-///     // `value` is of type `ProfileBillingContact`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickBillingContact(
-        [NotNullWhen(true)] out ProfileBillingContact? value
-    )
-    {
-        value =this.Value as ProfileBillingContact ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (ProfileBillingContact value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<ProfileBillingContact> billingContact,
-        Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case ProfileBillingContact value:
-                billingContact(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBillingContact");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (ProfileBillingContact value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (
-        Func<ProfileBillingContact, T> billingContact,
-        Func<JsonElement, T> jsonElement
-    )
-    {
-        return this.Value switch
-        {
-            ProfileBillingContact value=>billingContact(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBillingContact")
-        } ;
-    }
-
-    public static implicit operator ProfileDetailBillingContact (
-        ProfileBillingContact value
-    )=> new(value) ;
-
-    public static implicit operator ProfileDetailBillingContact (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBillingContact");
-        }
-        this.Switch((billingContact) => billingContact.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(ProfileDetailBillingContact? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { ProfileBillingContact _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}sealed class ProfileDetailBillingContactConverter : JsonConverter<ProfileDetailBillingContact?>
-{
-    public override ProfileDetailBillingContact? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<ProfileBillingContact>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        ProfileDetailBillingContact? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
-}/// <summary>
-/// Brand associated with this profile. Null if no brand has been configured yet.
-/// Includes KYC information and TCR registration status.
-/// </summary>
-[JsonConverter(typeof(ProfileDetailBrandConverter))]
-public record class ProfileDetailBrand : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public ProfileDetailBrand (BrandWithKyc value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ProfileDetailBrand (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="BrandWithKyc"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickWithKyc(out var value)) {
-///     // `value` is of type `BrandWithKyc`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickWithKyc([NotNullWhen(true)] out BrandWithKyc? value)
-    {
-        value =this.Value as BrandWithKyc ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (BrandWithKyc value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        Action<BrandWithKyc> withKyc, Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case BrandWithKyc value:
-                withKyc(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBrand");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (BrandWithKyc value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (Func<BrandWithKyc, T> withKyc, Func<JsonElement, T> jsonElement)
-    {
-        return this.Value switch
-        {
-            BrandWithKyc value=>withKyc(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBrand")
-        } ;
-    }
-
-    public static implicit operator ProfileDetailBrand (
-        BrandWithKyc value
-    )=> new(value) ;
-
-    public static implicit operator ProfileDetailBrand (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of ProfileDetailBrand");
-        }
-        this.Switch((withKyc) => withKyc.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(ProfileDetailBrand? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { BrandWithKyc _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}sealed class ProfileDetailBrandConverter : JsonConverter<ProfileDetailBrand?>
-{
-    public override ProfileDetailBrand? Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<BrandWithKyc>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        ProfileDetailBrand? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
-}/// <summary>
-/// Profile setup status: incomplete, processing, pending_review or approved.
-/// </summary>
-[JsonConverter(typeof(ProfileDetailStatusConverter))]
-public enum ProfileDetailStatus
-{
-    Incomplete, Processing, PendingReview, Approved
-}sealed class ProfileDetailStatusConverter : JsonConverter<ProfileDetailStatus>
-{
-    public override ProfileDetailStatus Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "incomplete"=>ProfileDetailStatus.Incomplete,
-            "processing"=>ProfileDetailStatus.Processing,
-            "pending_review"=>ProfileDetailStatus.PendingReview,
-            "approved"=>ProfileDetailStatus.Approved,
-            _ =>(ProfileDetailStatus)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        ProfileDetailStatus value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            ProfileDetailStatus.Incomplete=>"incomplete",
-            ProfileDetailStatus.Processing=>"processing",
-            ProfileDetailStatus.PendingReview=>"pending_review",
-            ProfileDetailStatus.Approved=>"approved",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

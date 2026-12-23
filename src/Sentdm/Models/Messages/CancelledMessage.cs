@@ -157,7 +157,13 @@ public sealed record class CancelledMessage : JsonModel
                 "message_body"
             );
         }
-        init { this._rawData.Set("message_body", value); }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawData.Set("message_body", value);
+        }
     }
 
     /// <summary>

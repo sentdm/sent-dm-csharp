@@ -14,7 +14,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -53,7 +53,7 @@ public class ChannelMarketTest : TestBase
             ],Reason = "reason",ReasonCode = "reason_code",Status = Status.Provisioning,
         };
 
-        ChannelMarketCompliance expectedCompliance = new SuppliedCompliance()
+        SuppliedCompliance expectedCompliance = new()
         {
             Brand = new Dictionary<string, JsonElement>()
             {
@@ -116,7 +116,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -166,7 +166,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -209,7 +209,7 @@ public class ChannelMarketTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ChannelMarket>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ChannelMarketCompliance expectedCompliance = new SuppliedCompliance()
+        SuppliedCompliance expectedCompliance = new()
         {
             Brand = new Dictionary<string, JsonElement>()
             {
@@ -272,7 +272,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -319,7 +319,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -358,7 +358,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -395,7 +395,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -437,7 +437,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -579,7 +579,7 @@ public class ChannelMarketTest : TestBase
     {
         var model = new ChannelMarket
         {
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -621,95 +621,6 @@ public class ChannelMarketTest : TestBase
         ChannelMarket copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ChannelMarketComplianceTest : TestBase
-{
-    [Fact]
-    public void SuppliedValidationWorks()
-    {
-        ChannelMarketCompliance value = new SuppliedCompliance()
-        {
-            Brand = new Dictionary<string, JsonElement>()
-            {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },
-            Campaign = new Dictionary<string, JsonElement>()
-            {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },
-            Campaigns =
-            [
-                new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-            ],
-            Documents =
-            [
-                new()
-                {
-                    DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    FileName = "file_name",
-                    Key = "key",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ChannelMarketCompliance value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SuppliedSerializationRoundtripWorks()
-    {
-        ChannelMarketCompliance value = new SuppliedCompliance()
-        {
-            Brand = new Dictionary<string, JsonElement>()
-            {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },
-            Campaign = new Dictionary<string, JsonElement>()
-            {
-                { "foo", JsonSerializer.SerializeToElement("bar") }
-            },
-            Campaigns =
-            [
-                new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-            ],
-            Documents =
-            [
-                new()
-                {
-                    DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    FileName = "file_name",
-                    Key = "key",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelMarketCompliance>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ChannelMarketCompliance value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelMarketCompliance>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }
 

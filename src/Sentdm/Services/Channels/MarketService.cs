@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Sentdm.Core;
 using Sentdm.Exceptions;
-using Markets = Sentdm.Models.Channels.Markets;
+using Sentdm.Models.Channels.Markets;
 
 namespace Sentdm.Services.Channels;
 
@@ -36,17 +36,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfChannelMarket> Retrieve(
-        Markets::MarketRetrieveParams parameters,
+    public async Task<ApiResponseOfChannelMarket> Retrieve(
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.Retrieve(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfChannelMarket> Retrieve(
-        ApiEnum<string, Markets::Type> type,
-        Markets::MarketRetrieveParams parameters,
+    public Task<ApiResponseOfChannelMarket> Retrieve(
+        string type,
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -56,17 +56,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfChannelMarket> Update(
-        Markets::MarketUpdateParams parameters,
+    public async Task<ApiResponseOfChannelMarket> Update(
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.Update(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfChannelMarket> Update(
-        ApiEnum<string, Markets::MarketUpdateParamsType> type,
-        Markets::MarketUpdateParams parameters,
+    public Task<ApiResponseOfChannelMarket> Update(
+        string type,
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -76,17 +76,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfListOfChannelMarket> List(
-        Markets::MarketListParams parameters,
+    public async Task<ApiResponseOfListOfChannelMarket> List(
+        MarketListParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.List(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfListOfChannelMarket> List(
-        ApiEnum<string, Markets::MarketListParamsChannel> channel,
-        Markets::MarketListParams? parameters = null,
+    public Task<ApiResponseOfListOfChannelMarket> List(
+        string channel,
+        MarketListParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
@@ -98,17 +98,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfChannelMarket> AddNumbers(
-        Markets::MarketAddNumbersParams parameters,
+    public async Task<ApiResponseOfChannelMarket> AddNumbers(
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.AddNumbers(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfChannelMarket> AddNumbers(
-        ApiEnum<string, Markets::MarketAddNumbersParamsType> type,
-        Markets::MarketAddNumbersParams parameters,
+    public Task<ApiResponseOfChannelMarket> AddNumbers(
+        string type,
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -118,17 +118,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfMarketNumbers> ListNumbers(
-        Markets::MarketListNumbersParams parameters,
+    public async Task<ApiResponseOfMarketNumbers> ListNumbers(
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.ListNumbers(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfMarketNumbers> ListNumbers(
-        ApiEnum<string, Markets::MarketListNumbersParamsType> type,
-        Markets::MarketListNumbersParams parameters,
+    public Task<ApiResponseOfMarketNumbers> ListNumbers(
+        string type,
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -138,17 +138,17 @@ public sealed class MarketService : IMarketService
     }
 
     /// <inheritdoc/>
-    public async Task<Markets::ApiResponseOfChannelMarket> ReplaceNumbers(
-        Markets::MarketReplaceNumbersParams parameters,
+    public async Task<ApiResponseOfChannelMarket> ReplaceNumbers(
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
         using var response = await this.WithRawResponse.ReplaceNumbers(parameters, cancellationToken).ConfigureAwait(false);
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }/// <inheritdoc/>
-    public Task<Markets::ApiResponseOfChannelMarket> ReplaceNumbers(
-        ApiEnum<string, Markets::MarketReplaceNumbersParamsType> type,
-        Markets::MarketReplaceNumbersParams parameters,
+    public Task<ApiResponseOfChannelMarket> ReplaceNumbers(
+        string type,
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -175,8 +175,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     { _client =client ; }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Retrieve(
-        Markets::MarketRetrieveParams parameters,
+    public async Task<HttpResponse<ApiResponseOfChannelMarket>> Retrieve(
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -187,23 +187,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketRetrieveParams> request = new()
+        HttpRequest<MarketRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfChannelMarket = await response.Deserialize<Markets::ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfChannelMarket.Validate();
             }
             return apiResponseOfChannelMarket;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Retrieve(
-        ApiEnum<string, Markets::Type> type,
-        Markets::MarketRetrieveParams parameters,
+    public Task<HttpResponse<ApiResponseOfChannelMarket>> Retrieve(
+        string type,
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -213,8 +213,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Update(
-        Markets::MarketUpdateParams parameters,
+    public async Task<HttpResponse<ApiResponseOfChannelMarket>> Update(
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -225,23 +225,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketUpdateParams> request = new()
+        HttpRequest<MarketUpdateParams> request = new()
         {
             Method = SentClientWithRawResponse.PatchMethod,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfChannelMarket = await response.Deserialize<Markets::ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfChannelMarket.Validate();
             }
             return apiResponseOfChannelMarket;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Update(
-        ApiEnum<string, Markets::MarketUpdateParamsType> type,
-        Markets::MarketUpdateParams parameters,
+    public Task<HttpResponse<ApiResponseOfChannelMarket>> Update(
+        string type,
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -251,8 +251,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfListOfChannelMarket>> List(
-        Markets::MarketListParams parameters,
+    public async Task<HttpResponse<ApiResponseOfListOfChannelMarket>> List(
+        MarketListParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -263,23 +263,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketListParams> request = new()
+        HttpRequest<MarketListParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfListOfChannelMarket = await response.Deserialize<Markets::ApiResponseOfListOfChannelMarket>(token).ConfigureAwait(false);
+            var apiResponseOfListOfChannelMarket = await response.Deserialize<ApiResponseOfListOfChannelMarket>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfListOfChannelMarket.Validate();
             }
             return apiResponseOfListOfChannelMarket;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfListOfChannelMarket>> List(
-        ApiEnum<string, Markets::MarketListParamsChannel> channel,
-        Markets::MarketListParams? parameters = null,
+    public Task<HttpResponse<ApiResponseOfListOfChannelMarket>> List(
+        string channel,
+        MarketListParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
@@ -291,8 +291,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> AddNumbers(
-        Markets::MarketAddNumbersParams parameters,
+    public async Task<HttpResponse<ApiResponseOfChannelMarket>> AddNumbers(
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -303,23 +303,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketAddNumbersParams> request = new()
+        HttpRequest<MarketAddNumbersParams> request = new()
         {
             Method = HttpMethod.Post,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfChannelMarket = await response.Deserialize<Markets::ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfChannelMarket.Validate();
             }
             return apiResponseOfChannelMarket;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> AddNumbers(
-        ApiEnum<string, Markets::MarketAddNumbersParamsType> type,
-        Markets::MarketAddNumbersParams parameters,
+    public Task<HttpResponse<ApiResponseOfChannelMarket>> AddNumbers(
+        string type,
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -329,8 +329,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfMarketNumbers>> ListNumbers(
-        Markets::MarketListNumbersParams parameters,
+    public async Task<HttpResponse<ApiResponseOfMarketNumbers>> ListNumbers(
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -341,23 +341,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketListNumbersParams> request = new()
+        HttpRequest<MarketListNumbersParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfMarketNumbers = await response.Deserialize<Markets::ApiResponseOfMarketNumbers>(token).ConfigureAwait(false);
+            var apiResponseOfMarketNumbers = await response.Deserialize<ApiResponseOfMarketNumbers>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfMarketNumbers.Validate();
             }
             return apiResponseOfMarketNumbers;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfMarketNumbers>> ListNumbers(
-        ApiEnum<string, Markets::MarketListNumbersParamsType> type,
-        Markets::MarketListNumbersParams parameters,
+    public Task<HttpResponse<ApiResponseOfMarketNumbers>> ListNumbers(
+        string type,
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -367,8 +367,8 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
     }
 
     /// <inheritdoc/>
-    public async Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> ReplaceNumbers(
-        Markets::MarketReplaceNumbersParams parameters,
+    public async Task<HttpResponse<ApiResponseOfChannelMarket>> ReplaceNumbers(
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {
@@ -379,23 +379,23 @@ public sealed class MarketServiceWithRawResponse : IMarketServiceWithRawResponse
             );
         }
 
-        HttpRequest<Markets::MarketReplaceNumbersParams> request = new()
+        HttpRequest<MarketReplaceNumbersParams> request = new()
         {
             Method = SentClientWithRawResponse.PatchMethod,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(response, async ( token )=>{
-            var apiResponseOfChannelMarket = await response.Deserialize<Markets::ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
+            var apiResponseOfChannelMarket = await response.Deserialize<ApiResponseOfChannelMarket>(token).ConfigureAwait(false);
             if (this._client.ResponseValidation) {
                 apiResponseOfChannelMarket.Validate();
             }
             return apiResponseOfChannelMarket;
         });
     }/// <inheritdoc/>
-    public Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> ReplaceNumbers(
-        ApiEnum<string, Markets::MarketReplaceNumbersParamsType> type,
-        Markets::MarketReplaceNumbersParams parameters,
+    public Task<HttpResponse<ApiResponseOfChannelMarket>> ReplaceNumbers(
+        string type,
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     {

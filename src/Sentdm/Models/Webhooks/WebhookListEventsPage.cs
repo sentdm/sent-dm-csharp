@@ -17,7 +17,7 @@ ApiResponseOfWebhookEventsList response) : IPage<WebhookDelivery>
 {
     /// <inheritdoc/>
     public IReadOnlyList<WebhookDelivery> Items {
-        get { return response.Data ?? []; }
+        get { return response.Data?.Events ?? []; }
     }
 
     /// <inheritdoc/>

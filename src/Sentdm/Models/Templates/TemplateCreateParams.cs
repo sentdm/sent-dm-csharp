@@ -1,13 +1,11 @@
-using System = System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Templates;
 
@@ -52,10 +50,10 @@ public record class TemplateCreateParams : ParamsBase
     /// Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
     /// if not provided)
     /// </summary>
-    public ApiEnum<string, Category>? Category {
+    public string? Category {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, Category>>(
+            return this._rawBodyData.GetNullableClass<string>(
                 "category"
             );
         }
@@ -80,10 +78,10 @@ public record class TemplateCreateParams : ParamsBase
     /// Complete definition of a message template including header, body, footer,
     /// and buttons
     /// </summary>
-    public TemplateTemplateDefinition? Definition {
+    public TemplateDefinition? Definition {
         get {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<TemplateTemplateDefinition>(
+            return this._rawBodyData.GetNullableClass<TemplateDefinition>(
                 "definition"
             );
         }
@@ -265,9 +263,9 @@ public record class TemplateCreateParams : ParamsBase
         ) ;
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(
+        return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/') + "/v3/templates"
         )
         {
@@ -297,47 +295,4 @@ public record class TemplateCreateParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-/// <summary>
-/// Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-/// if not provided)
-/// </summary>
-[JsonConverter(typeof(CategoryConverter))]
-public enum Category
-{
-    Marketing, Utility, Authentication
-}
-
-sealed class CategoryConverter : JsonConverter<Category>
-{
-    public override Category Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "MARKETING"=>Category.Marketing,
-            "UTILITY"=>Category.Utility,
-            "AUTHENTICATION"=>Category.Authentication,
-            _ =>(Category)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Category value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Category.Marketing=>"MARKETING",
-            Category.Utility=>"UTILITY",
-            Category.Authentication=>"AUTHENTICATION",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

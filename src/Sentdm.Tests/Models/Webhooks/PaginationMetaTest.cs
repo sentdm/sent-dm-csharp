@@ -11,14 +11,14 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
             },HasMore = true,Page = 0,PageSize = 0,TotalCount = 0,TotalPages = 0,
         };
 
-        Cursors expectedCursors = new PaginationCursors()
+        PaginationCursors expectedCursors = new()
         {
             After = "after",
             Before = "before",
@@ -42,7 +42,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -60,7 +60,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -71,7 +71,7 @@ public class PaginationMetaTest : TestBase
         var deserialized = JsonSerializer.Deserialize<PaginationMeta>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Cursors expectedCursors = new PaginationCursors()
+        PaginationCursors expectedCursors = new()
         {
             After = "after",
             Before = "before",
@@ -95,7 +95,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -110,7 +110,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -131,7 +131,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -146,7 +146,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -170,7 +170,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -240,7 +240,7 @@ public class PaginationMetaTest : TestBase
     {
         var model = new PaginationMeta
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -250,50 +250,5 @@ public class PaginationMetaTest : TestBase
         PaginationMeta copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class CursorsTest : TestBase
-{
-    [Fact]
-    public void PaginationValidationWorks()
-    {
-        Cursors value = new PaginationCursors()
-        {
-            After = "after",
-            Before = "before",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Cursors value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void PaginationSerializationRoundtripWorks()
-    {
-        Cursors value = new PaginationCursors()
-        {
-            After = "after",
-            Before = "before",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Cursors>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Cursors value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Cursors>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

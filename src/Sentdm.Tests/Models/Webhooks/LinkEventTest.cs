@@ -11,9 +11,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookLinkEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -37,7 +35,7 @@ public class LinkEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        LinkEventPayload expectedPayload = new WebhookLinkEventPayload()
+        LinkEventPayload expectedPayload = new()
         {
             RecordID = "record_id",
             AccessCountry = "access_country",
@@ -72,9 +70,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookLinkEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -107,9 +103,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookLinkEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -137,7 +131,7 @@ public class LinkEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        LinkEventPayload expectedPayload = new WebhookLinkEventPayload()
+        LinkEventPayload expectedPayload = new()
         {
             RecordID = "record_id",
             AccessCountry = "access_country",
@@ -172,9 +166,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookLinkEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -204,7 +196,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Payload = new WebhookLinkEventPayload()
+            Event = "event",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -237,7 +229,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Payload = new WebhookLinkEventPayload()
+            Event = "event",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -267,7 +259,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Payload = new WebhookLinkEventPayload()
+            Event = "event",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -303,7 +295,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Payload = new WebhookLinkEventPayload()
+            Event = "event",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -392,9 +384,7 @@ public class LinkEventTest : TestBase
     {
         var model = new LinkEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookLinkEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 RecordID = "record_id",
                 AccessCountry = "access_country",
@@ -419,80 +409,5 @@ public class LinkEventTest : TestBase
         LinkEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class LinkEventPayloadTest : TestBase
-{
-    [Fact]
-    public void LinkEventValidationWorks()
-    {
-        LinkEventPayload value = new WebhookLinkEventPayload()
-        {
-            RecordID = "record_id",
-            AccessCountry = "access_country",
-            AccessOutcome = "access_outcome",
-            Browser = "browser",
-            BytesServed = 0,
-            Channel = "channel",
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Device = "device",
-            LinkKind = "link_kind",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OccurredAt = "occurred_at",
-            ReferenceKey = "reference_key",
-            ReferrerHost = "referrer_host",
-            RequestMethod = "request_method",
-            SenderProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            StatusCode = 0,
-            TrafficClass = "traffic_class",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        LinkEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void LinkEventSerializationRoundtripWorks()
-    {
-        LinkEventPayload value = new WebhookLinkEventPayload()
-        {
-            RecordID = "record_id",
-            AccessCountry = "access_country",
-            AccessOutcome = "access_outcome",
-            Browser = "browser",
-            BytesServed = 0,
-            Channel = "channel",
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Device = "device",
-            LinkKind = "link_kind",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OccurredAt = "occurred_at",
-            ReferenceKey = "reference_key",
-            ReferrerHost = "referrer_host",
-            RequestMethod = "request_method",
-            SenderProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            StatusCode = 0,
-            TrafficClass = "traffic_class",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LinkEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        LinkEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LinkEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -54,7 +54,7 @@ public class AccountTest : TestBase
                     ShortName = "short_name",
                     Status = "status",
                 },
-            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -121,7 +121,7 @@ public class AccountTest : TestBase
         ];
         string expectedSendingPhoneNumber = "sending_phone_number";
         string expectedSendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
-        Settings expectedSettings = new ProfileSettings()
+        ProfileSettings expectedSettings = new()
         {
             AllowContactSharing = true,
             AllowTemplateSharing = true,
@@ -204,7 +204,7 @@ public class AccountTest : TestBase
                     ShortName = "short_name",
                     Status = "status",
                 },
-            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -270,7 +270,7 @@ public class AccountTest : TestBase
                     ShortName = "short_name",
                     Status = "status",
                 },
-            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -341,7 +341,7 @@ public class AccountTest : TestBase
         ];
         string expectedSendingPhoneNumber = "sending_phone_number";
         string expectedSendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
-        Settings expectedSettings = new ProfileSettings()
+        ProfileSettings expectedSettings = new()
         {
             AllowContactSharing = true,
             AllowTemplateSharing = true,
@@ -424,7 +424,7 @@ public class AccountTest : TestBase
                     ShortName = "short_name",
                     Status = "status",
                 },
-            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -446,7 +446,7 @@ public class AccountTest : TestBase
     {
         var model = new Account
         {
-            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -476,7 +476,7 @@ public class AccountTest : TestBase
     {
         var model = new Account
         {
-            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -498,7 +498,7 @@ public class AccountTest : TestBase
     {
         var model = new Account
         {
-            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -531,7 +531,7 @@ public class AccountTest : TestBase
     {
         var model = new Account
         {
-            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            Description = "description",Email = "email",Icon = "icon",OrganizationID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -829,7 +829,7 @@ public class AccountTest : TestBase
                     ShortName = "short_name",
                     Status = "status",
                 },
-            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new ProfileSettings(
+            ],SendingPhoneNumber = "sending_phone_number",SendingPhoneNumberProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Settings = new(
 
             )
             {
@@ -846,60 +846,5 @@ public class AccountTest : TestBase
         Account copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class SettingsTest : TestBase
-{
-    [Fact]
-    public void ProfileValidationWorks()
-    {
-        Settings value = new ProfileSettings()
-        {
-            AllowContactSharing = true,
-            AllowTemplateSharing = true,
-            BillingModel = "billing_model",
-            InheritContacts = true,
-            InheritTcrBrand = true,
-            InheritTcrCampaign = true,
-            InheritTemplates = true,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Settings value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ProfileSerializationRoundtripWorks()
-    {
-        Settings value = new ProfileSettings()
-        {
-            AllowContactSharing = true,
-            AllowTemplateSharing = true,
-            BillingModel = "billing_model",
-            InheritContacts = true,
-            InheritTcrBrand = true,
-            InheritTcrCampaign = true,
-            InheritTemplates = true,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Settings>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Settings value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Settings>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

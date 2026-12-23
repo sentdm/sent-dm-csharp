@@ -19,9 +19,9 @@ public class VoiceAgentsListTest : TestBase
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -39,7 +39,7 @@ public class VoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -67,7 +67,7 @@ public class VoiceAgentsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -85,9 +85,9 @@ public class VoiceAgentsListTest : TestBase
             new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -105,7 +105,7 @@ public class VoiceAgentsListTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -134,7 +134,7 @@ public class VoiceAgentsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -165,9 +165,9 @@ public class VoiceAgentsListTest : TestBase
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -185,7 +185,7 @@ public class VoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -213,7 +213,7 @@ public class VoiceAgentsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -242,9 +242,9 @@ public class VoiceAgentsListTest : TestBase
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -262,7 +262,7 @@ public class VoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -290,7 +290,7 @@ public class VoiceAgentsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -312,9 +312,9 @@ public class VoiceAgentsListTest : TestBase
             new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -332,7 +332,7 @@ public class VoiceAgentsListTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -361,7 +361,7 @@ public class VoiceAgentsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -392,9 +392,9 @@ public class VoiceAgentsListTest : TestBase
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -412,7 +412,7 @@ public class VoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -440,7 +440,7 @@ public class VoiceAgentsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -522,9 +522,9 @@ public class VoiceAgentsListTest : TestBase
                 new()
                 {
                     ID = "id",
-                    Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                    Audio = new() { SampleRate = 0 },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Fallback = new VoiceAgentParty()
+                    Fallback = new()
                     {
                         Kind = "kind",
                         Value = "value",
@@ -542,7 +542,7 @@ public class VoiceAgentsListTest : TestBase
                     Name = "name",
                     SessionType = "session_type",
                     SigningSecret = "signing_secret",
-                    Speech = new AgentVoiceAgentSpeech()
+                    Speech = new()
                     {
                         Language = "language",
                         Setting = "setting",
@@ -570,7 +570,7 @@ public class VoiceAgentsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

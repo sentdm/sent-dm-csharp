@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,7 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Webhooks;
 
@@ -40,10 +38,10 @@ public sealed record class WebhookSenderProfileConfig : JsonModel
         }
     }
 
-    public IReadOnlyList<ApiEnum<string, WebhookSenderProfileConfigEventType>>? EventTypes {
+    public IReadOnlyList<string>? EventTypes {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ApiEnum<string, WebhookSenderProfileConfigEventType>>>(
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>(
                 "event_types"
             );
         }
@@ -52,7 +50,7 @@ public sealed record class WebhookSenderProfileConfig : JsonModel
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<ApiEnum<string, WebhookSenderProfileConfigEventType>>?>(
+            this._rawData.Set<ImmutableArray<string>?>(
                 "event_types",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -63,10 +61,7 @@ public sealed record class WebhookSenderProfileConfig : JsonModel
     public override void Validate()
     {
         _ = this.EventFilters;
-        foreach (var item in this.EventTypes ?? [])
-        {
-            item.Validate();
-        }
+        _ = this.EventTypes;
     }
 
     public WebhookSenderProfileConfig ()
@@ -105,51 +100,4 @@ class WebhookSenderProfileConfigFromRaw : IFromRawJson<WebhookSenderProfileConfi
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>WebhookSenderProfileConfig.FromRawUnchecked(rawData);
-}
-
-[JsonConverter(typeof(WebhookSenderProfileConfigEventTypeConverter))]
-public enum WebhookSenderProfileConfigEventType
-{
-    Agent, Call, Channel, Contact, Link, Message, Templates
-}sealed class WebhookSenderProfileConfigEventTypeConverter : JsonConverter<WebhookSenderProfileConfigEventType>
-{
-    public override WebhookSenderProfileConfigEventType Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "agent"=>WebhookSenderProfileConfigEventType.Agent,
-            "call"=>WebhookSenderProfileConfigEventType.Call,
-            "channel"=>WebhookSenderProfileConfigEventType.Channel,
-            "contact"=>WebhookSenderProfileConfigEventType.Contact,
-            "link"=>WebhookSenderProfileConfigEventType.Link,
-            "message"=>WebhookSenderProfileConfigEventType.Message,
-            "templates"=>WebhookSenderProfileConfigEventType.Templates,
-            _ =>(WebhookSenderProfileConfigEventType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        WebhookSenderProfileConfigEventType value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            WebhookSenderProfileConfigEventType.Agent=>"agent",
-            WebhookSenderProfileConfigEventType.Call=>"call",
-            WebhookSenderProfileConfigEventType.Channel=>"channel",
-            WebhookSenderProfileConfigEventType.Contact=>"contact",
-            WebhookSenderProfileConfigEventType.Link=>"link",
-            WebhookSenderProfileConfigEventType.Message=>"message",
-            WebhookSenderProfileConfigEventType.Templates=>"templates",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

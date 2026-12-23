@@ -4,10 +4,9 @@ using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Channels;
 using Markets = Sentdm.Models.Channels.Markets;
-using Rcs = Sentdm.Models.Channels.Rcs;
-using Sentdm.Models.Channels.Sms;
+using Sentdm.Models.Channels.Rcs;
 using Whatsapp = Sentdm.Models.Channels.Whatsapp;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Channels;
 
@@ -18,7 +17,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -31,7 +30,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -49,7 +48,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -67,7 +66,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -76,7 +75,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -136,7 +135,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -146,7 +145,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -166,7 +165,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new ChannelsState()
+        ChannelsState expectedData = new()
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Mms =
@@ -179,7 +178,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = "status",
                 },
             ],
-            Rcs = new Rcs::RcsAgent()
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -197,7 +196,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new Rcs::RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -215,7 +214,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     "string"
                 ],
                 StartMessage = "start_message",
-                Status = Rcs::Status.Provisioning,
+                Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
@@ -224,7 +223,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -284,7 +283,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Whatsapp = new Whatsapp::WhatsappChannel()
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -295,7 +294,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 WabaID = "waba_id",
             },
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -308,7 +307,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -327,7 +326,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -340,7 +339,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -358,7 +357,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -376,7 +375,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -385,7 +384,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -445,7 +444,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -455,7 +454,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -486,7 +485,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -499,7 +498,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -517,7 +516,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -535,7 +534,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -544,7 +543,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -604,7 +603,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -614,7 +613,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -638,7 +637,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfChannelsState>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new ChannelsState()
+        ChannelsState expectedData = new()
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Mms =
@@ -651,7 +650,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = "status",
                 },
             ],
-            Rcs = new Rcs::RcsAgent()
+            Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -669,7 +668,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new Rcs::RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -687,7 +686,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     "string"
                 ],
                 StartMessage = "start_message",
-                Status = Rcs::Status.Provisioning,
+                Status = Status.Provisioning,
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
@@ -696,7 +695,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -756,7 +755,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Whatsapp = new Whatsapp::WhatsappChannel()
+            Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -767,7 +766,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 WabaID = "waba_id",
             },
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -780,7 +779,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -799,7 +798,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -812,7 +811,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -830,7 +829,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -848,7 +847,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -857,7 +856,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -917,7 +916,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -927,7 +926,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -955,7 +954,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -968,7 +967,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -986,7 +985,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1004,7 +1003,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -1013,7 +1012,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -1073,7 +1072,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -1083,7 +1082,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1109,7 +1108,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1122,7 +1121,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -1140,7 +1139,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1158,7 +1157,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -1167,7 +1166,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -1227,7 +1226,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -1237,7 +1236,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1260,7 +1259,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1273,7 +1272,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -1291,7 +1290,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1309,7 +1308,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -1318,7 +1317,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -1378,7 +1377,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -1388,7 +1387,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1417,7 +1416,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1430,7 +1429,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -1448,7 +1447,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1466,7 +1465,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -1475,7 +1474,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -1535,7 +1534,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -1545,7 +1544,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1645,7 +1644,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
     {
         var model = new ApiResponseOfChannelsState
         {
-            Data = new ChannelsState()
+            Data = new()
             {
                 CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Mms =
@@ -1658,7 +1657,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         Status = "status",
                     },
                 ],
-                Rcs = new Rcs::RcsAgent()
+                Rcs = new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     AgentUseCase = "agent_use_case",
@@ -1676,7 +1675,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     DisplayName = "display_name",
                     EntityType = "entity_type",
                     HelpMessage = "help_message",
-                    OfficialAddress = new Rcs::RcsAddress()
+                    OfficialAddress = new()
                     {
                         City = "city",
                         Country = "country",
@@ -1694,7 +1693,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         "string"
                     ],
                     StartMessage = "start_message",
-                    Status = Rcs::Status.Provisioning,
+                    Status = Status.Provisioning,
                     StopMessage = "stop_message",
                     TermsAndConditionsUrl = "terms_and_conditions_url",
                     WebsiteUrl = "website_url",
@@ -1703,7 +1702,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                 [
                     new()
                     {
-                        Compliance = new SuppliedCompliance()
+                        Compliance = new()
                         {
                             Brand = new Dictionary<string, JsonElement>()
                             {
@@ -1763,7 +1762,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Whatsapp = new Whatsapp::WhatsappChannel()
+                Whatsapp = new()
                 {
                     OwnerBusinessID = "owner_business_id",
                     PhoneNumberID = "phone_number_id",
@@ -1773,7 +1772,7 @@ public class ApiResponseOfChannelsStateTest : TestBase
                     Status = Whatsapp::Status.Provisioning,
                     WabaID = "waba_id",
                 },
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -1796,359 +1795,5 @@ public class ApiResponseOfChannelsStateTest : TestBase
         ApiResponseOfChannelsState copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void ChannelsStateValidationWorks()
-    {
-        Data value = new ChannelsState()
-        {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Mms =
-            [
-                new()
-                {
-                    Country = "country",
-                    NumberType = "number_type",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                },
-            ],
-            Rcs = new Rcs::RcsAgent()
-            {
-                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                AgentUseCase = "agent_use_case",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
-                BrandName = "brand_name",
-                BrandPhoneNumber = "brand_phone_number",
-                BriefCompanyDescription = "brief_company_description",
-                CompanyEin = "company_ein",
-                ContactNameAndTitle = "contact_name_and_title",
-                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                CustomerSupportEmail = "customer_support_email",
-                CustomerSupportPhoneNumber = "customer_support_phone_number",
-                Description = "description",
-                DisplayName = "display_name",
-                EntityType = "entity_type",
-                HelpMessage = "help_message",
-                OfficialAddress = new Rcs::RcsAddress()
-                {
-                    City = "city",
-                    Country = "country",
-                    PostalCode = "postal_code",
-                    State = "state",
-                    Street = "street",
-                },
-                OptInProcessDescription = "opt_in_process_description",
-                PhoneNumber = "phone_number",
-                PrivacyPolicyUrl = "privacy_policy_url",
-                Reason = "reason",
-                ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
-                StartMessage = "start_message",
-                Status = Rcs::Status.Provisioning,
-                StopMessage = "stop_message",
-                TermsAndConditionsUrl = "terms_and_conditions_url",
-                WebsiteUrl = "website_url",
-            },
-            Sms =
-            [
-                new()
-                {
-                    Compliance = new SuppliedCompliance()
-                    {
-                        Brand = new Dictionary<string, JsonElement>()
-                        {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
-                        },
-                        Campaign = new Dictionary<string, JsonElement>()
-                        {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
-                        },
-                        Campaigns =
-                        [
-                            new Dictionary<string, JsonElement>()
-                            {
-                                { "foo", JsonSerializer.SerializeToElement("bar") },
-                            },
-                        ],
-                        Documents =
-                        [
-                            new()
-                            {
-                                DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                                FileName = "file_name",
-                                Key = "key",
-                            },
-                        ],
-                    },
-                    Country = "country",
-                    NumberType = "number_type",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                            SenderValue = "sender_value",
-                            Status = "status",
-                        },
-                    ],
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                    Status = Markets::Status.Provisioning,
-                },
-            ],
-            Voice =
-            [
-                new()
-                {
-                    AgentID = "agent_id",
-                    CallbackUrl = "callback_url",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    DefaultForAppCalls = true,
-                    Number = "number",
-                    RoutesTo = "routes_to",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Status = "status",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Whatsapp = new Whatsapp::WhatsappChannel()
-            {
-                OwnerBusinessID = "owner_business_id",
-                PhoneNumberID = "phone_number_id",
-                Reason = "reason",
-                ReasonCode = "reason_code",
-                SolutionID = "solution_id",
-                Status = Whatsapp::Status.Provisioning,
-                WabaID = "waba_id",
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ChannelsStateSerializationRoundtripWorks()
-    {
-        Data value = new ChannelsState()
-        {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Mms =
-            [
-                new()
-                {
-                    Country = "country",
-                    NumberType = "number_type",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                },
-            ],
-            Rcs = new Rcs::RcsAgent()
-            {
-                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                AgentUseCase = "agent_use_case",
-                BrandColor = "brand_color",
-                BrandEmail = "brand_email",
-                BrandName = "brand_name",
-                BrandPhoneNumber = "brand_phone_number",
-                BriefCompanyDescription = "brief_company_description",
-                CompanyEin = "company_ein",
-                ContactNameAndTitle = "contact_name_and_title",
-                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                CustomerSupportEmail = "customer_support_email",
-                CustomerSupportPhoneNumber = "customer_support_phone_number",
-                Description = "description",
-                DisplayName = "display_name",
-                EntityType = "entity_type",
-                HelpMessage = "help_message",
-                OfficialAddress = new Rcs::RcsAddress()
-                {
-                    City = "city",
-                    Country = "country",
-                    PostalCode = "postal_code",
-                    State = "state",
-                    Street = "street",
-                },
-                OptInProcessDescription = "opt_in_process_description",
-                PhoneNumber = "phone_number",
-                PrivacyPolicyUrl = "privacy_policy_url",
-                Reason = "reason",
-                ReasonCode = "reason_code",
-                SampleMessages =
-                [
-                    "string"
-                ],
-                StartMessage = "start_message",
-                Status = Rcs::Status.Provisioning,
-                StopMessage = "stop_message",
-                TermsAndConditionsUrl = "terms_and_conditions_url",
-                WebsiteUrl = "website_url",
-            },
-            Sms =
-            [
-                new()
-                {
-                    Compliance = new SuppliedCompliance()
-                    {
-                        Brand = new Dictionary<string, JsonElement>()
-                        {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
-                        },
-                        Campaign = new Dictionary<string, JsonElement>()
-                        {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
-                        },
-                        Campaigns =
-                        [
-                            new Dictionary<string, JsonElement>()
-                            {
-                                { "foo", JsonSerializer.SerializeToElement("bar") },
-                            },
-                        ],
-                        Documents =
-                        [
-                            new()
-                            {
-                                DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                                FileName = "file_name",
-                                Key = "key",
-                            },
-                        ],
-                    },
-                    Country = "country",
-                    NumberType = "number_type",
-                    Numbers =
-                    [
-                        new()
-                        {
-                            AreaCode = "area_code",
-                            CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                            SenderValue = "sender_value",
-                            Status = "status",
-                        },
-                    ],
-                    Reason = "reason",
-                    ReasonCode = "reason_code",
-                    Status = Markets::Status.Provisioning,
-                },
-            ],
-            Voice =
-            [
-                new()
-                {
-                    AgentID = "agent_id",
-                    CallbackUrl = "callback_url",
-                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    DefaultForAppCalls = true,
-                    Number = "number",
-                    RoutesTo = "routes_to",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    Status = "status",
-                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            ],
-            Whatsapp = new Whatsapp::WhatsappChannel()
-            {
-                OwnerBusinessID = "owner_business_id",
-                PhoneNumberID = "phone_number_id",
-                Reason = "reason",
-                ReasonCode = "reason_code",
-                SolutionID = "solution_id",
-                Status = Whatsapp::Status.Provisioning,
-                WabaID = "waba_id",
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

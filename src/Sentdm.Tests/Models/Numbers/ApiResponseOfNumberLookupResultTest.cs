@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Numbers;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Numbers;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -25,7 +25,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -45,7 +45,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new NumberLookupResult()
+        NumberLookupResult expectedData = new()
         {
             CarrierName = "carrier_name",
             CountryCode = "country_code",
@@ -57,7 +57,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
             MobileNetworkCode = "mobile_network_code",
             PhoneNumber = "phone_number",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -70,7 +70,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -89,7 +89,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -100,7 +100,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -131,7 +131,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -142,7 +142,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -166,7 +166,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfNumberLookupResult>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new NumberLookupResult()
+        NumberLookupResult expectedData = new()
         {
             CarrierName = "carrier_name",
             CountryCode = "country_code",
@@ -178,7 +178,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
             MobileNetworkCode = "mobile_network_code",
             PhoneNumber = "phone_number",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -191,7 +191,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -210,7 +210,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -221,7 +221,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -249,7 +249,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -260,7 +260,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -286,7 +286,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -297,7 +297,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -320,7 +320,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -331,7 +331,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -360,7 +360,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -371,7 +371,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -471,7 +471,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
     {
         var model = new ApiResponseOfNumberLookupResult
         {
-            Data = new NumberLookupResult()
+            Data = new()
             {
                 CarrierName = "carrier_name",
                 CountryCode = "country_code",
@@ -482,7 +482,7 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
                 MobileCountryCode = "mobile_country_code",
                 MobileNetworkCode = "mobile_network_code",
                 PhoneNumber = "phone_number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -505,125 +505,5 @@ public class ApiResponseOfNumberLookupResultTest : TestBase
         ApiResponseOfNumberLookupResult copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void NumberLookupResultValidationWorks()
-    {
-        Data value = new NumberLookupResult()
-        {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void NumberLookupResultSerializationRoundtripWorks()
-    {
-        Data value = new NumberLookupResult()
-        {
-            CarrierName = "carrier_name",
-            CountryCode = "country_code",
-            IsPorted = true,
-            IsValid = true,
-            IsVoip = true,
-            LineType = "line_type",
-            MobileCountryCode = "mobile_country_code",
-            MobileNetworkCode = "mobile_network_code",
-            PhoneNumber = "phone_number",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

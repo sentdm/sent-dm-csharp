@@ -17,7 +17,9 @@ ConversationListParams parameters,
 ApiResponseOfConversationMessagesList response) : IPage<Message>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<Message> Items { get { return response.Data ?? []; } }
+    public IReadOnlyList<Message> Items {
+        get { return response.Data?.Messages ?? []; }
+    }
 
     /// <inheritdoc/>
     public bool HasNext()

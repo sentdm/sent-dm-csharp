@@ -1,4 +1,4 @@
-using System = System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -24,14 +24,25 @@ namespace Sentdm.Models.Channels.Markets;
 public sealed record class ChannelMarket : JsonModel
 {
     /// <summary>
-    /// Channel reads, including lists, can include this market's identity and documents.
-    /// Sender profile responses put compliance at the profile root and leave this
-    /// field unset.
+    /// What a market has been given: the identity it registers under, its programme,
+    /// and any documents attached.              What it does not carry is what the
+    /// market asks for. That is the subject of GET /v3/compliance/requirements, and
+    /// it is the same answer for every caller — a description of what a compliance
+    /// regime wants, not a record of one customer's progress through it. It was
+    /// reported here as well for a while, which put the same array in six response
+    /// shapes and left a caller deciding which of two sources to believe.
+    ///       Present on a list read for markets that register (carrying brand and
+    /// campaign), but with documents absent — documents are not fetched for a list,
+    /// because a catalog lookup and a document read per market would multiply across
+    /// a page. Absent documents is distinct from an empty list: absent says they
+    /// were not fetched; empty says the market has been given none. The parent object
+    /// is null only when the market registers with nobody and compliance was not
+    /// computed — nothing to show at all.
     /// </summary>
-    public ChannelMarketCompliance? Compliance {
+    public SuppliedCompliance? Compliance {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ChannelMarketCompliance>(
+            return this._rawData.GetNullableClass<SuppliedCompliance>(
                 "compliance"
             );
         }
@@ -187,241 +198,6 @@ class ChannelMarketFromRaw : IFromRawJson<ChannelMarket>
 }
 
 /// <summary>
-/// Channel reads, including lists, can include this market's identity and documents.
-/// Sender profile responses put compliance at the profile root and leave this field unset.
-/// </summary>
-[JsonConverter(typeof(ChannelMarketComplianceConverter))]
-public record class ChannelMarketCompliance : ModelBase
-{
-    public object? Value { get; } = null;
-
-    JsonElement? _element = null;
-
-    public JsonElement Json {
-        get {
-            return this._element ??= JsonSerializer.SerializeToElement(this.Value, ModelBase.SerializerOptions);
-        }
-    }
-
-    public ChannelMarketCompliance (
-        SuppliedCompliance value, JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ChannelMarketCompliance (JsonElement element)
-    {
-        this._element = element;
-        this.Value = element;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="SuppliedCompliance"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickSupplied(out var value)) {
-///     // `value` is of type `SuppliedCompliance`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickSupplied(
-        [NotNullWhen(true)] out SuppliedCompliance? value
-    )
-    {
-        value =this.Value as SuppliedCompliance ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-/// type <see cref="JsonElement"/>.
-/// 
-/// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-/// 
-/// <example>
-/// <code>
-/// if (instance.TryPickJsonElement(out var value)) {
-///     // `value` is of type `JsonElement`
-///     Console.WriteLine(value);
-/// }
-/// </code>
-/// </example>
-/// </summary>
-    public bool TryPickJsonElement([NotNullWhen(true)] out JsonElement? value)
-    {
-        value =this.Value as JsonElement? ;
-        return value != null ;
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
-/// if you need your function parameters to return something.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// instance.Switch(
-///     (SuppliedCompliance value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public void Switch(
-        System::Action<SuppliedCompliance> supplied,
-        System::Action<JsonElement> jsonElement
-    )
-    {
-        switch (this.Value)
-        {
-            case SuppliedCompliance value:
-                supplied(value);
-                break;
-            case JsonElement value:
-                jsonElement(value);
-                break;
-            default:
-                throw new SentInvalidDataException("Data did not match any variant of ChannelMarketCompliance");
-
-        }
-    }
-
-    /// <summary>
-/// Calls the function parameter corresponding to the variant the instance was constructed with and
-/// returns its result.
-/// 
-/// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
-/// if you don't need your function parameters to return a value.</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
-/// that doesn't match any variant's expected shape).
-/// </exception>
-/// 
-/// <example>
-/// <code>
-/// var result = instance.Match(
-///     (SuppliedCompliance value) =&gt; {...},
-///     (JsonElement value) =&gt; {...}
-/// );
-/// </code>
-/// </example>
-/// </summary>
-    public T Match<T>
-    (
-        System::Func<SuppliedCompliance, T> supplied,
-        System::Func<JsonElement, T> jsonElement
-    )
-    {
-        return this.Value switch
-        {
-            SuppliedCompliance value=>supplied(value),
-            JsonElement value=>jsonElement(value),
-            _ =>throw new SentInvalidDataException("Data did not match any variant of ChannelMarketCompliance")
-        } ;
-    }
-
-    public static implicit operator ChannelMarketCompliance (
-        SuppliedCompliance value
-    )=> new(value) ;
-
-    public static implicit operator ChannelMarketCompliance (
-        JsonElement value
-    )=> new(value) ;
-
-    /// <summary>
-/// Validates that the instance was constructed with a known variant and that this variant is valid
-/// (based on its own <c>Validate</c> method).
-/// 
-/// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
-/// 
-/// <exception cref="SentInvalidDataException">
-/// Thrown when the instance does not pass validation.
-/// </exception>
-/// </summary>
-    public override void Validate()
-    {
-        if (this.Value == null)
-        {
-            throw new SentInvalidDataException("Data did not match any variant of ChannelMarketCompliance");
-        }
-        this.Switch((supplied) => supplied.Validate(), (_) => {});
-    }
-
-    public virtual bool Equals(ChannelMarketCompliance? other)
-    =>other != null &&
-    this.VariantIndex() == other.VariantIndex() &&
-    JsonElement.DeepEquals(this.Json, other.Json);
-
-    public override int GetHashCode()
-    { return 0; }
-
-    public override string ToString()
-    =>JsonSerializer.Serialize(FriendlyJsonPrinter.PrintValue(this.Json), ModelBase.ToStringSerializerOptions);
-
-    int VariantIndex()
-    {
-        return this.Value switch
-        { SuppliedCompliance _=>0, JsonElement _=>1, _ =>-1 } ;
-    }
-}sealed class ChannelMarketComplianceConverter : JsonConverter<ChannelMarketCompliance?>
-{
-    public override ChannelMarketCompliance? Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        var element = JsonSerializer.Deserialize<JsonElement>(
-            ref reader,
-            options
-        );
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<SuppliedCompliance>(element, options);
-            if (deserialized != null) {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (System::Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        try
-        {
-            return new(JsonSerializer.Deserialize<JsonElement>(element, options));
-        }
-        catch (System::Exception e)when( e is JsonException || e is SentInvalidDataException )
-        {
-            // ignore
-        }
-
-        return new(element);
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        ChannelMarketCompliance? value,
-        JsonSerializerOptions options
-    )
-    { JsonSerializer.Serialize(writer, value?.Json, options); }
-}/// <summary>
 /// Where this market's sender stands, in terms of who is holding it up — PROVISIONING,
 /// ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.              Resolved
 /// rather than reported raw: a live sender reads ACTIVE whatever it still owes, a
@@ -471,7 +247,7 @@ public enum Status
 {
     public override Status Read(
         ref Utf8JsonReader reader,
-        System::Type typeToConvert,
+        Type typeToConvert,
         JsonSerializerOptions options
     )
     {

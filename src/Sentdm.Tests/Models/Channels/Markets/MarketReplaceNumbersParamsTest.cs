@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Sms;
 
@@ -18,7 +15,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
 
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,Country = "US",Type = MarketReplaceNumbersParamsType.TenDlc,Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
                 new()
                 {
@@ -33,9 +30,9 @@ public class MarketReplaceNumbersParamsTest : TestBase
             ],CampaignID = "8f14e45f-ceea-467f-a8f0-7c2a3d1b9e01",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        ApiEnum<string, MarketReplaceNumbersParamsChannel> expectedChannel = MarketReplaceNumbersParamsChannel.Sms;
+        string expectedChannel = "sms";
         string expectedCountry = "US";
-        ApiEnum<string, MarketReplaceNumbersParamsType> expectedType = MarketReplaceNumbersParamsType.TenDlc;
+        string expectedType = "TEN_DLC";
         List<SmsNumberRequest> expectedNumbers =
         [
             new()
@@ -75,7 +72,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
 
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,Country = "US",Type = MarketReplaceNumbersParamsType.TenDlc,Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
                 new()
                 {
@@ -104,7 +101,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
 
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,Country = "US",Type = MarketReplaceNumbersParamsType.TenDlc,Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
                 new()
                 {
@@ -136,7 +133,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
 
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,Country = "US",Type = MarketReplaceNumbersParamsType.TenDlc,Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
                 new()
                 {
@@ -163,7 +160,7 @@ public class MarketReplaceNumbersParamsTest : TestBase
 
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,Country = "US",Type = MarketReplaceNumbersParamsType.TenDlc,Numbers =
+            Channel = "sms",Country = "US",Type = "TEN_DLC",Numbers =
             [
                 new()
                 {
@@ -190,9 +187,9 @@ public class MarketReplaceNumbersParamsTest : TestBase
     {
         MarketReplaceNumbersParams parameters = new()
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketReplaceNumbersParamsType.TenDlc,
+            Type = "TEN_DLC",
             Numbers =
             [
                 new()
@@ -224,9 +221,9 @@ public class MarketReplaceNumbersParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         MarketReplaceNumbersParams parameters = new()
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketReplaceNumbersParamsType.TenDlc,
+            Type = "TEN_DLC",
             Numbers =
             [
                 new()
@@ -260,9 +257,9 @@ public class MarketReplaceNumbersParamsTest : TestBase
     {
         var parameters = new MarketReplaceNumbersParams
         {
-            Channel = MarketReplaceNumbersParamsChannel.Sms,
+            Channel = "sms",
             Country = "US",
-            Type = MarketReplaceNumbersParamsType.TenDlc,
+            Type = "TEN_DLC",
             Numbers =
             [
                 new()
@@ -285,93 +282,5 @@ public class MarketReplaceNumbersParamsTest : TestBase
         MarketReplaceNumbersParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class MarketReplaceNumbersParamsChannelTest : TestBase
-{
-    [Theory][InlineData(MarketReplaceNumbersParamsChannel.Sms)]
-    public void Validation_Works(MarketReplaceNumbersParamsChannel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketReplaceNumbersParamsChannel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MarketReplaceNumbersParamsChannel.Sms)]
-    public void SerializationRoundtrip_Works(
-        MarketReplaceNumbersParamsChannel rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketReplaceNumbersParamsChannel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class MarketReplaceNumbersParamsTypeTest : TestBase
-{
-    [Theory][InlineData(MarketReplaceNumbersParamsType.Local)][InlineData(MarketReplaceNumbersParamsType.TollFree)][InlineData(MarketReplaceNumbersParamsType.ShortCode)][InlineData(MarketReplaceNumbersParamsType.Alphanumeric)][InlineData(MarketReplaceNumbersParamsType.TenDlc)][InlineData(MarketReplaceNumbersParamsType.Mobile)][InlineData(MarketReplaceNumbersParamsType.V10Dlc)]
-    public void Validation_Works(MarketReplaceNumbersParamsType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketReplaceNumbersParamsType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MarketReplaceNumbersParamsType.Local)][InlineData(MarketReplaceNumbersParamsType.TollFree)][InlineData(MarketReplaceNumbersParamsType.ShortCode)][InlineData(MarketReplaceNumbersParamsType.Alphanumeric)][InlineData(MarketReplaceNumbersParamsType.TenDlc)][InlineData(MarketReplaceNumbersParamsType.Mobile)][InlineData(MarketReplaceNumbersParamsType.V10Dlc)]
-    public void SerializationRoundtrip_Works(
-        MarketReplaceNumbersParamsType rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketReplaceNumbersParamsType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketReplaceNumbersParamsType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

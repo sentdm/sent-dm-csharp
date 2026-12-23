@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Voice.Tokens;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Voice.Tokens;
 
@@ -14,13 +14,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -40,14 +40,14 @@ public class ApiResponseOfVoiceTokenTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new VoiceToken()
+        VoiceToken expectedData = new()
         {
             Token = "token",
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Identity = "identity",
             Number = "number",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -60,7 +60,7 @@ public class ApiResponseOfVoiceTokenTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -79,13 +79,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -116,13 +116,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -146,14 +146,14 @@ public class ApiResponseOfVoiceTokenTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceToken>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new VoiceToken()
+        VoiceToken expectedData = new()
         {
             Token = "token",
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Identity = "identity",
             Number = "number",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -166,7 +166,7 @@ public class ApiResponseOfVoiceTokenTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -185,13 +185,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -219,13 +219,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -251,13 +251,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -280,13 +280,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -315,13 +315,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -421,13 +421,13 @@ public class ApiResponseOfVoiceTokenTest : TestBase
     {
         var model = new ApiResponseOfVoiceToken
         {
-            Data = new VoiceToken()
+            Data = new()
             {
                 Token = "token",
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Identity = "identity",
                 Number = "number",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -450,115 +450,5 @@ public class ApiResponseOfVoiceTokenTest : TestBase
         ApiResponseOfVoiceToken copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void VoiceTokenValidationWorks()
-    {
-        Data value = new VoiceToken()
-        {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceTokenSerializationRoundtripWorks()
-    {
-        Data value = new VoiceToken()
-        {
-            Token = "token",
-            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Identity = "identity",
-            Number = "number",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

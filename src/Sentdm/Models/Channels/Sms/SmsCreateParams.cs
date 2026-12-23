@@ -125,19 +125,6 @@ public record class SmsCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// ISO 3166-1 alpha-2 country.
-    /// </summary>
-    public required string Country {
-        get {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>(
-                "country"
-            );
-        }
-        init { this._rawBodyData.Set("country", value); }
-    }
-
-    /// <summary>
     /// Sender type. Decides the provisioning flow and what compliance is asked for.
     ///              [Required] so the published document says so. The validator has
     /// always demanded it, but requiredness reached the schema by matching a rule
@@ -211,6 +198,25 @@ public record class SmsCreateParams : ParamsBase
             }
 
             this._rawBodyData.Set("compliance", value);
+        }
+    }
+
+    /// <summary>
+    /// ISO 3166-1 alpha-2 country.
+    /// </summary>
+    public string? Country {
+        get {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>(
+                "country"
+            );
+        }
+        init {
+            if (value == null) {
+                return;
+            }
+
+            this._rawBodyData.Set("country", value);
         }
     }
 

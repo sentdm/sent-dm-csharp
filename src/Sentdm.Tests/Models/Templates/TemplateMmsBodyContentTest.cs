@@ -14,19 +14,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -35,20 +44,29 @@ public class TemplateMmsBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
         List<TemplateMediaItem> expectedMedia =
         [
             new()
             {
+                MediaType = "mediaType",
                 Url = "https://example.com",
-                MediaType = MediaType.Image,
             },
         ];
         string expectedSubject = "subject";
@@ -77,19 +95,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -107,19 +134,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -132,20 +168,29 @@ public class TemplateMmsBodyContentTest : TestBase
         string expectedType = "type";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
         List<TemplateMediaItem> expectedMedia =
         [
             new()
             {
+                MediaType = "mediaType",
                 Url = "https://example.com",
-                MediaType = MediaType.Image,
             },
         ];
         string expectedSubject = "subject";
@@ -174,19 +219,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -201,19 +255,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -230,19 +293,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -257,19 +329,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
 
@@ -289,19 +370,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
 
@@ -377,19 +467,28 @@ public class TemplateMmsBodyContentTest : TestBase
         {
             Template = "template",Type = "type",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -403,244 +502,16 @@ public class TemplateMmsBodyContentTest : TestBase
 public class TemplateMmsBodyContentIntersectionMember1Test : TestBase
 {
     [Fact]
-    public void TemplateMmsBodyContentIntersectionMember1TemplateValidationWorks(
-
-    )
-    {
-        TemplateMmsBodyContentIntersectionMember1 value = new TemplateMmsBodyContentIntersectionMember1Template(
-            "P"
-        );
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplateMmsBodyContentIntersectionMember1MediaValidationWorks()
-    {
-        TemplateMmsBodyContentIntersectionMember1 value = new TemplateMmsBodyContentIntersectionMember1Media(
-
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ]
-        );
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplateMmsBodyContentIntersectionMember1TemplateSerializationRoundtripWorks(
-
-    )
-    {
-        TemplateMmsBodyContentIntersectionMember1 value = new TemplateMmsBodyContentIntersectionMember1Template(
-            "P"
-        );
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void TemplateMmsBodyContentIntersectionMember1MediaSerializationRoundtripWorks(
-
-    )
-    {
-        TemplateMmsBodyContentIntersectionMember1 value = new TemplateMmsBodyContentIntersectionMember1Media(
-
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ]
-        );
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class TemplateMmsBodyContentIntersectionMember1TemplateTest : TestBase
-{
-    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateMmsBodyContentIntersectionMember1Template
-        {
-            Template = "P",
-        };
-
-        string expectedTemplate = "P";
-
-        Assert.Equal(expectedTemplate, model.Template);
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Template
-        {
-            Template = "P",
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1Template>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Template
-        {
-            Template = "P",
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1Template>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        string expectedTemplate = "P";
-
-        Assert.Equal(expectedTemplate, deserialized.Template);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Template
-        {
-            Template = "P",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Template
-        {
-            Template = "P",
-        };
-
-        TemplateMmsBodyContentIntersectionMember1Template copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class TemplateMmsBodyContentIntersectionMember1MediaTest : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Media
-        {
-            Media =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        List<JsonElement> expectedMedia =
-        [
-            JsonSerializer.Deserialize<JsonElement>("{}")
-        ];
-
-        Assert.Equal(expectedMedia.Count, model.Media.Count);
-        for (int i = 0; i < expectedMedia.Count; i++)
-        {
-            Assert.True(JsonElement.DeepEquals(expectedMedia[i], model.Media[i]));
-        }
-    }
-
-    [Fact]
-    public void SerializationRoundtrip_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Media
-        {
-            Media =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1Media>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(model, deserialized);
-    }
-
-    [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Media
-        {
-            Media =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1Media>(element, ModelBase.SerializerOptions);
-        Assert.NotNull(deserialized);
-
-        List<JsonElement> expectedMedia =
-        [
-            JsonSerializer.Deserialize<JsonElement>("{}")
-        ];
-
-        Assert.Equal(expectedMedia.Count, deserialized.Media.Count);
-        for (int i = 0; i < expectedMedia.Count; i++)
-        {
-            Assert.True(JsonElement.DeepEquals(expectedMedia[i], deserialized.Media[i]));
-        }
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Media
-        {
-            Media =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new TemplateMmsBodyContentIntersectionMember1Media
-        {
-            Media =
-            [
-                JsonSerializer.Deserialize<JsonElement>("{}")
-            ],
-        };
-
-        TemplateMmsBodyContentIntersectionMember1Media copied = new(model);
-
-        Assert.Equal(model, copied);
-    }
-}
-
-public class IntersectionMember2Test : TestBase
-{
-    [Fact]
-    public void FieldRoundtrip_Works()
-    {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",Template = "template",
         };
@@ -649,8 +520,8 @@ public class IntersectionMember2Test : TestBase
         [
             new()
             {
+                MediaType = "mediaType",
                 Url = "https://example.com",
-                MediaType = MediaType.Image,
             },
         ];
         string expectedSubject = "subject";
@@ -669,20 +540,20 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",Template = "template",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<IntersectionMember2>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -690,28 +561,28 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",Template = "template",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<IntersectionMember2>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContentIntersectionMember1>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         List<TemplateMediaItem> expectedMedia =
         [
             new()
             {
+                MediaType = "mediaType",
                 Url = "https://example.com",
-                MediaType = MediaType.Image,
             },
         ];
         string expectedSubject = "subject";
@@ -730,14 +601,14 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",Template = "template",
         };
@@ -748,14 +619,14 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -768,14 +639,14 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
         };
@@ -786,14 +657,14 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
 
@@ -809,14 +680,14 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",
 
@@ -830,7 +701,7 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Template = "template",
         };
@@ -844,7 +715,7 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Template = "template",
         };
@@ -855,7 +726,7 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Template = "template",
 
@@ -871,7 +742,7 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Template = "template",
 
@@ -884,19 +755,19 @@ public class IntersectionMember2Test : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new IntersectionMember2
+        var model = new TemplateMmsBodyContentIntersectionMember1
         {
             Media =
             [
                 new()
                 {
+                    MediaType = "mediaType",
                     Url = "https://example.com",
-                    MediaType = MediaType.Image,
                 },
             ],Subject = "subject",Template = "template",
         };
 
-        IntersectionMember2 copied = new(model);
+        TemplateMmsBodyContentIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }

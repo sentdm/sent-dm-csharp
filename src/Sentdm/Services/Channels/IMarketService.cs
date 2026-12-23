@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Sentdm.Core;
-using Markets = Sentdm.Models.Channels.Markets;
+using Sentdm.Models.Channels.Markets;
 
 namespace Sentdm.Services.Channels;
 
@@ -100,14 +100,14 @@ public interface IMarketService
 /// <para>Send `x-profile-id` with an organization key to read one of your profiles'
 /// markets.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfChannelMarket> Retrieve(
-        Markets::MarketRetrieveParams parameters,
+    Task<ApiResponseOfChannelMarket> Retrieve(
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="Retrieve(Markets::MarketRetrieveParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfChannelMarket> Retrieve(
-        ApiEnum<string, Markets::Type> type,
-        Markets::MarketRetrieveParams parameters,
+    ;/// <inheritdoc cref="Retrieve(MarketRetrieveParams, CancellationToken)"/>
+    Task<ApiResponseOfChannelMarket> Retrieve(
+        string type,
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
@@ -189,14 +189,14 @@ public interface IMarketService
 /// <para>Nothing is submitted to a regime here. Send `x-profile-id` with an
 /// organization key to write one of your profiles' markets.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfChannelMarket> Update(
-        Markets::MarketUpdateParams parameters,
+    Task<ApiResponseOfChannelMarket> Update(
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="Update(Markets::MarketUpdateParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfChannelMarket> Update(
-        ApiEnum<string, Markets::MarketUpdateParamsType> type,
-        Markets::MarketUpdateParams parameters,
+    ;/// <inheritdoc cref="Update(MarketUpdateParams, CancellationToken)"/>
+    Task<ApiResponseOfChannelMarket> Update(
+        string type,
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
@@ -213,14 +213,14 @@ public interface IMarketService
 /// <para>Send `x-profile-id` with an organization key to list one of your profiles'
 /// markets.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfListOfChannelMarket> List(
-        Markets::MarketListParams parameters,
+    Task<ApiResponseOfListOfChannelMarket> List(
+        MarketListParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="List(Markets::MarketListParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfListOfChannelMarket> List(
-        ApiEnum<string, Markets::MarketListParamsChannel> channel,
-        Markets::MarketListParams? parameters = null,
+    ;/// <inheritdoc cref="List(MarketListParams, CancellationToken)"/>
+    Task<ApiResponseOfListOfChannelMarket> List(
+        string channel,
+        MarketListParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     ;
@@ -255,14 +255,14 @@ public interface IMarketService
 /// `numbers`, with the area code it was asked for. Returns **the market**, in the
 /// shape `GET /v3/channels/sms/{country}/{type}` returns, with `202`.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfChannelMarket> AddNumbers(
-        Markets::MarketAddNumbersParams parameters,
+    Task<ApiResponseOfChannelMarket> AddNumbers(
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="AddNumbers(Markets::MarketAddNumbersParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfChannelMarket> AddNumbers(
-        ApiEnum<string, Markets::MarketAddNumbersParamsType> type,
-        Markets::MarketAddNumbersParams parameters,
+    ;/// <inheritdoc cref="AddNumbers(MarketAddNumbersParams, CancellationToken)"/>
+    Task<ApiResponseOfChannelMarket> AddNumbers(
+        string type,
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
@@ -277,14 +277,14 @@ public interface IMarketService
 /// <para>A market you do not hold is `404`. Add numbers with `POST` on the same
 /// path.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfMarketNumbers> ListNumbers(
-        Markets::MarketListNumbersParams parameters,
+    Task<ApiResponseOfMarketNumbers> ListNumbers(
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="ListNumbers(Markets::MarketListNumbersParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfMarketNumbers> ListNumbers(
-        ApiEnum<string, Markets::MarketListNumbersParamsType> type,
-        Markets::MarketListNumbersParams parameters,
+    ;/// <inheritdoc cref="ListNumbers(MarketListNumbersParams, CancellationToken)"/>
+    Task<ApiResponseOfMarketNumbers> ListNumbers(
+        string type,
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
@@ -318,14 +318,14 @@ public interface IMarketService
 /// `numbers`, with the area code it was asked for. Returns **the market**, in the
 /// shape `GET /v3/channels/sms/{country}/{type}` returns.</para>
 /// </summary>
-    Task<Markets::ApiResponseOfChannelMarket> ReplaceNumbers(
-        Markets::MarketReplaceNumbersParams parameters,
+    Task<ApiResponseOfChannelMarket> ReplaceNumbers(
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="ReplaceNumbers(Markets::MarketReplaceNumbersParams, CancellationToken)"/>
-    Task<Markets::ApiResponseOfChannelMarket> ReplaceNumbers(
-        ApiEnum<string, Markets::MarketReplaceNumbersParamsType> type,
-        Markets::MarketReplaceNumbersParams parameters,
+    ;/// <inheritdoc cref="ReplaceNumbers(MarketReplaceNumbersParams, CancellationToken)"/>
+    Task<ApiResponseOfChannelMarket> ReplaceNumbers(
+        string type,
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
@@ -349,96 +349,96 @@ public interface IMarketServiceWithRawResponse
 
     /// <summary>
 /// Returns a raw HTTP response for <c>get /v3/channels/{channel}/{country}/{type}</c>, but is otherwise the
-/// same as <see cref="IMarketService.Retrieve(Markets::MarketRetrieveParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.Retrieve(MarketRetrieveParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Retrieve(
-        Markets::MarketRetrieveParams parameters,
+    Task<HttpResponse<ApiResponseOfChannelMarket>> Retrieve(
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="Retrieve(Markets::MarketRetrieveParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Retrieve(
-        ApiEnum<string, Markets::Type> type,
-        Markets::MarketRetrieveParams parameters,
+    ;/// <inheritdoc cref="Retrieve(MarketRetrieveParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfChannelMarket>> Retrieve(
+        string type,
+        MarketRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
 
     /// <summary>
 /// Returns a raw HTTP response for <c>patch /v3/channels/{channel}/{country}/{type}</c>, but is otherwise the
-/// same as <see cref="IMarketService.Update(Markets::MarketUpdateParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.Update(MarketUpdateParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Update(
-        Markets::MarketUpdateParams parameters,
+    Task<HttpResponse<ApiResponseOfChannelMarket>> Update(
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="Update(Markets::MarketUpdateParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> Update(
-        ApiEnum<string, Markets::MarketUpdateParamsType> type,
-        Markets::MarketUpdateParams parameters,
+    ;/// <inheritdoc cref="Update(MarketUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfChannelMarket>> Update(
+        string type,
+        MarketUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
 
     /// <summary>
 /// Returns a raw HTTP response for <c>get /v3/channels/{channel}</c>, but is otherwise the
-/// same as <see cref="IMarketService.List(Markets::MarketListParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.List(MarketListParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfListOfChannelMarket>> List(
-        Markets::MarketListParams parameters,
+    Task<HttpResponse<ApiResponseOfListOfChannelMarket>> List(
+        MarketListParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="List(Markets::MarketListParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfListOfChannelMarket>> List(
-        ApiEnum<string, Markets::MarketListParamsChannel> channel,
-        Markets::MarketListParams? parameters = null,
+    ;/// <inheritdoc cref="List(MarketListParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfListOfChannelMarket>> List(
+        string channel,
+        MarketListParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     ;
 
     /// <summary>
 /// Returns a raw HTTP response for <c>post /v3/channels/{channel}/{country}/{type}/numbers</c>, but is otherwise the
-/// same as <see cref="IMarketService.AddNumbers(Markets::MarketAddNumbersParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.AddNumbers(MarketAddNumbersParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> AddNumbers(
-        Markets::MarketAddNumbersParams parameters,
+    Task<HttpResponse<ApiResponseOfChannelMarket>> AddNumbers(
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="AddNumbers(Markets::MarketAddNumbersParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> AddNumbers(
-        ApiEnum<string, Markets::MarketAddNumbersParamsType> type,
-        Markets::MarketAddNumbersParams parameters,
+    ;/// <inheritdoc cref="AddNumbers(MarketAddNumbersParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfChannelMarket>> AddNumbers(
+        string type,
+        MarketAddNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
 
     /// <summary>
 /// Returns a raw HTTP response for <c>get /v3/channels/{channel}/{country}/{type}/numbers</c>, but is otherwise the
-/// same as <see cref="IMarketService.ListNumbers(Markets::MarketListNumbersParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.ListNumbers(MarketListNumbersParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfMarketNumbers>> ListNumbers(
-        Markets::MarketListNumbersParams parameters,
+    Task<HttpResponse<ApiResponseOfMarketNumbers>> ListNumbers(
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="ListNumbers(Markets::MarketListNumbersParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfMarketNumbers>> ListNumbers(
-        ApiEnum<string, Markets::MarketListNumbersParamsType> type,
-        Markets::MarketListNumbersParams parameters,
+    ;/// <inheritdoc cref="ListNumbers(MarketListNumbersParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfMarketNumbers>> ListNumbers(
+        string type,
+        MarketListNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;
 
     /// <summary>
 /// Returns a raw HTTP response for <c>patch /v3/channels/{channel}/{country}/{type}/numbers</c>, but is otherwise the
-/// same as <see cref="IMarketService.ReplaceNumbers(Markets::MarketReplaceNumbersParams, CancellationToken)"/>.
+/// same as <see cref="IMarketService.ReplaceNumbers(MarketReplaceNumbersParams, CancellationToken)"/>.
 /// </summary>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> ReplaceNumbers(
-        Markets::MarketReplaceNumbersParams parameters,
+    Task<HttpResponse<ApiResponseOfChannelMarket>> ReplaceNumbers(
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
-    ;/// <inheritdoc cref="ReplaceNumbers(Markets::MarketReplaceNumbersParams, CancellationToken)"/>
-    Task<HttpResponse<Markets::ApiResponseOfChannelMarket>> ReplaceNumbers(
-        ApiEnum<string, Markets::MarketReplaceNumbersParamsType> type,
-        Markets::MarketReplaceNumbersParams parameters,
+    ;/// <inheritdoc cref="ReplaceNumbers(MarketReplaceNumbersParams, CancellationToken)"/>
+    Task<HttpResponse<ApiResponseOfChannelMarket>> ReplaceNumbers(
+        string type,
+        MarketReplaceNumbersParams parameters,
         CancellationToken cancellationToken = default
     )
     ;

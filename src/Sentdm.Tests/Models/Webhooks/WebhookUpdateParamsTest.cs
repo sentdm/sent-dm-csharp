@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Webhooks;
@@ -27,10 +24,23 @@ public class WebhookUpdateParamsTest : TestBase
                 ] },
             },EventTypes =
             [
-                WebhookUpdateParamsEventType.Contact,
-                WebhookUpdateParamsEventType.Message,
-                WebhookUpdateParamsEventType.Templates,
-            ],IsInheritable = null,RetryCount = 5,Sandbox = false,SenderProfile = null,TimeoutSeconds = 60,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "contact", "message", "templates"
+            ],IsInheritable = null,RetryCount = 5,Sandbox = false,SenderProfile = new(
+
+            )
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
+                EventTypes =
+                [
+                    "string"
+                ],
+            },TimeoutSeconds = 60,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "d4f5a6b7-c8d9-4e0f-a1b2-c3d4e5f6a7b8";
@@ -43,14 +53,26 @@ public class WebhookUpdateParamsTest : TestBase
                 "delivered", "failed"
             ] },
         };
-        List<ApiEnum<string, WebhookUpdateParamsEventType>> expectedEventTypes =
+        List<string> expectedEventTypes =
         [
-            WebhookUpdateParamsEventType.Contact,
-            WebhookUpdateParamsEventType.Message,
-            WebhookUpdateParamsEventType.Templates,
+            "contact", "message", "templates"
         ];
         int expectedRetryCount = 5;
         bool expectedSandbox = false;
+        WebhookSenderProfileConfig expectedSenderProfile = new()
+        {
+            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo",
+                [
+                    "string"
+                ] },
+            },
+            EventTypes =
+            [
+                "string"
+            ],
+        };
         int expectedTimeoutSeconds = 60;
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -79,7 +101,7 @@ public class WebhookUpdateParamsTest : TestBase
         Assert.Null(parameters.IsInheritable);
         Assert.Equal(expectedRetryCount, parameters.RetryCount);
         Assert.Equal(expectedSandbox, parameters.Sandbox);
-        Assert.Null(parameters.SenderProfile);
+        Assert.Equal(expectedSenderProfile, parameters.SenderProfile);
         Assert.Equal(expectedTimeoutSeconds, parameters.TimeoutSeconds);
         Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedXProfileID, parameters.XProfileID);
@@ -100,7 +122,20 @@ public class WebhookUpdateParamsTest : TestBase
                 [
                     "delivered", "failed"
                 ] },
-            },IsInheritable = null,SenderProfile = null,
+            },IsInheritable = null,SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
+                EventTypes =
+                [
+                    "string"
+                ],
+            },
         };
 
         Assert.Null(parameters.DisplayName);
@@ -130,7 +165,20 @@ public class WebhookUpdateParamsTest : TestBase
                 [
                     "delivered", "failed"
                 ] },
-            },IsInheritable = null,SenderProfile = null,
+            },IsInheritable = null,SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
+                EventTypes =
+                [
+                    "string"
+                ],
+            },
 
             // Null should be interpreted as omitted for these properties
             DisplayName = null,EndpointUrl = null,EventTypes = null,RetryCount = null,Sandbox = null,TimeoutSeconds = null,IdempotencyKey = null,XProfileID = null,
@@ -157,9 +205,7 @@ public class WebhookUpdateParamsTest : TestBase
         {
             ID = "d4f5a6b7-c8d9-4e0f-a1b2-c3d4e5f6a7b8",DisplayName = "Updated Order Notifications",EndpointUrl = "https://example.com/webhooks/orders-v2",EventTypes =
             [
-                WebhookUpdateParamsEventType.Contact,
-                WebhookUpdateParamsEventType.Message,
-                WebhookUpdateParamsEventType.Templates,
+                "contact", "message", "templates"
             ],RetryCount = 5,Sandbox = false,TimeoutSeconds = 60,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -179,9 +225,7 @@ public class WebhookUpdateParamsTest : TestBase
         {
             ID = "d4f5a6b7-c8d9-4e0f-a1b2-c3d4e5f6a7b8",DisplayName = "Updated Order Notifications",EndpointUrl = "https://example.com/webhooks/orders-v2",EventTypes =
             [
-                WebhookUpdateParamsEventType.Contact,
-                WebhookUpdateParamsEventType.Message,
-                WebhookUpdateParamsEventType.Templates,
+                "contact", "message", "templates"
             ],RetryCount = 5,Sandbox = false,TimeoutSeconds = 60,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             EventFilters = null,IsInheritable = null,SenderProfile = null,
@@ -251,14 +295,25 @@ public class WebhookUpdateParamsTest : TestBase
             },
             EventTypes =
             [
-                WebhookUpdateParamsEventType.Contact,
-                WebhookUpdateParamsEventType.Message,
-                WebhookUpdateParamsEventType.Templates,
+                "contact", "message", "templates"
             ],
             IsInheritable = null,
             RetryCount = 5,
             Sandbox = false,
-            SenderProfile = null,
+            SenderProfile = new()
+            {
+                EventFilters = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo",
+                    [
+                        "string"
+                    ] },
+                },
+                EventTypes =
+                [
+                    "string"
+                ],
+            },
             TimeoutSeconds = 60,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -267,116 +322,5 @@ public class WebhookUpdateParamsTest : TestBase
         WebhookUpdateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class WebhookUpdateParamsEventTypeTest : TestBase
-{
-    [Theory][InlineData(WebhookUpdateParamsEventType.Agent)][InlineData(WebhookUpdateParamsEventType.Call)][InlineData(WebhookUpdateParamsEventType.Channel)][InlineData(WebhookUpdateParamsEventType.Contact)][InlineData(WebhookUpdateParamsEventType.Link)][InlineData(WebhookUpdateParamsEventType.Message)][InlineData(WebhookUpdateParamsEventType.Templates)]
-    public void Validation_Works(WebhookUpdateParamsEventType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, WebhookUpdateParamsEventType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookUpdateParamsEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(WebhookUpdateParamsEventType.Agent)][InlineData(WebhookUpdateParamsEventType.Call)][InlineData(WebhookUpdateParamsEventType.Channel)][InlineData(WebhookUpdateParamsEventType.Contact)][InlineData(WebhookUpdateParamsEventType.Link)][InlineData(WebhookUpdateParamsEventType.Message)][InlineData(WebhookUpdateParamsEventType.Templates)]
-    public void SerializationRoundtrip_Works(
-        WebhookUpdateParamsEventType rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, WebhookUpdateParamsEventType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookUpdateParamsEventType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, WebhookUpdateParamsEventType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WebhookUpdateParamsEventType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class WebhookUpdateParamsSenderProfileTest : TestBase
-{
-    [Fact]
-    public void WebhookSenderProfileConfigValidationWorks()
-    {
-        WebhookUpdateParamsSenderProfile value = new WebhookSenderProfileConfig(
-
-        )
-        {
-            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            EventTypes =
-            [
-                WebhookSenderProfileConfigEventType.Agent
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        WebhookUpdateParamsSenderProfile value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void WebhookSenderProfileConfigSerializationRoundtripWorks()
-    {
-        WebhookUpdateParamsSenderProfile value = new WebhookSenderProfileConfig(
-
-        )
-        {
-            EventFilters = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            EventTypes =
-            [
-                WebhookSenderProfileConfigEventType.Agent
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookUpdateParamsSenderProfile>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        WebhookUpdateParamsSenderProfile value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<WebhookUpdateParamsSenderProfile>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

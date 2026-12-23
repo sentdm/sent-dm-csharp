@@ -1,12 +1,10 @@
-using System = System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Channels.Markets;
 
@@ -26,7 +24,7 @@ namespace Sentdm.Models.Channels.Markets;
 /// </summary>
 public record class MarketListParams : ParamsBase
 {
-    public ApiEnum<string, MarketListParamsChannel>? Channel { get; init; }
+    public string? Channel { get; init; }
 
     public string? XProfileID {
         get {
@@ -69,7 +67,7 @@ public record class MarketListParams : ParamsBase
     MarketListParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        ApiEnum<string, MarketListParamsChannel> channel
+        string channel
     )
     {
         this._rawHeaderData = new(rawHeaderData);
@@ -82,7 +80,7 @@ public record class MarketListParams : ParamsBase
     public static MarketListParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        ApiEnum<string, MarketListParamsChannel> channel
+        string channel
     )
     {
         return new(
@@ -111,11 +109,11 @@ public record class MarketListParams : ParamsBase
         return (this.Channel?.Equals(other.Channel) ?? other.Channel == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(
+        return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}",
-            this.Channel?.Raw())
+            this.Channel)
         )
         {
             Query = this.QueryString(options)
@@ -135,41 +133,4 @@ public record class MarketListParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-[JsonConverter(typeof(MarketListParamsChannelConverter))]
-public enum MarketListParamsChannel
-{
-    Sms
-}
-
-sealed class MarketListParamsChannelConverter : JsonConverter<MarketListParamsChannel>
-{
-    public override MarketListParamsChannel Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "sms"=>MarketListParamsChannel.Sms,
-            _ =>(MarketListParamsChannel)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        MarketListParamsChannel value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            MarketListParamsChannel.Sms=>"sms",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

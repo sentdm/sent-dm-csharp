@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Contacts;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Contacts;
 
@@ -14,7 +14,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -31,7 +31,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -51,7 +51,7 @@ public class ApiResponseOfContactTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new ContactResponse()
+        ContactResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AvailableChannels = "available_channels",
@@ -69,7 +69,7 @@ public class ApiResponseOfContactTest : TestBase
             RegionCode = "region_code",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -82,7 +82,7 @@ public class ApiResponseOfContactTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -101,7 +101,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -118,7 +118,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -149,7 +149,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -166,7 +166,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -190,7 +190,7 @@ public class ApiResponseOfContactTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfContact>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new ContactResponse()
+        ContactResponse expectedData = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AvailableChannels = "available_channels",
@@ -208,7 +208,7 @@ public class ApiResponseOfContactTest : TestBase
             RegionCode = "region_code",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -221,7 +221,7 @@ public class ApiResponseOfContactTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -240,7 +240,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -257,7 +257,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -285,7 +285,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -302,7 +302,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -328,7 +328,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -345,7 +345,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -368,7 +368,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -385,7 +385,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -414,7 +414,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -431,7 +431,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -531,7 +531,7 @@ public class ApiResponseOfContactTest : TestBase
     {
         var model = new ApiResponseOfContact
         {
-            Data = new ContactResponse()
+            Data = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AvailableChannels = "available_channels",
@@ -548,7 +548,7 @@ public class ApiResponseOfContactTest : TestBase
                 PhoneNumber = "phone_number",
                 RegionCode = "region_code",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -571,137 +571,5 @@ public class ApiResponseOfContactTest : TestBase
         ApiResponseOfContact copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void ContactResponseValidationWorks()
-    {
-        Data value = new ContactResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AvailableChannels = "available_channels",
-            CountryCode = "country_code",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DefaultChannel = "default_channel",
-            FormatE164 = "format_e164",
-            FormatInternational = "format_international",
-            FormatNational = "format_national",
-            FormatRfc = "format_rfc",
-            IsInherited = true,
-            OptOut = true,
-            PhoneNumber = "phone_number",
-            RegionCode = "region_code",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ContactResponseSerializationRoundtripWorks()
-    {
-        Data value = new ContactResponse()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AvailableChannels = "available_channels",
-            CountryCode = "country_code",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            DefaultChannel = "default_channel",
-            FormatE164 = "format_e164",
-            FormatInternational = "format_international",
-            FormatNational = "format_national",
-            FormatRfc = "format_rfc",
-            IsInherited = true,
-            OptOut = true,
-            PhoneNumber = "phone_number",
-            RegionCode = "region_code",
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

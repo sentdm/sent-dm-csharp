@@ -1,11 +1,9 @@
-using System = System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Templates;
 
@@ -99,10 +97,10 @@ public sealed record class TemplateVariableProps : JsonModel
         }
     }
 
-    public ApiEnum<string, VariableType>? VariableType {
+    public string? VariableType {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, VariableType>>(
+            return this._rawData.GetNullableClass<string>(
                 "variableType"
             );
         }
@@ -124,7 +122,7 @@ public sealed record class TemplateVariableProps : JsonModel
         _ = this.Sample;
         _ = this.ShortUrl;
         _ = this.Url;
-        this.VariableType?.Validate();
+        _ = this.VariableType;
     }
 
     public TemplateVariableProps ()
@@ -163,43 +161,4 @@ class TemplateVariablePropsFromRaw : IFromRawJson<TemplateVariableProps>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>TemplateVariableProps.FromRawUnchecked(rawData);
-}
-
-[JsonConverter(typeof(VariableTypeConverter))]
-public enum VariableType
-{
-    Text, Link, Image, File
-}sealed class VariableTypeConverter : JsonConverter<VariableType>
-{
-    public override VariableType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "text"=>VariableType.Text,
-            "link"=>VariableType.Link,
-            "image"=>VariableType.Image,
-            "file"=>VariableType.File,
-            _ =>(VariableType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, VariableType value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            VariableType.Text=>"text",
-            VariableType.Link=>"link",
-            VariableType.Image=>"image",
-            VariableType.File=>"file",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

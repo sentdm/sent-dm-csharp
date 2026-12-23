@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,8 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
-using ChannelsSms = Sentdm.Models.Channels.Sms;
+using Sentdm.Models.Channels.Sms;
 
 namespace Sentdm.Models.SenderProfiles;
 
@@ -36,20 +34,6 @@ public sealed record class SenderProfileSms : JsonModel
             );
         }
         init { this._rawData.Set("country", value); }
-    }
-
-    /// <summary>
-    /// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject
-    /// to country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
-    /// </summary>
-    public required ApiEnum<string, NumberType> NumberType {
-        get {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, NumberType>>(
-                "number_type"
-            );
-        }
-        init { this._rawData.Set("number_type", value); }
     }
 
     /// <summary>
@@ -90,6 +74,20 @@ public sealed record class SenderProfileSms : JsonModel
     }
 
     /// <summary>
+    /// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject
+    /// to country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
+    /// </summary>
+    public string? NumberType {
+        get {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>(
+                "number_type"
+            );
+        }
+        init { this._rawData.Set("number_type", value); }
+    }
+
+    /// <summary>
     /// The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
     /// "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212,
     /// one in 415 and one in any area code. quantity defaults to 1, and an entry
@@ -101,15 +99,15 @@ public sealed record class SenderProfileSms : JsonModel
     /// when the profile inherits the organization's campaign. The sum of all quantities
     /// must not exceed 49.
     /// </summary>
-    public IReadOnlyList<ChannelsSms::SmsNumberRequest>? Numbers {
+    public IReadOnlyList<SmsNumberRequest>? Numbers {
         get {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ChannelsSms::SmsNumberRequest>>(
+            return this._rawData.GetNullableStruct<ImmutableArray<SmsNumberRequest>>(
                 "numbers"
             );
         }
         init {
-            this._rawData.Set<ImmutableArray<ChannelsSms::SmsNumberRequest>?>(
+            this._rawData.Set<ImmutableArray<SmsNumberRequest>?>(
                 "numbers",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -135,8 +133,8 @@ public sealed record class SenderProfileSms : JsonModel
     public override void Validate()
     {
         _ = this.Country;
-        this.NumberType.Validate();
         _ = this.AreaCodes;
+        _ = this.NumberType;
         foreach (var item in this.Numbers ?? [])
         {
             item.Validate();
@@ -169,6 +167,10 @@ public sealed record class SenderProfileSms : JsonModel
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     { return new(FrozenDictionary.ToFrozenDictionary(rawData)); }
+
+    [SetsRequiredMembers]
+    public SenderProfileSms (string country) : this()
+    { this.Country = country; }
 }
 
 class SenderProfileSmsFromRaw : IFromRawJson<SenderProfileSms>
@@ -178,47 +180,4 @@ class SenderProfileSmsFromRaw : IFromRawJson<SenderProfileSms>
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     =>SenderProfileSms.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-/// country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile creation.
-/// </summary>
-[JsonConverter(typeof(NumberTypeConverter))]
-public enum NumberType
-{
-    TenDlc, V10Dlc, Local, Alphanumeric
-}sealed class NumberTypeConverter : JsonConverter<NumberType>
-{
-    public override NumberType Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "TEN_DLC"=>NumberType.TenDlc,
-            "10DLC"=>NumberType.V10Dlc,
-            "LOCAL"=>NumberType.Local,
-            "ALPHANUMERIC"=>NumberType.Alphanumeric,
-            _ =>(NumberType)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, NumberType value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            NumberType.TenDlc=>"TEN_DLC",
-            NumberType.V10Dlc=>"10DLC",
-            NumberType.Local=>"LOCAL",
-            NumberType.Alphanumeric=>"ALPHANUMERIC",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

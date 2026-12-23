@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
 using Sentdm.Models.Voice.Agents;
-using Webhooks = Sentdm.Models.Webhooks;
+using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Voice.Agents;
 
@@ -14,12 +14,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -37,7 +37,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -62,7 +62,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -82,12 +82,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new VoiceAgent()
+        VoiceAgent expectedData = new()
         {
             ID = "id",
-            Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+            Audio = new() { SampleRate = 0 },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new VoiceAgentParty()
+            Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
@@ -105,7 +105,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             Name = "name",
             SessionType = "session_type",
             SigningSecret = "signing_secret",
-            Speech = new AgentVoiceAgentSpeech()
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
@@ -131,7 +131,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WebsocketUrl = "websocket_url",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -144,7 +144,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -163,12 +163,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -186,7 +186,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -211,7 +211,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -242,12 +242,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -265,7 +265,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -290,7 +290,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -314,12 +314,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgent>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new VoiceAgent()
+        VoiceAgent expectedData = new()
         {
             ID = "id",
-            Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+            Audio = new() { SampleRate = 0 },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new VoiceAgentParty()
+            Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
@@ -337,7 +337,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             Name = "name",
             SessionType = "session_type",
             SigningSecret = "signing_secret",
-            Speech = new AgentVoiceAgentSpeech()
+            Speech = new()
             {
                 Language = "language",
                 Setting = "setting",
@@ -363,7 +363,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WebsocketUrl = "websocket_url",
         };
-        Error expectedError = new Webhooks::ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -376,7 +376,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
             DocUrl = "doc_url",
             Message = "message",
         };
-        Webhooks::ApiMeta expectedMeta = new()
+        ApiMeta expectedMeta = new()
         {
             RequestID = "request_id",
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -395,12 +395,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -418,7 +418,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -443,7 +443,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -471,12 +471,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -494,7 +494,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -519,7 +519,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -545,12 +545,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -568,7 +568,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -593,7 +593,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -616,12 +616,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -639,7 +639,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -664,7 +664,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -693,12 +693,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -716,7 +716,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -741,7 +741,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -841,12 +841,12 @@ public class ApiResponseOfVoiceAgentTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgent
         {
-            Data = new VoiceAgent()
+            Data = new()
             {
                 ID = "id",
-                Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
+                Audio = new() { SampleRate = 0 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Fallback = new VoiceAgentParty()
+                Fallback = new()
                 {
                     Kind = "kind",
                     Value = "value",
@@ -864,7 +864,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 Name = "name",
                 SessionType = "session_type",
                 SigningSecret = "signing_secret",
-                Speech = new AgentVoiceAgentSpeech()
+                Speech = new()
                 {
                     Language = "language",
                     Setting = "setting",
@@ -889,7 +889,7 @@ public class ApiResponseOfVoiceAgentTest : TestBase
                 ],
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WebsocketUrl = "websocket_url",
-            },Error = new Webhooks::ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -912,199 +912,5 @@ public class ApiResponseOfVoiceAgentTest : TestBase
         ApiResponseOfVoiceAgent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentValidationWorks()
-    {
-        Data value = new VoiceAgent()
-        {
-            ID = "id",
-            Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new VoiceAgentParty()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-            Greeting = "greeting",
-            Limits = new()
-            {
-                AllowedCountries =
-                [
-                    "string"
-                ],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new AgentVoiceAgentSpeech()
-            {
-                Language = "language",
-                Setting = "setting",
-                Voice = "voice",
-            },
-            Tools =
-            [
-                "string"
-            ],
-            Transcripts = new()
-            {
-                RetentionDays = 0,
-                Store = true,
-            },
-            TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentSerializationRoundtripWorks()
-    {
-        Data value = new VoiceAgent()
-        {
-            ID = "id",
-            Audio = new AgentVoiceAgentAudio() { SampleRate = 0 },
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fallback = new VoiceAgentParty()
-            {
-                Kind = "kind",
-                Value = "value",
-            },
-            Greeting = "greeting",
-            Limits = new()
-            {
-                AllowedCountries =
-                [
-                    "string"
-                ],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
-            },
-            Name = "name",
-            SessionType = "session_type",
-            SigningSecret = "signing_secret",
-            Speech = new AgentVoiceAgentSpeech()
-            {
-                Language = "language",
-                Setting = "setting",
-                Voice = "voice",
-            },
-            Tools =
-            [
-                "string"
-            ],
-            Transcripts = new()
-            {
-                RetentionDays = 0,
-                Store = true,
-            },
-            TransferTargets =
-            [
-                new()
-                {
-                    Kind = "kind",
-                    Value = "value",
-                },
-            ],
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            WebsocketUrl = "websocket_url",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new Webhooks::ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

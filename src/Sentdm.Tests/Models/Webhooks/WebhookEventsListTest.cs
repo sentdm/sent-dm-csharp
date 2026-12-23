@@ -26,7 +26,7 @@ public class WebhookEventsListTest : TestBase
                     {
                         Event = "event",
                         Field = "field",
-                        Payload = new WebhookMessageEventPayload()
+                        Payload = new()
                         {
                             MessageStatus = "message_status",
                             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -61,7 +61,7 @@ public class WebhookEventsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -87,7 +87,7 @@ public class WebhookEventsListTest : TestBase
                 {
                     Event = "event",
                     Field = "field",
-                    Payload = new WebhookMessageEventPayload()
+                    Payload = new()
                     {
                         MessageStatus = "message_status",
                         AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -123,7 +123,7 @@ public class WebhookEventsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -162,7 +162,7 @@ public class WebhookEventsListTest : TestBase
                     {
                         Event = "event",
                         Field = "field",
-                        Payload = new WebhookMessageEventPayload()
+                        Payload = new()
                         {
                             MessageStatus = "message_status",
                             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -197,7 +197,7 @@ public class WebhookEventsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -234,7 +234,7 @@ public class WebhookEventsListTest : TestBase
                     {
                         Event = "event",
                         Field = "field",
-                        Payload = new WebhookMessageEventPayload()
+                        Payload = new()
                         {
                             MessageStatus = "message_status",
                             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -269,7 +269,7 @@ public class WebhookEventsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -299,7 +299,7 @@ public class WebhookEventsListTest : TestBase
                 {
                     Event = "event",
                     Field = "field",
-                    Payload = new WebhookMessageEventPayload()
+                    Payload = new()
                     {
                         MessageStatus = "message_status",
                         AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -335,7 +335,7 @@ public class WebhookEventsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -374,7 +374,7 @@ public class WebhookEventsListTest : TestBase
                     {
                         Event = "event",
                         Field = "field",
-                        Payload = new WebhookMessageEventPayload()
+                        Payload = new()
                         {
                             MessageStatus = "message_status",
                             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -409,7 +409,7 @@ public class WebhookEventsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -499,7 +499,7 @@ public class WebhookEventsListTest : TestBase
                     {
                         Event = "event",
                         Field = "field",
-                        Payload = new WebhookMessageEventPayload()
+                        Payload = new()
                         {
                             MessageStatus = "message_status",
                             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -534,7 +534,7 @@ public class WebhookEventsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

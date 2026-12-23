@@ -66,6 +66,60 @@ public class VoiceAgentPartySpecTest : TestBase
     }
 
     [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new VoiceAgentPartySpec
+        {
+
+        };
+
+        Assert.Null(model.Kind);
+        Assert.False(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
+        Assert.False(model.RawData.ContainsKey("value"));
+
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new VoiceAgentPartySpec
+        {
+
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new VoiceAgentPartySpec
+        {
+
+
+            Kind = null,Value = null,
+        };
+
+        Assert.Null(model.Kind);
+        Assert.True(model.RawData.ContainsKey("kind"));Assert.Null(model.Value);
+        Assert.True(model.RawData.ContainsKey("value"));
+
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new VoiceAgentPartySpec
+        {
+
+
+            Kind = null,Value = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var model = new VoiceAgentPartySpec

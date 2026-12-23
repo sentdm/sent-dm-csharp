@@ -27,7 +27,6 @@ using System;
 using System.Collections.Generic;
 using Sentdm;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
 
 SentClient client = new();
 
@@ -35,9 +34,9 @@ MessageSendParams parameters = new()
 {
     Channel =
     [
-        Channel.Sms, Channel.Whatsapp
+        "sms", "whatsapp"
     ],
-    Template = new TemplateRef()
+    Template = new()
     {
         ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
         Name = "order_confirmation",
@@ -358,11 +357,11 @@ Undocumented properties, or undocumented values of documented properties, on nes
 ```csharp
 using System.Collections.Generic;
 using System.Text.Json;
-using Sentdm.Models.Templates;
+using Sentdm.Models.Messages;
 
-TemplateCreateParams parameters = new()
+MessageSendParams parameters = new()
 {
-    Definition = new
+    Template = new
     (
         new Dictionary<string, JsonElement>
         {
@@ -377,11 +376,12 @@ Required properties on the nested parameter can also be changed or omitted using
 ```csharp
 using System.Collections.Generic;
 using System.Text.Json;
+using Sentdm.Models.Messages;
 using Sentdm.Models.Templates;
 
-TemplateCreateParams parameters = new()
+MessageSendParams parameters = new()
 {
-    Definition = TemplateTemplateDefinition.FromRawUnchecked
+    Template = TemplateRef.FromRawUnchecked
     (
         new Dictionary<string, JsonElement>
         {

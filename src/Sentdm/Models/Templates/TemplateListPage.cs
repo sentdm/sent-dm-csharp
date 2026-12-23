@@ -16,7 +16,9 @@ TemplateListParams parameters,
 ApiResponseOfTemplatesList response) : IPage<Template>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<Template> Items { get { return response.Data ?? []; } }
+    public IReadOnlyList<Template> Items {
+        get { return response.Data?.Templates ?? []; }
+    }
 
     /// <inheritdoc/>
     public bool HasNext()

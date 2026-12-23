@@ -13,10 +13,10 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",Audio = new AgentVoiceAgentAudio()
+            ID = "id",Audio = new()
             {
                 SampleRate = 0
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new VoiceAgentParty(
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
 
             )
             {
@@ -30,7 +30,7 @@ public class VoiceAgentTest : TestBase
                 ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -55,12 +55,9 @@ public class VoiceAgentTest : TestBase
         };
 
         string expectedID = "id";
-        VoiceAgentAudio expectedAudio = new AgentVoiceAgentAudio()
-        {
-            SampleRate = 0
-        };
+        VoiceAgentAudio expectedAudio = new() { SampleRate = 0 };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        VoiceAgentFallback expectedFallback = new VoiceAgentParty()
+        VoiceAgentParty expectedFallback = new()
         {
             Kind = "kind",
             Value = "value",
@@ -78,7 +75,7 @@ public class VoiceAgentTest : TestBase
         string expectedName = "name";
         string expectedSessionType = "session_type";
         string expectedSigningSecret = "signing_secret";
-        VoiceAgentSpeech expectedSpeech = new AgentVoiceAgentSpeech()
+        VoiceAgentSpeech expectedSpeech = new()
         {
             Language = "language",
             Setting = "setting",
@@ -136,10 +133,10 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",Audio = new AgentVoiceAgentAudio()
+            ID = "id",Audio = new()
             {
                 SampleRate = 0
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new VoiceAgentParty(
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
 
             )
             {
@@ -153,7 +150,7 @@ public class VoiceAgentTest : TestBase
                 ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -188,10 +185,10 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",Audio = new AgentVoiceAgentAudio()
+            ID = "id",Audio = new()
             {
                 SampleRate = 0
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new VoiceAgentParty(
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
 
             )
             {
@@ -205,7 +202,7 @@ public class VoiceAgentTest : TestBase
                 ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -234,12 +231,9 @@ public class VoiceAgentTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
-        VoiceAgentAudio expectedAudio = new AgentVoiceAgentAudio()
-        {
-            SampleRate = 0
-        };
+        VoiceAgentAudio expectedAudio = new() { SampleRate = 0 };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        VoiceAgentFallback expectedFallback = new VoiceAgentParty()
+        VoiceAgentParty expectedFallback = new()
         {
             Kind = "kind",
             Value = "value",
@@ -257,7 +251,7 @@ public class VoiceAgentTest : TestBase
         string expectedName = "name";
         string expectedSessionType = "session_type";
         string expectedSigningSecret = "signing_secret";
-        VoiceAgentSpeech expectedSpeech = new AgentVoiceAgentSpeech()
+        VoiceAgentSpeech expectedSpeech = new()
         {
             Language = "language",
             Setting = "setting",
@@ -315,10 +309,10 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",Audio = new AgentVoiceAgentAudio()
+            ID = "id",Audio = new()
             {
                 SampleRate = 0
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new VoiceAgentParty(
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
 
             )
             {
@@ -332,7 +326,7 @@ public class VoiceAgentTest : TestBase
                 ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -364,14 +358,11 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new AgentVoiceAgentAudio()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentParty()
+            Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -398,14 +389,11 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new AgentVoiceAgentAudio()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentParty()
+            Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -423,14 +411,11 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new AgentVoiceAgentAudio()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentParty()
+            Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -460,14 +445,11 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            Audio = new AgentVoiceAgentAudio()
-            {
-                SampleRate = 0
-            },Fallback = new VoiceAgentParty()
+            Audio = new() { SampleRate = 0 },Fallback = new()
             {
                 Kind = "kind",
                 Value = "value",
-            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Greeting = "greeting",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -648,10 +630,10 @@ public class VoiceAgentTest : TestBase
     {
         var model = new VoiceAgent
         {
-            ID = "id",Audio = new AgentVoiceAgentAudio()
+            ID = "id",Audio = new()
             {
                 SampleRate = 0
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new VoiceAgentParty(
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),Fallback = new(
 
             )
             {
@@ -665,7 +647,7 @@ public class VoiceAgentTest : TestBase
                 ],
                 MaxCallSeconds = 0,
                 MaxConcurrentCalls = 0,
-            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new AgentVoiceAgentSpeech(
+            },Name = "name",SessionType = "session_type",SigningSecret = "signing_secret",Speech = new(
 
             )
             {
@@ -692,134 +674,5 @@ public class VoiceAgentTest : TestBase
         VoiceAgent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class VoiceAgentAudioTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentValidationWorks()
-    {
-        VoiceAgentAudio value = new AgentVoiceAgentAudio() { SampleRate = 0 };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        VoiceAgentAudio value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentSerializationRoundtripWorks()
-    {
-        VoiceAgentAudio value = new AgentVoiceAgentAudio() { SampleRate = 0 };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudio>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        VoiceAgentAudio value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentAudio>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class VoiceAgentFallbackTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentPartyValidationWorks()
-    {
-        VoiceAgentFallback value = new VoiceAgentParty()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        VoiceAgentFallback value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentPartySerializationRoundtripWorks()
-    {
-        VoiceAgentFallback value = new VoiceAgentParty()
-        {
-            Kind = "kind",
-            Value = "value",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentFallback>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        VoiceAgentFallback value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentFallback>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class VoiceAgentSpeechTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentValidationWorks()
-    {
-        VoiceAgentSpeech value = new AgentVoiceAgentSpeech()
-        {
-            Language = "language",
-            Setting = "setting",
-            Voice = "voice",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        VoiceAgentSpeech value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentSerializationRoundtripWorks()
-    {
-        VoiceAgentSpeech value = new AgentVoiceAgentSpeech()
-        {
-            Language = "language",
-            Setting = "setting",
-            Voice = "voice",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeech>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        VoiceAgentSpeech value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<VoiceAgentSpeech>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

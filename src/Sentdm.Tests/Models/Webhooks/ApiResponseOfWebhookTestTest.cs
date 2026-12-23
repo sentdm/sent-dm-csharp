@@ -13,11 +13,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -37,12 +37,12 @@ public class ApiResponseOfWebhookTestTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfWebhookTestData expectedData = new WebhookTest()
+        WebhookTest expectedData = new()
         {
             Message = "message",
             Success = true,
         };
-        ApiResponseOfWebhookTestError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -74,11 +74,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -109,11 +109,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -137,12 +137,12 @@ public class ApiResponseOfWebhookTestTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookTest>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfWebhookTestData expectedData = new WebhookTest()
+        WebhookTest expectedData = new()
         {
             Message = "message",
             Success = true,
         };
-        ApiResponseOfWebhookTestError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -174,11 +174,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -206,11 +206,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -236,11 +236,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -263,11 +263,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -296,11 +296,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -400,11 +400,11 @@ public class ApiResponseOfWebhookTestTest : TestBase
     {
         var model = new ApiResponseOfWebhookTest
         {
-            Data = new WebhookTest()
+            Data = new()
             {
                 Message = "message",
                 Success = true,
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -427,111 +427,5 @@ public class ApiResponseOfWebhookTestTest : TestBase
         ApiResponseOfWebhookTest copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfWebhookTestDataTest : TestBase
-{
-    [Fact]
-    public void WebhookTestValidationWorks()
-    {
-        ApiResponseOfWebhookTestData value = new WebhookTest()
-        {
-            Message = "message",
-            Success = true,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfWebhookTestData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void WebhookTestSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhookTestData value = new WebhookTest()
-        {
-            Message = "message",
-            Success = true,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookTestData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhookTestData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookTestData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfWebhookTestErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfWebhookTestError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfWebhookTestError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhookTestError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookTestError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfWebhookTestError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookTestError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

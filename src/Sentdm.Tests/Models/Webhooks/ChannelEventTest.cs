@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Channels.Sms;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Tests.Models.Webhooks;
@@ -13,14 +12,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookChannelEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -58,12 +55,12 @@ public class ChannelEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        ChannelEventPayload expectedPayload = new WebhookChannelEventPayload()
+        ChannelEventPayload expectedPayload = new()
         {
             Country = "country",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -112,14 +109,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookChannelEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -166,14 +161,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookChannelEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -215,12 +208,12 @@ public class ChannelEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        ChannelEventPayload expectedPayload = new WebhookChannelEventPayload()
+        ChannelEventPayload expectedPayload = new()
         {
             Country = "country",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
-            Compliance = new SuppliedCompliance()
+            Compliance = new()
             {
                 Brand = new Dictionary<string, JsonElement>()
                 {
@@ -269,14 +262,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookChannelEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -320,12 +311,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Payload = new WebhookChannelEventPayload()
+            Event = "event",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -372,12 +363,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Payload = new WebhookChannelEventPayload()
+            Event = "event",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -421,12 +412,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Payload = new WebhookChannelEventPayload()
+            Event = "event",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -476,12 +467,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Payload = new WebhookChannelEventPayload()
+            Event = "event",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -584,14 +575,12 @@ public class ChannelEventTest : TestBase
     {
         var model = new ChannelEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookChannelEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Country = "country",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -630,118 +619,5 @@ public class ChannelEventTest : TestBase
         ChannelEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ChannelEventPayloadTest : TestBase
-{
-    [Fact]
-    public void ChannelEventValidationWorks()
-    {
-        ChannelEventPayload value = new WebhookChannelEventPayload()
-        {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new SuppliedCompliance()
-            {
-                Brand = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaign = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaigns =
-                [
-                    new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
-                    },
-                ],
-                Documents =
-                [
-                    new()
-                    {
-                        DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        FileName = "file_name",
-                        Key = "key",
-                    },
-                ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ChannelEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ChannelEventSerializationRoundtripWorks()
-    {
-        ChannelEventPayload value = new WebhookChannelEventPayload()
-        {
-            Country = "country",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Channel = "channel",
-            Compliance = new SuppliedCompliance()
-            {
-                Brand = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaign = new Dictionary<string, JsonElement>()
-                {
-                    { "foo", JsonSerializer.SerializeToElement("bar") }
-                },
-                Campaigns =
-                [
-                    new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
-                    },
-                ],
-                Documents =
-                [
-                    new()
-                    {
-                        DocumentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        FileName = "file_name",
-                        Key = "key",
-                    },
-                ],
-            },
-            NumberType = "number_type",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SenderValue = "sender_value",
-            Status = "status",
-            UpdatedAt = "updated_at",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ChannelEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

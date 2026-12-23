@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
@@ -13,14 +12,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = "x",SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -32,19 +40,28 @@ public class TemplateButtonPropsTest : TestBase
         string expectedOtpType = "otpType";
         string expectedPackageName = "packageName";
         string expectedPhoneNumber = "x";
-        ApiEnum<string, QuickReplyType> expectedQuickReplyType = QuickReplyType.Custom;
+        string expectedQuickReplyType = "x";
         string expectedSignatureHash = "signatureHash";
         string expectedText = "text";
         string expectedUrl = "https://";
-        ApiEnum<string, TemplateButtonPropsUrlType> expectedUrlType = TemplateButtonPropsUrlType.Static;
+        string expectedUrlType = "x";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -73,14 +90,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = "x",SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -96,14 +122,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = "x",SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -119,19 +154,28 @@ public class TemplateButtonPropsTest : TestBase
         string expectedOtpType = "otpType";
         string expectedPackageName = "packageName";
         string expectedPhoneNumber = "x";
-        ApiEnum<string, QuickReplyType> expectedQuickReplyType = QuickReplyType.Custom;
+        string expectedQuickReplyType = "x";
         string expectedSignatureHash = "signatureHash";
         string expectedText = "text";
         string expectedUrl = "https://";
-        ApiEnum<string, TemplateButtonPropsUrlType> expectedUrlType = TemplateButtonPropsUrlType.Static;
+        string expectedUrlType = "x";
         List<TemplateVariable> expectedVariables =
         [
-            new TemplateVariableUnionMember0()
+            new()
             {
-                Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Type = TemplateVariableUnionMember0Type.Variable,
-                ID = 0,
                 Name = "x",
+                Props = new()
+                {
+                    Alt = "alt",
+                    MediaType = "x",
+                    Regex = "regex",
+                    Sample = "x",
+                    ShortUrl = "shortUrl",
+                    Url = "x",
+                    VariableType = "x",
+                },
+                Type = "x",
+                ID = 0,
             },
         ];
 
@@ -160,14 +204,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = "x",SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -250,14 +303,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = "x",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -275,14 +337,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = "x",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -295,14 +366,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = "x",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -322,14 +402,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,CountryCode = "x",OfferCode = "x",PhoneNumber = "x",QuickReplyType = "x",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
 
@@ -344,14 +433,23 @@ public class TemplateButtonPropsTest : TestBase
     {
         var model = new TemplateButtonProps
         {
-            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = QuickReplyType.Custom,SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = TemplateButtonPropsUrlType.Static,Variables =
+            ActiveFor = 1,AutofillText = "autofillText",CountryCode = "x",OfferCode = "x",OtpType = "otpType",PackageName = "packageName",PhoneNumber = "x",QuickReplyType = "x",SignatureHash = "signatureHash",Text = "text",Url = "https://",UrlType = "x",Variables =
             [
-                new TemplateVariableUnionMember0()
+                new()
                 {
-                    Props = JsonSerializer.Deserialize<JsonElement>("{}"),
-                    Type = TemplateVariableUnionMember0Type.Variable,
-                    ID = 0,
                     Name = "x",
+                    Props = new()
+                    {
+                        Alt = "alt",
+                        MediaType = "x",
+                        Regex = "regex",
+                        Sample = "x",
+                        ShortUrl = "shortUrl",
+                        Url = "x",
+                        VariableType = "x",
+                    },
+                    Type = "x",
+                    ID = 0,
                 },
             ],
         };
@@ -359,91 +457,5 @@ public class TemplateButtonPropsTest : TestBase
         TemplateButtonProps copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class QuickReplyTypeTest : TestBase
-{
-    [Theory][InlineData(QuickReplyType.Custom)][InlineData(QuickReplyType.PreConfigured)]
-    public void Validation_Works(QuickReplyType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, QuickReplyType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, QuickReplyType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(QuickReplyType.Custom)][InlineData(QuickReplyType.PreConfigured)]
-    public void SerializationRoundtrip_Works(QuickReplyType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, QuickReplyType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, QuickReplyType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, QuickReplyType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, QuickReplyType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class TemplateButtonPropsUrlTypeTest : TestBase
-{
-    [Theory][InlineData(TemplateButtonPropsUrlType.Static)][InlineData(TemplateButtonPropsUrlType.Dynamic)]
-    public void Validation_Works(TemplateButtonPropsUrlType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TemplateButtonPropsUrlType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TemplateButtonPropsUrlType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(TemplateButtonPropsUrlType.Static)][InlineData(TemplateButtonPropsUrlType.Dynamic)]
-    public void SerializationRoundtrip_Works(
-        TemplateButtonPropsUrlType rawValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TemplateButtonPropsUrlType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, TemplateButtonPropsUrlType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TemplateButtonPropsUrlType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, TemplateButtonPropsUrlType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

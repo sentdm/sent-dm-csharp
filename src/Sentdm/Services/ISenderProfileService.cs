@@ -335,7 +335,7 @@ public interface ISenderProfileService
     ;/// <inheritdoc cref="Update(SenderProfileUpdateParams, CancellationToken)"/>
     Task<ApiResponseOfSenderProfile> Update(
         string id,
-        SenderProfileUpdateParams parameters,
+        SenderProfileUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     ;
@@ -457,7 +457,7 @@ public interface ISenderProfileServiceWithRawResponse
     ;/// <inheritdoc cref="Update(SenderProfileUpdateParams, CancellationToken)"/>
     Task<HttpResponse<ApiResponseOfSenderProfile>> Update(
         string id,
-        SenderProfileUpdateParams parameters,
+        SenderProfileUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     ;

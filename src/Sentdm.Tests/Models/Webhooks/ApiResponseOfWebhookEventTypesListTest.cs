@@ -13,7 +13,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -32,7 +32,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -43,7 +43,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -63,7 +63,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
             },Success = true,
         };
 
-        Data expectedData = new WebhookEventTypesList()
+        WebhookEventTypesList expectedData = new()
         {
             EventTypes =
             [
@@ -82,7 +82,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -94,7 +94,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 TotalPages = 0,
             },
         };
-        Error expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -126,7 +126,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -145,7 +145,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -156,7 +156,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -187,7 +187,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -206,7 +206,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -217,7 +217,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -241,7 +241,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfWebhookEventTypesList>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Data expectedData = new WebhookEventTypesList()
+        WebhookEventTypesList expectedData = new()
         {
             EventTypes =
             [
@@ -260,7 +260,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
             ],
             Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -272,7 +272,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 TotalPages = 0,
             },
         };
-        Error expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -304,7 +304,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -323,7 +323,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -334,7 +334,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -362,7 +362,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -381,7 +381,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -392,7 +392,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -418,7 +418,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -437,7 +437,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -448,7 +448,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -471,7 +471,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -490,7 +490,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -501,7 +501,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -530,7 +530,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -549,7 +549,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -560,7 +560,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -660,7 +660,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
     {
         var model = new ApiResponseOfWebhookEventTypesList
         {
-            Data = new WebhookEventTypesList()
+            Data = new()
             {
                 EventTypes =
                 [
@@ -679,7 +679,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                 ],
                 Pagination = new()
                 {
-                    Cursors = new PaginationCursors()
+                    Cursors = new()
                     {
                         After = "after",
                         Before = "before",
@@ -690,7 +690,7 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
                     TotalCount = 0,
                     TotalPages = 0,
                 },
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -713,163 +713,5 @@ public class ApiResponseOfWebhookEventTypesListTest : TestBase
         ApiResponseOfWebhookEventTypesList copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class DataTest : TestBase
-{
-    [Fact]
-    public void WebhookEventTypesListValidationWorks()
-    {
-        Data value = new WebhookEventTypesList()
-        {
-            EventTypes =
-            [
-                new()
-                {
-                    Description = "description",
-                    DisplayName = "display_name",
-                    EventType = "event_type",
-                    IsActive = true,
-                    Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void WebhookEventTypesListSerializationRoundtripWorks()
-    {
-        Data value = new WebhookEventTypesList()
-        {
-            EventTypes =
-            [
-                new()
-                {
-                    Description = "description",
-                    DisplayName = "display_name",
-                    EventType = "event_type",
-                    IsActive = true,
-                    Name = "name",
-                    SubTypes =
-                    [
-
-                    ],
-                },
-            ],
-            Pagination = new()
-            {
-                Cursors = new PaginationCursors()
-                {
-                    After = "after",
-                    Before = "before",
-                },
-                HasMore = true,
-                Page = 0,
-                PageSize = 0,
-                TotalCount = 0,
-                TotalPages = 0,
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Data value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        Error value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        Error value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Error value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

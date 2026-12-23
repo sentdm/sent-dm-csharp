@@ -11,9 +11,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookTemplateEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -31,7 +29,7 @@ public class TemplateEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        TemplateEventPayload expectedPayload = new WebhookTemplateEventPayload()
+        TemplateEventPayload expectedPayload = new()
         {
             Status = "status",
             WhatsappTemplateID = "whatsapp_template_id",
@@ -60,9 +58,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookTemplateEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -89,9 +85,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookTemplateEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -113,7 +107,7 @@ public class TemplateEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        TemplateEventPayload expectedPayload = new WebhookTemplateEventPayload()
+        TemplateEventPayload expectedPayload = new()
         {
             Status = "status",
             WhatsappTemplateID = "whatsapp_template_id",
@@ -142,9 +136,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookTemplateEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -168,7 +160,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Payload = new WebhookTemplateEventPayload()
+            Event = "event",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -195,7 +187,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Payload = new WebhookTemplateEventPayload()
+            Event = "event",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -219,7 +211,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Payload = new WebhookTemplateEventPayload()
+            Event = "event",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -249,7 +241,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Payload = new WebhookTemplateEventPayload()
+            Event = "event",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -332,9 +324,7 @@ public class TemplateEventTest : TestBase
     {
         var model = new TemplateEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookTemplateEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 Status = "status",
                 WhatsappTemplateID = "whatsapp_template_id",
@@ -353,68 +343,5 @@ public class TemplateEventTest : TestBase
         TemplateEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class TemplateEventPayloadTest : TestBase
-{
-    [Fact]
-    public void TemplateEventValidationWorks()
-    {
-        TemplateEventPayload value = new WebhookTemplateEventPayload()
-        {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-            Version = 0,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        TemplateEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void TemplateEventSerializationRoundtripWorks()
-    {
-        TemplateEventPayload value = new WebhookTemplateEventPayload()
-        {
-            Status = "status",
-            WhatsappTemplateID = "whatsapp_template_id",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AutoReplyAction = "auto_reply_action",
-            Category = "category",
-            Channel = "channel",
-            Language = "language",
-            Reason = "reason",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-            Version = 0,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        TemplateEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

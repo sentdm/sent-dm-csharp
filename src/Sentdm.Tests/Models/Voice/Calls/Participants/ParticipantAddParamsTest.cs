@@ -13,22 +13,22 @@ public class ParticipantAddParamsTest : TestBase
 
         var parameters = new ParticipantAddParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",CallerID = "+12025550123",Sandbox = false,To = new UnionMember0(
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",CallerID = "+12025550123",Sandbox = false,To = new(
 
             )
             {
-                Kind = Kind.Number,
-                ValueValue = "+14155551234",
+                Kind = "number",
+                Value = "+14155551234",
             },IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "call_9f2ab000-0000-4000-8000-000000000001";
         string expectedCallerID = "+12025550123";
         bool expectedSandbox = false;
-        CallParticipantTarget expectedTo = new UnionMember0()
+        CallParticipantTarget expectedTo = new()
         {
-            Kind = Kind.Number,
-            ValueValue = "+14155551234",
+            Kind = "number",
+            Value = "+14155551234",
         };
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -87,12 +87,12 @@ public class ParticipantAddParamsTest : TestBase
 
         var parameters = new ParticipantAddParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",Sandbox = false,To = new UnionMember0(
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",Sandbox = false,To = new(
 
             )
             {
-                Kind = Kind.Number,
-                ValueValue = "+14155551234",
+                Kind = "number",
+                Value = "+14155551234",
             },IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -108,12 +108,12 @@ public class ParticipantAddParamsTest : TestBase
 
         var parameters = new ParticipantAddParams
         {
-            ID = "call_9f2ab000-0000-4000-8000-000000000001",Sandbox = false,To = new UnionMember0(
+            ID = "call_9f2ab000-0000-4000-8000-000000000001",Sandbox = false,To = new(
 
             )
             {
-                Kind = Kind.Number,
-                ValueValue = "+14155551234",
+                Kind = "number",
+                Value = "+14155551234",
             },IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             CallerID = null,
@@ -172,10 +172,10 @@ public class ParticipantAddParamsTest : TestBase
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
             CallerID = "+12025550123",
             Sandbox = false,
-            To = new UnionMember0()
+            To = new()
             {
-                Kind = Kind.Number,
-                ValueValue = "+14155551234",
+                Kind = "number",
+                Value = "+14155551234",
             },
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

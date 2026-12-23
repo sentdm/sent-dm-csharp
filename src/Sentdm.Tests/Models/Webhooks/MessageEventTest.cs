@@ -11,9 +11,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -41,7 +39,7 @@ public class MessageEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        MessageEventPayload expectedPayload = new WebhookMessageEventPayload()
+        MessageEventPayload expectedPayload = new()
         {
             MessageStatus = "message_status",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -80,9 +78,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -119,9 +115,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -153,7 +147,7 @@ public class MessageEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        MessageEventPayload expectedPayload = new WebhookMessageEventPayload()
+        MessageEventPayload expectedPayload = new()
         {
             MessageStatus = "message_status",
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -192,9 +186,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -228,7 +220,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Payload = new WebhookMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -265,7 +257,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Payload = new WebhookMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -299,7 +291,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Payload = new WebhookMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -339,7 +331,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Payload = new WebhookMessageEventPayload()
+            Event = "event",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -432,9 +424,7 @@ public class MessageEventTest : TestBase
     {
         var model = new MessageEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookMessageEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 MessageStatus = "message_status",
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -463,88 +453,5 @@ public class MessageEventTest : TestBase
         MessageEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class MessageEventPayloadTest : TestBase
-{
-    [Fact]
-    public void MessageEventValidationWorks()
-    {
-        MessageEventPayload value = new WebhookMessageEventPayload()
-        {
-            MessageStatus = "message_status",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Body = "body",
-            Channel = "channel",
-            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Currency = "currency",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OutboundNumber = "outbound_number",
-            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Price = 0,
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduleReason = "schedule_reason",
-            ScheduledAt = "scheduled_at",
-            Segments = 0,
-            SentAgentID = "sent_agent_id",
-            SentInstanceID = "sent_instance_id",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-            UpdatedAt = "updated_at",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        MessageEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MessageEventSerializationRoundtripWorks()
-    {
-        MessageEventPayload value = new WebhookMessageEventPayload()
-        {
-            MessageStatus = "message_status",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Body = "body",
-            Channel = "channel",
-            ChargeID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Currency = "currency",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            OutboundNumber = "outbound_number",
-            ParentMessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Price = 0,
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            ScheduleReason = "schedule_reason",
-            ScheduledAt = "scheduled_at",
-            Segments = 0,
-            SentAgentID = "sent_agent_id",
-            SentInstanceID = "sent_instance_id",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-            UpdatedAt = "updated_at",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        MessageEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

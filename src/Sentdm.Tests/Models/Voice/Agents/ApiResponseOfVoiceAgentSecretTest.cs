@@ -14,10 +14,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -37,11 +34,11 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfVoiceAgentSecretData expectedData = new VoiceAgentSecret()
+        VoiceAgentSecret expectedData = new()
         {
             SigningSecret = "signing_secret"
         };
-        ApiResponseOfVoiceAgentSecretError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -73,10 +70,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -107,10 +101,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -134,11 +125,11 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentSecret>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfVoiceAgentSecretData expectedData = new VoiceAgentSecret()
+        VoiceAgentSecret expectedData = new()
         {
             SigningSecret = "signing_secret"
         };
-        ApiResponseOfVoiceAgentSecretError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -170,10 +161,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -201,10 +189,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -230,10 +215,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -256,10 +238,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -288,10 +267,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -391,10 +367,7 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
     {
         var model = new ApiResponseOfVoiceAgentSecret
         {
-            Data = new VoiceAgentSecret()
-            {
-                SigningSecret = "signing_secret"
-            },Error = new ErrorDetail()
+            Data = new() { SigningSecret = "signing_secret" },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -417,109 +390,5 @@ public class ApiResponseOfVoiceAgentSecretTest : TestBase
         ApiResponseOfVoiceAgentSecret copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfVoiceAgentSecretDataTest : TestBase
-{
-    [Fact]
-    public void VoiceAgentSecretValidationWorks()
-    {
-        ApiResponseOfVoiceAgentSecretData value = new VoiceAgentSecret()
-        {
-            SigningSecret = "signing_secret"
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceAgentSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void VoiceAgentSecretSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentSecretData value = new VoiceAgentSecret()
-        {
-            SigningSecret = "signing_secret"
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentSecretData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentSecretData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentSecretData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfVoiceAgentSecretErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfVoiceAgentSecretError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfVoiceAgentSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentSecretError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentSecretError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfVoiceAgentSecretError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfVoiceAgentSecretError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

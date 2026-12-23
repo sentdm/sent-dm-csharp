@@ -65,7 +65,7 @@ public class CallsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -130,7 +130,7 @@ public class CallsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -207,7 +207,7 @@ public class CallsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -282,7 +282,7 @@ public class CallsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -351,7 +351,7 @@ public class CallsListTest : TestBase
         ];
         PaginationMeta expectedPagination = new()
         {
-            Cursors = new PaginationCursors()
+            Cursors = new()
             {
                 After = "after",
                 Before = "before",
@@ -428,7 +428,7 @@ public class CallsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",
@@ -556,7 +556,7 @@ public class CallsListTest : TestBase
                 },
             ],Pagination = new()
             {
-                Cursors = new PaginationCursors()
+                Cursors = new()
                 {
                     After = "after",
                     Before = "before",

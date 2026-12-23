@@ -1,8 +1,5 @@
 using System;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Channels.Markets;
 
 namespace Sentdm.Tests.Models.Channels.Markets;
@@ -16,10 +13,10 @@ public class MarketListParamsTest : TestBase
 
         var parameters = new MarketListParams
         {
-            Channel = MarketListParamsChannel.Sms,XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            Channel = "channel",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        ApiEnum<string, MarketListParamsChannel> expectedChannel = MarketListParamsChannel.Sms;
+        string expectedChannel = "channel";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedChannel, parameters.Channel);
@@ -33,7 +30,7 @@ public class MarketListParamsTest : TestBase
 
         var parameters = new MarketListParams
         {
-            Channel = MarketListParamsChannel.Sms,
+            Channel = "channel",
         };
 
         Assert.Null(parameters.XProfileID);
@@ -48,7 +45,7 @@ public class MarketListParamsTest : TestBase
 
         var parameters = new MarketListParams
         {
-            Channel = MarketListParamsChannel.Sms,
+            Channel = "channel",
 
             // Null should be interpreted as omitted for these properties
             XProfileID = null,
@@ -62,10 +59,7 @@ public class MarketListParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        MarketListParams parameters = new()
-        {
-            Channel = MarketListParamsChannel.Sms
-        };
+        MarketListParams parameters = new() { Channel = "channel" };
 
         var url = parameters.Url(
             new()
@@ -74,7 +68,7 @@ public class MarketListParamsTest : TestBase
             }
         );
 
-        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms"), url));
+        Assert.True(TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/channel"), url));
     }
 
     [Fact]
@@ -83,7 +77,7 @@ public class MarketListParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         MarketListParams parameters = new()
         {
-            Channel = MarketListParamsChannel.Sms,
+            Channel = "channel",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -103,54 +97,12 @@ public class MarketListParamsTest : TestBase
     {
         var parameters = new MarketListParams
         {
-            Channel = MarketListParamsChannel.Sms,
+            Channel = "channel",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         MarketListParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class MarketListParamsChannelTest : TestBase
-{
-    [Theory][InlineData(MarketListParamsChannel.Sms)]
-    public void Validation_Works(MarketListParamsChannel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketListParamsChannel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketListParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MarketListParamsChannel.Sms)]
-    public void SerializationRoundtrip_Works(MarketListParamsChannel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MarketListParamsChannel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketListParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MarketListParamsChannel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MarketListParamsChannel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

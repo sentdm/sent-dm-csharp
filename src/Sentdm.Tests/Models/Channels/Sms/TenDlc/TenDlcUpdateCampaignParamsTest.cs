@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using Sentdm.Models.Channels.Sms.TenDlc;
 
 namespace Sentdm.Tests.Models.Channels.Sms.TenDlc;
@@ -20,7 +21,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCase = UseCase.Marketing,
                 },
@@ -45,7 +46,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
             {
                 SampleMessages =
                 [
-                    "xxxxxxxxxxxxxxxxxxxx"
+                    JsonSerializer.Deserialize<JsonElement>("{}")
                 ],
                 UseCase = UseCase.Marketing,
             },
@@ -201,7 +202,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
                 {
                     SampleMessages =
                     [
-                        "xxxxxxxxxxxxxxxxxxxx"
+                        JsonSerializer.Deserialize<JsonElement>("{}")
                     ],
                     UseCase = UseCase.Marketing,
                 },

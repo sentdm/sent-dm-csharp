@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
 using Sentdm.Models.Webhooks;
 
@@ -38,7 +39,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -64,7 +65,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -108,7 +109,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -135,7 +136,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                 Volume = "volume",
             },
         ];
-        ApiResponseOfListOfBrandCampaignError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -196,7 +197,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -222,7 +223,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -277,7 +278,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -303,7 +304,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -351,7 +352,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                 OptoutKeywords = "optoutKeywords",
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "privacyPolicyLink",
-                Status = Status.SentCreated,
+                Status = TcrCampaignStatus.SentCreated,
                 SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 SubmittedToTcr = true,
                 TcrCampaignID = "tcrCampaignId",
@@ -378,7 +379,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                 Volume = "volume",
             },
         ];
-        ApiResponseOfListOfBrandCampaignError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -439,7 +440,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -465,7 +466,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -517,7 +518,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -543,7 +544,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -593,7 +594,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -619,7 +620,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -666,7 +667,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -692,7 +693,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -745,7 +746,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -771,7 +772,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -895,7 +896,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     OptoutKeywords = "optoutKeywords",
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "privacyPolicyLink",
-                    Status = Status.SentCreated,
+                    Status = TcrCampaignStatus.SentCreated,
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     SubmittedToTcr = true,
                     TcrCampaignID = "tcrCampaignId",
@@ -921,7 +922,7 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
                     ],
                     Volume = "volume",
                 },
-            ],Error = new ErrorDetail()
+            ],Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -944,66 +945,5 @@ public class ApiResponseOfListOfBrandCampaignTest : TestBase
         ApiResponseOfListOfBrandCampaign copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfListOfBrandCampaignErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfListOfBrandCampaignError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfListOfBrandCampaignError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfListOfBrandCampaignError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfBrandCampaignError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfListOfBrandCampaignError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfListOfBrandCampaignError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

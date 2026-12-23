@@ -5,7 +5,6 @@ using Sentdm.Core;
 using Sentdm.Models.Channels;
 using Markets = Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Rcs;
-using Sentdm.Models.Channels.Sms;
 using Voice = Sentdm.Models.Channels.Voice;
 using Whatsapp = Sentdm.Models.Channels.Whatsapp;
 
@@ -27,7 +26,7 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new RcsAgent()
+            ],Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -45,7 +44,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -71,7 +70,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -129,7 +128,7 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new Whatsapp::WhatsappChannel()
+            ],Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -152,7 +151,7 @@ public class ChannelsStateTest : TestBase
                 Status = "status",
             },
         ];
-        ChannelsStateRcs expectedRcs = new RcsAgent()
+        RcsAgent expectedRcs = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentUseCase = "agent_use_case",
@@ -170,7 +169,7 @@ public class ChannelsStateTest : TestBase
             DisplayName = "display_name",
             EntityType = "entity_type",
             HelpMessage = "help_message",
-            OfficialAddress = new RcsAddress()
+            OfficialAddress = new()
             {
                 City = "city",
                 Country = "country",
@@ -197,7 +196,7 @@ public class ChannelsStateTest : TestBase
         [
             new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -257,7 +256,7 @@ public class ChannelsStateTest : TestBase
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
         ];
-        ChannelsStateWhatsapp expectedWhatsapp = new Whatsapp::WhatsappChannel()
+        Whatsapp::WhatsappChannel expectedWhatsapp = new()
         {
             OwnerBusinessID = "owner_business_id",
             PhoneNumberID = "phone_number_id",
@@ -305,7 +304,7 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new RcsAgent()
+            ],Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -323,7 +322,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -349,7 +348,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -407,7 +406,7 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new Whatsapp::WhatsappChannel()
+            ],Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -439,7 +438,7 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new RcsAgent()
+            ],Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -457,7 +456,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -483,7 +482,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -541,7 +540,7 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new Whatsapp::WhatsappChannel()
+            ],Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -568,7 +567,7 @@ public class ChannelsStateTest : TestBase
                 Status = "status",
             },
         ];
-        ChannelsStateRcs expectedRcs = new RcsAgent()
+        RcsAgent expectedRcs = new()
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AgentUseCase = "agent_use_case",
@@ -586,7 +585,7 @@ public class ChannelsStateTest : TestBase
             DisplayName = "display_name",
             EntityType = "entity_type",
             HelpMessage = "help_message",
-            OfficialAddress = new RcsAddress()
+            OfficialAddress = new()
             {
                 City = "city",
                 Country = "country",
@@ -613,7 +612,7 @@ public class ChannelsStateTest : TestBase
         [
             new()
             {
-                Compliance = new SuppliedCompliance()
+                Compliance = new()
                 {
                     Brand = new Dictionary<string, JsonElement>()
                     {
@@ -673,7 +672,7 @@ public class ChannelsStateTest : TestBase
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
         ];
-        ChannelsStateWhatsapp expectedWhatsapp = new Whatsapp::WhatsappChannel()
+        Whatsapp::WhatsappChannel expectedWhatsapp = new()
         {
             OwnerBusinessID = "owner_business_id",
             PhoneNumberID = "phone_number_id",
@@ -721,7 +720,7 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new RcsAgent()
+            ],Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -739,7 +738,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -765,7 +764,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -823,7 +822,7 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new Whatsapp::WhatsappChannel()
+            ],Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -843,9 +842,7 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new RcsAgent(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -863,7 +860,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -885,7 +882,7 @@ public class ChannelsStateTest : TestBase
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new Whatsapp::WhatsappChannel()
+            },Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -909,9 +906,7 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new RcsAgent(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -929,7 +924,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -951,7 +946,7 @@ public class ChannelsStateTest : TestBase
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new Whatsapp::WhatsappChannel()
+            },Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -971,9 +966,7 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new RcsAgent(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -991,7 +984,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -1013,7 +1006,7 @@ public class ChannelsStateTest : TestBase
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new Whatsapp::WhatsappChannel()
+            },Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -1040,9 +1033,7 @@ public class ChannelsStateTest : TestBase
     {
         var model = new ChannelsState
         {
-            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new RcsAgent(
-
-            )
+            CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -1060,7 +1051,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -1082,7 +1073,7 @@ public class ChannelsStateTest : TestBase
                 StopMessage = "stop_message",
                 TermsAndConditionsUrl = "terms_and_conditions_url",
                 WebsiteUrl = "website_url",
-            },Whatsapp = new Whatsapp::WhatsappChannel()
+            },Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -1118,7 +1109,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1204,7 +1195,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1286,7 +1277,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1374,7 +1365,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1454,7 +1445,7 @@ public class ChannelsStateTest : TestBase
                     SenderValue = "sender_value",
                     Status = "status",
                 },
-            ],Rcs = new RcsAgent()
+            ],Rcs = new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AgentUseCase = "agent_use_case",
@@ -1472,7 +1463,7 @@ public class ChannelsStateTest : TestBase
                 DisplayName = "display_name",
                 EntityType = "entity_type",
                 HelpMessage = "help_message",
-                OfficialAddress = new RcsAddress()
+                OfficialAddress = new()
                 {
                     City = "city",
                     Country = "country",
@@ -1498,7 +1489,7 @@ public class ChannelsStateTest : TestBase
             [
                 new()
                 {
-                    Compliance = new SuppliedCompliance()
+                    Compliance = new()
                     {
                         Brand = new Dictionary<string, JsonElement>()
                         {
@@ -1556,7 +1547,7 @@ public class ChannelsStateTest : TestBase
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
-            ],Whatsapp = new Whatsapp::WhatsappChannel()
+            ],Whatsapp = new()
             {
                 OwnerBusinessID = "owner_business_id",
                 PhoneNumberID = "phone_number_id",
@@ -1571,177 +1562,5 @@ public class ChannelsStateTest : TestBase
         ChannelsState copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ChannelsStateRcsTest : TestBase
-{
-    [Fact]
-    public void AgentValidationWorks()
-    {
-        ChannelsStateRcs value = new RcsAgent()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new RcsAddress()
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages =
-            [
-                "string"
-            ],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ChannelsStateRcs value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void AgentSerializationRoundtripWorks()
-    {
-        ChannelsStateRcs value = new RcsAgent()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentUseCase = "agent_use_case",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
-            BrandName = "brand_name",
-            BrandPhoneNumber = "brand_phone_number",
-            BriefCompanyDescription = "brief_company_description",
-            CompanyEin = "company_ein",
-            ContactNameAndTitle = "contact_name_and_title",
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CustomerSupportEmail = "customer_support_email",
-            CustomerSupportPhoneNumber = "customer_support_phone_number",
-            Description = "description",
-            DisplayName = "display_name",
-            EntityType = "entity_type",
-            HelpMessage = "help_message",
-            OfficialAddress = new RcsAddress()
-            {
-                City = "city",
-                Country = "country",
-                PostalCode = "postal_code",
-                State = "state",
-                Street = "street",
-            },
-            OptInProcessDescription = "opt_in_process_description",
-            PhoneNumber = "phone_number",
-            PrivacyPolicyUrl = "privacy_policy_url",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SampleMessages =
-            [
-                "string"
-            ],
-            StartMessage = "start_message",
-            Status = Status.Provisioning,
-            StopMessage = "stop_message",
-            TermsAndConditionsUrl = "terms_and_conditions_url",
-            WebsiteUrl = "website_url",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsStateRcs>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ChannelsStateRcs value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsStateRcs>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ChannelsStateWhatsappTest : TestBase
-{
-    [Fact]
-    public void ChannelValidationWorks()
-    {
-        ChannelsStateWhatsapp value = new Whatsapp::WhatsappChannel()
-        {
-            OwnerBusinessID = "owner_business_id",
-            PhoneNumberID = "phone_number_id",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SolutionID = "solution_id",
-            Status = Whatsapp::Status.Provisioning,
-            WabaID = "waba_id",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ChannelsStateWhatsapp value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ChannelSerializationRoundtripWorks()
-    {
-        ChannelsStateWhatsapp value = new Whatsapp::WhatsappChannel()
-        {
-            OwnerBusinessID = "owner_business_id",
-            PhoneNumberID = "phone_number_id",
-            Reason = "reason",
-            ReasonCode = "reason_code",
-            SolutionID = "solution_id",
-            Status = Whatsapp::Status.Provisioning,
-            WabaID = "waba_id",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsStateWhatsapp>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ChannelsStateWhatsapp value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ChannelsStateWhatsapp>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

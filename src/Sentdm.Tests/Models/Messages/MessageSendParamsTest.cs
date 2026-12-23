@@ -1,11 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Messages;
-using Templates = Sentdm.Models.Templates;
+using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Messages;
 
@@ -20,7 +17,7 @@ public class MessageSendParamsTest : TestBase
         {
             AgentID = null,Channel =
             [
-                Channel.Sms, Channel.Whatsapp
+                "sms", "whatsapp"
             ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
 
             )
@@ -29,20 +26,18 @@ public class MessageSendParamsTest : TestBase
                 [
                     new()
                     {
+                        Country = "country",
                         From =
                         [
                             "string"
                         ],
-                        Country = "country",
                         Strategy = "strategy",
                     },
                 ] },
             },MediaUrls =
             [
                 "string"
-            ],Sandbox = false,ScheduledAt = null,Subject = null,Template = new Templates::TemplateRef(
-
-            )
+            ],Sandbox = false,ScheduledAt = null,Subject = null,Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
@@ -57,9 +52,9 @@ public class MessageSendParamsTest : TestBase
             ],IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        List<ApiEnum<string, Channel>> expectedChannel =
+        List<string> expectedChannel =
         [
-            Channel.Sms, Channel.Whatsapp
+            "sms", "whatsapp"
         ];
         Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
         {
@@ -67,11 +62,11 @@ public class MessageSendParamsTest : TestBase
             [
                 new()
                 {
+                    Country = "country",
                     From =
                     [
                         "string"
                     ],
-                    Country = "country",
                     Strategy = "strategy",
                 },
             ] },
@@ -81,7 +76,7 @@ public class MessageSendParamsTest : TestBase
             "string"
         ];
         bool expectedSandbox = false;
-        Template expectedTemplate = new Templates::TemplateRef()
+        TemplateRef expectedTemplate = new()
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Name = "name",
@@ -147,7 +142,7 @@ public class MessageSendParamsTest : TestBase
         {
             AgentID = null,Channel =
             [
-                Channel.Sms, Channel.Whatsapp
+                "sms", "whatsapp"
             ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
 
             )
@@ -156,20 +151,18 @@ public class MessageSendParamsTest : TestBase
                 [
                     new()
                     {
+                        Country = "country",
                         From =
                         [
                             "string"
                         ],
-                        Country = "country",
                         Strategy = "strategy",
                     },
                 ] },
             },MediaUrls =
             [
                 "string"
-            ],ScheduledAt = null,Subject = null,Template = new Templates::TemplateRef(
-
-            )
+            ],ScheduledAt = null,Subject = null,Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
@@ -198,7 +191,7 @@ public class MessageSendParamsTest : TestBase
         {
             AgentID = null,Channel =
             [
-                Channel.Sms, Channel.Whatsapp
+                "sms", "whatsapp"
             ],Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
 
             )
@@ -207,20 +200,18 @@ public class MessageSendParamsTest : TestBase
                 [
                     new()
                     {
+                        Country = "country",
                         From =
                         [
                             "string"
                         ],
-                        Country = "country",
                         Strategy = "strategy",
                     },
                 ] },
             },MediaUrls =
             [
                 "string"
-            ],ScheduledAt = null,Subject = null,Template = new Templates::TemplateRef(
-
-            )
+            ],ScheduledAt = null,Subject = null,Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
@@ -339,7 +330,7 @@ public class MessageSendParamsTest : TestBase
             AgentID = null,
             Channel =
             [
-                Channel.Sms, Channel.Whatsapp
+                "sms", "whatsapp"
             ],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
 
@@ -349,11 +340,11 @@ public class MessageSendParamsTest : TestBase
                 [
                     new()
                     {
+                        Country = "country",
                         From =
                         [
                             "string"
                         ],
-                        Country = "country",
                         Strategy = "strategy",
                     },
                 ] },
@@ -365,7 +356,7 @@ public class MessageSendParamsTest : TestBase
             Sandbox = false,
             ScheduledAt = null,
             Subject = null,
-            Template = new Templates::TemplateRef()
+            Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "name",
@@ -387,102 +378,5 @@ public class MessageSendParamsTest : TestBase
         MessageSendParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class ChannelTest : TestBase
-{
-    [Theory][InlineData(Channel.Sent)][InlineData(Channel.Sms)][InlineData(Channel.Whatsapp)][InlineData(Channel.Rcs)][InlineData(Channel.Mms)]
-    public void Validation_Works(Channel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Channel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Channel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Channel.Sent)][InlineData(Channel.Sms)][InlineData(Channel.Whatsapp)][InlineData(Channel.Rcs)][InlineData(Channel.Mms)]
-    public void SerializationRoundtrip_Works(Channel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Channel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Channel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Channel>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Channel>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class TemplateTest : TestBase
-{
-    [Fact]
-    public void RefValidationWorks()
-    {
-        Template value = new Templates::TemplateRef()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },
-            Slug = "slug",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Template value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void RefSerializationRoundtripWorks()
-    {
-        Template value = new Templates::TemplateRef()
-        {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Name = "name",
-            Parameters = new Dictionary<string, string>()
-            {
-                { "foo", "string" }
-            },
-            Slug = "slug",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Template>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Template value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Template>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Profiles;
 
 namespace Sentdm.Tests.Models.Profiles;
@@ -13,9 +12,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new BrandBusiness(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -28,9 +25,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -43,8 +40,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -52,11 +49,11 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,IsInherited = true,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,IsInherited = true,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
-        Business expectedBusiness = new BrandBusiness()
+        BrandBusiness expectedBusiness = new()
         {
             City = "city",
             Country = "country",
@@ -70,9 +67,9 @@ public class BrandWithKycTest : TestBase
             TaxIDType = "tax_id_type",
             Url = "url",
         };
-        BrandWithKycCompliance expectedCompliance = new BrandCompliance()
+        BrandCompliance expectedCompliance = new()
         {
-            BrandRelationship = BrandRelationship.BasicAccount,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
             DestinationCountries =
             [
                 new()
@@ -85,9 +82,9 @@ public class BrandWithKycTest : TestBase
             Notes = "notes",
             PhoneNumberPrefix = "phone_number_prefix",
             PrimaryUseCase = "primary_use_case",
-            Vertical = Vertical.Professional,
+            Vertical = TcrVertical.Professional,
         };
-        Contact expectedContact = new BrandContact()
+        BrandContact expectedContact = new()
         {
             BusinessName = "business_name",
             Email = "email",
@@ -98,9 +95,9 @@ public class BrandWithKycTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCspID = "csp_id";
-        ApiEnum<string, IdentityStatus> expectedIdentityStatus = IdentityStatus.SelfDeclared;
+        ApiEnum<string, TcrBrandIdentityStatus> expectedIdentityStatus = TcrBrandIdentityStatus.SelfDeclared;
         bool expectedIsInherited = true;
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        ApiEnum<string, TcrBrandStatus> expectedStatus = TcrBrandStatus.Active;
         DateTimeOffset expectedSubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedSubmittedToTcr = true;
         string expectedTcrBrandID = "tcr_brand_id";
@@ -128,9 +125,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new BrandBusiness(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -143,9 +138,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -158,8 +153,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -167,7 +162,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,IsInherited = true,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,IsInherited = true,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -181,9 +176,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new BrandBusiness(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -196,9 +189,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -211,8 +204,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -220,7 +213,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,IsInherited = true,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,IsInherited = true,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -228,7 +221,7 @@ public class BrandWithKycTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
-        Business expectedBusiness = new BrandBusiness()
+        BrandBusiness expectedBusiness = new()
         {
             City = "city",
             Country = "country",
@@ -242,9 +235,9 @@ public class BrandWithKycTest : TestBase
             TaxIDType = "tax_id_type",
             Url = "url",
         };
-        BrandWithKycCompliance expectedCompliance = new BrandCompliance()
+        BrandCompliance expectedCompliance = new()
         {
-            BrandRelationship = BrandRelationship.BasicAccount,
+            BrandRelationship = TcrBrandRelationship.BasicAccount,
             DestinationCountries =
             [
                 new()
@@ -257,9 +250,9 @@ public class BrandWithKycTest : TestBase
             Notes = "notes",
             PhoneNumberPrefix = "phone_number_prefix",
             PrimaryUseCase = "primary_use_case",
-            Vertical = Vertical.Professional,
+            Vertical = TcrVertical.Professional,
         };
-        Contact expectedContact = new BrandContact()
+        BrandContact expectedContact = new()
         {
             BusinessName = "business_name",
             Email = "email",
@@ -270,9 +263,9 @@ public class BrandWithKycTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCspID = "csp_id";
-        ApiEnum<string, IdentityStatus> expectedIdentityStatus = IdentityStatus.SelfDeclared;
+        ApiEnum<string, TcrBrandIdentityStatus> expectedIdentityStatus = TcrBrandIdentityStatus.SelfDeclared;
         bool expectedIsInherited = true;
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        ApiEnum<string, TcrBrandStatus> expectedStatus = TcrBrandStatus.Active;
         DateTimeOffset expectedSubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedSubmittedToTcr = true;
         string expectedTcrBrandID = "tcr_brand_id";
@@ -300,9 +293,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new BrandBusiness(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -315,9 +306,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -330,8 +321,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -339,7 +330,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,IsInherited = true,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,IsInherited = true,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -350,7 +341,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            Business = new BrandBusiness()
+            Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -363,9 +354,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -378,8 +369,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -387,7 +378,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.ID);
@@ -403,7 +394,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            Business = new BrandBusiness()
+            Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -416,9 +407,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -431,8 +422,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -440,7 +431,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -451,7 +442,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            Business = new BrandBusiness()
+            Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -464,9 +455,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -479,8 +470,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -488,7 +479,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
             ID = null,CreatedAt = null,IsInherited = null,SubmittedToTcr = null,
@@ -507,7 +498,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            Business = new BrandBusiness()
+            Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -520,9 +511,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -535,8 +526,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -544,7 +535,7 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
             ID = null,CreatedAt = null,IsInherited = null,SubmittedToTcr = null,
@@ -628,9 +619,7 @@ public class BrandWithKycTest : TestBase
     {
         var model = new BrandWithKyc
         {
-            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new BrandBusiness(
-
-            )
+            ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",Business = new()
             {
                 City = "city",
                 Country = "country",
@@ -643,9 +632,9 @@ public class BrandWithKycTest : TestBase
                 TaxID = "tax_id",
                 TaxIDType = "tax_id_type",
                 Url = "url",
-            },Compliance = new BrandCompliance()
+            },Compliance = new()
             {
-                BrandRelationship = BrandRelationship.BasicAccount,
+                BrandRelationship = TcrBrandRelationship.BasicAccount,
                 DestinationCountries =
                 [
                     new()
@@ -658,8 +647,8 @@ public class BrandWithKycTest : TestBase
                 Notes = "notes",
                 PhoneNumberPrefix = "phone_number_prefix",
                 PrimaryUseCase = "primary_use_case",
-                Vertical = Vertical.Professional,
-            },Contact = new BrandContact()
+                Vertical = TcrVertical.Professional,
+            },Contact = new()
             {
                 BusinessName = "business_name",
                 Email = "email",
@@ -667,280 +656,11 @@ public class BrandWithKycTest : TestBase
                 Phone = "phone",
                 PhoneCountryCode = "phone_country_code",
                 Role = "role",
-            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = IdentityStatus.SelfDeclared,IsInherited = true,Status = Status.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),CspID = "csp_id",IdentityStatus = TcrBrandIdentityStatus.SelfDeclared,IsInherited = true,Status = TcrBrandStatus.Active,SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),SubmittedToTcr = true,TcrBrandID = "tcr_brand_id",UniversalEin = "universal_ein",UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         BrandWithKyc copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class BusinessTest : TestBase
-{
-    [Fact]
-    public void BrandValidationWorks()
-    {
-        Business value = new BrandBusiness()
-        {
-            City = "city",
-            Country = "country",
-            CountryOfRegistration = "country_of_registration",
-            EntityType = "entity_type",
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "tax_id",
-            TaxIDType = "tax_id_type",
-            Url = "url",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Business value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandSerializationRoundtripWorks()
-    {
-        Business value = new BrandBusiness()
-        {
-            City = "city",
-            Country = "country",
-            CountryOfRegistration = "country_of_registration",
-            EntityType = "entity_type",
-            LegalName = "legal_name",
-            PostalCode = "postal_code",
-            State = "state",
-            Street = "street",
-            TaxID = "tax_id",
-            TaxIDType = "tax_id_type",
-            Url = "url",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Business>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Business value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Business>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class BrandWithKycComplianceTest : TestBase
-{
-    [Fact]
-    public void BrandValidationWorks()
-    {
-        BrandWithKycCompliance value = new BrandCompliance()
-        {
-            BrandRelationship = BrandRelationship.BasicAccount,
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],
-            IsTcrApplication = true,
-            Notes = "notes",
-            PhoneNumberPrefix = "phone_number_prefix",
-            PrimaryUseCase = "primary_use_case",
-            Vertical = Vertical.Professional,
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        BrandWithKycCompliance value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandSerializationRoundtripWorks()
-    {
-        BrandWithKycCompliance value = new BrandCompliance()
-        {
-            BrandRelationship = BrandRelationship.BasicAccount,
-            DestinationCountries =
-            [
-                new()
-                {
-                    ID = "id",
-                    IsMain = true,
-                },
-            ],
-            IsTcrApplication = true,
-            Notes = "notes",
-            PhoneNumberPrefix = "phone_number_prefix",
-            PrimaryUseCase = "primary_use_case",
-            Vertical = Vertical.Professional,
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandWithKycCompliance>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        BrandWithKycCompliance value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BrandWithKycCompliance>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ContactTest : TestBase
-{
-    [Fact]
-    public void BrandValidationWorks()
-    {
-        Contact value = new BrandContact()
-        {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Contact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BrandSerializationRoundtripWorks()
-    {
-        Contact value = new BrandContact()
-        {
-            BusinessName = "business_name",
-            Email = "email",
-            Name = "name",
-            Phone = "phone",
-            PhoneCountryCode = "phone_country_code",
-            Role = "role",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Contact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Contact value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Contact>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class IdentityStatusTest : TestBase
-{
-    [Theory][InlineData(IdentityStatus.SelfDeclared)][InlineData(IdentityStatus.Unverified)][InlineData(IdentityStatus.Verified)][InlineData(IdentityStatus.VettedVerified)]
-    public void Validation_Works(IdentityStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, IdentityStatus> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, IdentityStatus>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(IdentityStatus.SelfDeclared)][InlineData(IdentityStatus.Unverified)][InlineData(IdentityStatus.Verified)][InlineData(IdentityStatus.VettedVerified)]
-    public void SerializationRoundtrip_Works(IdentityStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, IdentityStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, IdentityStatus>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, IdentityStatus>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, IdentityStatus>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class StatusTest : TestBase
-{
-    [Theory][InlineData(Status.Active)][InlineData(Status.Inactive)][InlineData(Status.Suspended)]
-    public void Validation_Works(Status rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Status.Active)][InlineData(Status.Inactive)][InlineData(Status.Suspended)]
-    public void SerializationRoundtrip_Works(Status rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

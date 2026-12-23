@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
@@ -12,14 +11,14 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "https://example.com",MediaType = MediaType.Image,
+            MediaType = "mediaType",Url = "https://example.com",
         };
 
+        string expectedMediaType = "mediaType";
         string expectedUrl = "https://example.com";
-        ApiEnum<string, MediaType> expectedMediaType = MediaType.Image;
 
-        Assert.Equal(expectedUrl, model.Url);
         Assert.Equal(expectedMediaType, model.MediaType);
+        Assert.Equal(expectedUrl, model.Url);
     }
 
     [Fact]
@@ -27,7 +26,7 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "https://example.com",MediaType = MediaType.Image,
+            MediaType = "mediaType",Url = "https://example.com",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -41,18 +40,18 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "https://example.com",MediaType = MediaType.Image,
+            MediaType = "mediaType",Url = "https://example.com",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TemplateMediaItem>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
+        string expectedMediaType = "mediaType";
         string expectedUrl = "https://example.com";
-        ApiEnum<string, MediaType> expectedMediaType = MediaType.Image;
 
-        Assert.Equal(expectedUrl, deserialized.Url);
         Assert.Equal(expectedMediaType, deserialized.MediaType);
+        Assert.Equal(expectedUrl, deserialized.Url);
     }
 
     [Fact]
@@ -60,7 +59,61 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "https://example.com",MediaType = MediaType.Image,
+            MediaType = "mediaType",Url = "https://example.com",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new TemplateMediaItem
+        {
+            MediaType = "mediaType",
+        };
+
+        Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("url"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new TemplateMediaItem
+        {
+            MediaType = "mediaType",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new TemplateMediaItem
+        {
+            MediaType = "mediaType",
+
+            // Null should be interpreted as omitted for these properties
+            Url = null,
+        };
+
+        Assert.Null(model.Url);
+        Assert.False(model.RawData.ContainsKey("url"));
+
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new TemplateMediaItem
+        {
+            MediaType = "mediaType",
+
+            // Null should be interpreted as omitted for these properties
+            Url = null,
         };
 
         model.Validate();
@@ -123,53 +176,11 @@ public class TemplateMediaItemTest : TestBase
     {
         var model = new TemplateMediaItem
         {
-            Url = "https://example.com",MediaType = MediaType.Image,
+            MediaType = "mediaType",Url = "https://example.com",
         };
 
         TemplateMediaItem copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class MediaTypeTest : TestBase
-{
-    [Theory][InlineData(MediaType.Image)][InlineData(MediaType.Video)][InlineData(MediaType.Document)][InlineData(MediaType.Contact)]
-    public void Validation_Works(MediaType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MediaType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MediaType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(MediaType.Image)][InlineData(MediaType.Video)][InlineData(MediaType.Document)][InlineData(MediaType.Contact)]
-    public void SerializationRoundtrip_Works(MediaType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MediaType> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MediaType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MediaType>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MediaType>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

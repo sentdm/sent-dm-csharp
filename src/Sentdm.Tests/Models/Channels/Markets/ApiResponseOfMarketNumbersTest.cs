@@ -14,7 +14,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -30,7 +30,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -50,7 +50,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
             },Success = true,
         };
 
-        ApiResponseOfMarketNumbersData expectedData = new MarketNumbers()
+        MarketNumbers expectedData = new()
         {
             Channel = "channel",
             Country = "country",
@@ -67,7 +67,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                 },
             ],
         };
-        ApiResponseOfMarketNumbersError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -99,7 +99,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -115,7 +115,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -146,7 +146,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -162,7 +162,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -186,7 +186,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
         var deserialized = JsonSerializer.Deserialize<ApiResponseOfMarketNumbers>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        ApiResponseOfMarketNumbersData expectedData = new MarketNumbers()
+        MarketNumbers expectedData = new()
         {
             Channel = "channel",
             Country = "country",
@@ -203,7 +203,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                 },
             ],
         };
-        ApiResponseOfMarketNumbersError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -235,7 +235,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -251,7 +251,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -279,7 +279,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -295,7 +295,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -321,7 +321,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -337,7 +337,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -360,7 +360,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -376,7 +376,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -405,7 +405,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -421,7 +421,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -521,7 +521,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
     {
         var model = new ApiResponseOfMarketNumbers
         {
-            Data = new MarketNumbers()
+            Data = new()
             {
                 Channel = "channel",
                 Country = "country",
@@ -537,7 +537,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                         Type = "type",
                     },
                 ],
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -560,135 +560,5 @@ public class ApiResponseOfMarketNumbersTest : TestBase
         ApiResponseOfMarketNumbers copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ApiResponseOfMarketNumbersDataTest : TestBase
-{
-    [Fact]
-    public void MarketNumbersValidationWorks()
-    {
-        ApiResponseOfMarketNumbersData value = new MarketNumbers()
-        {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
-            [
-                new()
-                {
-                    AreaCode = "area_code",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                    Type = "type",
-                },
-            ],
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfMarketNumbersData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MarketNumbersSerializationRoundtripWorks()
-    {
-        ApiResponseOfMarketNumbersData value = new MarketNumbers()
-        {
-            Channel = "channel",
-            Country = "country",
-            Numbers =
-            [
-                new()
-                {
-                    AreaCode = "area_code",
-                    CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    SenderValue = "sender_value",
-                    Status = "status",
-                    Type = "type",
-                },
-            ],
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMarketNumbersData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfMarketNumbersData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMarketNumbersData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class ApiResponseOfMarketNumbersErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        ApiResponseOfMarketNumbersError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ApiResponseOfMarketNumbersError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        ApiResponseOfMarketNumbersError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMarketNumbersError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ApiResponseOfMarketNumbersError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiResponseOfMarketNumbersError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

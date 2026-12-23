@@ -11,9 +11,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookContactEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -31,7 +29,7 @@ public class ContactEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        ContactEventPayload expectedPayload = new WebhookContactEventPayload()
+        ContactEventPayload expectedPayload = new()
         {
             OptOut = true,
             Source = "source",
@@ -60,9 +58,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookContactEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -89,9 +85,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookContactEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -113,7 +107,7 @@ public class ContactEventTest : TestBase
 
         string expectedEvent = "event";
         string expectedField = "field";
-        ContactEventPayload expectedPayload = new WebhookContactEventPayload()
+        ContactEventPayload expectedPayload = new()
         {
             OptOut = true,
             Source = "source",
@@ -142,9 +136,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookContactEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -168,7 +160,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Payload = new WebhookContactEventPayload()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -195,7 +187,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Payload = new WebhookContactEventPayload()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -219,7 +211,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Payload = new WebhookContactEventPayload()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -249,7 +241,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Payload = new WebhookContactEventPayload()
+            Event = "event",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -332,9 +324,7 @@ public class ContactEventTest : TestBase
     {
         var model = new ContactEvent
         {
-            Event = "event",Field = "field",Payload = new WebhookContactEventPayload(
-
-            )
+            Event = "event",Field = "field",Payload = new()
             {
                 OptOut = true,
                 Source = "source",
@@ -353,68 +343,5 @@ public class ContactEventTest : TestBase
         ContactEvent copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class ContactEventPayloadTest : TestBase
-{
-    [Fact]
-    public void ContactEventValidationWorks()
-    {
-        ContactEventPayload value = new WebhookContactEventPayload()
-        {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        ContactEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void ContactEventSerializationRoundtripWorks()
-    {
-        ContactEventPayload value = new WebhookContactEventPayload()
-        {
-            OptOut = true,
-            Source = "source",
-            AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            AgentID = "agent_id",
-            Channel = "channel",
-            ContactID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            From = "from",
-            MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            Text = "text",
-            To = "to",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        ContactEventPayload value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ContactEventPayload>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

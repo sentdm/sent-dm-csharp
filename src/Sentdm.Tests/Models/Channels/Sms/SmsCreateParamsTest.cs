@@ -17,7 +17,7 @@ public class SmsCreateParamsTest : TestBase
 
         var parameters = new SmsCreateParams
         {
-            Country = "US",NumberType = NumberType.TenDlc,AreaCodes =
+            NumberType = NumberType.TenDlc,AreaCodes =
             [
                 "415", "628"
             ],Compliance = new()
@@ -60,14 +60,14 @@ public class SmsCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Numbers =
+            },Country = "US",Numbers =
             [
                 new()
                 {
@@ -77,7 +77,6 @@ public class SmsCreateParamsTest : TestBase
             ],Sandbox = false,SenderValue = null,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        string expectedCountry = "US";
         ApiEnum<string, NumberType> expectedNumberType = NumberType.TenDlc;
         List<string> expectedAreaCodes =
         [
@@ -123,7 +122,7 @@ public class SmsCreateParamsTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
                         UseCaseValue = UseCaseUseCase.Marketing,
                     },
@@ -131,6 +130,7 @@ public class SmsCreateParamsTest : TestBase
                 Volume = "volume",
             },
         };
+        string expectedCountry = "US";
         List<SmsNumberRequest> expectedNumbers =
         [
             new()
@@ -143,7 +143,6 @@ public class SmsCreateParamsTest : TestBase
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
-        Assert.Equal(expectedCountry, parameters.Country);
         Assert.Equal(expectedNumberType, parameters.NumberType);
         Assert.NotNull(parameters.AreaCodes);
         Assert.Equal(expectedAreaCodes.Count, parameters.AreaCodes.Count);
@@ -152,6 +151,7 @@ public class SmsCreateParamsTest : TestBase
             Assert.Equal(expectedAreaCodes[i], parameters.AreaCodes[i]);
         }
         Assert.Equal(expectedCompliance, parameters.Compliance);
+        Assert.Equal(expectedCountry, parameters.Country);
         Assert.NotNull(parameters.Numbers);
         Assert.Equal(expectedNumbers.Count, parameters.Numbers.Count);
         for (int i = 0; i < expectedNumbers.Count; i++)
@@ -171,7 +171,7 @@ public class SmsCreateParamsTest : TestBase
 
         var parameters = new SmsCreateParams
         {
-            Country = "US",NumberType = NumberType.TenDlc,AreaCodes =
+            NumberType = NumberType.TenDlc,AreaCodes =
             [
                 "415", "628"
             ],Numbers =
@@ -185,7 +185,8 @@ public class SmsCreateParamsTest : TestBase
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Country);
+        Assert.False(parameters.RawBodyData.ContainsKey("country"));Assert.Null(parameters.Sandbox);
         Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
@@ -199,7 +200,7 @@ public class SmsCreateParamsTest : TestBase
 
         var parameters = new SmsCreateParams
         {
-            Country = "US",NumberType = NumberType.TenDlc,AreaCodes =
+            NumberType = NumberType.TenDlc,AreaCodes =
             [
                 "415", "628"
             ],Numbers =
@@ -212,11 +213,12 @@ public class SmsCreateParamsTest : TestBase
             ],SenderValue = null,
 
             // Null should be interpreted as omitted for these properties
-            Compliance = null,Sandbox = null,IdempotencyKey = null,XProfileID = null,
+            Compliance = null,Country = null,Sandbox = null,IdempotencyKey = null,XProfileID = null,
         };
 
         Assert.Null(parameters.Compliance);
-        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Sandbox);
+        Assert.False(parameters.RawBodyData.ContainsKey("compliance"));Assert.Null(parameters.Country);
+        Assert.False(parameters.RawBodyData.ContainsKey("country"));Assert.Null(parameters.Sandbox);
         Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));Assert.Null(parameters.XProfileID);
         Assert.False(parameters.RawHeaderData.ContainsKey("x-profile-id"));
@@ -230,7 +232,7 @@ public class SmsCreateParamsTest : TestBase
 
         var parameters = new SmsCreateParams
         {
-            Country = "US",NumberType = NumberType.TenDlc,Compliance = new()
+            NumberType = NumberType.TenDlc,Compliance = new()
             {
                 Brand = new()
                 {
@@ -270,14 +272,14 @@ public class SmsCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Country = "US",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         Assert.Null(parameters.AreaCodes);
@@ -294,7 +296,7 @@ public class SmsCreateParamsTest : TestBase
 
         var parameters = new SmsCreateParams
         {
-            Country = "US",NumberType = NumberType.TenDlc,Compliance = new()
+            NumberType = NumberType.TenDlc,Compliance = new()
             {
                 Brand = new()
                 {
@@ -334,14 +336,14 @@ public class SmsCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
                 },
-            },Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },Country = "US",Sandbox = false,IdempotencyKey = "req_abc123_retry1",XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             AreaCodes = null,Numbers = null,SenderValue = null,
         };
@@ -356,11 +358,7 @@ public class SmsCreateParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        SmsCreateParams parameters = new()
-        {
-            Country = "US",
-            NumberType = NumberType.TenDlc,
-        };
+        SmsCreateParams parameters = new() { NumberType = NumberType.TenDlc };
 
         var url = parameters.Url(
             new()
@@ -378,7 +376,6 @@ public class SmsCreateParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         SmsCreateParams parameters = new()
         {
-            Country = "US",
             NumberType = NumberType.TenDlc,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -400,7 +397,6 @@ public class SmsCreateParamsTest : TestBase
     {
         var parameters = new SmsCreateParams
         {
-            Country = "US",
             NumberType = NumberType.TenDlc,
             AreaCodes =
             [
@@ -446,7 +442,7 @@ public class SmsCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
                             UseCaseValue = UseCaseUseCase.Marketing,
                         },
@@ -454,6 +450,7 @@ public class SmsCreateParamsTest : TestBase
                     Volume = "volume",
                 },
             },
+            Country = "US",
             Numbers =
             [
                 new()

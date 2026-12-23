@@ -1,9 +1,7 @@
 using System;
 using System.Net.Http;
 using System.Text.Json;
-using Sentdm.Core;
-using Sentdm.Exceptions;
-using ChannelsSms = Sentdm.Models.Channels.Sms;
+using Sentdm.Models.Channels.Sms;
 using Sentdm.Models.SenderProfiles;
 
 namespace Sentdm.Tests.Models.SenderProfiles;
@@ -17,19 +15,59 @@ public class SenderProfileCreateParamsTest : TestBase
 
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = null,Channels = new SenderProfileSenderProfileChannels(
-
-            )
+            AgentTemplateID = null,Billing = new()
             {
-                Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Sms = new SenderProfileSms()
+                Inherit = true
+            },Channels = new()
+            {
+                Rcs = new()
+                {
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
+                    BillingCategory = "billing_category",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    Description = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
+                    HostingRegion = "hosting_region",
+                    LogoUrl = "https://",
+                    OfficialAddress = new()
+                    {
+                        City = "city",
+                        Country = "country",
+                        PostalCode = "postal_code",
+                        State = "state",
+                        Street = "street",
+                    },
+                    OptInProcessDescription = "P",
+                    OptInScreenshotUrl = "opt_in_screenshot_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
+                },
+                Sms = new()
                 {
                     Country = "US",
-                    NumberType = NumberType.TenDlc,
                     AreaCodes =
                     [
                         "string"
                     ],
+                    NumberType = "TEN_DLC",
                     Numbers =
                     [
                         new()
@@ -40,10 +78,10 @@ public class SenderProfileCreateParamsTest : TestBase
                     ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new SenderProfileWhatsapp()
+                Whatsapp = new()
                 {
-                    WabaID = "P",
                     PhoneNumberID = "x",
+                    WabaID = "P",
                 },
             },Compliance = new()
             {
@@ -56,7 +94,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactPhone = "contact_phone",
                     Country = "country",
                     EinIssuingCountry = "ein_issuing_country",
-                    EntityType = ChannelsSms::EntityType.PrivateProfit,
+                    EntityType = EntityType.PrivateProfit,
                     Inherit = true,
                     LegalName = "legal_name",
                     PostalCode = "postal_code",
@@ -85,9 +123,9 @@ public class SenderProfileCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
-                            UseCaseValue = ChannelsSms::UseCaseUseCase.Marketing,
+                            UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
@@ -95,19 +133,57 @@ public class SenderProfileCreateParamsTest : TestBase
             },Description = null,Name = "Example Retail",Notifications = null,Sandbox = false,ShortName = "Example",IdempotencyKey = "req_abc123_retry1",
         };
 
-        SenderProfileCreateParamsChannels expectedChannels = new SenderProfileSenderProfileChannels(
-
-        )
+        SenderProfileBillingRequest expectedBilling = new() { Inherit = true };
+        SenderProfileChannels expectedChannels = new()
         {
-            Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Sms = new SenderProfileSms()
+            Rcs = new()
+            {
+                AgentUseCase = "P",
+                BannerUrl = "https://",
+                BillingCategory = "billing_category",
+                BrandColor = "#e1cb97",
+                BrandEmail = "P",
+                BrandName = "P",
+                BrandPhoneNumber = "P",
+                BriefCompanyDescription = "P",
+                CompanyEin = "P",
+                ContactNameAndTitle = "P",
+                CustomerSupportEmail = "P",
+                CustomerSupportPhoneNumber = "P",
+                Description = "P",
+                DisplayName = "P",
+                EntityType = "P",
+                HelpMessage = "P",
+                HostingRegion = "hosting_region",
+                LogoUrl = "https://",
+                OfficialAddress = new()
+                {
+                    City = "city",
+                    Country = "country",
+                    PostalCode = "postal_code",
+                    State = "state",
+                    Street = "street",
+                },
+                OptInProcessDescription = "P",
+                OptInScreenshotUrl = "opt_in_screenshot_url",
+                PrivacyPolicyUrl = "https://",
+                SampleMessages =
+                [
+                    "string"
+                ],
+                StartMessage = "P",
+                StopMessage = "P",
+                TermsAndConditionsUrl = "https://",
+                WebsiteUrl = "https://",
+            },
+            Sms = new()
             {
                 Country = "US",
-                NumberType = NumberType.TenDlc,
                 AreaCodes =
                 [
                     "string"
                 ],
+                NumberType = "TEN_DLC",
                 Numbers =
                 [
                     new()
@@ -118,13 +194,13 @@ public class SenderProfileCreateParamsTest : TestBase
                 ],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new SenderProfileWhatsapp()
+            Whatsapp = new()
             {
-                WabaID = "P",
                 PhoneNumberID = "x",
+                WabaID = "P",
             },
         };
-        ChannelsSms::MarketCompliance expectedCompliance = new()
+        MarketCompliance expectedCompliance = new()
         {
             Brand = new()
             {
@@ -135,7 +211,7 @@ public class SenderProfileCreateParamsTest : TestBase
                 ContactPhone = "contact_phone",
                 Country = "country",
                 EinIssuingCountry = "ein_issuing_country",
-                EntityType = ChannelsSms::EntityType.PrivateProfit,
+                EntityType = EntityType.PrivateProfit,
                 Inherit = true,
                 LegalName = "legal_name",
                 PostalCode = "postal_code",
@@ -164,9 +240,9 @@ public class SenderProfileCreateParamsTest : TestBase
                     {
                         SampleMessages =
                         [
-                            "xxxxxxxxxxxxxxxxxxxx"
+                            JsonSerializer.Deserialize<JsonElement>("{}")
                         ],
-                        UseCaseValue = ChannelsSms::UseCaseUseCase.Marketing,
+                        UseCaseValue = UseCaseUseCase.Marketing,
                     },
                 ],
                 Volume = "volume",
@@ -178,7 +254,7 @@ public class SenderProfileCreateParamsTest : TestBase
         string expectedIdempotencyKey = "req_abc123_retry1";
 
         Assert.Null(parameters.AgentTemplateID);
-        Assert.Null(parameters.Billing);
+        Assert.Equal(expectedBilling, parameters.Billing);
         Assert.Equal(expectedChannels, parameters.Channels);
         Assert.Equal(expectedCompliance, parameters.Compliance);
         Assert.Null(parameters.Description);
@@ -196,19 +272,59 @@ public class SenderProfileCreateParamsTest : TestBase
 
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = null,Channels = new SenderProfileSenderProfileChannels(
-
-            )
+            AgentTemplateID = null,Billing = new()
             {
-                Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Sms = new SenderProfileSms()
+                Inherit = true
+            },Channels = new()
+            {
+                Rcs = new()
+                {
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
+                    BillingCategory = "billing_category",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    Description = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
+                    HostingRegion = "hosting_region",
+                    LogoUrl = "https://",
+                    OfficialAddress = new()
+                    {
+                        City = "city",
+                        Country = "country",
+                        PostalCode = "postal_code",
+                        State = "state",
+                        Street = "street",
+                    },
+                    OptInProcessDescription = "P",
+                    OptInScreenshotUrl = "opt_in_screenshot_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
+                },
+                Sms = new()
                 {
                     Country = "US",
-                    NumberType = NumberType.TenDlc,
                     AreaCodes =
                     [
                         "string"
                     ],
+                    NumberType = "TEN_DLC",
                     Numbers =
                     [
                         new()
@@ -219,10 +335,10 @@ public class SenderProfileCreateParamsTest : TestBase
                     ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new SenderProfileWhatsapp()
+                Whatsapp = new()
                 {
-                    WabaID = "P",
                     PhoneNumberID = "x",
+                    WabaID = "P",
                 },
             },Description = null,Notifications = null,
         };
@@ -243,19 +359,59 @@ public class SenderProfileCreateParamsTest : TestBase
 
         var parameters = new SenderProfileCreateParams
         {
-            AgentTemplateID = null,Billing = null,Channels = new SenderProfileSenderProfileChannels(
-
-            )
+            AgentTemplateID = null,Billing = new()
             {
-                Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Sms = new SenderProfileSms()
+                Inherit = true
+            },Channels = new()
+            {
+                Rcs = new()
+                {
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
+                    BillingCategory = "billing_category",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    Description = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
+                    HostingRegion = "hosting_region",
+                    LogoUrl = "https://",
+                    OfficialAddress = new()
+                    {
+                        City = "city",
+                        Country = "country",
+                        PostalCode = "postal_code",
+                        State = "state",
+                        Street = "street",
+                    },
+                    OptInProcessDescription = "P",
+                    OptInScreenshotUrl = "opt_in_screenshot_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
+                },
+                Sms = new()
                 {
                     Country = "US",
-                    NumberType = NumberType.TenDlc,
                     AreaCodes =
                     [
                         "string"
                     ],
+                    NumberType = "TEN_DLC",
                     Numbers =
                     [
                         new()
@@ -266,10 +422,10 @@ public class SenderProfileCreateParamsTest : TestBase
                     ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new SenderProfileWhatsapp()
+                Whatsapp = new()
                 {
-                    WabaID = "P",
                     PhoneNumberID = "x",
+                    WabaID = "P",
                 },
             },Description = null,Notifications = null,
 
@@ -304,7 +460,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactPhone = "contact_phone",
                     Country = "country",
                     EinIssuingCountry = "ein_issuing_country",
-                    EntityType = ChannelsSms::EntityType.PrivateProfit,
+                    EntityType = EntityType.PrivateProfit,
                     Inherit = true,
                     LegalName = "legal_name",
                     PostalCode = "postal_code",
@@ -333,9 +489,9 @@ public class SenderProfileCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
-                            UseCaseValue = ChannelsSms::UseCaseUseCase.Marketing,
+                            UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
@@ -370,7 +526,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactPhone = "contact_phone",
                     Country = "country",
                     EinIssuingCountry = "ein_issuing_country",
-                    EntityType = ChannelsSms::EntityType.PrivateProfit,
+                    EntityType = EntityType.PrivateProfit,
                     Inherit = true,
                     LegalName = "legal_name",
                     PostalCode = "postal_code",
@@ -399,9 +555,9 @@ public class SenderProfileCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
-                            UseCaseValue = ChannelsSms::UseCaseUseCase.Marketing,
+                            UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
@@ -461,18 +617,57 @@ public class SenderProfileCreateParamsTest : TestBase
         var parameters = new SenderProfileCreateParams
         {
             AgentTemplateID = null,
-            Billing = null,
-            Channels = new SenderProfileSenderProfileChannels()
+            Billing = new() { Inherit = true },
+            Channels = new()
             {
-                Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-                Sms = new SenderProfileSms()
+                Rcs = new()
+                {
+                    AgentUseCase = "P",
+                    BannerUrl = "https://",
+                    BillingCategory = "billing_category",
+                    BrandColor = "#e1cb97",
+                    BrandEmail = "P",
+                    BrandName = "P",
+                    BrandPhoneNumber = "P",
+                    BriefCompanyDescription = "P",
+                    CompanyEin = "P",
+                    ContactNameAndTitle = "P",
+                    CustomerSupportEmail = "P",
+                    CustomerSupportPhoneNumber = "P",
+                    Description = "P",
+                    DisplayName = "P",
+                    EntityType = "P",
+                    HelpMessage = "P",
+                    HostingRegion = "hosting_region",
+                    LogoUrl = "https://",
+                    OfficialAddress = new()
+                    {
+                        City = "city",
+                        Country = "country",
+                        PostalCode = "postal_code",
+                        State = "state",
+                        Street = "street",
+                    },
+                    OptInProcessDescription = "P",
+                    OptInScreenshotUrl = "opt_in_screenshot_url",
+                    PrivacyPolicyUrl = "https://",
+                    SampleMessages =
+                    [
+                        "string"
+                    ],
+                    StartMessage = "P",
+                    StopMessage = "P",
+                    TermsAndConditionsUrl = "https://",
+                    WebsiteUrl = "https://",
+                },
+                Sms = new()
                 {
                     Country = "US",
-                    NumberType = NumberType.TenDlc,
                     AreaCodes =
                     [
                         "string"
                     ],
+                    NumberType = "TEN_DLC",
                     Numbers =
                     [
                         new()
@@ -483,10 +678,10 @@ public class SenderProfileCreateParamsTest : TestBase
                     ],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new SenderProfileWhatsapp()
+                Whatsapp = new()
                 {
-                    WabaID = "P",
                     PhoneNumberID = "x",
+                    WabaID = "P",
                 },
             },
             Compliance = new()
@@ -500,7 +695,7 @@ public class SenderProfileCreateParamsTest : TestBase
                     ContactPhone = "contact_phone",
                     Country = "country",
                     EinIssuingCountry = "ein_issuing_country",
-                    EntityType = ChannelsSms::EntityType.PrivateProfit,
+                    EntityType = EntityType.PrivateProfit,
                     Inherit = true,
                     LegalName = "legal_name",
                     PostalCode = "postal_code",
@@ -529,9 +724,9 @@ public class SenderProfileCreateParamsTest : TestBase
                         {
                             SampleMessages =
                             [
-                                "xxxxxxxxxxxxxxxxxxxx"
+                                JsonSerializer.Deserialize<JsonElement>("{}")
                             ],
-                            UseCaseValue = ChannelsSms::UseCaseUseCase.Marketing,
+                            UseCaseValue = UseCaseUseCase.Marketing,
                         },
                     ],
                     Volume = "volume",
@@ -548,177 +743,5 @@ public class SenderProfileCreateParamsTest : TestBase
         SenderProfileCreateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class BillingTest : TestBase
-{
-    [Fact]
-    public void SenderProfileBillingRequestValidationWorks()
-    {
-        Billing value = new SenderProfileBillingRequest() { Inherit = true };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        Billing value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SenderProfileBillingRequestSerializationRoundtripWorks()
-    {
-        Billing value = new SenderProfileBillingRequest() { Inherit = true };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Billing>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        Billing value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Billing>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SenderProfileCreateParamsChannelsTest : TestBase
-{
-    [Fact]
-    public void SenderProfileValidationWorks()
-    {
-        SenderProfileCreateParamsChannels value = new SenderProfileSenderProfileChannels(
-
-        )
-        {
-            Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Sms = new SenderProfileSms()
-            {
-                Country = "xx",
-                NumberType = NumberType.TenDlc,
-                AreaCodes =
-                [
-                    "string"
-                ],
-                Numbers =
-                [
-                    new()
-                    {
-                        AreaCode = "area_code",
-                        Quantity = 1,
-                    },
-                ],
-                SenderValue = "sender_value",
-            },
-            Whatsapp = new SenderProfileWhatsapp()
-            {
-                WabaID = "P",
-                PhoneNumberID = "x",
-            },
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        SenderProfileCreateParamsChannels value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void SenderProfileSerializationRoundtripWorks()
-    {
-        SenderProfileCreateParamsChannels value = new SenderProfileSenderProfileChannels(
-
-        )
-        {
-            Rcs = JsonSerializer.Deserialize<JsonElement>("{}"),
-            Sms = new SenderProfileSms()
-            {
-                Country = "xx",
-                NumberType = NumberType.TenDlc,
-                AreaCodes =
-                [
-                    "string"
-                ],
-                Numbers =
-                [
-                    new()
-                    {
-                        AreaCode = "area_code",
-                        Quantity = 1,
-                    },
-                ],
-                SenderValue = "sender_value",
-            },
-            Whatsapp = new SenderProfileWhatsapp()
-            {
-                WabaID = "P",
-                PhoneNumberID = "x",
-            },
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileCreateParamsChannels>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        SenderProfileCreateParamsChannels value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SenderProfileCreateParamsChannels>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class NotificationsTest : TestBase
-{
-    [Theory][InlineData(Notifications.Organization)][InlineData(Notifications.SenderProfile)][InlineData(Notifications.OrganizationAndSenderProfile)]
-    public void Validation_Works(Notifications rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Notifications> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Notifications>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<SentInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory][InlineData(Notifications.Organization)][InlineData(Notifications.SenderProfile)][InlineData(Notifications.OrganizationAndSenderProfile)]
-    public void SerializationRoundtrip_Works(Notifications rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Notifications> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Notifications>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Notifications>>(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Notifications>>(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }

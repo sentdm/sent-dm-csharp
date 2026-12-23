@@ -1,12 +1,10 @@
-using System = System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Sentdm.Core;
-using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Channels.Markets;
 
@@ -58,13 +56,11 @@ namespace Sentdm.Models.Channels.Markets;
 /// </summary>
 public record class MarketRetrieveParams : ParamsBase
 {
-    public required ApiEnum<string, Channel> Channel { get; init; }
+    public required string Channel { get; init; }
 
     public required string Country { get; init; }
 
-    public ApiEnum<string, global::Sentdm.Models.Channels.Markets.Type>? Type {
-        get; init;
-    }
+    public string? Type { get; init; }
 
     public string? XProfileID {
         get {
@@ -111,9 +107,9 @@ public record class MarketRetrieveParams : ParamsBase
     MarketRetrieveParams (
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        ApiEnum<string, Channel> channel,
+        string channel,
         string country,
-        ApiEnum<string, global::Sentdm.Models.Channels.Markets.Type> type
+        string type
     )
     {
         this._rawHeaderData = new(rawHeaderData);
@@ -128,9 +124,9 @@ public record class MarketRetrieveParams : ParamsBase
     public static MarketRetrieveParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        ApiEnum<string, Channel> channel,
+        string channel,
         string country,
-        ApiEnum<string, global::Sentdm.Models.Channels.Markets.Type> type
+        string type
     )
     {
         return new(
@@ -163,13 +159,13 @@ public record class MarketRetrieveParams : ParamsBase
         return this.Channel.Equals(other.Channel)&&this.Country.Equals(other.Country)&&(this.Type?.Equals(other.Type) ?? other.Type == null)&&this._rawHeaderData.Equals(other._rawHeaderData)&&this._rawQueryData.Equals(other._rawQueryData) ;
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(
+        return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/') + string.Format("/v3/channels/{0}/{1}/{2}",
-            this.Channel.Raw(),
+            this.Channel,
             this.Country,
-            this.Type?.Raw())
+            this.Type)
         )
         {
             Query = this.QueryString(options)
@@ -189,85 +185,4 @@ public record class MarketRetrieveParams : ParamsBase
 
     public override int GetHashCode()
     { return 0; }
-}
-
-[JsonConverter(typeof(ChannelConverter))]
-public enum Channel
-{
-    Sms
-}
-
-sealed class ChannelConverter : JsonConverter<Channel>
-{
-    public override Channel Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        { "sms"=>Channel.Sms, _ =>(Channel)(-1) };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer, Channel value, JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            Channel.Sms=>"sms",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
-}
-
-[JsonConverter(typeof(TypeConverter))]
-public enum Type
-{
-    Local, TollFree, ShortCode, Alphanumeric, TenDlc, Mobile, V10Dlc
-}
-
-sealed class TypeConverter : JsonConverter<global::Sentdm.Models.Channels.Markets.Type>
-{
-    public override global::Sentdm.Models.Channels.Markets.Type Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "LOCAL"=>global::Sentdm.Models.Channels.Markets.Type.Local,
-            "TOLL_FREE"=>global::Sentdm.Models.Channels.Markets.Type.TollFree,
-            "SHORT_CODE"=>global::Sentdm.Models.Channels.Markets.Type.ShortCode,
-            "ALPHANUMERIC"=>global::Sentdm.Models.Channels.Markets.Type.Alphanumeric,
-            "TEN_DLC"=>global::Sentdm.Models.Channels.Markets.Type.TenDlc,
-            "MOBILE"=>global::Sentdm.Models.Channels.Markets.Type.Mobile,
-            "10DLC"=>global::Sentdm.Models.Channels.Markets.Type.V10Dlc,
-            _ =>(global::Sentdm.Models.Channels.Markets.Type)(-1)
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Sentdm.Models.Channels.Markets.Type value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(writer, value switch
-        {
-            global::Sentdm.Models.Channels.Markets.Type.Local=>"LOCAL",
-            global::Sentdm.Models.Channels.Markets.Type.TollFree=>"TOLL_FREE",
-            global::Sentdm.Models.Channels.Markets.Type.ShortCode=>"SHORT_CODE",
-            global::Sentdm.Models.Channels.Markets.Type.Alphanumeric=>"ALPHANUMERIC",
-            global::Sentdm.Models.Channels.Markets.Type.TenDlc=>"TEN_DLC",
-            global::Sentdm.Models.Channels.Markets.Type.Mobile=>"MOBILE",
-            global::Sentdm.Models.Channels.Markets.Type.V10Dlc=>"10DLC",
-            _ => throw new SentInvalidDataException(string.Format("Invalid value '{0}' in {1}",
-            value,
-            nameof(value)))
-        }, options);
-    }
 }

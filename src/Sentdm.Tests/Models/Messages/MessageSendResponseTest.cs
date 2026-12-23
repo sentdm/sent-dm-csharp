@@ -14,7 +14,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -30,7 +30,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -50,7 +50,7 @@ public class MessageSendResponseTest : TestBase
             },Success = true,
         };
 
-        MessageSendResponseData expectedData = new MessageSendResult()
+        MessageSendResult expectedData = new()
         {
             Recipients =
             [
@@ -67,7 +67,7 @@ public class MessageSendResponseTest : TestBase
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
         };
-        MessageSendResponseError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -99,7 +99,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -115,7 +115,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -146,7 +146,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -162,7 +162,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -186,7 +186,7 @@ public class MessageSendResponseTest : TestBase
         var deserialized = JsonSerializer.Deserialize<MessageSendResponse>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        MessageSendResponseData expectedData = new MessageSendResult()
+        MessageSendResult expectedData = new()
         {
             Recipients =
             [
@@ -203,7 +203,7 @@ public class MessageSendResponseTest : TestBase
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
         };
-        MessageSendResponseError expectedError = new ErrorDetail()
+        ErrorDetail expectedError = new()
         {
             Code = "code",
             Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -235,7 +235,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -251,7 +251,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -279,7 +279,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -295,7 +295,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -321,7 +321,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -337,7 +337,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -360,7 +360,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -376,7 +376,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -405,7 +405,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -421,7 +421,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -521,7 +521,7 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
-            Data = new MessageSendResult()
+            Data = new()
             {
                 Recipients =
                 [
@@ -537,7 +537,7 @@ public class MessageSendResponseTest : TestBase
                 Status = "status",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },Error = new ErrorDetail()
+            },Error = new()
             {
                 Code = "code",
                 Details = new Dictionary<string, IReadOnlyList<string>>()
@@ -560,135 +560,5 @@ public class MessageSendResponseTest : TestBase
         MessageSendResponse copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class MessageSendResponseDataTest : TestBase
-{
-    [Fact]
-    public void MessageSendResultValidationWorks()
-    {
-        MessageSendResponseData value = new MessageSendResult()
-        {
-            Recipients =
-            [
-                new()
-                {
-                    Body = "body",
-                    Channel = "channel",
-                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    To = "to",
-                },
-            ],
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        MessageSendResponseData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void MessageSendResultSerializationRoundtripWorks()
-    {
-        MessageSendResponseData value = new MessageSendResult()
-        {
-            Recipients =
-            [
-                new()
-                {
-                    Body = "body",
-                    Channel = "channel",
-                    MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                    To = "to",
-                },
-            ],
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = "status",
-            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            TemplateName = "template_name",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResponseData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        MessageSendResponseData value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResponseData>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class MessageSendResponseErrorTest : TestBase
-{
-    [Fact]
-    public void DetailValidationWorks()
-    {
-        MessageSendResponseError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void JsonElementValidationWorks()
-    {
-        MessageSendResponseError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        value.Validate();
-    }
-
-    [Fact]
-    public void DetailSerializationRoundtripWorks()
-    {
-        MessageSendResponseError value = new ErrorDetail()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>()
-            {
-                { "foo",
-                [
-                    "string"
-                ] },
-            },
-            DocUrl = "doc_url",
-            Message = "message",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResponseError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void JsonElementSerializationRoundtripWorks()
-    {
-        MessageSendResponseError value = JsonSerializer.Deserialize<JsonElement>("{}");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MessageSendResponseError>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }
