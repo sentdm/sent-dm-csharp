@@ -36,7 +36,8 @@ public sealed record class ProfileCompletionResult : JsonModel
     }
 
     /// <summary>
-    /// Current process status of the profile (e.g., "completed", "submitted", "in_progress").
+    /// An already onboarded profile returns 200 with status approved. New background
+    /// work returns a separate 202 response.
     /// </summary>
     public string? Status
     {

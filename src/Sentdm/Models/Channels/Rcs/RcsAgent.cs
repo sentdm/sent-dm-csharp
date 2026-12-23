@@ -195,7 +195,8 @@ public sealed record class RcsAgent : JsonModel
     }
 
     /// <summary>
-    /// The registered address of the company behind the agent.
+    /// For a new application supply street, city, state, postal_code and country.
+    /// Older records may omit address fields.
     /// </summary>
     public RcsAddress? OfficialAddress
     {
@@ -450,10 +451,7 @@ public enum Status
     Active,
 
     /// <summary>
-    /// **It had a working sender and no longer does** — the number was released,
-    /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
-    /// it has never sent yet: the same absence of a sender, opposite news. Sends
-    /// will fail until it returns to `ACTIVE`.
+    /// Legacy value retained for compatibility.
     /// </summary>
     Inactive,
 }

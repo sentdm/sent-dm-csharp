@@ -15,6 +15,7 @@ public class MessageMediaTest : TestBase
             MimeType = "mimeType",
             SizeBytes = 0,
             SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
             Url = "url",
         };
 
@@ -22,12 +23,14 @@ public class MessageMediaTest : TestBase
         string expectedMimeType = "mimeType";
         long expectedSizeBytes = 0;
         string expectedSourceHashSha256 = "sourceHashSha256";
+        string expectedThumbnailUrl = "thumbnailUrl";
         string expectedUrl = "url";
 
         Assert.Equal(expectedMediaType, model.MediaType);
         Assert.Equal(expectedMimeType, model.MimeType);
         Assert.Equal(expectedSizeBytes, model.SizeBytes);
         Assert.Equal(expectedSourceHashSha256, model.SourceHashSha256);
+        Assert.Equal(expectedThumbnailUrl, model.ThumbnailUrl);
         Assert.Equal(expectedUrl, model.Url);
     }
 
@@ -40,6 +43,7 @@ public class MessageMediaTest : TestBase
             MimeType = "mimeType",
             SizeBytes = 0,
             SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
             Url = "url",
         };
 
@@ -61,6 +65,7 @@ public class MessageMediaTest : TestBase
             MimeType = "mimeType",
             SizeBytes = 0,
             SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
             Url = "url",
         };
 
@@ -75,12 +80,14 @@ public class MessageMediaTest : TestBase
         string expectedMimeType = "mimeType";
         long expectedSizeBytes = 0;
         string expectedSourceHashSha256 = "sourceHashSha256";
+        string expectedThumbnailUrl = "thumbnailUrl";
         string expectedUrl = "url";
 
         Assert.Equal(expectedMediaType, deserialized.MediaType);
         Assert.Equal(expectedMimeType, deserialized.MimeType);
         Assert.Equal(expectedSizeBytes, deserialized.SizeBytes);
         Assert.Equal(expectedSourceHashSha256, deserialized.SourceHashSha256);
+        Assert.Equal(expectedThumbnailUrl, deserialized.ThumbnailUrl);
         Assert.Equal(expectedUrl, deserialized.Url);
     }
 
@@ -93,6 +100,7 @@ public class MessageMediaTest : TestBase
             MimeType = "mimeType",
             SizeBytes = 0,
             SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
             Url = "url",
         };
 
@@ -112,6 +120,8 @@ public class MessageMediaTest : TestBase
         Assert.False(model.RawData.ContainsKey("sizeBytes"));
         Assert.Null(model.SourceHashSha256);
         Assert.False(model.RawData.ContainsKey("sourceHashSha256"));
+        Assert.Null(model.ThumbnailUrl);
+        Assert.False(model.RawData.ContainsKey("thumbnailUrl"));
         Assert.Null(model.Url);
         Assert.False(model.RawData.ContainsKey("url"));
     }
@@ -133,6 +143,7 @@ public class MessageMediaTest : TestBase
             MimeType = null,
             SizeBytes = null,
             SourceHashSha256 = null,
+            ThumbnailUrl = null,
             Url = null,
         };
 
@@ -144,6 +155,8 @@ public class MessageMediaTest : TestBase
         Assert.True(model.RawData.ContainsKey("sizeBytes"));
         Assert.Null(model.SourceHashSha256);
         Assert.True(model.RawData.ContainsKey("sourceHashSha256"));
+        Assert.Null(model.ThumbnailUrl);
+        Assert.True(model.RawData.ContainsKey("thumbnailUrl"));
         Assert.Null(model.Url);
         Assert.True(model.RawData.ContainsKey("url"));
     }
@@ -157,6 +170,7 @@ public class MessageMediaTest : TestBase
             MimeType = null,
             SizeBytes = null,
             SourceHashSha256 = null,
+            ThumbnailUrl = null,
             Url = null,
         };
 
@@ -172,6 +186,7 @@ public class MessageMediaTest : TestBase
             MimeType = "mimeType",
             SizeBytes = 0,
             SourceHashSha256 = "sourceHashSha256",
+            ThumbnailUrl = "thumbnailUrl",
             Url = "url",
         };
 

@@ -9,10 +9,10 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget { Kind = "kind", Value = "x" };
 
         string expectedKind = "kind";
-        string expectedValue = "value";
+        string expectedValue = "x";
 
         Assert.Equal(expectedKind, model.Kind);
         Assert.Equal(expectedValue, model.Value);
@@ -21,7 +21,7 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget { Kind = "kind", Value = "x" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(
@@ -35,7 +35,7 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget { Kind = "kind", Value = "x" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CallParticipantTarget>(
@@ -45,7 +45,7 @@ public class CallParticipantTargetTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedKind = "kind";
-        string expectedValue = "value";
+        string expectedValue = "x";
 
         Assert.Equal(expectedKind, deserialized.Kind);
         Assert.Equal(expectedValue, deserialized.Value);
@@ -54,7 +54,7 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget { Kind = "kind", Value = "x" };
 
         model.Validate();
     }
@@ -110,7 +110,7 @@ public class CallParticipantTargetTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CallParticipantTarget { Kind = "kind", Value = "value" };
+        var model = new CallParticipantTarget { Kind = "kind", Value = "x" };
 
         CallParticipantTarget copied = new(model);
 

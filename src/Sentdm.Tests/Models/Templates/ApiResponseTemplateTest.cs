@@ -24,6 +24,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -202,7 +203,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -261,6 +262,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -292,6 +299,7 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -470,7 +478,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -529,6 +537,12 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -570,6 +584,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -748,7 +763,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -807,6 +822,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -852,6 +873,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1030,7 +1052,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1089,6 +1111,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1127,6 +1155,7 @@ public class ApiResponseTemplateTest : TestBase
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Definition = new()
             {
@@ -1305,7 +1334,7 @@ public class ApiResponseTemplateTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1364,6 +1393,12 @@ public class ApiResponseTemplateTest : TestBase
             IsPublished = true,
             Language = "language",
             Name = "name",
+            Pending = new()
+            {
+                Reason = "reason",
+                Status = "status",
+                Version = 0,
+            },
             Slug = "slug",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1405,6 +1440,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1583,7 +1619,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1642,6 +1678,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1681,6 +1723,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -1859,7 +1902,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -1918,6 +1961,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1953,6 +2002,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2131,7 +2181,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2190,6 +2240,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2222,6 +2278,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2400,7 +2457,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2459,6 +2516,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2498,6 +2561,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -2676,7 +2740,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -2735,6 +2799,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2851,6 +2921,7 @@ public class ApiResponseTemplateTest : TestBase
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
+                ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Definition = new()
                 {
@@ -3029,7 +3100,7 @@ public class ApiResponseTemplateTest : TestBase
                     DefinitionVersion = "definitionVersion",
                     Footer = new()
                     {
-                        Template = "template",
+                        Template = "P",
                         Type = "type",
                         Variables =
                         [
@@ -3088,6 +3159,12 @@ public class ApiResponseTemplateTest : TestBase
                 IsPublished = true,
                 Language = "language",
                 Name = "name",
+                Pending = new()
+                {
+                    Reason = "reason",
+                    Status = "status",
+                    Version = 0,
+                },
                 Slug = "slug",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

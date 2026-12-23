@@ -292,6 +292,19 @@ public sealed record class CancelledMessage : JsonModel
         }
     }
 
+    /// <summary>
+    /// UTC release time when the message was scheduled. Omitted for immediate sends.
+    /// </summary>
+    public DateTimeOffset? ScheduledAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("scheduled_at");
+        }
+        init { this._rawData.Set("scheduled_at", value); }
+    }
+
     public string? Status
     {
         get
@@ -340,22 +353,6 @@ public sealed record class CancelledMessage : JsonModel
         init { this._rawData.Set("template_name", value); }
     }
 
-    /// <summary>
-    /// The send time that was called off, in UTC — the scheduled_at the message
-    /// was being             held for, whether you set it or the recipient's quiet
-    /// hours moved it there. Omitted only for a held             message that carried
-    /// no recorded instant.
-    /// </summary>
-    public DateTimeOffset? ScheduledAt
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("scheduled_at");
-        }
-        init { this._rawData.Set("scheduled_at", value); }
-    }
-
     public static implicit operator Message(CancelledMessage cancelledMessage) =>
         new()
         {
@@ -375,6 +372,7 @@ public sealed record class CancelledMessage : JsonModel
             Reason = cancelledMessage.Reason,
             ReasonCode = cancelledMessage.ReasonCode,
             RegionCode = cancelledMessage.RegionCode,
+            ScheduledAt = cancelledMessage.ScheduledAt,
             Status = cancelledMessage.Status,
             TemplateCategory = cancelledMessage.TemplateCategory,
             TemplateID = cancelledMessage.TemplateID,
@@ -403,11 +401,11 @@ public sealed record class CancelledMessage : JsonModel
         _ = this.Reason;
         _ = this.ReasonCode;
         _ = this.RegionCode;
+        _ = this.ScheduledAt;
         _ = this.Status;
         _ = this.TemplateCategory;
         _ = this.TemplateID;
         _ = this.TemplateName;
-        _ = this.ScheduledAt;
     }
 
     public CancelledMessage() { }

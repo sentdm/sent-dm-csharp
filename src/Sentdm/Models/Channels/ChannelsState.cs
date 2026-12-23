@@ -38,10 +38,10 @@ public sealed record class ChannelsState : JsonModel
     }
 
     /// <summary>
-    /// The markets this profile can send MMS in, one entry per country, or empty
-    /// when none.              Appears alongside sms rather than replacing an entry
-    /// in it: the two are separate senders on the same number and a caller needs
-    /// to see both — a market can be live for SMS while its MMS row is still provisioning,
+    /// One entry per MMS sender. Several senders can share a country. Empty when
+    /// none.              Appears alongside sms rather than replacing an entry in
+    /// it: the two are separate senders on the same number and a caller needs to
+    /// see both — a market can be live for SMS while its MMS row is still provisioning,
     /// or MMS-incapable entirely because the market's sender-type SKU does not carry it.
     /// </summary>
     public IReadOnlyList<MmsMarket>? Mms
@@ -136,7 +136,8 @@ public sealed record class ChannelsState : JsonModel
     }
 
     /// <summary>
-    /// The profile's WhatsApp account. Its status is Meta's verification state.
+    /// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+    /// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
     /// </summary>
     public WhatsappChannel? Whatsapp
     {

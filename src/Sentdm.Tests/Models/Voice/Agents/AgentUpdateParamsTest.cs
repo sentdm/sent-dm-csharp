@@ -19,10 +19,10 @@ public class AgentUpdateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
-            Name = "name",
+            Name = "P",
             Sandbox = false,
             SessionType = "session_type",
             Speech = new()
@@ -32,7 +32,7 @@ public class AgentUpdateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "kind", Value = "value" }],
             WebsocketUrl = "websocket_url",
             IdempotencyKey = "req_abc123_retry1",
@@ -46,10 +46,10 @@ public class AgentUpdateParamsTest : TestBase
         VoiceAgentLimitsSpec expectedLimits = new()
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
-        string expectedName = "name";
+        string expectedName = "P";
         bool expectedSandbox = false;
         string expectedSessionType = "session_type";
         VoiceAgentSpeechSpec expectedSpeech = new()
@@ -59,7 +59,7 @@ public class AgentUpdateParamsTest : TestBase
             Voice = "voice",
         };
         List<string> expectedTools = ["string"];
-        VoiceAgentTranscriptsSpec expectedTranscripts = new() { RetentionDays = 0, Store = true };
+        VoiceAgentTranscriptsSpec expectedTranscripts = new() { RetentionDays = 1, Store = true };
         List<VoiceAgentPartySpec> expectedTransferTargets =
         [
             new() { Kind = "kind", Value = "value" },
@@ -107,8 +107,8 @@ public class AgentUpdateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Speech = new()
             {
@@ -117,7 +117,7 @@ public class AgentUpdateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "kind", Value = "value" }],
             WebsocketUrl = "websocket_url",
         };
@@ -146,8 +146,8 @@ public class AgentUpdateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Speech = new()
             {
@@ -156,7 +156,7 @@ public class AgentUpdateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "kind", Value = "value" }],
             WebsocketUrl = "websocket_url",
 
@@ -186,7 +186,7 @@ public class AgentUpdateParamsTest : TestBase
         var parameters = new AgentUpdateParams
         {
             ID = "id",
-            Name = "name",
+            Name = "P",
             Sandbox = false,
             SessionType = "session_type",
             IdempotencyKey = "req_abc123_retry1",
@@ -219,7 +219,7 @@ public class AgentUpdateParamsTest : TestBase
         var parameters = new AgentUpdateParams
         {
             ID = "id",
-            Name = "name",
+            Name = "P",
             Sandbox = false,
             SessionType = "session_type",
             IdempotencyKey = "req_abc123_retry1",
@@ -298,10 +298,10 @@ public class AgentUpdateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
-            Name = "name",
+            Name = "P",
             Sandbox = false,
             SessionType = "session_type",
             Speech = new()
@@ -311,7 +311,7 @@ public class AgentUpdateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["string"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "kind", Value = "value" }],
             WebsocketUrl = "websocket_url",
             IdempotencyKey = "req_abc123_retry1",

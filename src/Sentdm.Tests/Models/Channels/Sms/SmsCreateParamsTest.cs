@@ -62,7 +62,8 @@ public class SmsCreateParamsTest : TestBase
                     Volume = "volume",
                 },
             },
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Country = "US",
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             Sandbox = false,
             SenderValue = null,
             IdempotencyKey = "req_abc123_retry1",
@@ -116,7 +117,8 @@ public class SmsCreateParamsTest : TestBase
                 Volume = "volume",
             },
         };
-        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 0 }];
+        string expectedCountry = "US";
+        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 1 }];
         bool expectedSandbox = false;
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -129,6 +131,7 @@ public class SmsCreateParamsTest : TestBase
             Assert.Equal(expectedAreaCodes[i], parameters.AreaCodes[i]);
         }
         Assert.Equal(expectedCompliance, parameters.Compliance);
+        Assert.Equal(expectedCountry, parameters.Country);
         Assert.NotNull(parameters.Numbers);
         Assert.Equal(expectedNumbers.Count, parameters.Numbers.Count);
         for (int i = 0; i < expectedNumbers.Count; i++)
@@ -148,12 +151,14 @@ public class SmsCreateParamsTest : TestBase
         {
             NumberType = NumberType.TenDlc,
             AreaCodes = ["415", "628"],
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = null,
         };
 
         Assert.Null(parameters.Compliance);
         Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
+        Assert.Null(parameters.Country);
+        Assert.False(parameters.RawBodyData.ContainsKey("country"));
         Assert.Null(parameters.Sandbox);
         Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
         Assert.Null(parameters.IdempotencyKey);
@@ -169,11 +174,12 @@ public class SmsCreateParamsTest : TestBase
         {
             NumberType = NumberType.TenDlc,
             AreaCodes = ["415", "628"],
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = null,
 
             // Null should be interpreted as omitted for these properties
             Compliance = null,
+            Country = null,
             Sandbox = null,
             IdempotencyKey = null,
             XProfileID = null,
@@ -181,6 +187,8 @@ public class SmsCreateParamsTest : TestBase
 
         Assert.Null(parameters.Compliance);
         Assert.False(parameters.RawBodyData.ContainsKey("compliance"));
+        Assert.Null(parameters.Country);
+        Assert.False(parameters.RawBodyData.ContainsKey("country"));
         Assert.Null(parameters.Sandbox);
         Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
         Assert.Null(parameters.IdempotencyKey);
@@ -240,6 +248,7 @@ public class SmsCreateParamsTest : TestBase
                     Volume = "volume",
                 },
             },
+            Country = "US",
             Sandbox = false,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -304,6 +313,7 @@ public class SmsCreateParamsTest : TestBase
                     Volume = "volume",
                 },
             },
+            Country = "US",
             Sandbox = false,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -403,7 +413,8 @@ public class SmsCreateParamsTest : TestBase
                     Volume = "volume",
                 },
             },
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Country = "US",
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             Sandbox = false,
             SenderValue = null,
             IdempotencyKey = "req_abc123_retry1",
