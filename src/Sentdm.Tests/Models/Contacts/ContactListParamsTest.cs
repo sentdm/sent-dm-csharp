@@ -12,16 +12,16 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Phone = "phone",
             Search = "search",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "channel";
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedPhone = "phone";
         string expectedSearch = "search";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -80,8 +80,8 @@ public class ContactListParamsTest : TestBase
     {
         var parameters = new ContactListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -98,8 +98,8 @@ public class ContactListParamsTest : TestBase
     {
         var parameters = new ContactListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Channel = null,
@@ -121,8 +121,8 @@ public class ContactListParamsTest : TestBase
         ContactListParams parameters = new()
         {
             Channel = "channel",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Phone = "phone",
             Search = "search",
         };
@@ -132,7 +132,7 @@ public class ContactListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/contacts?channel=channel&page=0&page_size=0&phone=phone&search=search"
+                    "https://api.sent.dm/v3/contacts?channel=channel&page=1&page_size=1&phone=phone&search=search"
                 ),
                 url
             )
@@ -162,8 +162,8 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Phone = "phone",
             Search = "search",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

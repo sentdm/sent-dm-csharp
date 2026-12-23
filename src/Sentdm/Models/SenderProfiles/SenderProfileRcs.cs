@@ -10,27 +10,27 @@ using Sentdm.Models.Channels.Rcs;
 namespace Sentdm.Models.SenderProfiles;
 
 /// <summary>
-/// Asks for an RCS agent of the profile's own, optionally with the full order form
-/// inline.              Two modes, distinguished by whether any field is populated:
-/// "rcs": {} — intent only. Records that the profile wants its own agent; the order
-/// form is submitted separately through POST /v3/channels/rcs once the fields are
-/// ready. "rcs": { ...fields... } — full form. All required fields must be present;
-/// the agent is created alongside the profile in one call. Omitting opt_in_screenshot_url
-/// is allowed.
+/// An empty object or an object with only null values defers setup. For a full application
+/// supply every field except hosting_region, billing_category and opt_in_screenshot_url.
+/// Supply nonblank text, a complete official address, HTTP or HTTPS URLs and at least
+/// one sample message.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<SenderProfileRcs, SenderProfileRcsFromRaw>))]
 public sealed record class SenderProfileRcs : JsonModel
 {
-    public required string Description
+    public required string? Description
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("description");
+            return this._rawData.GetNullableClass<string>("description");
         }
         init { this._rawData.Set("description", value); }
     }
 
+    /// <summary>
+    /// Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS, MARKETING, MULTI_USE.
+    /// </summary>
     public string? AgentUseCase
     {
         get
@@ -51,6 +51,9 @@ public sealed record class SenderProfileRcs : JsonModel
         init { this._rawData.Set("banner_url", value); }
     }
 
+    /// <summary>
+    /// Billing category after trimming, case-insensitive: CONVERSATIONAL, SINGLE_MESSAGE, BASIC_MESSAGE.
+    /// </summary>
     public string? BillingCategory
     {
         get
@@ -181,6 +184,9 @@ public sealed record class SenderProfileRcs : JsonModel
         init { this._rawData.Set("help_message", value); }
     }
 
+    /// <summary>
+    /// Region after trimming, case-insensitive: us, eu.
+    /// </summary>
     public string? HostingRegion
     {
         get
@@ -202,7 +208,8 @@ public sealed record class SenderProfileRcs : JsonModel
     }
 
     /// <summary>
-    /// The registered address of the company behind the agent.
+    /// For a new application supply street, city, state, postal_code and country.
+    /// Older records may omit address fields.
     /// </summary>
     public RcsAddress? OfficialAddress
     {
@@ -365,7 +372,7 @@ public sealed record class SenderProfileRcs : JsonModel
     }
 
     [SetsRequiredMembers]
-    public SenderProfileRcs(string description)
+    public SenderProfileRcs(string? description)
         : this()
     {
         this.Description = description;

@@ -13,16 +13,16 @@ public class WebhookListParamsTest : TestBase
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             IsActive = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         bool expectedIsActive = true;
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedSearch = "search";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
@@ -80,8 +80,8 @@ public class WebhookListParamsTest : TestBase
     {
         var parameters = new WebhookListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -98,8 +98,8 @@ public class WebhookListParamsTest : TestBase
     {
         var parameters = new WebhookListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             AgentID = null,
@@ -122,8 +122,8 @@ public class WebhookListParamsTest : TestBase
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             IsActive = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
         };
 
@@ -132,7 +132,7 @@ public class WebhookListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/webhooks?agent_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&is_active=true&page=0&page_size=0&search=search"
+                    "https://api.sent.dm/v3/webhooks?agent_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&is_active=true&page=1&page_size=1&search=search"
                 ),
                 url
             )
@@ -163,8 +163,8 @@ public class WebhookListParamsTest : TestBase
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             IsActive = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };

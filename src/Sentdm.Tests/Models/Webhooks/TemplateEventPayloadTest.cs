@@ -21,6 +21,7 @@ public class TemplateEventPayloadTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
 
         string expectedStatus = "status";
@@ -33,6 +34,7 @@ public class TemplateEventPayloadTest : TestBase
         string expectedReason = "reason";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
+        int expectedVersion = 0;
 
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedWhatsappTemplateID, model.WhatsappTemplateID);
@@ -44,6 +46,7 @@ public class TemplateEventPayloadTest : TestBase
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedTemplateID, model.TemplateID);
         Assert.Equal(expectedTemplateName, model.TemplateName);
+        Assert.Equal(expectedVersion, model.Version);
     }
 
     [Fact]
@@ -61,6 +64,7 @@ public class TemplateEventPayloadTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -87,6 +91,7 @@ public class TemplateEventPayloadTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -106,6 +111,7 @@ public class TemplateEventPayloadTest : TestBase
         string expectedReason = "reason";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
+        int expectedVersion = 0;
 
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedWhatsappTemplateID, deserialized.WhatsappTemplateID);
@@ -117,6 +123,7 @@ public class TemplateEventPayloadTest : TestBase
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
         Assert.Equal(expectedTemplateName, deserialized.TemplateName);
+        Assert.Equal(expectedVersion, deserialized.Version);
     }
 
     [Fact]
@@ -134,6 +141,7 @@ public class TemplateEventPayloadTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
 
         model.Validate();
@@ -149,6 +157,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = "auto_reply_action",
             Channel = "channel",
             Reason = "reason",
+            Version = 0,
         };
 
         Assert.Null(model.AccountID);
@@ -173,6 +182,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = "auto_reply_action",
             Channel = "channel",
             Reason = "reason",
+            Version = 0,
         };
 
         model.Validate();
@@ -188,6 +198,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = "auto_reply_action",
             Channel = "channel",
             Reason = "reason",
+            Version = 0,
 
             // Null should be interpreted as omitted for these properties
             AccountID = null,
@@ -219,6 +230,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = "auto_reply_action",
             Channel = "channel",
             Reason = "reason",
+            Version = 0,
 
             // Null should be interpreted as omitted for these properties
             AccountID = null,
@@ -251,6 +263,8 @@ public class TemplateEventPayloadTest : TestBase
         Assert.False(model.RawData.ContainsKey("channel"));
         Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.Version);
+        Assert.False(model.RawData.ContainsKey("version"));
     }
 
     [Fact]
@@ -286,6 +300,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = null,
             Channel = null,
             Reason = null,
+            Version = null,
         };
 
         Assert.Null(model.AutoReplyAction);
@@ -294,6 +309,8 @@ public class TemplateEventPayloadTest : TestBase
         Assert.True(model.RawData.ContainsKey("channel"));
         Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.Version);
+        Assert.True(model.RawData.ContainsKey("version"));
     }
 
     [Fact]
@@ -312,6 +329,7 @@ public class TemplateEventPayloadTest : TestBase
             AutoReplyAction = null,
             Channel = null,
             Reason = null,
+            Version = null,
         };
 
         model.Validate();
@@ -332,6 +350,7 @@ public class TemplateEventPayloadTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
 
         TemplateEventPayload copied = new(model);

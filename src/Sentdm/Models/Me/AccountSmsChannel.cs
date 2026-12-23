@@ -35,7 +35,7 @@ public sealed record class AccountSmsChannel : JsonModel
     }
 
     /// <summary>
-    /// Sending phone number in E.164 format
+    /// Configured SMS number, short code or alphanumeric sender ID. Omitted when unset.
     /// </summary>
     public string? PhoneNumber
     {

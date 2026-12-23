@@ -13,18 +13,18 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -49,18 +49,18 @@ public class SenderProfileRcsTest : TestBase
             WebsiteUrl = "website_url",
         };
 
-        string expectedDescription = "description";
+        string expectedDescription = "P";
         string expectedAgentUseCase = "agent_use_case";
         string expectedBannerUrl = "banner_url";
         string expectedBillingCategory = "billing_category";
-        string expectedBrandColor = "brand_color";
-        string expectedBrandEmail = "brand_email";
+        string expectedBrandColor = "#e1cb97";
+        string expectedBrandEmail = "P";
         string expectedBrandName = "brand_name";
         string expectedBrandPhoneNumber = "brand_phone_number";
         string expectedBriefCompanyDescription = "brief_company_description";
         string expectedCompanyEin = "company_ein";
         string expectedContactNameAndTitle = "contact_name_and_title";
-        string expectedCustomerSupportEmail = "customer_support_email";
+        string expectedCustomerSupportEmail = "P";
         string expectedCustomerSupportPhoneNumber = "customer_support_phone_number";
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
@@ -123,18 +123,18 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -173,18 +173,18 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -216,18 +216,18 @@ public class SenderProfileRcsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedDescription = "description";
+        string expectedDescription = "P";
         string expectedAgentUseCase = "agent_use_case";
         string expectedBannerUrl = "banner_url";
         string expectedBillingCategory = "billing_category";
-        string expectedBrandColor = "brand_color";
-        string expectedBrandEmail = "brand_email";
+        string expectedBrandColor = "#e1cb97";
+        string expectedBrandEmail = "P";
         string expectedBrandName = "brand_name";
         string expectedBrandPhoneNumber = "brand_phone_number";
         string expectedBriefCompanyDescription = "brief_company_description";
         string expectedCompanyEin = "company_ein";
         string expectedContactNameAndTitle = "contact_name_and_title";
-        string expectedCustomerSupportEmail = "customer_support_email";
+        string expectedCustomerSupportEmail = "P";
         string expectedCustomerSupportPhoneNumber = "customer_support_phone_number";
         string expectedDisplayName = "display_name";
         string expectedEntityType = "entity_type";
@@ -290,18 +290,18 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",
@@ -332,7 +332,7 @@ public class SenderProfileRcsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SenderProfileRcs { Description = "description" };
+        var model = new SenderProfileRcs { Description = "P" };
 
         Assert.Null(model.AgentUseCase);
         Assert.False(model.RawData.ContainsKey("agent_use_case"));
@@ -391,7 +391,7 @@ public class SenderProfileRcsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SenderProfileRcs { Description = "description" };
+        var model = new SenderProfileRcs { Description = "P" };
 
         model.Validate();
     }
@@ -401,7 +401,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
 
             AgentUseCase = null,
             BannerUrl = null,
@@ -490,7 +490,7 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
 
             AgentUseCase = null,
             BannerUrl = null,
@@ -528,18 +528,18 @@ public class SenderProfileRcsTest : TestBase
     {
         var model = new SenderProfileRcs
         {
-            Description = "description",
+            Description = "P",
             AgentUseCase = "agent_use_case",
             BannerUrl = "banner_url",
             BillingCategory = "billing_category",
-            BrandColor = "brand_color",
-            BrandEmail = "brand_email",
+            BrandColor = "#e1cb97",
+            BrandEmail = "P",
             BrandName = "brand_name",
             BrandPhoneNumber = "brand_phone_number",
             BriefCompanyDescription = "brief_company_description",
             CompanyEin = "company_ein",
             ContactNameAndTitle = "contact_name_and_title",
-            CustomerSupportEmail = "customer_support_email",
+            CustomerSupportEmail = "P",
             CustomerSupportPhoneNumber = "customer_support_phone_number",
             DisplayName = "display_name",
             EntityType = "entity_type",

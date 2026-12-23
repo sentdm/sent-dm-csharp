@@ -40,7 +40,7 @@ public class CampaignServiceTest : TestBase
                     OptoutMessage = "You have been unsubscribed. Reply START to opt back in.",
                     PrivacyPolicyLink = "https://acmecorp.com/privacy",
                     TermsAndConditionsLink = "https://acmecorp.com/terms",
-                    Volume = "volume",
+                    Volume = "\n\u000b\t\r\r \t",
                 },
             },
             TestContext.Current.CancellationToken
@@ -83,7 +83,7 @@ public class CampaignServiceTest : TestBase
                     OptoutMessage = "optoutMessage",
                     PrivacyPolicyLink = "https://example.com",
                     TermsAndConditionsLink = "https://example.com",
-                    Volume = "volume",
+                    Volume = "\n\u000b\t\r\r \t",
                 },
             },
             TestContext.Current.CancellationToken

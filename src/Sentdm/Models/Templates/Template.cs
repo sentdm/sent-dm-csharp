@@ -159,6 +159,27 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
+    /// legacy for a template with a definition, or content for one written as content (STL)
+    /// </summary>
+    public string? ContentFormat
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("content_format");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("content_format", value);
+        }
+    }
+
+    /// <summary>
     /// When the template was created
     /// </summary>
     public DateTimeOffset? CreatedAt
@@ -257,6 +278,19 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
+    /// An edit of a template that is not what the template sends yet.
+    /// </summary>
+    public Pending? Pending
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<Pending>("pending");
+        }
+        init { this._rawData.Set("pending", value); }
+    }
+
+    /// <summary>
     /// The template's slug: a stable, URL-safe name a send can use in place of the
     /// id (template.slug on POST /v3/messages). Given at creation from the name
     /// and never changed.
@@ -272,8 +306,12 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
-    /// Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-    /// submit_for_review: false starts as DRAFT and stays there until it is submitted.
+    /// Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or REVOKED.
+    /// A template created with submit_for_review: false starts as DRAFT and stays
+    /// there until it is submitted.              Describes what the template sends,
+    /// as do channels and variables: while an edit of an approved template is in
+    /// review, or after it was rejected, the template stays APPROVED and keeps sending
+    /// its approved content, and the edit is described by pending.
     /// </summary>
     public string? Status
     {
@@ -336,11 +374,13 @@ public sealed record class Template : JsonModel
         _ = this.AutoReplySender;
         _ = this.Category;
         _ = this.Channels;
+        _ = this.ContentFormat;
         _ = this.CreatedAt;
         this.Definition?.Validate();
         _ = this.IsPublished;
         _ = this.Language;
         _ = this.Name;
+        this.Pending?.Validate();
         _ = this.Slug;
         _ = this.Status;
         _ = this.UpdatedAt;
@@ -387,4 +427,108 @@ class TemplateFromRaw : IFromRawJson<Template>
     /// <inheritdoc/>
     public Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Template.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// An edit of a template that is not what the template sends yet.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<Pending, PendingFromRaw>))]
+public sealed record class Pending : JsonModel
+{
+    /// <summary>
+    /// Why it was rejected
+    /// </summary>
+    public string? Reason
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reason");
+        }
+        init { this._rawData.Set("reason", value); }
+    }
+
+    /// <summary>
+    /// PENDING while it is in review, REJECTED once it was rejected
+    /// </summary>
+    public string? Status
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("status");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("status", value);
+        }
+    }
+
+    /// <summary>
+    /// The edit's version number
+    /// </summary>
+    public int? Version
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("version");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("version", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Reason;
+        _ = this.Status;
+        _ = this.Version;
+    }
+
+    public Pending() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Pending(Pending pending)
+        : base(pending) { }
+#pragma warning restore CS8618
+
+    public Pending(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Pending(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="PendingFromRaw.FromRawUnchecked"/>
+    public static Pending FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class PendingFromRaw : IFromRawJson<Pending>
+{
+    /// <inheritdoc/>
+    public Pending FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Pending.FromRawUnchecked(rawData);
 }
