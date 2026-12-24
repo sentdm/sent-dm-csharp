@@ -20,15 +20,10 @@ namespace Sentdm.Models.Compliance;
 ///
 /// <para>## Channel</para>
 ///
-/// <para>`channel` is `sms`, `whatsapp` or `rcs`, and **defaults to `sms`** — so
-/// a caller that omits it gets exactly what this endpoint has always returned.</para>
-///
-/// <para>`sms` is the only one answered today; the other two are `501` until their
-/// requirements are declared. They are refused rather than answered with an empty
-/// requirement set, because empty would say the channel demands nothing, and both
-/// demand plenty — WhatsApp a business verification and a display name review, RCS
-/// a carrier approval. Saying "not yet" is the true answer and the same one `POST
-/// /v3/sender-profiles` gives for `channels.whatsapp`.</para>
+/// <para>Only `sms` (the default) has published requirements here. Recognized alternatives
+/// including `mms`, `whatsapp` and `rcs` return 501. An unknown nonblank country
+/// can return 200 with an empty list and `required: false`. That result does not
+/// establish market availability.</para>
 ///
 /// <para>`type` is an SMS sender type, and SMS is the only channel whose senders
 /// have one.</para>
@@ -56,7 +51,7 @@ namespace Sentdm.Models.Compliance;
 /// the body is meant to be sent: a null value counts as not supplied, so posting
 /// a step verbatim comes back naming every blank you left. `attachments[]` lists
 /// files to send as multipart on the channel call, each under the field name given
-/// — a file cannot be a JSON value, so documents are never listed in `compliance[]`.</para>
+/// — a file cannot be a JSON value, so documents are never listed in the `compliance` object.</para>
 ///
 /// <para>Every step is a call for whoever holds the key. To set a **sender profile**
 /// up instead, send the same requests with the `x-profile-id` header naming it; there
@@ -64,11 +59,11 @@ namespace Sentdm.Models.Compliance;
 ///
 /// <para>## `requirements[]` — what each value means</para>
 ///
-/// <para>Each entry names a key for the `compliance` array, its value type, and whether
-/// it is required. `required_when` marks values needed only in certain cases — evaluate
-/// it against your own payload, e.g. `brand.entity_type == PUBLIC_PROFIT`. `options`
-/// lists accepted values where the market constrains them, and `label` is suitable
-/// for rendering a form field.</para>
+/// <para>Each entry names a key for the `compliance` object, its value type, and
+/// whether it is required. `required_when` marks values needed only in certain cases
+/// — evaluate it against your own payload, e.g. `brand.entity_type == PUBLIC_PROFIT`.
+/// `options` lists accepted values where the market constrains them, and `label`
+/// is suitable for rendering a form field.</para>
 ///
 /// <para>Values Sent supplies on your behalf are never listed: correlation ids, environment
 /// flags, carrier elections, and booleans derivable from what you already send.</para>
@@ -87,9 +82,8 @@ namespace Sentdm.Models.Compliance;
 public record class ComplianceRetrieveRequirementsParams : ParamsBase
 {
     /// <summary>
-    /// Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is
-    /// the only one answered today — the other two are 501 until their requirements
-    /// are declared.
+    /// Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+    /// return 501.
     /// </summary>
     public string? Channel
     {

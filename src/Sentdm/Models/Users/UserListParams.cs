@@ -9,9 +9,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Users;
 
 /// <summary>
-/// Retrieves all users who have access to the organization or profile identified
-/// by the API key, including their roles and status. Shows invited users (pending
-/// acceptance) and active users. Requires developer role or higher.
+/// Lists users of the selected account, including pending invitations. Any account
+/// role can read the list. The first entry represents the owner and uses the account
+/// ID. It cannot be managed through the individual user routes.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

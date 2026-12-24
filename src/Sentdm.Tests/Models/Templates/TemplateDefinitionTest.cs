@@ -187,7 +187,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -419,7 +419,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -668,7 +668,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -914,7 +914,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -1153,7 +1153,7 @@ public class TemplateDefinitionTest : TestBase
         string expectedDefinitionVersion = "definitionVersion";
         TemplateFooter expectedFooter = new()
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -1402,7 +1402,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -2212,7 +2212,7 @@ public class TemplateDefinitionTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [

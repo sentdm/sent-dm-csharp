@@ -14,7 +14,7 @@ public class SenderProfileUpdateParamsTest : TestBase
             ID = "770e8400-e29b-41d4-a716-446655440002",
             Description = null,
             Name = "Example Retail Renamed",
-            Notifications = null,
+            Notifications = "ORGANIZATION",
             Sandbox = false,
             ShortName = "EXMPL",
             IdempotencyKey = "req_abc123_retry1",
@@ -22,6 +22,7 @@ public class SenderProfileUpdateParamsTest : TestBase
 
         string expectedID = "770e8400-e29b-41d4-a716-446655440002";
         string expectedName = "Example Retail Renamed";
+        string expectedNotifications = "ORGANIZATION";
         bool expectedSandbox = false;
         string expectedShortName = "EXMPL";
         string expectedIdempotencyKey = "req_abc123_retry1";
@@ -29,7 +30,7 @@ public class SenderProfileUpdateParamsTest : TestBase
         Assert.Equal(expectedID, parameters.ID);
         Assert.Null(parameters.Description);
         Assert.Equal(expectedName, parameters.Name);
-        Assert.Null(parameters.Notifications);
+        Assert.Equal(expectedNotifications, parameters.Notifications);
         Assert.Equal(expectedSandbox, parameters.Sandbox);
         Assert.Equal(expectedShortName, parameters.ShortName);
         Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
@@ -42,7 +43,7 @@ public class SenderProfileUpdateParamsTest : TestBase
         {
             ID = "770e8400-e29b-41d4-a716-446655440002",
             Description = null,
-            Notifications = null,
+            Notifications = "ORGANIZATION",
             ShortName = "EXMPL",
         };
 
@@ -61,7 +62,7 @@ public class SenderProfileUpdateParamsTest : TestBase
         {
             ID = "770e8400-e29b-41d4-a716-446655440002",
             Description = null,
-            Notifications = null,
+            Notifications = "ORGANIZATION",
             ShortName = "EXMPL",
 
             // Null should be interpreted as omitted for these properties
@@ -163,7 +164,7 @@ public class SenderProfileUpdateParamsTest : TestBase
             ID = "770e8400-e29b-41d4-a716-446655440002",
             Description = null,
             Name = "Example Retail Renamed",
-            Notifications = null,
+            Notifications = "ORGANIZATION",
             Sandbox = false,
             ShortName = "EXMPL",
             IdempotencyKey = "req_abc123_retry1",

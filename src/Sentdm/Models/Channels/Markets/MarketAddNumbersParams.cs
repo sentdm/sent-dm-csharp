@@ -63,18 +63,19 @@ public record class MarketAddNumbersParams : ParamsBase
     /// 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without area_code
     /// means any area code. Required.              POST adds them to what the market
     /// or campaign already asks for; PATCH replaces that list with them, and has
-    /// to cover every number already held, since none is ever released.
+    /// to cover every number already held, since none is ever released. The sum of
+    /// all quantities must not exceed 49.
     /// </summary>
-    public required IReadOnlyList<SmsNumberRequest?> Numbers
+    public required IReadOnlyList<SmsNumberRequest> Numbers
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullStruct<ImmutableArray<SmsNumberRequest?>>("numbers");
+            return this._rawBodyData.GetNotNullStruct<ImmutableArray<SmsNumberRequest>>("numbers");
         }
         init
         {
-            this._rawBodyData.Set<ImmutableArray<SmsNumberRequest?>>(
+            this._rawBodyData.Set<ImmutableArray<SmsNumberRequest>>(
                 "numbers",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -107,8 +108,8 @@ public record class MarketAddNumbersParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
