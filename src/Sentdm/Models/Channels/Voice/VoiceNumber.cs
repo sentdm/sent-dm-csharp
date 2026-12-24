@@ -132,6 +132,27 @@ public sealed record class VoiceNumber : JsonModel
     }
 
     /// <summary>
+    /// The voice sender's UUID, usable in agent channels.sender_ids.
+    /// </summary>
+    public string? SenderID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("sender_id");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sender_id", value);
+        }
+    }
+
+    /// <summary>
     /// ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
     /// provisions: a number the customer holds can carry calls the moment voice is
     /// turned on for it.
@@ -181,6 +202,7 @@ public sealed record class VoiceNumber : JsonModel
         _ = this.DefaultForAppCalls;
         _ = this.Number;
         _ = this.RoutesTo;
+        _ = this.SenderID;
         _ = this.Status;
         _ = this.UpdatedAt;
     }

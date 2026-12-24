@@ -18,6 +18,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -28,6 +29,7 @@ public class VoiceNumberTest : TestBase
         bool expectedDefaultForAppCalls = true;
         string expectedNumber = "number";
         string expectedRoutesTo = "routes_to";
+        string expectedSenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
@@ -37,6 +39,7 @@ public class VoiceNumberTest : TestBase
         Assert.Equal(expectedDefaultForAppCalls, model.DefaultForAppCalls);
         Assert.Equal(expectedNumber, model.Number);
         Assert.Equal(expectedRoutesTo, model.RoutesTo);
+        Assert.Equal(expectedSenderID, model.SenderID);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
     }
@@ -52,6 +55,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -76,6 +80,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -93,6 +98,7 @@ public class VoiceNumberTest : TestBase
         bool expectedDefaultForAppCalls = true;
         string expectedNumber = "number";
         string expectedRoutesTo = "routes_to";
+        string expectedSenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
@@ -102,6 +108,7 @@ public class VoiceNumberTest : TestBase
         Assert.Equal(expectedDefaultForAppCalls, deserialized.DefaultForAppCalls);
         Assert.Equal(expectedNumber, deserialized.Number);
         Assert.Equal(expectedRoutesTo, deserialized.RoutesTo);
+        Assert.Equal(expectedSenderID, deserialized.SenderID);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
     }
@@ -117,6 +124,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -137,6 +145,8 @@ public class VoiceNumberTest : TestBase
         Assert.False(model.RawData.ContainsKey("number"));
         Assert.Null(model.RoutesTo);
         Assert.False(model.RawData.ContainsKey("routes_to"));
+        Assert.Null(model.SenderID);
+        Assert.False(model.RawData.ContainsKey("sender_id"));
         Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
         Assert.Null(model.UpdatedAt);
@@ -164,6 +174,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = null,
             Number = null,
             RoutesTo = null,
+            SenderID = null,
             Status = null,
             UpdatedAt = null,
         };
@@ -176,6 +187,8 @@ public class VoiceNumberTest : TestBase
         Assert.False(model.RawData.ContainsKey("number"));
         Assert.Null(model.RoutesTo);
         Assert.False(model.RawData.ContainsKey("routes_to"));
+        Assert.Null(model.SenderID);
+        Assert.False(model.RawData.ContainsKey("sender_id"));
         Assert.Null(model.Status);
         Assert.False(model.RawData.ContainsKey("status"));
         Assert.Null(model.UpdatedAt);
@@ -195,6 +208,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = null,
             Number = null,
             RoutesTo = null,
+            SenderID = null,
             Status = null,
             UpdatedAt = null,
         };
@@ -211,6 +225,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -230,6 +245,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -246,6 +262,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -268,6 +285,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -289,6 +307,7 @@ public class VoiceNumberTest : TestBase
             DefaultForAppCalls = true,
             Number = "number",
             RoutesTo = "routes_to",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };

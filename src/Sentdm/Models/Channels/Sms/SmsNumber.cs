@@ -44,6 +44,20 @@ public sealed record class SmsNumber : JsonModel
     }
 
     /// <summary>
+    /// The sender row's UUID, usable in channels.sender_ids; null while the number
+    /// is still owed.
+    /// </summary>
+    public string? SenderID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("sender_id");
+        }
+        init { this._rawData.Set("sender_id", value); }
+    }
+
+    /// <summary>
     /// The number, or null while it is still to be assigned.
     /// </summary>
     public string? SenderValue
@@ -75,6 +89,7 @@ public sealed record class SmsNumber : JsonModel
     {
         _ = this.AreaCode;
         _ = this.CampaignID;
+        _ = this.SenderID;
         _ = this.SenderValue;
         _ = this.Status;
     }
