@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -10,9 +10,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -35,9 +35,9 @@ public class TemplateFooterTest : TestBase
             ],
         };
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -70,9 +70,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -96,7 +96,7 @@ public class TemplateFooterTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateFooter>(
             json,
             ModelBase.SerializerOptions
         );
@@ -107,9 +107,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -133,15 +133,15 @@ public class TemplateFooterTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateFooter>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateFooter>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        string expectedTemplate = "template";
+        string expectedTemplate = "P";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -174,9 +174,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -205,7 +205,7 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new Templates::TemplateFooter { Template = "P" };
 
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
@@ -216,7 +216,7 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateFooter { Template = "template" };
+        var model = new Templates::TemplateFooter { Template = "P" };
 
         model.Validate();
     }
@@ -224,9 +224,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
             Type = null,
             Variables = null,
@@ -241,9 +241,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
 
             Type = null,
             Variables = null,
@@ -255,9 +255,9 @@ public class TemplateFooterTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateFooter
+        var model = new Templates::TemplateFooter
         {
-            Template = "template",
+            Template = "P",
             Type = "type",
             Variables =
             [
@@ -280,7 +280,7 @@ public class TemplateFooterTest : TestBase
             ],
         };
 
-        TemplateFooter copied = new(model);
+        Templates::TemplateFooter copied = new(model);
 
         Assert.Equal(model, copied);
     }

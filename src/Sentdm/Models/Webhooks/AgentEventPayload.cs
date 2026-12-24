@@ -154,8 +154,7 @@ public sealed record class AgentEventPayload : JsonModel
     }
 
     /// <summary>
-    /// The event's own fields (outcome, reason, ...), exactly as the agent service
-    /// recorded them.
+    /// Event fields. For a pending plan decision with an ID, Sent can add the decision's reasoning.
     /// </summary>
     public JsonElement? Data
     {

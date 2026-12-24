@@ -15,7 +15,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             Compliance = new()
             {
                 Brand = new()
@@ -68,7 +68,7 @@ public class MarketUpdateParamsTest : TestBase
 
         string expectedChannel = "sms";
         string expectedCountry = "US";
-        string expectedType = "ten_dlc";
+        string expectedType = "TEN_DLC";
         MarketCompliance expectedCompliance = new()
         {
             Brand = new()
@@ -134,7 +134,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
         };
 
         Assert.Null(parameters.Compliance);
@@ -154,7 +154,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
 
             // Null should be interpreted as omitted for these properties
             Compliance = null,
@@ -180,13 +180,13 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
-            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/ten_dlc"), url)
+            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC"), url)
         );
     }
 
@@ -198,7 +198,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -219,7 +219,7 @@ public class MarketUpdateParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             Compliance = new()
             {
                 Brand = new()

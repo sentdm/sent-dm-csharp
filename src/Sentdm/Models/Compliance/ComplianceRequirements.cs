@@ -61,9 +61,8 @@ public sealed record class ComplianceRequirements : JsonModel
     }
 
     /// <summary>
-    /// Whether this market demands anything before a sender can be registered. When
-    /// false, the compliance array may be omitted entirely and the profile is ready
-    /// once provisioned.
+    /// True when the requirements list is nonempty, even if every entry is optional.
+    /// Supply answers in a compliance object keyed by requirement name.
     /// </summary>
     public bool? Required
     {
@@ -126,16 +125,8 @@ public sealed record class ComplianceRequirements : JsonModel
     }
 
     /// <summary>
-    /// The calls that set this market up, in the order they have to be made, each
-    /// carrying a body that can be sent as it stands.              This is the answer
-    /// to "what do I actually do". Requirements describes each value the market
-    /// wants; this assembles those descriptions into the requests that supply them,
-    /// so a caller — or an agent acting for one — copies a body out and sends it
-    /// rather than building one from a table.              The last step is always
-    /// the channel itself, and it is where the regime's own values are supplied.
-    /// The one before it, where there is one, is the brand a registering market
-    /// files against — so it is a step of its own and the channel call refuses until
-    /// it exists. A market that registers with nobody has one step.
+    /// One channel step. Fill in the required values and POST to /v3/channels/sms.
+    /// Include brand identity under compliance.brand in the same request when needed.
     /// </summary>
     public IReadOnlyList<ComplianceSetupStep>? Setup
     {

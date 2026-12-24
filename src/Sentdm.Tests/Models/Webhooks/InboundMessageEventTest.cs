@@ -20,6 +20,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -53,6 +60,13 @@ public class InboundMessageEventTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -97,6 +111,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -144,6 +165,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -184,6 +212,13 @@ public class InboundMessageEventTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -228,6 +263,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -268,6 +310,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -310,6 +359,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -349,6 +405,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -395,6 +458,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -497,6 +567,13 @@ public class InboundMessageEventTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()

@@ -8,7 +8,7 @@ public class MarketServiceTest : TestBase
     public async Task Retrieve_Works()
     {
         var apiResponseOfChannelMarket = await this.client.Channels.Markets.Retrieve(
-            "ten_dlc",
+            "TEN_DLC",
             new() { Channel = "sms", Country = "US" },
             TestContext.Current.CancellationToken
         );
@@ -19,7 +19,7 @@ public class MarketServiceTest : TestBase
     public async Task Update_Works()
     {
         var apiResponseOfChannelMarket = await this.client.Channels.Markets.Update(
-            "ten_dlc",
+            "TEN_DLC",
             new() { Channel = "sms", Country = "US" },
             TestContext.Current.CancellationToken
         );
