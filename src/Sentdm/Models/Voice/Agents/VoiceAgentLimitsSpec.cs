@@ -45,7 +45,9 @@ public sealed record class VoiceAgentLimitsSpec : JsonModel
     }
 
     /// <summary>
-    /// How many calls the agent may have going at once, from 1. Default 10.
+    /// Maximum: the lower of the account and server caps, at least one. Defaults
+    /// to 10 or that maximum if smaller. PATCH can retain an existing value above
+    /// a reduced cap.
     /// </summary>
     public int? MaxConcurrentCalls
     {

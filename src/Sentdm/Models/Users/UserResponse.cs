@@ -147,7 +147,8 @@ public sealed record class UserResponse : JsonModel
     }
 
     /// <summary>
-    /// User role in the organization: admin, billing, developer
+    /// Account role: admin, billing, developer or owner. Only the user list includes
+    /// the owner.
     /// </summary>
     public string? Role
     {

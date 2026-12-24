@@ -47,6 +47,9 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    ///  Supply an absolute HTTP or HTTPS URL.
+    /// </summary>
     public string? EndpointUrl
     {
         get
@@ -65,6 +68,9 @@ public record class WebhookUpdateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Keys must be recognized customer event parents. Values are subtype lists.
+    /// </summary>
     public IReadOnlyDictionary<string, IReadOnlyList<string>>? EventFilters
     {
         get
@@ -154,8 +160,8 @@ public record class WebhookUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

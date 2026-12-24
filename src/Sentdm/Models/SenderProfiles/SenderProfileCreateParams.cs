@@ -126,13 +126,14 @@ namespace Sentdm.Models.SenderProfiles;
 ///
 /// <para>A pre-registration market has no `brand` and no `campaign` — those are
 /// asked for only where a regime registers one — so its `compliance` carries nothing
-/// at all, and the documents are the request:</para>
+/// at all, and the documents are the request. Use synthetic files. The example simulates
+/// creation. Only set sandbox to false after approving a live registration.</para>
 ///
 /// <para>```bash curl -X POST https://api.sent.dm/v3/sender-profiles \   -H 'x-api-key:
-/// YOUR_SECRET_TOKEN' \   -F 'profile={         "name": "Example Retail",
-///  "short_name": "EXAMPLE",         "channels": {           "sms": {
-///  "country": "XK",             "number_type": "ALPHANUMERIC",             "sender_value":
-/// "EXAMPLE"           }         }       }' \   -F 'business_registration=@registration.pdf'
+/// YOUR_SECRET_TOKEN' \   -F 'profile={         "sandbox": true,         "name":
+/// "Example Retail",         "short_name": "EXAMPLE",         "channels": {
+///      "sms": {             "country": "XK",             "number_type": "ALPHANUMERIC",
+///             "sender_value": "EXAMPLE"           }         }       }' \   -F 'business_registration=@registration.pdf'
 /// \   -F 'letter_of_authorization=@loa.pdf' ```</para>
 ///
 /// <para>`business_registration` and `letter_of_authorization` are illustrative.
@@ -284,8 +285,8 @@ public record class SenderProfileCreateParams : ParamsBase
 
     /// <summary>
     /// The compliance values a market registers with. `brand` and `campaign` apply
-    /// to US `TEN_DLC`; other markets fill this map with the document keys their
-    /// own requirements name.
+    /// to US `TEN_DLC`; other markets use keys from their own requirements for answers.
+    /// Upload files separately.
     /// </summary>
     public MarketCompliance? Compliance
     {
@@ -352,8 +353,8 @@ public record class SenderProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
@@ -374,8 +375,8 @@ public record class SenderProfileCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Short name, which is also the SMS sender id — required. 3–11 characters of
-    /// letters, numbers and spaces, with at least one letter.
+    /// SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with
+    /// at least one letter.
     /// </summary>
     public string? ShortName
     {

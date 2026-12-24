@@ -12,13 +12,13 @@ public class MessageResendParamsTest : TestBase
         var parameters = new MessageResendParams
         {
             ID = "8ba7b830-9dad-11d1-80b4-00c04fd430c8",
-            Sandbox = false,
+            Sandbox = true,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "8ba7b830-9dad-11d1-80b4-00c04fd430c8";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
@@ -105,7 +105,7 @@ public class MessageResendParamsTest : TestBase
         var parameters = new MessageResendParams
         {
             ID = "8ba7b830-9dad-11d1-80b4-00c04fd430c8",
-            Sandbox = false,
+            Sandbox = true,
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };

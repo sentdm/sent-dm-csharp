@@ -12,12 +12,12 @@ public class ContactDeleteParamsTest : TestBase
         var parameters = new ContactDeleteParams
         {
             ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedID, parameters.ID);
@@ -93,7 +93,7 @@ public class ContactDeleteParamsTest : TestBase
         var parameters = new ContactDeleteParams
         {
             ID = "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
