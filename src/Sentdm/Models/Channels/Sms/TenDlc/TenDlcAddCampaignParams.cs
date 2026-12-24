@@ -35,8 +35,9 @@ namespace Sentdm.Models.Channels.Sms.TenDlc;
 /// give it some. **The campaign you already have, and its numbers, are not touched**
 /// — including a campaign you run on from your organization.</para>
 ///
-/// <para>**Each call files a new campaign**, which is charged when it is submitted.
-/// Send an `Idempotency-Key` so a retried request does not file a second one.</para>
+/// <para>**Each accepted creation adds a new campaign**, charged on submission.
+/// Reuse an `Idempotency-Key` to replay a stored success. If the outcome is unclear,
+/// check the market before retrying.</para>
 ///
 /// <para>To change a campaign, use `PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`;
 /// `PATCH /v3/channels/sms/US/TEN_DLC` changes the brand and documents only, and
@@ -61,7 +62,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     /// What this programme sends. TCR description: what recipients will get and why,
     /// in a sentence. The only one of these TCR takes verbatim as a description
     /// of the programme, which is why it is asked for rather than derived from the
-    /// customer's name. Required when `compliance.campaign.inherit != true`.
+    /// customer's name.
     /// </summary>
     public required string Description
     {
@@ -74,8 +75,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
     /// </summary>
     public required string HelpKeywords
     {
@@ -88,8 +88,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
     /// </summary>
     public required string HelpMessage
     {
@@ -105,7 +104,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
     /// 40 characters is refused, and carriers reject vague descriptions — say where
     /// opt-in happens, that the box is unchecked by default, and that consent is
-    /// not a condition of purchase. Required when `compliance.campaign.inherit != true`.
+    /// not a condition of purchase.
     /// </summary>
     public required string MessageFlow
     {
@@ -118,8 +117,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
     /// </summary>
     public required string OptInKeywords
     {
@@ -133,8 +131,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
-    /// that rates may apply. Its presence is what sets subscriberOptin. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// that rates may apply. Its presence is what sets subscriberOptin.
     /// </summary>
     public required string OptInMessage
     {
@@ -148,8 +145,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
     /// </summary>
     public required string OptOutKeywords
     {
@@ -163,7 +159,6 @@ public record class TenDlcAddCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
-    /// Required when `compliance.campaign.inherit != true`.
     /// </summary>
     public required string OptOutMessage
     {
@@ -176,8 +171,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Privacy policy URL. TCR privacyPolicyLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Privacy policy URL. TCR privacyPolicyLink.
     /// </summary>
     public required string PrivacyPolicyLink
     {
@@ -190,8 +184,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Terms and conditions URL. TCR termsAndConditionsLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Terms and conditions URL. TCR termsAndConditionsLink.
     /// </summary>
     public required string TermsAndConditionsLink
     {
@@ -205,8 +198,7 @@ public record class TenDlcAddCampaignParams : ParamsBase
 
     /// <summary>
     /// Use cases. What the campaign sends, and an example of each. One to five entries;
-    /// how they register is decided by volume, never declared. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// how they register is decided by volume, never declared.
     /// </summary>
     public required IReadOnlyList<TenDlcCampaignUseCase> UseCases
     {
@@ -227,12 +219,11 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Expected monthly volume. Required whenever the campaign's fields are written.
-    /// A whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-    /// and which fee tier applies: below the low-volume threshold it registers as
-    /// LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-    /// it registers the campaign at the higher-fee standard tier. Required when
-    /// `compliance.campaign.inherit != true`, whenever its block is written.
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED.
     /// </summary>
     public required string Volume
     {
@@ -255,8 +246,8 @@ public record class TenDlcAddCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

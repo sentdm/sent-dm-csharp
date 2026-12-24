@@ -51,8 +51,8 @@ public sealed record class MessageEvent : JsonModel
     }
 
     /// <summary>
-    /// Body of an outbound message lifecycle event. Delivered once per status change,
-    /// so a single message produces several of these as it moves toward a terminal status.
+    /// Outbound lifecycle event or message charge. A positive inbound charge also
+    /// generates message.charged with status RECEIVED.
     /// </summary>
     public MessageEventPayload? Payload
     {
@@ -65,7 +65,9 @@ public sealed record class MessageEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Groups every delivery that came from one action, so a subscriber can batch
+    /// without the feed having to send an aggregate event that averages several states.
+    /// Omitted on families that do not set it.
     /// </summary>
     public string? RequestID
     {

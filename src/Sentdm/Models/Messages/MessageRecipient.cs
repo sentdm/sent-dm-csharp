@@ -14,10 +14,10 @@ namespace Sentdm.Models.Messages;
 public sealed record class MessageRecipient : JsonModel
 {
     /// <summary>
-    /// Resolved template body for this recipient's channel, or null when the channel
-    /// is auto-detected.
+    /// Body preview when available. Automatic routing can show an SMS preview before
+    /// the final channel is selected. Simulated recipients can omit it.
     /// </summary>
-    public string? Body
+    public required string? Body
     {
         get
         {
@@ -28,9 +28,10 @@ public sealed record class MessageRecipient : JsonModel
     }
 
     /// <summary>
-    /// Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+    /// Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent
+    /// on live requests and can be null in sandbox.
     /// </summary>
-    public string? Channel
+    public required string? Channel
     {
         get
         {
@@ -43,43 +44,27 @@ public sealed record class MessageRecipient : JsonModel
     /// <summary>
     /// Identifier for tracking this recipient's message.
     /// </summary>
-    public string? MessageID
+    public required string MessageID
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNotNullClass<string>("message_id");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("message_id", value);
-        }
+        init { this._rawData.Set("message_id", value); }
     }
 
     /// <summary>
-    /// Phone number in E.164 format.
+    /// Recipient as supplied, which can omit the leading plus.
     /// </summary>
-    public string? To
+    public required string To
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("to");
+            return this._rawData.GetNotNullClass<string>("to");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("to", value);
-        }
+        init { this._rawData.Set("to", value); }
     }
 
     /// <inheritdoc/>

@@ -208,7 +208,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -468,7 +468,7 @@ public class TemplateCreateParamsTest : TestBase
             DefinitionVersion = "1.0",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -801,7 +801,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1073,7 +1073,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1381,7 +1381,7 @@ public class TemplateCreateParamsTest : TestBase
                 DefinitionVersion = "1.0",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [

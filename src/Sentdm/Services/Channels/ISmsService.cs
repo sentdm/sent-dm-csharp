@@ -147,10 +147,9 @@ public interface ISmsService
     /// sender type in a country you already send in is fine** — `US TOLL_FREE`
     /// alongside `US TEN_DLC` is the ordinary case. Two of the same type is not.</para>
     ///
-    /// <para>One exception: while a market's sender type is still unassigned, adding
-    /// any type to that country is `409`, because the market you have may be about to
-    /// become the one you asked for. A US market added without a type (from the
-    /// dashboard) is not: asked for US `TEN_DLC`, this call opens the market in its
+    /// <para>An unassigned market normally blocks a second request in that country with
+    /// `409`. US `TEN_DLC` can take over an unassigned US market. Supplying an
+    /// inherited identity can return `400`. Otherwise this call opens the market in its
     /// place as for a customer with no US market. Only when the brand is already
     /// submitted for review and no campaign is held or inherited is the market recorded
     /// as `TEN_DLC` and answered `409` instead, naming the routes that complete it —

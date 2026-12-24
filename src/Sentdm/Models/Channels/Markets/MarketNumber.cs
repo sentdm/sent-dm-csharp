@@ -37,7 +37,7 @@ public sealed record class MarketNumber : JsonModel
     }
 
     /// <summary>
-    /// The sender row's UUID, usable in agent channels.sender_ids; null while still owed.
+    /// Sender UUID for agent channels.sender_ids. Omitted while assignment is pending.
     /// </summary>
     public string? SenderID
     {

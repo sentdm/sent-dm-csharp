@@ -190,7 +190,7 @@ public class TemplateUpdateParamsTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -433,7 +433,7 @@ public class TemplateUpdateParamsTest : TestBase
             DefinitionVersion = "definitionVersion",
             Footer = new()
             {
-                Template = "template",
+                Template = "P",
                 Type = "type",
                 Variables =
                 [
@@ -690,7 +690,7 @@ public class TemplateUpdateParamsTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -944,7 +944,7 @@ public class TemplateUpdateParamsTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [
@@ -1288,7 +1288,7 @@ public class TemplateUpdateParamsTest : TestBase
                 DefinitionVersion = "definitionVersion",
                 Footer = new()
                 {
-                    Template = "template",
+                    Template = "P",
                     Type = "type",
                     Variables =
                     [

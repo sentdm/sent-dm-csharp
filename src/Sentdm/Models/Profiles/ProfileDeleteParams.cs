@@ -11,15 +11,14 @@ namespace Sentdm.Models.Profiles;
 
 /// <summary>
 /// **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-/// removed in a future release. It still behaves exactly as before, so nothing needs
-/// to change today — but new integrations should use `/v3/sender-profiles`, which
-/// models a profile's markets, compliance, brand, campaigns and billing explicitly.
+/// removed in a future release. New integrations should use `/v3/sender-profiles`,
+/// which models a profile's markets, compliance, brand, campaigns and billing explicitly.
 ///
 /// <para>Soft deletes a sender profile. The profile will be marked as deleted but
-/// data is retained. Anything it still held is released first: phone numbers return
-/// to our inventory and can go to whoever asks next, its own WhatsApp account is
-/// deregistered, and its routing rules stop being used. Requires admin role in the
-/// organization: a signed-in admin, or an API key issued with the admin role.</para>
+/// data is retained. Resource cleanup is best effort. Numbers may remain assigned.
+/// WhatsApp deregistration is attempted only for the last live account using the
+/// number. Requires admin role in the organization: a signed-in admin, or an API
+/// key issued with the admin role.</para>
 ///
 /// <para>A number it holds that your WhatsApp Business Account still carries refuses
 /// the delete with a `409 CONFLICT_012`, and nothing is deleted: the number would
@@ -44,8 +43,8 @@ public record class ProfileDeleteParams : ParamsBase
     public string? ProfileID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

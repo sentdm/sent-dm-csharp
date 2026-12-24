@@ -8,14 +8,14 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Body of a template status event. Delivered when a template's review outcome changes,
-/// so you can react without polling.
+/// Template review, category change, quality change or deletion.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateEventPayload, TemplateEventPayloadFromRaw>))]
 public sealed record class TemplateEventPayload : JsonModel
 {
     /// <summary>
-    /// The review status the template just reached, for example APPROVED or REJECTED.
+    /// Review outcome such as APPROVED or REJECTED, or CATEGORY_UPDATED, QUALITY_UPDATED
+    /// or DELETED.
     /// </summary>
     public required string Status
     {
@@ -147,7 +147,7 @@ public sealed record class TemplateEventPayload : JsonModel
     }
 
     /// <summary>
-    /// Why the template reached Status, when a reason was given. Populated on a rejection.
+    /// Explanation when available, including rejection reasons and category or quality changes.
     /// </summary>
     public string? Reason
     {

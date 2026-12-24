@@ -29,7 +29,7 @@ public record class UserUpdateRoleParams : ParamsBase
     public string? UserID { get; init; }
 
     /// <summary>
-    /// User role: admin, billing, or developer (required)
+    /// Required: admin, billing or developer. Matched ignoring case.
     /// </summary>
     public string? Role
     {
@@ -50,8 +50,8 @@ public record class UserUpdateRoleParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

@@ -11,11 +11,11 @@ namespace Sentdm.Models.Users;
 
 /// <summary>
 /// Sends an invitation to a user to join the organization or profile with a specific
-/// role. Requires admin role: a signed-in admin, or an API key issued with the admin
-/// role. The user will receive an invitation email with a token to accept. Invitation
-/// tokens expire after 7 days. Inviting someone whose invitation is still pending
-/// sends it again with the role given; an email that is already an active member
-/// is refused with 409, and their role is changed with PATCH /v3/users/{userId}.
+/// role. Requires an owner, an admin or an admin API key. A successful response records
+/// the invitation; email delivery is asynchronous. Tokens expire after 7 days. Reinviting
+/// a pending member replaces the token and updates the role, keeping the original
+/// ID and creation time. An email that is already an active member is refused with
+/// 409, and their role is changed with PATCH /v3/users/{userId}.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -30,7 +30,8 @@ public record class UserInviteParams : ParamsBase
     }
 
     /// <summary>
-    /// User email address (required)
+    /// One email address, up to 254 characters after trimming. No display name,
+    /// internal whitespace, controls, commas or semicolons.
     /// </summary>
     public string? Email
     {
@@ -72,7 +73,7 @@ public record class UserInviteParams : ParamsBase
     }
 
     /// <summary>
-    /// User role: admin, billing, or developer (required)
+    /// Required: admin, billing or developer. Matched ignoring case.
     /// </summary>
     public string? Role
     {
@@ -93,8 +94,8 @@ public record class UserInviteParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

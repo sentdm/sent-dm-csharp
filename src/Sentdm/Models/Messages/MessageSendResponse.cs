@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 using Sentdm.Models.Webhooks;
 
 namespace Sentdm.Models.Messages;
@@ -26,14 +28,40 @@ public sealed record class MessageSendResponse : JsonModel
     /// the endpoint decides which of the two to answer with. From always returns
     /// this type.
     /// </summary>
-    public MessageSendResult? Data
+    public required MessageSendResult Data
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MessageSendResult>("data");
+            return this._rawData.GetNotNullClass<MessageSendResult>("data");
         }
         init { this._rawData.Set("data", value); }
+    }
+
+    /// <summary>
+    /// Request and response metadata
+    /// </summary>
+    public required ApiMeta Meta
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiMeta>("meta");
+        }
+        init { this._rawData.Set("meta", value); }
+    }
+
+    /// <summary>
+    /// Indicates whether the request was successful
+    /// </summary>
+    public required ApiEnum<bool, Success> Success
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<bool, Success>>("success");
+        }
+        init { this._rawData.Set("success", value); }
     }
 
     /// <summary>
@@ -49,55 +77,13 @@ public sealed record class MessageSendResponse : JsonModel
         init { this._rawData.Set("error", value); }
     }
 
-    /// <summary>
-    /// Request and response metadata
-    /// </summary>
-    public ApiMeta? Meta
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiMeta>("meta");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("meta", value);
-        }
-    }
-
-    /// <summary>
-    /// Indicates whether the request was successful
-    /// </summary>
-    public bool? Success
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("success");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("success", value);
-        }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
-        this.Data?.Validate();
+        this.Data.Validate();
+        this.Meta.Validate();
+        this.Success.Validate();
         this.Error?.Validate();
-        this.Meta?.Validate();
-        _ = this.Success;
     }
 
     public MessageSendResponse() { }
@@ -135,4 +121,44 @@ class MessageSendResponseFromRaw : IFromRawJson<MessageSendResponse>
     /// <inheritdoc/>
     public MessageSendResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         MessageSendResponse.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Indicates whether the request was successful
+/// </summary>
+[JsonConverter(typeof(SuccessConverter))]
+public enum Success
+{
+    True,
+}
+
+sealed class SuccessConverter : JsonConverter<Success>
+{
+    public override Success Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<bool>(ref reader, options) switch
+        {
+            true => Success.True,
+            _ => (Success)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Success value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Success.True => true,
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }

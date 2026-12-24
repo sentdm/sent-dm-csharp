@@ -12,7 +12,8 @@ namespace Sentdm.Models.Channels.Sms;
 
 /// <summary>
 /// The compliance values a market registers with. `brand` and `campaign` apply to
-/// US `TEN_DLC`; other markets fill this map with the document keys their own requirements name.
+/// US `TEN_DLC`; other markets use keys from their own requirements for answers.
+/// Upload files separately.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<MarketCompliance, MarketComplianceFromRaw>))]
 public sealed record class MarketCompliance : JsonModel
@@ -880,12 +881,12 @@ public sealed record class Campaign : JsonModel
     }
 
     /// <summary>
-    /// Expected monthly volume. Required whenever the campaign's fields are written.
-    /// A whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-    /// and which fee tier applies: below the low-volume threshold it registers as
-    /// LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-    /// it registers the campaign at the higher-fee standard tier. Required when
-    /// `compliance.campaign.inherit != true`, whenever its block is written.
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED. Required when `compliance.campaign.inherit
+    /// != true`, whenever its block is written.
     /// </summary>
     public string? Volume
     {
