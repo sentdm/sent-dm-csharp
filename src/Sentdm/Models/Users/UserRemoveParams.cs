@@ -10,8 +10,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Users;
 
 /// <summary>
-/// Removes a user's access to an organization or profile. Requires admin role. You
-/// cannot remove yourself or remove the last admin.
+/// Removes a user's access to an organization or profile. Requires admin role: a
+/// signed-in admin, or an API key issued with the admin role. You cannot remove yourself
+/// or remove the last admin.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -28,8 +29,8 @@ public record class UserRemoveParams : ParamsBase
     public string? UserID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

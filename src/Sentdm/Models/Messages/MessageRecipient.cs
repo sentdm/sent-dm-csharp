@@ -14,8 +14,8 @@ namespace Sentdm.Models.Messages;
 public sealed record class MessageRecipient : JsonModel
 {
     /// <summary>
-    /// Resolved template body for this recipient's channel, or null when the channel
-    /// is auto-detected.
+    /// Body preview when available. Automatic routing can show an SMS preview before
+    /// the final channel is selected. Simulated recipients can omit it.
     /// </summary>
     public string? Body
     {
@@ -28,7 +28,8 @@ public sealed record class MessageRecipient : JsonModel
     }
 
     /// <summary>
-    /// Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+    /// Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent
+    /// on live requests and can be null in sandbox.
     /// </summary>
     public string? Channel
     {
@@ -62,7 +63,7 @@ public sealed record class MessageRecipient : JsonModel
     }
 
     /// <summary>
-    /// Phone number in E.164 format.
+    /// Recipient as supplied, which can omit the leading plus.
     /// </summary>
     public string? To
     {
