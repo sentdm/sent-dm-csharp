@@ -16,14 +16,14 @@ public class SenderProfileSmsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 
         string expectedCountry = "x";
         List<string> expectedAreaCodes = ["string"];
         string expectedNumberType = "number_type";
-        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 0 }];
+        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 1 }];
         string expectedSenderValue = "sender_value";
 
         Assert.Equal(expectedCountry, model.Country);
@@ -51,7 +51,7 @@ public class SenderProfileSmsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 
@@ -72,7 +72,7 @@ public class SenderProfileSmsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 
@@ -86,7 +86,7 @@ public class SenderProfileSmsTest : TestBase
         string expectedCountry = "x";
         List<string> expectedAreaCodes = ["string"];
         string expectedNumberType = "number_type";
-        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 0 }];
+        List<SmsNumberRequest> expectedNumbers = [new() { AreaCode = "area_code", Quantity = 1 }];
         string expectedSenderValue = "sender_value";
 
         Assert.Equal(expectedCountry, deserialized.Country);
@@ -114,7 +114,7 @@ public class SenderProfileSmsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 
@@ -191,7 +191,7 @@ public class SenderProfileSmsTest : TestBase
             Country = "x",
             AreaCodes = ["string"],
             NumberType = "number_type",
-            Numbers = [new() { AreaCode = "area_code", Quantity = 0 }],
+            Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
 

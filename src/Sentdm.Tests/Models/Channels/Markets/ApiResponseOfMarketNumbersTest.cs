@@ -24,6 +24,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -56,6 +57,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -98,6 +100,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -144,6 +147,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -183,6 +187,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                 {
                     AreaCode = "area_code",
                     CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     SenderValue = "sender_value",
                     Status = "status",
                     Type = "type",
@@ -225,6 +230,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -265,6 +271,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -301,6 +308,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -334,6 +342,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -374,6 +383,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",
@@ -491,6 +501,7 @@ public class ApiResponseOfMarketNumbersTest : TestBase
                     {
                         AreaCode = "area_code",
                         CampaignID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         SenderValue = "sender_value",
                         Status = "status",
                         Type = "type",

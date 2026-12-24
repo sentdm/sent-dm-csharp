@@ -272,7 +272,9 @@ public sealed record class ContactResponse : JsonModel
     }
 
     /// <summary>
-    /// Phone number in original format
+    /// Stored numbers contain digits without the leading plus. Use format_e164 for
+    /// the plus-prefixed number. Sandbox creation echoes the supplied number and
+    /// sandbox updates use a sample number.
     /// </summary>
     public string? PhoneNumber
     {

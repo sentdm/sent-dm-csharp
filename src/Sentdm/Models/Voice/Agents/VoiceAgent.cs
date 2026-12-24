@@ -10,10 +10,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Voice.Agents;
 
 /// <summary>
-/// A voice agent as stored: what was written with every default filled in, plus
-/// the signing secret the one time it is shown (on create, and on rotate). The one
-/// shape every read of an agent answers with, on /v3/voice/agents and on the admin
-/// API the dashboard uses, so the two cannot drift.
+/// A voice agent with defaults filled in and its signing secret on create only.
+/// Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+/// cannot drift.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<VoiceAgent, VoiceAgentFromRaw>))]
 public sealed record class VoiceAgent : JsonModel
@@ -150,7 +149,8 @@ public sealed record class VoiceAgent : JsonModel
 
     /// <summary>
     /// The whsec_ secret the gateway signs its handshake to websocket_url with. Present
-    /// on create and after a rotate-secret; absent on every other read. Store it now.
+    /// on create, null on reads and updates. Rotation returns the new secret in a
+    /// separate response. Store it immediately.
     /// </summary>
     public string? SigningSecret
     {

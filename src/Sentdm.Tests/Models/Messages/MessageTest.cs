@@ -37,13 +37,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -55,6 +89,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -67,6 +102,7 @@ public class MessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -97,13 +133,47 @@ public class MessageTest : TestBase
             [
                 new()
                 {
+                    Event = new()
+                    {
+                        Description = "description",
+                        End = "end",
+                        Start = "start",
+                        Title = "title",
+                    },
+                    Location = new()
+                    {
+                        Label = "label",
+                        Latitude = "latitude",
+                        Longitude = "longitude",
+                    },
                     PostbackData = "postbackData",
                     Text = "text",
                     Type = "type",
                     Value = "value",
+                    Webview = "webview",
+                },
+            ],
+            CardCount = 0,
+            CardMedia =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    MimeType = "mimeType",
+                    SizeBytes = 0,
+                    SourceHashSha256 = "sourceHashSha256",
+                    ThumbnailUrl = "thumbnailUrl",
+                    Url = "url",
                 },
             ],
             Content = "content",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flowId",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Footer = "footer",
             Header = "header",
             HeaderMedia = new() { Type = "type", Url = "url" },
@@ -115,6 +185,7 @@ public class MessageTest : TestBase
                     MimeType = "mimeType",
                     SizeBytes = 0,
                     SourceHashSha256 = "sourceHashSha256",
+                    ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
             ],
@@ -127,6 +198,7 @@ public class MessageTest : TestBase
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedRegionCode = "region_code";
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateCategory = "template_category";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -153,6 +225,7 @@ public class MessageTest : TestBase
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedReasonCode, model.ReasonCode);
         Assert.Equal(expectedRegionCode, model.RegionCode);
+        Assert.Equal(expectedScheduledAt, model.ScheduledAt);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedTemplateCategory, model.TemplateCategory);
         Assert.Equal(expectedTemplateID, model.TemplateID);
@@ -188,13 +261,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -206,6 +313,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -218,6 +326,7 @@ public class MessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -259,13 +368,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -277,6 +420,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -289,6 +433,7 @@ public class MessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -326,13 +471,47 @@ public class MessageTest : TestBase
             [
                 new()
                 {
+                    Event = new()
+                    {
+                        Description = "description",
+                        End = "end",
+                        Start = "start",
+                        Title = "title",
+                    },
+                    Location = new()
+                    {
+                        Label = "label",
+                        Latitude = "latitude",
+                        Longitude = "longitude",
+                    },
                     PostbackData = "postbackData",
                     Text = "text",
                     Type = "type",
                     Value = "value",
+                    Webview = "webview",
+                },
+            ],
+            CardCount = 0,
+            CardMedia =
+            [
+                new()
+                {
+                    MediaType = "mediaType",
+                    MimeType = "mimeType",
+                    SizeBytes = 0,
+                    SourceHashSha256 = "sourceHashSha256",
+                    ThumbnailUrl = "thumbnailUrl",
+                    Url = "url",
                 },
             ],
             Content = "content",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flowId",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Footer = "footer",
             Header = "header",
             HeaderMedia = new() { Type = "type", Url = "url" },
@@ -344,6 +523,7 @@ public class MessageTest : TestBase
                     MimeType = "mimeType",
                     SizeBytes = 0,
                     SourceHashSha256 = "sourceHashSha256",
+                    ThumbnailUrl = "thumbnailUrl",
                     Url = "url",
                 },
             ],
@@ -356,6 +536,7 @@ public class MessageTest : TestBase
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedRegionCode = "region_code";
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateCategory = "template_category";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -382,6 +563,7 @@ public class MessageTest : TestBase
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedReasonCode, deserialized.ReasonCode);
         Assert.Equal(expectedRegionCode, deserialized.RegionCode);
+        Assert.Equal(expectedScheduledAt, deserialized.ScheduledAt);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedTemplateCategory, deserialized.TemplateCategory);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
@@ -417,13 +599,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -435,6 +651,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -447,6 +664,7 @@ public class MessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -479,13 +697,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -497,6 +749,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -506,6 +759,7 @@ public class MessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -556,13 +810,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -574,6 +862,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -583,6 +872,7 @@ public class MessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -614,13 +904,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -632,6 +956,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -641,6 +966,7 @@ public class MessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -703,13 +1029,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -721,6 +1081,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -730,6 +1091,7 @@ public class MessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
@@ -781,6 +1143,8 @@ public class MessageTest : TestBase
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.False(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.TemplateCategory);
         Assert.False(model.RawData.ContainsKey("template_category"));
         Assert.Null(model.TemplateID);
@@ -832,6 +1196,7 @@ public class MessageTest : TestBase
             Price = null,
             Reason = null,
             ReasonCode = null,
+            ScheduledAt = null,
             TemplateCategory = null,
             TemplateID = null,
             TemplateName = null,
@@ -851,6 +1216,8 @@ public class MessageTest : TestBase
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.True(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.ScheduledAt);
+        Assert.True(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.TemplateCategory);
         Assert.True(model.RawData.ContainsKey("template_category"));
         Assert.Null(model.TemplateID);
@@ -882,6 +1249,7 @@ public class MessageTest : TestBase
             Price = null,
             Reason = null,
             ReasonCode = null,
+            ScheduledAt = null,
             TemplateCategory = null,
             TemplateID = null,
             TemplateName = null,
@@ -919,13 +1287,47 @@ public class MessageTest : TestBase
                 [
                     new()
                     {
+                        Event = new()
+                        {
+                            Description = "description",
+                            End = "end",
+                            Start = "start",
+                            Title = "title",
+                        },
+                        Location = new()
+                        {
+                            Label = "label",
+                            Latitude = "latitude",
+                            Longitude = "longitude",
+                        },
                         PostbackData = "postbackData",
                         Text = "text",
                         Type = "type",
                         Value = "value",
+                        Webview = "webview",
+                    },
+                ],
+                CardCount = 0,
+                CardMedia =
+                [
+                    new()
+                    {
+                        MediaType = "mediaType",
+                        MimeType = "mimeType",
+                        SizeBytes = 0,
+                        SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
+                        Url = "url",
                     },
                 ],
                 Content = "content",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flowId",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Footer = "footer",
                 Header = "header",
                 HeaderMedia = new() { Type = "type", Url = "url" },
@@ -937,6 +1339,7 @@ public class MessageTest : TestBase
                         MimeType = "mimeType",
                         SizeBytes = 0,
                         SourceHashSha256 = "sourceHashSha256",
+                        ThumbnailUrl = "thumbnailUrl",
                         Url = "url",
                     },
                 ],
@@ -949,6 +1352,7 @@ public class MessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

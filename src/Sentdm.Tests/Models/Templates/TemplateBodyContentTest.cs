@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -10,7 +10,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
             Type = "type",
@@ -37,7 +37,7 @@ public class TemplateBodyContentTest : TestBase
 
         string expectedTemplate = "template";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -70,7 +70,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
             Type = "type",
@@ -96,7 +96,7 @@ public class TemplateBodyContentTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateBodyContent>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateBodyContent>(
             json,
             ModelBase.SerializerOptions
         );
@@ -107,7 +107,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
             Type = "type",
@@ -133,7 +133,7 @@ public class TemplateBodyContentTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateBodyContent>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateBodyContent>(
             element,
             ModelBase.SerializerOptions
         );
@@ -141,7 +141,7 @@ public class TemplateBodyContentTest : TestBase
 
         string expectedTemplate = "template";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -174,7 +174,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
             Type = "type",
@@ -205,7 +205,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateBodyContent { Template = "template" };
+        var model = new Templates::TemplateBodyContent { Template = "template" };
 
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
@@ -216,7 +216,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateBodyContent { Template = "template" };
+        var model = new Templates::TemplateBodyContent { Template = "template" };
 
         model.Validate();
     }
@@ -224,7 +224,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
 
@@ -241,7 +241,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
 
@@ -255,7 +255,7 @@ public class TemplateBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateBodyContent
+        var model = new Templates::TemplateBodyContent
         {
             Template = "template",
             Type = "type",
@@ -280,7 +280,7 @@ public class TemplateBodyContentTest : TestBase
             ],
         };
 
-        TemplateBodyContent copied = new(model);
+        Templates::TemplateBodyContent copied = new(model);
 
         Assert.Equal(model, copied);
     }

@@ -12,12 +12,12 @@ public class ProfileDeleteParamsTest : TestBase
         var parameters = new ProfileDeleteParams
         {
             ProfileID = "770e8400-e29b-41d4-a716-446655440002",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedProfileID = "770e8400-e29b-41d4-a716-446655440002";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedProfileID, parameters.ProfileID);
@@ -99,7 +99,7 @@ public class ProfileDeleteParamsTest : TestBase
         var parameters = new ProfileDeleteParams
         {
             ProfileID = "770e8400-e29b-41d4-a716-446655440002",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 

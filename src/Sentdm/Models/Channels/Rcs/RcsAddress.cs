@@ -8,7 +8,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Channels.Rcs;
 
 /// <summary>
-/// The registered address of the company behind the agent.
+/// For a new application supply street, city, state, postal_code and country. Older
+/// records may omit address fields.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<RcsAddress, RcsAddressFromRaw>))]
 public sealed record class RcsAddress : JsonModel

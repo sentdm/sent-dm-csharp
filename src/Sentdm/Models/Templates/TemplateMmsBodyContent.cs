@@ -9,30 +9,17 @@ using Sentdm.Core;
 namespace Sentdm.Models.Templates;
 
 /// <summary>
-/// MMS-specific body content.              Why MMS needs its own type when the other
-/// channels share one: it is the only channel with a subject line and the only one
-/// with attachments. Every other channel's body is text and variables, which is
-/// exactly what TemplateBodyContent already is. Putting Subject and Media on the
-/// shared type instead would give sms, whatsapp and rcs two members none of them
-/// can ever use.              Derives from TemplateBodyContent so that every existing
-/// consumer of a body slot — MessageUtils.ConvertVariableToReadable, TemplateDefinition.GetRequiredVariables,
-/// TemplateDefinitionValidator.ApplyBodyContentRules — reads it with no change.
-/// The two extra members are what the MMS strategy and the provider request need
-/// on top.
+/// Supply nonblank template text, one media item, or both.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateMmsBodyContent, TemplateMmsBodyContentFromRaw>))]
 public sealed record class TemplateMmsBodyContent : JsonModel
 {
     /// <summary>
     /// The body copy, with variables written as {{index:variable}}.
-    ///  Length cap depends on which channel this body belongs to: TemplateContentLimits.MaxBodyLength
-    /// (1024) for multiChannel, sms and whatsapp — Meta's BODY limit, which a multiChannel
-    /// body may be delivered under — and TemplateContentLimits.MaxRcsBodyLength
-    /// (3072) for an rcs body, which never reaches Meta. The maxLength advertised
-    /// on this schema is the 1024 one, because all four channel bodies share this
-    /// single schema — an rcs body between the two is accepted.              Meta
-    /// requires every variable to carry surrounding context, so a body is refused
-    /// unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
+    ///  Up to 1,024 characters for multiChannel, sms and whatsapp, 1,600 for mms
+    /// and 3,072 for rcs. MMS may omit text when it supplies an attachment.
+    ///         Meta requires every variable to carry surrounding context, so a body
+    /// is refused unless it also satisfies all of the following (enforced by TemplateDefinitionValidator):
     /// At least one letter before the first variable and after the last — trailing
     /// punctuation such as "... {{1:variable}}." does not count. At least (2 × variable
     /// count) + 1 words once the placeholders are removed. No two variables adjacent

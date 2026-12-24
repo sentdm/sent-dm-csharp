@@ -18,8 +18,8 @@ public class AgentCreateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Name = "Receptionist",
             Sandbox = false,
@@ -31,7 +31,7 @@ public class AgentCreateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["hangup", "transfer"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "number", Value = "+12125550100" }],
             WebsocketUrl = "wss://agent.example.com/calls",
             IdempotencyKey = "req_abc123_retry1",
@@ -44,8 +44,8 @@ public class AgentCreateParamsTest : TestBase
         VoiceAgentLimitsSpec expectedLimits = new()
         {
             AllowedCountries = ["string"],
-            MaxCallSeconds = 0,
-            MaxConcurrentCalls = 0,
+            MaxCallSeconds = 60,
+            MaxConcurrentCalls = 1,
         };
         string expectedName = "Receptionist";
         bool expectedSandbox = false;
@@ -57,7 +57,7 @@ public class AgentCreateParamsTest : TestBase
             Voice = "voice",
         };
         List<string> expectedTools = ["hangup", "transfer"];
-        VoiceAgentTranscriptsSpec expectedTranscripts = new() { RetentionDays = 0, Store = true };
+        VoiceAgentTranscriptsSpec expectedTranscripts = new() { RetentionDays = 1, Store = true };
         List<VoiceAgentPartySpec> expectedTransferTargets =
         [
             new() { Kind = "number", Value = "+12125550100" },
@@ -103,8 +103,8 @@ public class AgentCreateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Name = "Receptionist",
             SessionType = "text",
@@ -115,7 +115,7 @@ public class AgentCreateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["hangup", "transfer"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "number", Value = "+12125550100" }],
             WebsocketUrl = "wss://agent.example.com/calls",
         };
@@ -139,8 +139,8 @@ public class AgentCreateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Name = "Receptionist",
             SessionType = "text",
@@ -151,7 +151,7 @@ public class AgentCreateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["hangup", "transfer"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "number", Value = "+12125550100" }],
             WebsocketUrl = "wss://agent.example.com/calls",
 
@@ -289,8 +289,8 @@ public class AgentCreateParamsTest : TestBase
             Limits = new()
             {
                 AllowedCountries = ["string"],
-                MaxCallSeconds = 0,
-                MaxConcurrentCalls = 0,
+                MaxCallSeconds = 60,
+                MaxConcurrentCalls = 1,
             },
             Name = "Receptionist",
             Sandbox = false,
@@ -302,7 +302,7 @@ public class AgentCreateParamsTest : TestBase
                 Voice = "voice",
             },
             Tools = ["hangup", "transfer"],
-            Transcripts = new() { RetentionDays = 0, Store = true },
+            Transcripts = new() { RetentionDays = 1, Store = true },
             TransferTargets = [new() { Kind = "number", Value = "+12125550100" }],
             WebsocketUrl = "wss://agent.example.com/calls",
             IdempotencyKey = "req_abc123_retry1",
