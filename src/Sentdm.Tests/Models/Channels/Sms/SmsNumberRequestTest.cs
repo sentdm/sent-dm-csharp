@@ -9,10 +9,10 @@ public class SmsNumberRequestTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 0 };
+        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 1 };
 
         string expectedAreaCode = "area_code";
-        int expectedQuantity = 0;
+        int expectedQuantity = 1;
 
         Assert.Equal(expectedAreaCode, model.AreaCode);
         Assert.Equal(expectedQuantity, model.Quantity);
@@ -21,7 +21,7 @@ public class SmsNumberRequestTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 0 };
+        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 1 };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<SmsNumberRequest>(
@@ -35,7 +35,7 @@ public class SmsNumberRequestTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 0 };
+        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 1 };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<SmsNumberRequest>(
@@ -45,7 +45,7 @@ public class SmsNumberRequestTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedAreaCode = "area_code";
-        int expectedQuantity = 0;
+        int expectedQuantity = 1;
 
         Assert.Equal(expectedAreaCode, deserialized.AreaCode);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
@@ -54,7 +54,7 @@ public class SmsNumberRequestTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 0 };
+        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 1 };
 
         model.Validate();
     }
@@ -100,7 +100,7 @@ public class SmsNumberRequestTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 0 };
+        var model = new SmsNumberRequest { AreaCode = "area_code", Quantity = 1 };
 
         SmsNumberRequest copied = new(model);
 

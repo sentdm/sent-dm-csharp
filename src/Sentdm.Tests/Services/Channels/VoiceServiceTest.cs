@@ -8,7 +8,18 @@ public class VoiceServiceTest : TestBase
     public async Task Create_Works()
     {
         var apiResponseOfVoiceNumberCreated = await this.client.Channels.Voice.Create(
-            new(),
+            new()
+            {
+                Body = new()
+                {
+                    Sandbox = true,
+                    CallbackUrl = "https://example.com/voice",
+                    AgentID = null,
+                    AreaCode = null,
+                    DefaultForAppCalls = false,
+                    Number = "+12125550100",
+                },
+            },
             TestContext.Current.CancellationToken
         );
         apiResponseOfVoiceNumberCreated.Validate();

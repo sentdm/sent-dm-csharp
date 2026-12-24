@@ -8,6 +8,11 @@ using Sentdm.Core;
 
 namespace Sentdm.Models.Templates;
 
+/// <summary>
+/// Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER needs
+/// countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs activeFor,
+/// and URL needs urlType and url. A dynamic URL needs one trailing variable.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<TemplateButtonProps, TemplateButtonPropsFromRaw>))]
 public sealed record class TemplateButtonProps : JsonModel
 {
@@ -51,6 +56,9 @@ public sealed record class TemplateButtonProps : JsonModel
         init { this._rawData.Set("phoneNumber", value); }
     }
 
+    /// <summary>
+    /// For QUICK_REPLY, use custom or pre-configured.
+    /// </summary>
     public required string QuickReplyType
     {
         get
@@ -81,6 +89,10 @@ public sealed record class TemplateButtonProps : JsonModel
         init { this._rawData.Set("text", value); }
     }
 
+    /// <summary>
+    /// An HTTP or HTTPS address. Static URLs have no variables. A dynamic URL ends
+    /// in its single variable placeholder.
+    /// </summary>
     public required string Url
     {
         get
@@ -91,6 +103,9 @@ public sealed record class TemplateButtonProps : JsonModel
         init { this._rawData.Set("url", value); }
     }
 
+    /// <summary>
+    /// For URL, use static or dynamic.
+    /// </summary>
     public required string UrlType
     {
         get

@@ -9,8 +9,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Conversations;
 
 /// <summary>
-/// Retrieves a paginated list of the messages in a single conversation (scoped to
-/// the authenticated customer), ordered by created date (most recent first).
+/// Lists the authenticated customer's messages in one conversation, newest first.
+/// Excludes WhatsApp Business app echoes and imported history.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

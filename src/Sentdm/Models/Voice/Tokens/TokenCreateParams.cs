@@ -15,6 +15,8 @@ namespace Sentdm.Models.Voice.Tokens;
 /// The identity is bound to the given number, or to your default app-call number
 /// when omitted, and calls placed by that identity are routed through the bound number.
 /// Minting again re-binds the identity, so an identity can move between numbers.
+/// Live tokens are never stored for replay. A retry can mint a new token. Sandbox
+/// responses can be replayed.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -65,8 +67,8 @@ public record class TokenCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

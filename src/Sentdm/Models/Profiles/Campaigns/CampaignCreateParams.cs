@@ -11,9 +11,8 @@ namespace Sentdm.Models.Profiles.Campaigns;
 
 /// <summary>
 /// **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-/// removed in a future release. It still behaves exactly as before, so nothing needs
-/// to change today — but new integrations should use `/v3/sender-profiles`, which
-/// models a profile's markets, compliance, brand, campaigns and billing explicitly.
+/// removed in a future release. New integrations should use `/v3/sender-profiles`,
+/// which models a profile's markets, compliance, brand, campaigns and billing explicitly.
 ///
 /// <para>Creates a new campaign scoped under the brand of the specified profile.
 /// Each campaign must include at least one use case with sample messages.</para>
@@ -47,8 +46,8 @@ public record class CampaignCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

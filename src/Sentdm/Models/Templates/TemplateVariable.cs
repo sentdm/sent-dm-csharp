@@ -24,6 +24,10 @@ public sealed record class TemplateVariable : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// For variable, supply variableType and a sample (optional for authentication
+    /// templates). For link, supply url. For media, supply mediaType.
+    /// </summary>
     public required TemplateVariableProps Props
     {
         get
@@ -35,7 +39,7 @@ public sealed record class TemplateVariable : JsonModel
     }
 
     /// <summary>
-    /// One of variable, link or media. Decides which Props fields are required.
+    /// Use variable, link or media. Each type requires different props.
     /// </summary>
     public required string Type
     {

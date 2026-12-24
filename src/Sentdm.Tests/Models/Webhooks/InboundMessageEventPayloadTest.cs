@@ -17,6 +17,13 @@ public class InboundMessageEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -43,6 +50,13 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
         string expectedCurrency = "currency";
+        FlowResponse expectedFlowResponse = new()
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
         List<InboundMedia> expectedMedia =
         [
             new()
@@ -68,6 +82,7 @@ public class InboundMessageEventPayloadTest : TestBase
         Assert.Equal(expectedAccountID, model.AccountID);
         Assert.Equal(expectedChannel, model.Channel);
         Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedFlowResponse, model.FlowResponse);
         Assert.NotNull(model.Media);
         Assert.Equal(expectedMedia.Count, model.Media.Count);
         for (int i = 0; i < expectedMedia.Count; i++)
@@ -96,6 +111,13 @@ public class InboundMessageEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -136,6 +158,13 @@ public class InboundMessageEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -169,6 +198,13 @@ public class InboundMessageEventPayloadTest : TestBase
         string expectedAccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedChannel = "channel";
         string expectedCurrency = "currency";
+        FlowResponse expectedFlowResponse = new()
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
         List<InboundMedia> expectedMedia =
         [
             new()
@@ -194,6 +230,7 @@ public class InboundMessageEventPayloadTest : TestBase
         Assert.Equal(expectedAccountID, deserialized.AccountID);
         Assert.Equal(expectedChannel, deserialized.Channel);
         Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(expectedFlowResponse, deserialized.FlowResponse);
         Assert.NotNull(deserialized.Media);
         Assert.Equal(expectedMedia.Count, deserialized.Media.Count);
         for (int i = 0; i < expectedMedia.Count; i++)
@@ -222,6 +259,13 @@ public class InboundMessageEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -254,6 +298,13 @@ public class InboundMessageEventPayloadTest : TestBase
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -292,6 +343,13 @@ public class InboundMessageEventPayloadTest : TestBase
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -321,6 +379,13 @@ public class InboundMessageEventPayloadTest : TestBase
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -366,6 +431,13 @@ public class InboundMessageEventPayloadTest : TestBase
             InboundNumber = "inbound_number",
             ReceivedAt = "received_at",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -410,6 +482,8 @@ public class InboundMessageEventPayloadTest : TestBase
 
         Assert.Null(model.Currency);
         Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.FlowResponse);
+        Assert.False(model.RawData.ContainsKey("flow_response"));
         Assert.Null(model.Media);
         Assert.False(model.RawData.ContainsKey("media"));
         Assert.Null(model.Price);
@@ -457,6 +531,7 @@ public class InboundMessageEventPayloadTest : TestBase
             UpdatedAt = "updated_at",
 
             Currency = null,
+            FlowResponse = null,
             Media = null,
             Price = null,
             Referral = null,
@@ -468,6 +543,8 @@ public class InboundMessageEventPayloadTest : TestBase
 
         Assert.Null(model.Currency);
         Assert.True(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.FlowResponse);
+        Assert.True(model.RawData.ContainsKey("flow_response"));
         Assert.Null(model.Media);
         Assert.True(model.RawData.ContainsKey("media"));
         Assert.Null(model.Price);
@@ -498,6 +575,7 @@ public class InboundMessageEventPayloadTest : TestBase
             UpdatedAt = "updated_at",
 
             Currency = null,
+            FlowResponse = null,
             Media = null,
             Price = null,
             Referral = null,
@@ -520,6 +598,13 @@ public class InboundMessageEventPayloadTest : TestBase
             AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Channel = "channel",
             Currency = "currency",
+            FlowResponse = new()
+            {
+                Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                FlowID = "flow_id",
+                InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
             Media =
             [
                 new()
@@ -542,6 +627,228 @@ public class InboundMessageEventPayloadTest : TestBase
         };
 
         InboundMessageEventPayload copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class FlowResponseTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
+        string expectedFlowID = "flow_id";
+        string expectedInReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+
+        Assert.NotNull(model.Answers);
+        Assert.True(JsonElement.DeepEquals(expectedAnswers, model.Answers.Value));
+        Assert.Equal(expectedFlowID, model.FlowID);
+        Assert.Equal(expectedInReplyTo, model.InReplyTo);
+        Assert.Equal(expectedTemplateID, model.TemplateID);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<FlowResponse>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedAnswers = JsonSerializer.Deserialize<JsonElement>("{}");
+        string expectedFlowID = "flow_id";
+        string expectedInReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+
+        Assert.NotNull(deserialized.Answers);
+        Assert.True(JsonElement.DeepEquals(expectedAnswers, deserialized.Answers.Value));
+        Assert.Equal(expectedFlowID, deserialized.FlowID);
+        Assert.Equal(expectedInReplyTo, deserialized.InReplyTo);
+        Assert.Equal(expectedTemplateID, deserialized.TemplateID);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new FlowResponse
+        {
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        Assert.Null(model.Answers);
+        Assert.False(model.RawData.ContainsKey("answers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new FlowResponse
+        {
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new FlowResponse
+        {
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+
+            // Null should be interpreted as omitted for these properties
+            Answers = null,
+        };
+
+        Assert.Null(model.Answers);
+        Assert.False(model.RawData.ContainsKey("answers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new FlowResponse
+        {
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+
+            // Null should be interpreted as omitted for these properties
+            Answers = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new FlowResponse { Answers = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        Assert.Null(model.FlowID);
+        Assert.False(model.RawData.ContainsKey("flow_id"));
+        Assert.Null(model.InReplyTo);
+        Assert.False(model.RawData.ContainsKey("in_reply_to"));
+        Assert.Null(model.TemplateID);
+        Assert.False(model.RawData.ContainsKey("template_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new FlowResponse { Answers = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+
+            FlowID = null,
+            InReplyTo = null,
+            TemplateID = null,
+        };
+
+        Assert.Null(model.FlowID);
+        Assert.True(model.RawData.ContainsKey("flow_id"));
+        Assert.Null(model.InReplyTo);
+        Assert.True(model.RawData.ContainsKey("in_reply_to"));
+        Assert.Null(model.TemplateID);
+        Assert.True(model.RawData.ContainsKey("template_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+
+            FlowID = null,
+            InReplyTo = null,
+            TemplateID = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new FlowResponse
+        {
+            Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+            FlowID = "flow_id",
+            InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        FlowResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }
