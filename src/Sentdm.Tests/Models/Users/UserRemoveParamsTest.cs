@@ -12,12 +12,12 @@ public class UserRemoveParamsTest : TestBase
         var parameters = new UserRemoveParams
         {
             UserID = "aa0e8400-e29b-41d4-a716-446655440005",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedUserID = "aa0e8400-e29b-41d4-a716-446655440005";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedUserID, parameters.UserID);
@@ -93,7 +93,7 @@ public class UserRemoveParamsTest : TestBase
         var parameters = new UserRemoveParams
         {
             UserID = "aa0e8400-e29b-41d4-a716-446655440005",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 

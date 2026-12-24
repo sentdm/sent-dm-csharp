@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 using Sentdm.Models.Messages;
 using Sentdm.Models.Webhooks;
 
@@ -26,16 +27,9 @@ public class MessageSendResponseTest : TestBase
                         To = "to",
                     },
                 ],
-                Status = "status",
+                Status = Status.Queued,
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
             },
             Meta = new()
             {
@@ -43,7 +37,14 @@ public class MessageSendResponseTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
+            Error = new()
+            {
+                Code = "code",
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                DocUrl = "doc_url",
+                Message = "message",
+            },
         };
 
         MessageSendResult expectedData = new()
@@ -58,16 +59,9 @@ public class MessageSendResponseTest : TestBase
                     To = "to",
                 },
             ],
-            Status = "status",
+            Status = Status.Queued,
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-        };
-        ErrorDetail expectedError = new()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-            DocUrl = "doc_url",
-            Message = "message",
         };
         ApiMeta expectedMeta = new()
         {
@@ -75,12 +69,19 @@ public class MessageSendResponseTest : TestBase
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Version = "version",
         };
-        bool expectedSuccess = true;
+        ApiEnum<bool, Success> expectedSuccess = Success.True;
+        ErrorDetail expectedError = new()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
 
         Assert.Equal(expectedData, model.Data);
-        Assert.Equal(expectedError, model.Error);
         Assert.Equal(expectedMeta, model.Meta);
         Assert.Equal(expectedSuccess, model.Success);
+        Assert.Equal(expectedError, model.Error);
     }
 
     [Fact]
@@ -100,16 +101,9 @@ public class MessageSendResponseTest : TestBase
                         To = "to",
                     },
                 ],
-                Status = "status",
+                Status = Status.Queued,
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
             },
             Meta = new()
             {
@@ -117,7 +111,14 @@ public class MessageSendResponseTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
+            Error = new()
+            {
+                Code = "code",
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                DocUrl = "doc_url",
+                Message = "message",
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -146,16 +147,9 @@ public class MessageSendResponseTest : TestBase
                         To = "to",
                     },
                 ],
-                Status = "status",
+                Status = Status.Queued,
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
             },
             Meta = new()
             {
@@ -163,7 +157,14 @@ public class MessageSendResponseTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
+            Error = new()
+            {
+                Code = "code",
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                DocUrl = "doc_url",
+                Message = "message",
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -185,16 +186,9 @@ public class MessageSendResponseTest : TestBase
                     To = "to",
                 },
             ],
-            Status = "status",
+            Status = Status.Queued,
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-        };
-        ErrorDetail expectedError = new()
-        {
-            Code = "code",
-            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-            DocUrl = "doc_url",
-            Message = "message",
         };
         ApiMeta expectedMeta = new()
         {
@@ -202,12 +196,19 @@ public class MessageSendResponseTest : TestBase
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Version = "version",
         };
-        bool expectedSuccess = true;
+        ApiEnum<bool, Success> expectedSuccess = Success.True;
+        ErrorDetail expectedError = new()
+        {
+            Code = "code",
+            Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+            DocUrl = "doc_url",
+            Message = "message",
+        };
 
         Assert.Equal(expectedData, deserialized.Data);
-        Assert.Equal(expectedError, deserialized.Error);
         Assert.Equal(expectedMeta, deserialized.Meta);
         Assert.Equal(expectedSuccess, deserialized.Success);
+        Assert.Equal(expectedError, deserialized.Error);
     }
 
     [Fact]
@@ -227,16 +228,9 @@ public class MessageSendResponseTest : TestBase
                         To = "to",
                     },
                 ],
-                Status = "status",
+                Status = Status.Queued,
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
             },
             Meta = new()
             {
@@ -244,33 +238,7 @@ public class MessageSendResponseTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new MessageSendResponse
-        {
-            Data = new()
-            {
-                Recipients =
-                [
-                    new()
-                    {
-                        Body = "body",
-                        Channel = "channel",
-                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        To = "to",
-                    },
-                ],
-                Status = "status",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateName = "template_name",
-            },
+            Success = Success.True,
             Error = new()
             {
                 Code = "code",
@@ -278,119 +246,6 @@ public class MessageSendResponseTest : TestBase
                 DocUrl = "doc_url",
                 Message = "message",
             },
-        };
-
-        Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
-        Assert.False(model.RawData.ContainsKey("success"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new MessageSendResponse
-        {
-            Data = new()
-            {
-                Recipients =
-                [
-                    new()
-                    {
-                        Body = "body",
-                        Channel = "channel",
-                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        To = "to",
-                    },
-                ],
-                Status = "status",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
-            },
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new MessageSendResponse
-        {
-            Data = new()
-            {
-                Recipients =
-                [
-                    new()
-                    {
-                        Body = "body",
-                        Channel = "channel",
-                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        To = "to",
-                    },
-                ],
-                Status = "status",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
-            },
-
-            // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
-        };
-
-        Assert.Null(model.Meta);
-        Assert.False(model.RawData.ContainsKey("meta"));
-        Assert.Null(model.Success);
-        Assert.False(model.RawData.ContainsKey("success"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new MessageSendResponse
-        {
-            Data = new()
-            {
-                Recipients =
-                [
-                    new()
-                    {
-                        Body = "body",
-                        Channel = "channel",
-                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                        To = "to",
-                    },
-                ],
-                Status = "status",
-                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
-            },
-
-            // Null should be interpreted as omitted for these properties
-            Meta = null,
-            Success = null,
         };
 
         model.Validate();
@@ -401,17 +256,31 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
+            Data = new()
+            {
+                Recipients =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Channel = "channel",
+                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        To = "to",
+                    },
+                ],
+                Status = Status.Queued,
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateName = "template_name",
+            },
             Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
         };
 
-        Assert.Null(model.Data);
-        Assert.False(model.RawData.ContainsKey("data"));
         Assert.Null(model.Error);
         Assert.False(model.RawData.ContainsKey("error"));
     }
@@ -421,13 +290,29 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
+            Data = new()
+            {
+                Recipients =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Channel = "channel",
+                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        To = "to",
+                    },
+                ],
+                Status = Status.Queued,
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateName = "template_name",
+            },
             Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
         };
 
         model.Validate();
@@ -438,20 +323,33 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
+            Data = new()
+            {
+                Recipients =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Channel = "channel",
+                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        To = "to",
+                    },
+                ],
+                Status = Status.Queued,
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateName = "template_name",
+            },
             Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
 
-            Data = null,
             Error = null,
         };
 
-        Assert.Null(model.Data);
-        Assert.True(model.RawData.ContainsKey("data"));
         Assert.Null(model.Error);
         Assert.True(model.RawData.ContainsKey("error"));
     }
@@ -461,15 +359,30 @@ public class MessageSendResponseTest : TestBase
     {
         var model = new MessageSendResponse
         {
+            Data = new()
+            {
+                Recipients =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Channel = "channel",
+                        MessageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        To = "to",
+                    },
+                ],
+                Status = Status.Queued,
+                TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                TemplateName = "template_name",
+            },
             Meta = new()
             {
                 RequestID = "request_id",
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
 
-            Data = null,
             Error = null,
         };
 
@@ -493,16 +406,9 @@ public class MessageSendResponseTest : TestBase
                         To = "to",
                     },
                 ],
-                Status = "status",
+                Status = Status.Queued,
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
-            },
-            Error = new()
-            {
-                Code = "code",
-                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
-                DocUrl = "doc_url",
-                Message = "message",
             },
             Meta = new()
             {
@@ -510,11 +416,74 @@ public class MessageSendResponseTest : TestBase
                 Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Version = "version",
             },
-            Success = true,
+            Success = Success.True,
+            Error = new()
+            {
+                Code = "code",
+                Details = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
+                DocUrl = "doc_url",
+                Message = "message",
+            },
         };
 
         MessageSendResponse copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SuccessTest : TestBase
+{
+    [Theory]
+    [InlineData(Success.True)]
+    public void Validation_Works(Success rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<bool, Success> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<bool, Success>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<SentInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(Success.True)]
+    public void SerializationRoundtrip_Works(Success rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<bool, Success> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<bool, Success>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<bool, Success>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<bool, Success>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
     }
 }

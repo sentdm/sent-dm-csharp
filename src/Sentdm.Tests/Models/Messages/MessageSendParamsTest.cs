@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
+using Sentdm.Core;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Messages;
 
@@ -13,26 +15,50 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
-            Channel = ["sms", "whatsapp"],
-            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            Body = new()
             {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
                 {
-                    "foo",
-                    [
-                        new()
-                        {
-                            Country = "country",
-                            From = ["string"],
-                            Strategy = "strategy",
-                        },
-                    ]
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
                 },
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
             },
-            MediaUrls = ["string"],
-            Sandbox = false,
-            ScheduledAt = null,
-            Subject = null,
-            Template = new()
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        Body expectedBody = new()
+        {
+            Sandbox = true,
+            Template = new Templates::UnionMember0()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "order_confirmation",
@@ -43,79 +69,32 @@ public class MessageSendParamsTest : TestBase
                 },
                 Slug = "slug",
             },
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
             Text = null,
             To = ["+14155551234", "+14155555678"],
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
-
-        List<string> expectedChannel = ["sms", "whatsapp"];
-        Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
-        {
-            {
-                "foo",
-                [
-                    new()
-                    {
-                        Country = "country",
-                        From = ["string"],
-                        Strategy = "strategy",
-                    },
-                ]
-            },
-        };
-        List<string> expectedMediaUrls = ["string"];
-        bool expectedSandbox = false;
-        TemplateRef expectedTemplate = new()
-        {
-            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-            Name = "order_confirmation",
-            Parameters = new Dictionary<string, string>()
-            {
-                { "name", "John Doe" },
-                { "order_id", "12345" },
-            },
-            Slug = "slug",
-        };
-        List<string> expectedTo = ["+14155551234", "+14155555678"];
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
-        Assert.NotNull(parameters.Channel);
-        Assert.Equal(expectedChannel.Count, parameters.Channel.Count);
-        for (int i = 0; i < expectedChannel.Count; i++)
-        {
-            Assert.Equal(expectedChannel[i], parameters.Channel[i]);
-        }
-        Assert.NotNull(parameters.Channels);
-        Assert.Equal(expectedChannels.Count, parameters.Channels.Count);
-        foreach (var item in expectedChannels)
-        {
-            Assert.True(parameters.Channels.TryGetValue(item.Key, out var value));
-
-            Assert.Equal(value.Count, parameters.Channels[item.Key].Count);
-            for (int i = 0; i < value.Count; i++)
-            {
-                Assert.Equal(value[i], parameters.Channels[item.Key][i]);
-            }
-        }
-        Assert.NotNull(parameters.MediaUrls);
-        Assert.Equal(expectedMediaUrls.Count, parameters.MediaUrls.Count);
-        for (int i = 0; i < expectedMediaUrls.Count; i++)
-        {
-            Assert.Equal(expectedMediaUrls[i], parameters.MediaUrls[i]);
-        }
-        Assert.Equal(expectedSandbox, parameters.Sandbox);
-        Assert.Null(parameters.ScheduledAt);
-        Assert.Null(parameters.Subject);
-        Assert.Equal(expectedTemplate, parameters.Template);
-        Assert.Null(parameters.Text);
-        Assert.NotNull(parameters.To);
-        Assert.Equal(expectedTo.Count, parameters.To.Count);
-        for (int i = 0; i < expectedTo.Count; i++)
-        {
-            Assert.Equal(expectedTo[i], parameters.To[i]);
-        }
+        Assert.Equal(expectedBody, parameters.Body);
         Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedXProfileID, parameters.XProfileID);
     }
@@ -125,42 +104,44 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
-            Channel = ["sms", "whatsapp"],
-            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            Body = new()
             {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
                 {
-                    "foo",
-                    [
-                        new()
-                        {
-                            Country = "country",
-                            From = ["string"],
-                            Strategy = "strategy",
-                        },
-                    ]
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
                 },
-            },
-            MediaUrls = ["string"],
-            ScheduledAt = null,
-            Subject = null,
-            Template = new()
-            {
-                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
-                Parameters = new Dictionary<string, string>()
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
                 {
-                    { "name", "John Doe" },
-                    { "order_id", "12345" },
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
                 },
-                Slug = "slug",
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
             },
-            Text = null,
         };
 
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.To);
-        Assert.False(parameters.RawBodyData.ContainsKey("to"));
         Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XProfileID);
@@ -172,48 +153,48 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
-            Channel = ["sms", "whatsapp"],
-            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            Body = new()
             {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
                 {
-                    "foo",
-                    [
-                        new()
-                        {
-                            Country = "country",
-                            From = ["string"],
-                            Strategy = "strategy",
-                        },
-                    ]
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
                 },
-            },
-            MediaUrls = ["string"],
-            ScheduledAt = null,
-            Subject = null,
-            Template = new()
-            {
-                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
-                Parameters = new Dictionary<string, string>()
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
                 {
-                    { "name", "John Doe" },
-                    { "order_id", "12345" },
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
                 },
-                Slug = "slug",
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
             },
-            Text = null,
 
             // Null should be interpreted as omitted for these properties
-            Sandbox = null,
-            To = null,
             IdempotencyKey = null,
             XProfileID = null,
         };
 
-        Assert.Null(parameters.Sandbox);
-        Assert.False(parameters.RawBodyData.ContainsKey("sandbox"));
-        Assert.Null(parameters.To);
-        Assert.False(parameters.RawBodyData.ContainsKey("to"));
         Assert.Null(parameters.IdempotencyKey);
         Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XProfileID);
@@ -221,71 +202,47 @@ public class MessageSendParamsTest : TestBase
     }
 
     [Fact]
-    public void OptionalNullableParamsUnsetAreNotSet_Works()
-    {
-        var parameters = new MessageSendParams
-        {
-            Sandbox = false,
-            To = ["+14155551234", "+14155555678"],
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        };
-
-        Assert.Null(parameters.Channel);
-        Assert.False(parameters.RawBodyData.ContainsKey("channel"));
-        Assert.Null(parameters.Channels);
-        Assert.False(parameters.RawBodyData.ContainsKey("channels"));
-        Assert.Null(parameters.MediaUrls);
-        Assert.False(parameters.RawBodyData.ContainsKey("media_urls"));
-        Assert.Null(parameters.ScheduledAt);
-        Assert.False(parameters.RawBodyData.ContainsKey("scheduled_at"));
-        Assert.Null(parameters.Subject);
-        Assert.False(parameters.RawBodyData.ContainsKey("subject"));
-        Assert.Null(parameters.Template);
-        Assert.False(parameters.RawBodyData.ContainsKey("template"));
-        Assert.Null(parameters.Text);
-        Assert.False(parameters.RawBodyData.ContainsKey("text"));
-    }
-
-    [Fact]
-    public void OptionalNullableParamsSetToNullAreSetToNull_Works()
-    {
-        var parameters = new MessageSendParams
-        {
-            Sandbox = false,
-            To = ["+14155551234", "+14155555678"],
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-
-            Channel = null,
-            Channels = null,
-            MediaUrls = null,
-            ScheduledAt = null,
-            Subject = null,
-            Template = null,
-            Text = null,
-        };
-
-        Assert.Null(parameters.Channel);
-        Assert.True(parameters.RawBodyData.ContainsKey("channel"));
-        Assert.Null(parameters.Channels);
-        Assert.True(parameters.RawBodyData.ContainsKey("channels"));
-        Assert.Null(parameters.MediaUrls);
-        Assert.True(parameters.RawBodyData.ContainsKey("media_urls"));
-        Assert.Null(parameters.ScheduledAt);
-        Assert.True(parameters.RawBodyData.ContainsKey("scheduled_at"));
-        Assert.Null(parameters.Subject);
-        Assert.True(parameters.RawBodyData.ContainsKey("subject"));
-        Assert.Null(parameters.Template);
-        Assert.True(parameters.RawBodyData.ContainsKey("template"));
-        Assert.Null(parameters.Text);
-        Assert.True(parameters.RawBodyData.ContainsKey("text"));
-    }
-
-    [Fact]
     public void Url_Works()
     {
-        MessageSendParams parameters = new();
+        MessageSendParams parameters = new()
+        {
+            Body = new()
+            {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            },
+        };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
@@ -298,6 +255,42 @@ public class MessageSendParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         MessageSendParams parameters = new()
         {
+            Body = new()
+            {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            },
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
@@ -316,6 +309,61 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
+            Body = new()
+            {
+                Sandbox = true,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            },
+            IdempotencyKey = "req_abc123_retry1",
+            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        };
+
+        MessageSendParams copied = new(parameters);
+
+        Assert.Equal(parameters, copied);
+    }
+}
+
+public class BodyTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            AgentID = null,
             Channel = ["sms", "whatsapp"],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
@@ -325,17 +373,16 @@ public class MessageSendParamsTest : TestBase
                         new()
                         {
                             Country = "country",
-                            From = ["string"],
+                            From = ["S?oC\"5\"7pRt9"],
                             Strategy = "strategy",
                         },
                     ]
                 },
             },
             MediaUrls = ["string"],
-            Sandbox = false,
             ScheduledAt = null,
             Subject = null,
-            Template = new()
+            Template = new Templates::UnionMember0()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
                 Name = "order_confirmation",
@@ -348,12 +395,1386 @@ public class MessageSendParamsTest : TestBase
             },
             Text = null,
             To = ["+14155551234", "+14155555678"],
-            IdempotencyKey = "req_abc123_retry1",
-            XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        MessageSendParams copied = new(parameters);
+        bool expectedSandbox = true;
+        List<string> expectedChannel = ["sms", "whatsapp"];
+        Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
+        {
+            {
+                "foo",
+                [
+                    new()
+                    {
+                        Country = "country",
+                        From = ["S?oC\"5\"7pRt9"],
+                        Strategy = "strategy",
+                    },
+                ]
+            },
+        };
+        List<string> expectedMediaUrls = ["string"];
+        Templates::TemplateRef expectedTemplate = new Templates::UnionMember0()
+        {
+            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+            Name = "order_confirmation",
+            Parameters = new Dictionary<string, string>()
+            {
+                { "name", "John Doe" },
+                { "order_id", "12345" },
+            },
+            Slug = "slug",
+        };
+        List<string> expectedTo = ["+14155551234", "+14155555678"];
 
-        Assert.Equal(parameters, copied);
+        Assert.Equal(expectedSandbox, model.Sandbox);
+        Assert.Null(model.AgentID);
+        Assert.NotNull(model.Channel);
+        Assert.Equal(expectedChannel.Count, model.Channel.Count);
+        for (int i = 0; i < expectedChannel.Count; i++)
+        {
+            Assert.Equal(expectedChannel[i], model.Channel[i]);
+        }
+        Assert.NotNull(model.Channels);
+        Assert.Equal(expectedChannels.Count, model.Channels.Count);
+        foreach (var item in expectedChannels)
+        {
+            Assert.True(model.Channels.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, model.Channels[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], model.Channels[item.Key][i]);
+            }
+        }
+        Assert.NotNull(model.MediaUrls);
+        Assert.Equal(expectedMediaUrls.Count, model.MediaUrls.Count);
+        for (int i = 0; i < expectedMediaUrls.Count; i++)
+        {
+            Assert.Equal(expectedMediaUrls[i], model.MediaUrls[i]);
+        }
+        Assert.Null(model.ScheduledAt);
+        Assert.Null(model.Subject);
+        Assert.Equal(expectedTemplate, model.Template);
+        Assert.Null(model.Text);
+        Assert.NotNull(model.To);
+        Assert.Equal(expectedTo.Count, model.To.Count);
+        for (int i = 0; i < expectedTo.Count; i++)
+        {
+            Assert.Equal(expectedTo[i], model.To[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            Text = null,
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Body>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            Text = null,
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Body>(element, ModelBase.SerializerOptions);
+        Assert.NotNull(deserialized);
+
+        bool expectedSandbox = true;
+        List<string> expectedChannel = ["sms", "whatsapp"];
+        Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
+        {
+            {
+                "foo",
+                [
+                    new()
+                    {
+                        Country = "country",
+                        From = ["S?oC\"5\"7pRt9"],
+                        Strategy = "strategy",
+                    },
+                ]
+            },
+        };
+        List<string> expectedMediaUrls = ["string"];
+        Templates::TemplateRef expectedTemplate = new Templates::UnionMember0()
+        {
+            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+            Name = "order_confirmation",
+            Parameters = new Dictionary<string, string>()
+            {
+                { "name", "John Doe" },
+                { "order_id", "12345" },
+            },
+            Slug = "slug",
+        };
+        List<string> expectedTo = ["+14155551234", "+14155555678"];
+
+        Assert.Equal(expectedSandbox, deserialized.Sandbox);
+        Assert.Null(deserialized.AgentID);
+        Assert.NotNull(deserialized.Channel);
+        Assert.Equal(expectedChannel.Count, deserialized.Channel.Count);
+        for (int i = 0; i < expectedChannel.Count; i++)
+        {
+            Assert.Equal(expectedChannel[i], deserialized.Channel[i]);
+        }
+        Assert.NotNull(deserialized.Channels);
+        Assert.Equal(expectedChannels.Count, deserialized.Channels.Count);
+        foreach (var item in expectedChannels)
+        {
+            Assert.True(deserialized.Channels.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, deserialized.Channels[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], deserialized.Channels[item.Key][i]);
+            }
+        }
+        Assert.NotNull(deserialized.MediaUrls);
+        Assert.Equal(expectedMediaUrls.Count, deserialized.MediaUrls.Count);
+        for (int i = 0; i < expectedMediaUrls.Count; i++)
+        {
+            Assert.Equal(expectedMediaUrls[i], deserialized.MediaUrls[i]);
+        }
+        Assert.Null(deserialized.ScheduledAt);
+        Assert.Null(deserialized.Subject);
+        Assert.Equal(expectedTemplate, deserialized.Template);
+        Assert.Null(deserialized.Text);
+        Assert.NotNull(deserialized.To);
+        Assert.Equal(expectedTo.Count, deserialized.To.Count);
+        for (int i = 0; i < expectedTo.Count; i++)
+        {
+            Assert.Equal(expectedTo[i], deserialized.To[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            Text = null,
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Body
+        {
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+        };
+
+        Assert.Null(model.Sandbox);
+        Assert.False(model.RawData.ContainsKey("sandbox"));
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+        Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("to"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Body
+        {
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Body
+        {
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+
+            // Null should be interpreted as omitted for these properties
+            Sandbox = null,
+            Template = null,
+            To = null,
+        };
+
+        Assert.Null(model.Sandbox);
+        Assert.False(model.RawData.ContainsKey("sandbox"));
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+        Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("to"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Body
+        {
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+
+            // Null should be interpreted as omitted for these properties
+            Sandbox = null,
+            Template = null,
+            To = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        Assert.Null(model.AgentID);
+        Assert.False(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Channels);
+        Assert.False(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.MediaUrls);
+        Assert.False(model.RawData.ContainsKey("media_urls"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Subject);
+        Assert.False(model.RawData.ContainsKey("subject"));
+        Assert.Null(model.Text);
+        Assert.False(model.RawData.ContainsKey("text"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            To = ["+14155551234", "+14155555678"],
+
+            AgentID = null,
+            Channel = null,
+            Channels = null,
+            MediaUrls = null,
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+        };
+
+        Assert.Null(model.AgentID);
+        Assert.True(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Channel);
+        Assert.True(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Channels);
+        Assert.True(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.MediaUrls);
+        Assert.True(model.RawData.ContainsKey("media_urls"));
+        Assert.Null(model.ScheduledAt);
+        Assert.True(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Subject);
+        Assert.True(model.RawData.ContainsKey("subject"));
+        Assert.Null(model.Text);
+        Assert.True(model.RawData.ContainsKey("text"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            To = ["+14155551234", "+14155555678"],
+
+            AgentID = null,
+            Channel = null,
+            Channels = null,
+            MediaUrls = null,
+            ScheduledAt = null,
+            Subject = null,
+            Text = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Body
+        {
+            Sandbox = true,
+            AgentID = null,
+            Channel = ["sms", "whatsapp"],
+            Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+            {
+                {
+                    "foo",
+                    [
+                        new()
+                        {
+                            Country = "country",
+                            From = ["S?oC\"5\"7pRt9"],
+                            Strategy = "strategy",
+                        },
+                    ]
+                },
+            },
+            MediaUrls = ["string"],
+            ScheduledAt = null,
+            Subject = null,
+            Template = new Templates::UnionMember0()
+            {
+                ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                Name = "order_confirmation",
+                Parameters = new Dictionary<string, string>()
+                {
+                    { "name", "John Doe" },
+                    { "order_id", "12345" },
+                },
+                Slug = "slug",
+            },
+            Text = null,
+            To = ["+14155551234", "+14155555678"],
+        };
+
+        Body copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class IntersectionMember1Test : TestBase
+{
+    [Fact]
+    public void TextValidationWorks()
+    {
+        IntersectionMember1 value = new Text("P");
+        value.Validate();
+    }
+
+    [Fact]
+    public void TemplateValidationWorks()
+    {
+        IntersectionMember1 value = new Template(JsonSerializer.Deserialize<JsonElement>("{}"));
+        value.Validate();
+    }
+
+    [Fact]
+    public void TextSerializationRoundtripWorks()
+    {
+        IntersectionMember1 value = new Text("P");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<IntersectionMember1>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TemplateSerializationRoundtripWorks()
+    {
+        IntersectionMember1 value = new Template(JsonSerializer.Deserialize<JsonElement>("{}"));
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<IntersectionMember1>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TextTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Text { TextValue = "P" };
+
+        string expectedTextValue = "P";
+
+        Assert.Equal(expectedTextValue, model.TextValue);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Text { TextValue = "P" };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Text>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Text { TextValue = "P" };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Text>(element, ModelBase.SerializerOptions);
+        Assert.NotNull(deserialized);
+
+        string expectedTextValue = "P";
+
+        Assert.Equal(expectedTextValue, deserialized.TextValue);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Text { TextValue = "P" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Text { TextValue = "P" };
+
+        Text copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TemplateTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Template { TemplateValue = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        JsonElement expectedTemplateValue = JsonSerializer.Deserialize<JsonElement>("{}");
+
+        Assert.True(JsonElement.DeepEquals(expectedTemplateValue, model.TemplateValue));
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Template { TemplateValue = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Template>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Template { TemplateValue = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Template>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedTemplateValue = JsonSerializer.Deserialize<JsonElement>("{}");
+
+        Assert.True(JsonElement.DeepEquals(expectedTemplateValue, deserialized.TemplateValue));
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Template { TemplateValue = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Template { TemplateValue = JsonSerializer.Deserialize<JsonElement>("{}") };
+
+        Template copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestPropertiesTest
+    : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        List<string> expectedChannel = ["sms", "whatsapp"];
+        Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
+        {
+            {
+                "foo",
+                [
+                    new()
+                    {
+                        Country = "country",
+                        From = ["S?oC\"5\"7pRt9"],
+                        Strategy = "strategy",
+                    },
+                ]
+            },
+        };
+        List<string> expectedMediaUrls = ["string"];
+        Templates::TemplateRef expectedTemplate = new Templates::UnionMember0()
+        {
+            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+            Name = "order_confirmation",
+            Parameters = new Dictionary<string, string>()
+            {
+                { "name", "John Doe" },
+                { "order_id", "12345" },
+            },
+            Slug = "slug",
+        };
+        List<string> expectedTo = ["+14155551234", "+14155555678"];
+
+        Assert.Null(model.AgentID);
+        Assert.NotNull(model.Channel);
+        Assert.Equal(expectedChannel.Count, model.Channel.Count);
+        for (int i = 0; i < expectedChannel.Count; i++)
+        {
+            Assert.Equal(expectedChannel[i], model.Channel[i]);
+        }
+        Assert.NotNull(model.Channels);
+        Assert.Equal(expectedChannels.Count, model.Channels.Count);
+        foreach (var item in expectedChannels)
+        {
+            Assert.True(model.Channels.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, model.Channels[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], model.Channels[item.Key][i]);
+            }
+        }
+        Assert.NotNull(model.MediaUrls);
+        Assert.Equal(expectedMediaUrls.Count, model.MediaUrls.Count);
+        for (int i = 0; i < expectedMediaUrls.Count; i++)
+        {
+            Assert.Equal(expectedMediaUrls[i], model.MediaUrls[i]);
+        }
+        Assert.Null(model.ScheduledAt);
+        Assert.Null(model.Subject);
+        Assert.Equal(expectedTemplate, model.Template);
+        Assert.Null(model.Text);
+        Assert.NotNull(model.To);
+        Assert.Equal(expectedTo.Count, model.To.Count);
+        for (int i = 0; i < expectedTo.Count; i++)
+        {
+            Assert.Equal(expectedTo[i], model.To[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        List<string> expectedChannel = ["sms", "whatsapp"];
+        Dictionary<string, List<MessageChannelOptions>> expectedChannels = new()
+        {
+            {
+                "foo",
+                [
+                    new()
+                    {
+                        Country = "country",
+                        From = ["S?oC\"5\"7pRt9"],
+                        Strategy = "strategy",
+                    },
+                ]
+            },
+        };
+        List<string> expectedMediaUrls = ["string"];
+        Templates::TemplateRef expectedTemplate = new Templates::UnionMember0()
+        {
+            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+            Name = "order_confirmation",
+            Parameters = new Dictionary<string, string>()
+            {
+                { "name", "John Doe" },
+                { "order_id", "12345" },
+            },
+            Slug = "slug",
+        };
+        List<string> expectedTo = ["+14155551234", "+14155555678"];
+
+        Assert.Null(deserialized.AgentID);
+        Assert.NotNull(deserialized.Channel);
+        Assert.Equal(expectedChannel.Count, deserialized.Channel.Count);
+        for (int i = 0; i < expectedChannel.Count; i++)
+        {
+            Assert.Equal(expectedChannel[i], deserialized.Channel[i]);
+        }
+        Assert.NotNull(deserialized.Channels);
+        Assert.Equal(expectedChannels.Count, deserialized.Channels.Count);
+        foreach (var item in expectedChannels)
+        {
+            Assert.True(deserialized.Channels.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, deserialized.Channels[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], deserialized.Channels[item.Key][i]);
+            }
+        }
+        Assert.NotNull(deserialized.MediaUrls);
+        Assert.Equal(expectedMediaUrls.Count, deserialized.MediaUrls.Count);
+        for (int i = 0; i < expectedMediaUrls.Count; i++)
+        {
+            Assert.Equal(expectedMediaUrls[i], deserialized.MediaUrls[i]);
+        }
+        Assert.Null(deserialized.ScheduledAt);
+        Assert.Null(deserialized.Subject);
+        Assert.Equal(expectedTemplate, deserialized.Template);
+        Assert.Null(deserialized.Text);
+        Assert.NotNull(deserialized.To);
+        Assert.Equal(expectedTo.Count, deserialized.To.Count);
+        for (int i = 0; i < expectedTo.Count; i++)
+        {
+            Assert.Equal(expectedTo[i], deserialized.To[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+            };
+
+        Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("to"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+
+                // Null should be interpreted as omitted for these properties
+                To = null,
+            };
+
+        Assert.Null(model.To);
+        Assert.False(model.RawData.ContainsKey("to"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+
+                // Null should be interpreted as omitted for these properties
+                To = null,
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        Assert.Null(model.AgentID);
+        Assert.False(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Channel);
+        Assert.False(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Channels);
+        Assert.False(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.MediaUrls);
+        Assert.False(model.RawData.ContainsKey("media_urls"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Subject);
+        Assert.False(model.RawData.ContainsKey("subject"));
+        Assert.Null(model.Template);
+        Assert.False(model.RawData.ContainsKey("template"));
+        Assert.Null(model.Text);
+        Assert.False(model.RawData.ContainsKey("text"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                To = ["+14155551234", "+14155555678"],
+
+                AgentID = null,
+                Channel = null,
+                Channels = null,
+                MediaUrls = null,
+                ScheduledAt = null,
+                Subject = null,
+                Template = null,
+                Text = null,
+            };
+
+        Assert.Null(model.AgentID);
+        Assert.True(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.Channel);
+        Assert.True(model.RawData.ContainsKey("channel"));
+        Assert.Null(model.Channels);
+        Assert.True(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.MediaUrls);
+        Assert.True(model.RawData.ContainsKey("media_urls"));
+        Assert.Null(model.ScheduledAt);
+        Assert.True(model.RawData.ContainsKey("scheduled_at"));
+        Assert.Null(model.Subject);
+        Assert.True(model.RawData.ContainsKey("subject"));
+        Assert.Null(model.Template);
+        Assert.True(model.RawData.ContainsKey("template"));
+        Assert.Null(model.Text);
+        Assert.True(model.RawData.ContainsKey("text"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                To = ["+14155551234", "+14155555678"],
+
+                AgentID = null,
+                Channel = null,
+                Channels = null,
+                MediaUrls = null,
+                ScheduledAt = null,
+                Subject = null,
+                Template = null,
+                Text = null,
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties
+            {
+                AgentID = null,
+                Channel = ["sms", "whatsapp"],
+                Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
+                {
+                    {
+                        "foo",
+                        [
+                            new()
+                            {
+                                Country = "country",
+                                From = ["S?oC\"5\"7pRt9"],
+                                Strategy = "strategy",
+                            },
+                        ]
+                    },
+                },
+                MediaUrls = ["string"],
+                ScheduledAt = null,
+                Subject = null,
+                Template = new Templates::UnionMember0()
+                {
+                    ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+                    Name = "order_confirmation",
+                    Parameters = new Dictionary<string, string>()
+                    {
+                        { "name", "John Doe" },
+                        { "order_id", "12345" },
+                    },
+                    Slug = "slug",
+                },
+                Text = null,
+                To = ["+14155551234", "+14155555678"],
+            };
+
+        SentDmServicesEndpointsCustomerApIv3MessagesRequestsSendMessageV3RequestProperties copied =
+            new(model);
+
+        Assert.Equal(model, copied);
     }
 }
