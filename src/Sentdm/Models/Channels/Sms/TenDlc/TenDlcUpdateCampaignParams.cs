@@ -52,7 +52,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     /// What this programme sends. TCR description: what recipients will get and why,
     /// in a sentence. The only one of these TCR takes verbatim as a description
     /// of the programme, which is why it is asked for rather than derived from the
-    /// customer's name. Required when `compliance.campaign.inherit != true`.
+    /// customer's name.
     /// </summary>
     public string? Description
     {
@@ -73,8 +73,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
     /// </summary>
     public string? HelpKeywords
     {
@@ -95,8 +94,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
     /// </summary>
     public string? HelpMessage
     {
@@ -120,7 +118,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     /// Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under
     /// 40 characters is refused, and carriers reject vague descriptions — say where
     /// opt-in happens, that the box is unchecked by default, and that consent is
-    /// not a condition of purchase. Required when `compliance.campaign.inherit != true`.
+    /// not a condition of purchase.
     /// </summary>
     public string? MessageFlow
     {
@@ -141,8 +139,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
     /// </summary>
     public string? OptInKeywords
     {
@@ -164,8 +161,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-in confirmation. TCR optinMessage. Should state message frequency and
-    /// that rates may apply. Its presence is what sets subscriberOptin. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// that rates may apply. Its presence is what sets subscriberOptin.
     /// </summary>
     public string? OptInMessage
     {
@@ -187,8 +183,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required
-    /// when `compliance.campaign.inherit != true`.
+    /// UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
     /// </summary>
     public string? OptOutKeywords
     {
@@ -210,7 +205,6 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Opt-out confirmation. TCR optoutMessage. Its presence is what sets subscriberOptout.
-    /// Required when `compliance.campaign.inherit != true`.
     /// </summary>
     public string? OptOutMessage
     {
@@ -231,8 +225,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Privacy policy URL. TCR privacyPolicyLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Privacy policy URL. TCR privacyPolicyLink.
     /// </summary>
     public string? PrivacyPolicyLink
     {
@@ -253,8 +246,8 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {
@@ -275,8 +268,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Terms and conditions URL. TCR termsAndConditionsLink. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// Terms and conditions URL. TCR termsAndConditionsLink.
     /// </summary>
     public string? TermsAndConditionsLink
     {
@@ -298,8 +290,7 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
 
     /// <summary>
     /// Use cases. What the campaign sends, and an example of each. One to five entries;
-    /// how they register is decided by volume, never declared. Required when `compliance.campaign.inherit
-    /// != true`.
+    /// how they register is decided by volume, never declared.
     /// </summary>
     public IReadOnlyList<TenDlcCampaignUseCase>? UseCases
     {
@@ -325,12 +316,11 @@ public record class TenDlcUpdateCampaignParams : ParamsBase
     }
 
     /// <summary>
-    /// Expected monthly volume. Required whenever the campaign's fields are written.
-    /// A whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-    /// and which fee tier applies: below the low-volume threshold it registers as
-    /// LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-    /// it registers the campaign at the higher-fee standard tier. Required when
-    /// `compliance.campaign.inherit != true`, whenever its block is written.
+    /// Expected monthly volume. Required when submitting a campaign. Omit on a partial
+    /// update to keep the stored value. A whole number of messages, e.g. 1000 or
+    /// 10000. Decides how the campaign registers and which fee tier applies: below
+    /// the low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above
+    /// it as a single use case or MIXED.
     /// </summary>
     public string? Volume
     {

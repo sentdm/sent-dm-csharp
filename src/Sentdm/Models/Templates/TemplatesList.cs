@@ -39,12 +39,12 @@ public sealed record class TemplatesList : JsonModel
     /// <summary>
     /// The templates on this page.
     /// </summary>
-    public IReadOnlyList<Template>? Templates
+    public IReadOnlyList<TemplateTemplate>? Templates
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Template>>("templates");
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateTemplate>>("templates");
         }
         init
         {
@@ -53,7 +53,7 @@ public sealed record class TemplatesList : JsonModel
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<Template>?>(
+            this._rawData.Set<ImmutableArray<TemplateTemplate>?>(
                 "templates",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );

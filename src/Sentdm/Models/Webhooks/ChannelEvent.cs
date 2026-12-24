@@ -59,7 +59,7 @@ public sealed record class ChannelEvent : JsonModel
     /// status; a market does. Country, NumberType and SenderValue name which one,
     /// so a customer terminating only to Kosovo never receives an event about US
     /// 10DLC.              Status is the stable half of the contract. It is the
-    /// same four-value set GET /v3/channels publishes, computed through the same
+    /// same five-value set GET /v3/channels publishes, computed through the same
     /// code, so an event and a read of the same market cannot disagree. A subscriber
     /// that reads nothing but the status and the subject fields is a correct subscriber.
     /// The sub-type on the envelope names the specific milestone and is additive
@@ -80,7 +80,9 @@ public sealed record class ChannelEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Groups every delivery that came from one action, so a subscriber can batch
+    /// without the feed having to send an aggregate event that averages several states.
+    /// Omitted on families that do not set it.
     /// </summary>
     public string? RequestID
     {

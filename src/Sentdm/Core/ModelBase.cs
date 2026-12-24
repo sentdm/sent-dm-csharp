@@ -4,6 +4,7 @@ using Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Sms.TenDlc;
 using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
+using Sentdm.Models.Templates;
 using Rcs = Sentdm.Models.Channels.Rcs;
 using Sms = Sentdm.Models.Channels.Sms;
 using Voice = Sentdm.Models.Channels.Voice;
@@ -28,6 +29,174 @@ public abstract record class ModelBase
         Converters =
         {
             new FrozenDictionaryConverterFactory(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageStlVersion>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageAuthMethod>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageAuthDelivery>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageButtonType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageButtonOpen>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageButtonSize>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardButtonType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardButtonOpen>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardButtonSize>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardLayoutMediaHeight>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardLayoutOrientation>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCardMediaType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCarouselCardButtonType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCarouselCardButtonOpen>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCarouselCardButtonSize>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCarouselCardMediaType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageCarouselWidth>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageFormat>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageMediaType>(),
+            new ApiEnumConverter<string, ChannelDefinitionStlMessageTemplateCategory>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageStlVersion>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageAuthMethod>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageAuthDelivery>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageButtonType>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageButtonOpen>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageButtonSize>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageCardButtonType>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageCardButtonOpen>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageCardButtonSize>(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCardLayoutMediaHeight
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCardLayoutOrientation
+            >(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageCardMediaType>(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCarouselCardButtonType
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCarouselCardButtonOpen
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCarouselCardButtonSize
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateTemplateDefinitionStlMessageCarouselCardMediaType
+            >(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageCarouselWidth>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageFormat>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageMediaType>(),
+            new ApiEnumConverter<string, TemplateTemplateDefinitionStlMessageTemplateCategory>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageStlVersion>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageAuthMethod>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageAuthDelivery>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageButtonType>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageButtonOpen>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageButtonSize>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardButtonType>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardButtonOpen>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardButtonSize>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardLayoutMediaHeight>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardLayoutOrientation>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCardMediaType>(),
+            new ApiEnumConverter<
+                string,
+                PendingChannelDefinitionStlMessageCarouselCardButtonType
+            >(),
+            new ApiEnumConverter<
+                string,
+                PendingChannelDefinitionStlMessageCarouselCardButtonOpen
+            >(),
+            new ApiEnumConverter<
+                string,
+                PendingChannelDefinitionStlMessageCarouselCardButtonSize
+            >(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCarouselCardMediaType>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageCarouselWidth>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageFormat>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageMediaType>(),
+            new ApiEnumConverter<string, PendingChannelDefinitionStlMessageTemplateCategory>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageStlVersion>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageAuthMethod>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageAuthDelivery>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageButtonType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageButtonOpen>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageButtonSize>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardButtonType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardButtonOpen>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardButtonSize>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardLayoutMediaHeight>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardLayoutOrientation>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCardMediaType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCarouselCardButtonType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCarouselCardButtonOpen>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCarouselCardButtonSize>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCarouselCardMediaType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageCarouselWidth>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageFormat>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageMediaType>(),
+            new ApiEnumConverter<string, PendingDefinitionStlMessageTemplateCategory>(),
+            new ApiEnumConverter<string, StlVersion>(),
+            new ApiEnumConverter<string, Method>(),
+            new ApiEnumConverter<string, Delivery>(),
+            new ApiEnumConverter<string, Type>(),
+            new ApiEnumConverter<string, Open>(),
+            new ApiEnumConverter<string, Size>(),
+            new ApiEnumConverter<string, CardButtonType>(),
+            new ApiEnumConverter<string, CardButtonOpen>(),
+            new ApiEnumConverter<string, CardButtonSize>(),
+            new ApiEnumConverter<string, MediaHeight>(),
+            new ApiEnumConverter<string, Orientation>(),
+            new ApiEnumConverter<string, MediaType>(),
+            new ApiEnumConverter<string, CarouselCardButtonType>(),
+            new ApiEnumConverter<string, CarouselCardButtonOpen>(),
+            new ApiEnumConverter<string, CarouselCardButtonSize>(),
+            new ApiEnumConverter<string, CarouselCardMediaType>(),
+            new ApiEnumConverter<string, Width>(),
+            new ApiEnumConverter<string, Format>(),
+            new ApiEnumConverter<string, StlMessageMediaType>(),
+            new ApiEnumConverter<string, Category>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageStlVersion>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageAuthMethod>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageAuthDelivery>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageButtonType>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageButtonOpen>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageButtonSize>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageCardButtonType>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageCardButtonOpen>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageCardButtonSize>(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCardLayoutMediaHeight
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCardLayoutOrientation
+            >(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageCardMediaType>(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCarouselCardButtonType
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCarouselCardButtonOpen
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCarouselCardButtonSize
+            >(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageCarouselCardMediaType
+            >(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageCarouselWidth>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageFormat>(),
+            new ApiEnumConverter<string, TemplateUpdateParamsDefinitionStlMessageMediaType>(),
+            new ApiEnumConverter<
+                string,
+                TemplateUpdateParamsDefinitionStlMessageTemplateCategory
+            >(),
             new ApiEnumConverter<string, EntityType>(),
             new ApiEnumConverter<string, TcrBrandIdentityStatus>(),
             new ApiEnumConverter<string, TcrBrandRelationship>(),

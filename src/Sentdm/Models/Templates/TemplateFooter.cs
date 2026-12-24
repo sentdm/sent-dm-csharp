@@ -15,7 +15,7 @@ namespace Sentdm.Models.Templates;
 public sealed record class TemplateFooter : JsonModel
 {
     /// <summary>
-    /// The footer template text with optional variable placeholders
+    /// Nonblank literal footer text. Placeholders are rejected.
     /// </summary>
     public required string Template
     {
@@ -41,7 +41,7 @@ public sealed record class TemplateFooter : JsonModel
     }
 
     /// <summary>
-    /// List of variables used in the footer template
+    /// Footer text cannot contain variables. Omit this list or leave it empty.
     /// </summary>
     public IReadOnlyList<TemplateVariable>? Variables
     {
