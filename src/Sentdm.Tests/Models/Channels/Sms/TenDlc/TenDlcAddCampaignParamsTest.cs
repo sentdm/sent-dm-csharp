@@ -38,7 +38,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
             ],
             Volume = "volume",
             IdempotencyKey = "req_abc123_retry1",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -69,7 +69,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
         ];
         string expectedVolume = "volume";
         string expectedIdempotencyKey = "req_abc123_retry1";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedDescription, parameters.Description);
@@ -288,7 +288,7 @@ public class TenDlcAddCampaignParamsTest : TestBase
             ],
             Volume = "volume",
             IdempotencyKey = "req_abc123_retry1",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 

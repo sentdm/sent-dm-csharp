@@ -126,13 +126,14 @@ namespace Sentdm.Models.SenderProfiles;
 ///
 /// <para>A pre-registration market has no `brand` and no `campaign` — those are
 /// asked for only where a regime registers one — so its `compliance` carries nothing
-/// at all, and the documents are the request:</para>
+/// at all, and the documents are the request. Use synthetic files. The example simulates
+/// creation. Only set sandbox to false after approving a live registration.</para>
 ///
 /// <para>```bash curl -X POST https://api.sent.dm/v3/sender-profiles \   -H 'x-api-key:
-/// YOUR_SECRET_TOKEN' \   -F 'profile={         "name": "Example Retail",
-///  "short_name": "EXAMPLE",         "channels": {           "sms": {
-///  "country": "XK",             "number_type": "ALPHANUMERIC",             "sender_value":
-/// "EXAMPLE"           }         }       }' \   -F 'business_registration=@registration.pdf'
+/// YOUR_SECRET_TOKEN' \   -F 'profile={         "sandbox": true,         "name":
+/// "Example Retail",         "short_name": "EXAMPLE",         "channels": {
+///      "sms": {             "country": "XK",             "number_type": "ALPHANUMERIC",
+///             "sender_value": "EXAMPLE"           }         }       }' \   -F 'business_registration=@registration.pdf'
 /// \   -F 'letter_of_authorization=@loa.pdf' ```</para>
 ///
 /// <para>`business_registration` and `letter_of_authorization` are illustrative.

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -5,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
 
 namespace Sentdm.Models.Messages;
 
@@ -22,23 +24,18 @@ namespace Sentdm.Models.Messages;
 [JsonConverter(typeof(JsonModelConverter<MessageSendResult, MessageSendResultFromRaw>))]
 public sealed record class MessageSendResult : JsonModel
 {
-    public IReadOnlyList<MessageRecipient>? Recipients
+    public required IReadOnlyList<MessageRecipient> Recipients
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<MessageRecipient>>("recipients");
+            return this._rawData.GetNotNullStruct<ImmutableArray<MessageRecipient>>("recipients");
         }
         init
         {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set<ImmutableArray<MessageRecipient>?>(
+            this._rawData.Set<ImmutableArray<MessageRecipient>>(
                 "recipients",
-                value == null ? null : ImmutableArray.ToImmutableArray(value)
+                ImmutableArray.ToImmutableArray(value)
             );
         }
     }
@@ -48,68 +45,44 @@ public sealed record class MessageSendResult : JsonModel
     ///             here too; each message moves to SCHEDULED once it is held, as
     /// GET /v3/messages/{id} and the             message.scheduled webhook report.
     /// </summary>
-    public string? Status
+    public required ApiEnum<string, Status> Status
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("status");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Status>>("status");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("status", value);
-        }
+        init { this._rawData.Set("status", value); }
     }
 
-    public string? TemplateID
+    public required string TemplateID
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_id");
+            return this._rawData.GetNotNullClass<string>("template_id");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("template_id", value);
-        }
+        init { this._rawData.Set("template_id", value); }
     }
 
-    public string? TemplateName
+    public required string TemplateName
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("template_name");
+            return this._rawData.GetNotNullClass<string>("template_name");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("template_name", value);
-        }
+        init { this._rawData.Set("template_name", value); }
     }
 
     /// <inheritdoc/>
     public override void Validate()
     {
-        foreach (var item in this.Recipients ?? [])
+        foreach (var item in this.Recipients)
         {
             item.Validate();
         }
-        _ = this.Status;
+        this.Status.Validate();
         _ = this.TemplateID;
         _ = this.TemplateName;
     }
@@ -149,4 +122,46 @@ class MessageSendResultFromRaw : IFromRawJson<MessageSendResult>
     /// <inheritdoc/>
     public MessageSendResult FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         MessageSendResult.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
+///             here too; each message moves to SCHEDULED once it is held, as GET
+/// /v3/messages/{id} and the             message.scheduled webhook report.
+/// </summary>
+[JsonConverter(typeof(StatusConverter))]
+public enum Status
+{
+    Queued,
+}
+
+sealed class StatusConverter : JsonConverter<Status>
+{
+    public override Status Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "QUEUED" => Status.Queued,
+            _ => (Status)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Status.Queued => "QUEUED",
+                _ => throw new SentInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }

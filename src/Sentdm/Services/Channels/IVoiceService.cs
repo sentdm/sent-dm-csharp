@@ -96,7 +96,7 @@ public interface IVoiceService
     /// reported with `202`; nothing is written and no number is bought.</para>
     /// </summary>
     Task<ApiResponseOfVoiceNumberCreated> Create(
-        VoiceCreateParams? parameters = null,
+        VoiceCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 
@@ -276,10 +276,10 @@ public interface IVoiceServiceWithRawResponse
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v3/channels/voice</c>, but is otherwise the
-    /// same as <see cref="IVoiceService.Create(VoiceCreateParams?, CancellationToken)"/>.
+    /// same as <see cref="IVoiceService.Create(VoiceCreateParams, CancellationToken)"/>.
     /// </summary>
     Task<HttpResponse<ApiResponseOfVoiceNumberCreated>> Create(
-        VoiceCreateParams? parameters = null,
+        VoiceCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 

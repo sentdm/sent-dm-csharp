@@ -17,7 +17,7 @@ public sealed record class MessageRecipient : JsonModel
     /// Resolved template body for this recipient's channel, or null when the channel
     /// is auto-detected.
     /// </summary>
-    public string? Body
+    public required string? Body
     {
         get
         {
@@ -30,7 +30,7 @@ public sealed record class MessageRecipient : JsonModel
     /// <summary>
     /// Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
     /// </summary>
-    public string? Channel
+    public required string? Channel
     {
         get
         {
@@ -43,43 +43,27 @@ public sealed record class MessageRecipient : JsonModel
     /// <summary>
     /// Identifier for tracking this recipient's message.
     /// </summary>
-    public string? MessageID
+    public required string MessageID
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("message_id");
+            return this._rawData.GetNotNullClass<string>("message_id");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("message_id", value);
-        }
+        init { this._rawData.Set("message_id", value); }
     }
 
     /// <summary>
     /// Phone number in E.164 format.
     /// </summary>
-    public string? To
+    public required string To
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("to");
+            return this._rawData.GetNotNullClass<string>("to");
         }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("to", value);
-        }
+        init { this._rawData.Set("to", value); }
     }
 
     /// <inheritdoc/>
