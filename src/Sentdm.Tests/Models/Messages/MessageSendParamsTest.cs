@@ -13,6 +13,7 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
+            AgentID = null,
             Channel = ["sms", "whatsapp"],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
@@ -22,7 +23,7 @@ public class MessageSendParamsTest : TestBase
                         new()
                         {
                             Country = "country",
-                            From = ["string"],
+                            From = ["S?oC\"5\"7pRt9"],
                             Strategy = "strategy",
                         },
                     ]
@@ -35,7 +36,7 @@ public class MessageSendParamsTest : TestBase
             Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
+                Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
                     { "name", "John Doe" },
@@ -58,7 +59,7 @@ public class MessageSendParamsTest : TestBase
                     new()
                     {
                         Country = "country",
-                        From = ["string"],
+                        From = ["S?oC\"5\"7pRt9"],
                         Strategy = "strategy",
                     },
                 ]
@@ -69,7 +70,7 @@ public class MessageSendParamsTest : TestBase
         TemplateRef expectedTemplate = new()
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-            Name = "order_confirmation",
+            Name = "name",
             Parameters = new Dictionary<string, string>()
             {
                 { "name", "John Doe" },
@@ -81,6 +82,7 @@ public class MessageSendParamsTest : TestBase
         string expectedIdempotencyKey = "req_abc123_retry1";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
+        Assert.Null(parameters.AgentID);
         Assert.NotNull(parameters.Channel);
         Assert.Equal(expectedChannel.Count, parameters.Channel.Count);
         for (int i = 0; i < expectedChannel.Count; i++)
@@ -125,6 +127,7 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
+            AgentID = null,
             Channel = ["sms", "whatsapp"],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
@@ -134,7 +137,7 @@ public class MessageSendParamsTest : TestBase
                         new()
                         {
                             Country = "country",
-                            From = ["string"],
+                            From = ["S?oC\"5\"7pRt9"],
                             Strategy = "strategy",
                         },
                     ]
@@ -146,7 +149,7 @@ public class MessageSendParamsTest : TestBase
             Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
+                Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
                     { "name", "John Doe" },
@@ -172,6 +175,7 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
+            AgentID = null,
             Channel = ["sms", "whatsapp"],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
@@ -181,7 +185,7 @@ public class MessageSendParamsTest : TestBase
                         new()
                         {
                             Country = "country",
-                            From = ["string"],
+                            From = ["S?oC\"5\"7pRt9"],
                             Strategy = "strategy",
                         },
                     ]
@@ -193,7 +197,7 @@ public class MessageSendParamsTest : TestBase
             Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
+                Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
                     { "name", "John Doe" },
@@ -231,6 +235,8 @@ public class MessageSendParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
+        Assert.Null(parameters.AgentID);
+        Assert.False(parameters.RawBodyData.ContainsKey("agent_id"));
         Assert.Null(parameters.Channel);
         Assert.False(parameters.RawBodyData.ContainsKey("channel"));
         Assert.Null(parameters.Channels);
@@ -257,6 +263,7 @@ public class MessageSendParamsTest : TestBase
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
+            AgentID = null,
             Channel = null,
             Channels = null,
             MediaUrls = null,
@@ -266,6 +273,8 @@ public class MessageSendParamsTest : TestBase
             Text = null,
         };
 
+        Assert.Null(parameters.AgentID);
+        Assert.True(parameters.RawBodyData.ContainsKey("agent_id"));
         Assert.Null(parameters.Channel);
         Assert.True(parameters.RawBodyData.ContainsKey("channel"));
         Assert.Null(parameters.Channels);
@@ -316,6 +325,7 @@ public class MessageSendParamsTest : TestBase
     {
         var parameters = new MessageSendParams
         {
+            AgentID = null,
             Channel = ["sms", "whatsapp"],
             Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
             {
@@ -325,7 +335,7 @@ public class MessageSendParamsTest : TestBase
                         new()
                         {
                             Country = "country",
-                            From = ["string"],
+                            From = ["S?oC\"5\"7pRt9"],
                             Strategy = "strategy",
                         },
                     ]
@@ -338,7 +348,7 @@ public class MessageSendParamsTest : TestBase
             Template = new()
             {
                 ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                Name = "order_confirmation",
+                Name = "name",
                 Parameters = new Dictionary<string, string>()
                 {
                     { "name", "John Doe" },

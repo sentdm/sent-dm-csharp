@@ -78,7 +78,8 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Comma-separated keywords that trigger help message (e.g., "HELP, INFO, SUPPORT")
+    /// Required and nonblank for TCR applications. Comma-separated keywords that
+    /// trigger help message (e.g., "HELP, INFO, SUPPORT")
     /// </summary>
     public string? HelpKeywords
     {
@@ -91,7 +92,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Message sent when user requests help
+    /// Required and nonblank for TCR applications. Message sent when user requests help
     /// </summary>
     public string? HelpMessage
     {
@@ -104,7 +105,8 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Description of how messages flow in the campaign
+    /// Required and nonblank for TCR applications. Description of how messages flow
+    /// in the campaign
     /// </summary>
     public string? MessageFlow
     {
@@ -117,7 +119,8 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Comma-separated keywords that trigger opt-in (e.g., "YES, START, SUBSCRIBE")
+    /// Required and nonblank for TCR applications. Comma-separated keywords that
+    /// trigger opt-in (e.g., "YES, START, SUBSCRIBE")
     /// </summary>
     public string? OptinKeywords
     {
@@ -130,7 +133,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Message sent when user opts in
+    /// Required and nonblank for TCR applications. Message sent when user opts in
     /// </summary>
     public string? OptinMessage
     {
@@ -143,7 +146,8 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Comma-separated keywords that trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
+    /// Required and nonblank for TCR applications. Comma-separated keywords that
+    /// trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
     /// </summary>
     public string? OptoutKeywords
     {
@@ -156,7 +160,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Message sent when user opts out
+    /// Required and nonblank for TCR applications. Message sent when user opts out
     /// </summary>
     public string? OptoutMessage
     {
@@ -169,7 +173,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// URL to privacy policy
+    /// Required and nonblank for TCR applications. URL to privacy policy
     /// </summary>
     public string? PrivacyPolicyLink
     {
@@ -182,7 +186,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// URL to terms and conditions
+    /// Required and nonblank for TCR applications. URL to terms and conditions
     /// </summary>
     public string? TermsAndConditionsLink
     {
@@ -195,8 +199,7 @@ public sealed record class CampaignData : JsonModel
     }
 
     /// <summary>
-    /// Expected messaging volume for this campaign. Numeric string (e.g. "1999",
-    /// "5000"). Values below 2000 bill at the low-volume tier.
+    /// Optional. If nonblank, supply a whole number from 1 through 2,147,483,647.
     /// </summary>
     public string? Volume
     {

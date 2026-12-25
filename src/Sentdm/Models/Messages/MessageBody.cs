@@ -89,11 +89,12 @@ public sealed record class MessageBody : JsonModel
     }
 
     /// <summary>
-    /// MMS attachments, as the publicly fetchable URLs handed to the carrier. Null
-    /// on every other channel.              Persisted rather than derived because
-    /// a resend and a curfew release rebuild the send from the stored row — MessageReplayCommandBuilder
-    /// reads templateId and templateVariables and nothing else — so media that lives
-    /// only on the original request would silently turn a replayed MMS into a text message.
+    /// Media recorded with the message, including MMS attachments, RCS files and
+    /// template media, and captured inbound attachments.              Persisted
+    /// rather than derived because a resend and a curfew release rebuild the send
+    /// from the stored row — MessageReplayCommandBuilder reads templateId and templateVariables
+    /// and nothing else — so media that lives only on the original request would
+    /// silently turn a replayed MMS into a text message.
     /// </summary>
     public IReadOnlyList<MessageMedia>? Media
     {

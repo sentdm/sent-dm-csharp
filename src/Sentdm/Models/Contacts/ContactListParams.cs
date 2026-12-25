@@ -9,8 +9,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Contacts;
 
 /// <summary>
-/// Retrieves a paginated list of contacts for the authenticated customer. Supports
-/// filtering by search term, channel, or phone number.
+/// Lists contacts by search term and channel. A nonblank `phone` selects a single
+/// contact instead, bypassing those filters and paging. An unmatched phone returns 404.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

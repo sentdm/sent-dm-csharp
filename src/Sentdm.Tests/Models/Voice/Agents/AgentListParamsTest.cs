@@ -11,13 +11,13 @@ public class AgentListParamsTest : TestBase
     {
         var parameters = new AgentListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedPage, parameters.Page);
@@ -60,13 +60,13 @@ public class AgentListParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        AgentListParams parameters = new() { Page = 0, PageSize = 0 };
+        AgentListParams parameters = new() { Page = 1, PageSize = 1 };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
-                new Uri("https://api.sent.dm/v3/voice/agents?page=0&page_size=0"),
+                new Uri("https://api.sent.dm/v3/voice/agents?page=1&page_size=1"),
                 url
             )
         );
@@ -91,8 +91,8 @@ public class AgentListParamsTest : TestBase
     {
         var parameters = new AgentListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
