@@ -17,7 +17,8 @@ namespace Sentdm.Models.Channels.Whatsapp;
 public sealed record class ApiResponseOfWhatsappChannel : JsonModel
 {
     /// <summary>
-    /// The profile's WhatsApp account. Its status is Meta's verification state.
+    /// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+    /// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
     /// </summary>
     public WhatsappChannel? Data
     {

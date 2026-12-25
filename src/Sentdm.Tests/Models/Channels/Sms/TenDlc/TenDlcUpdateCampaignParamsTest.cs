@@ -23,7 +23,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
             OptOutKeywords = "opt_out_keywords",
             OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
             PrivacyPolicyLink = "privacy_policy_link",
-            Sandbox = false,
+            Sandbox = true,
             TermsAndConditionsLink = "terms_and_conditions_link",
             UseCases =
             [
@@ -49,7 +49,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
         string expectedOptOutKeywords = "opt_out_keywords";
         string expectedOptOutMessage = "xxxxxxxxxxxxxxxxxxxx";
         string expectedPrivacyPolicyLink = "privacy_policy_link";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedTermsAndConditionsLink = "terms_and_conditions_link";
         List<TenDlcCampaignUseCase> expectedUseCases =
         [
@@ -238,7 +238,7 @@ public class TenDlcUpdateCampaignParamsTest : TestBase
             OptOutKeywords = "opt_out_keywords",
             OptOutMessage = "xxxxxxxxxxxxxxxxxxxx",
             PrivacyPolicyLink = "privacy_policy_link",
-            Sandbox = false,
+            Sandbox = true,
             TermsAndConditionsLink = "terms_and_conditions_link",
             UseCases =
             [

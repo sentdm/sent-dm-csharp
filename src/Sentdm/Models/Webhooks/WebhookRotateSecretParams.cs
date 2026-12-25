@@ -10,10 +10,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Generates a new signing secret for the specified webhook. Deliveries are signed
-/// with the new secret at once, and with the old one as well for the next 24 hours,
-/// so a receiver can switch over without rejecting any; after that the old secret
-/// no longer verifies.
+/// Generates a new signing secret for a webhook you own. Update your receiver promptly
+/// and allow both secrets during the transition. Inherited webhooks return 409 CONFLICT_016.
+/// Use the owning organization's credentials.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -30,8 +29,8 @@ public record class WebhookRotateSecretParams : ParamsBase
     public string? ID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

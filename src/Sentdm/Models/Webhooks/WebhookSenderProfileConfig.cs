@@ -17,6 +17,9 @@ namespace Sentdm.Models.Webhooks;
 )]
 public sealed record class WebhookSenderProfileConfig : JsonModel
 {
+    /// <summary>
+    /// Keys must be recognized customer event parents. Values are subtype lists.
+    /// </summary>
     public IReadOnlyDictionary<string, IReadOnlyList<string>>? EventFilters
     {
         get

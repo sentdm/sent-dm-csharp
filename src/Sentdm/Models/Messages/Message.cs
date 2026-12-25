@@ -284,6 +284,19 @@ public sealed record class Message : JsonModel
         }
     }
 
+    /// <summary>
+    /// UTC release time when the message was scheduled. Omitted for immediate sends.
+    /// </summary>
+    public DateTimeOffset? ScheduledAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("scheduled_at");
+        }
+        init { this._rawData.Set("scheduled_at", value); }
+    }
+
     public string? Status
     {
         get
@@ -354,6 +367,7 @@ public sealed record class Message : JsonModel
         _ = this.Reason;
         _ = this.ReasonCode;
         _ = this.RegionCode;
+        _ = this.ScheduledAt;
         _ = this.Status;
         _ = this.TemplateCategory;
         _ = this.TemplateID;

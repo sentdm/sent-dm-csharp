@@ -35,8 +35,8 @@ public interface IConversationService
     IConversationService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Retrieves a paginated list of the authenticated customer's messages across all
-    /// conversations, ordered by created date (most recent first).
+    /// Lists messages across conversations, newest first. Recent messages can take a
+    /// moment to appear. Excludes WhatsApp Business app echoes and imported history.
     /// </summary>
     Task<ConversationListPage> List(
         ConversationListParams? parameters = null,
@@ -44,8 +44,8 @@ public interface IConversationService
     );
 
     /// <summary>
-    /// Retrieves a paginated list of the messages in a single conversation (scoped to
-    /// the authenticated customer), ordered by created date (most recent first).
+    /// Lists the authenticated customer's messages in one conversation, newest first.
+    /// Excludes WhatsApp Business app echoes and imported history.
     /// </summary>
     Task<ConversationListMessagesPage> ListMessages(
         ConversationListMessagesParams parameters,

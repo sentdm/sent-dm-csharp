@@ -35,7 +35,8 @@ public sealed record class CallParticipantTarget : JsonModel
     }
 
     /// <summary>
-    /// The app user's identity, or the phone number in E.164 format
+    /// For user, an identity matching ^[A-Za-z0-9_-]{1,200}$. For number, an E.164
+    /// phone number.
     /// </summary>
     public string? Value
     {

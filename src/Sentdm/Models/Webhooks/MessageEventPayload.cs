@@ -8,8 +8,8 @@ using Sentdm.Core;
 namespace Sentdm.Models.Webhooks;
 
 /// <summary>
-/// Body of an outbound message lifecycle event. Delivered once per status change,
-/// so a single message produces several of these as it moves toward a terminal status.
+/// Outbound lifecycle event or message charge. A positive inbound charge also generates
+/// message.charged with status RECEIVED.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<MessageEventPayload, MessageEventPayloadFromRaw>))]
 public sealed record class MessageEventPayload : JsonModel

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -40,6 +41,27 @@ public sealed record class MessageSendResult : JsonModel
                 "recipients",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
+        }
+    }
+
+    /// <summary>
+    /// UTC release time when the message was scheduled. Omitted for immediate sends.
+    /// </summary>
+    public DateTimeOffset? ScheduledAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("scheduled_at");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("scheduled_at", value);
         }
     }
 
@@ -109,6 +131,7 @@ public sealed record class MessageSendResult : JsonModel
         {
             item.Validate();
         }
+        _ = this.ScheduledAt;
         _ = this.Status;
         _ = this.TemplateID;
         _ = this.TemplateName;
