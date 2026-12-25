@@ -29,14 +29,12 @@ public sealed record class SuppliedCompliance : JsonModel
 {
     /// <summary>
     /// The identity this market registers under, with inherit saying whose it is.
-    ///              Reported here rather than on the profile because it belongs
-    /// to the registration this market files, and only one market files one. It was
-    /// a top-level block for a while, which put a per-registration value beside
-    /// a list of markets and left a caller to work out which market it belonged to.
-    ///              Absent for a market that registers with nobody — such a market
-    /// asks for no identity, so there is none to report. Absent and null mean different
-    /// things: absent says this market does not ask, null would say it asks and nothing
-    /// was supplied.              Untyped, like the request side, because its members
+    ///              Market reads report the brand under the market's compliance.
+    /// Sender Profile reads report it under compliance on the profile.
+    ///    Absent for a market that registers with nobody — such a market asks for
+    /// no identity, so there is none to report. Absent and null mean different things:
+    /// absent says this market does not ask, null would say it asks and nothing was
+    /// supplied.              Untyped, like the request side, because its members
     /// are declared by the market's own schema rather than by a C# class. A typed
     /// pair here would be a second definition of what a market wants, free to drift
     /// from the one that validates.
@@ -58,16 +56,9 @@ public sealed record class SuppliedCompliance : JsonModel
     }
 
     /// <summary>
-    /// The programme this market registers, with inherit saying whose it is.
-    ///
-    ///
-    /// <para>             One, not a list. TcrCampaigns permits several and an account
-    /// built on the admin side may hold them, but this surface offers one — which
-    /// is what lets the market's PATCH be an upsert rather than a collection with
-    /// an addressable create behind it. An account holding several is reported as
-    /// its first and refused on write, rather than half-edited.              Carries
-    /// no id. Nothing addresses a campaign, and an undeclared key would be refused
-    /// if the caller sent this object back — which it is meant to be able to do.</para>
+    /// One campaign, retained for existing readers. It has no id. Use compliance.campaigns
+    /// for the full list and the ID of the campaign to edit. The market PATCH rejects
+    /// compliance.campaign with 400.
     /// </summary>
     public IReadOnlyDictionary<string, JsonElement>? Campaign
     {
@@ -99,12 +90,10 @@ public sealed record class SuppliedCompliance : JsonModel
     /// (ACTIVE once the carriers have elected it, PENDING_REVIEW until then, ACTION_NEEDED
     /// when sent back for correction, DECLINED when the carriers refused it, INACTIVE
     /// once ended), so a market on several says which is approved; why the market
-    /// is held up stays its own reason, which names the campaign concerned. Each
-    /// entry is the shape of Campaign plus id, the campaign's own id, so several
-    /// can be told apart. Campaign carries no id, because it is sent back to PATCH,
-    /// which refuses a key it does not declare; this list is read-only.
-    ///     Absent for a market that registers with nobody; empty for one that registers
-    /// and has no campaign yet.
+    /// is held up stays its own reason, which names the campaign concerned. The
+    /// list is read-only. Use an owned campaign's id in PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}.
+    ///              Absent for a market that registers with nobody; empty for one
+    /// that registers and has no campaign yet.
     /// </summary>
     public IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>? Campaigns
     {
