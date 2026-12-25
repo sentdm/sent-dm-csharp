@@ -27,7 +27,8 @@ public record class ContactUpdateParams : ParamsBase
     public string? ID { get; init; }
 
     /// <summary>
-    /// Default messaging channel: "sms" or "whatsapp"
+    /// Default messaging channel, such as sms, whatsapp or rcs. The channel must
+    /// be available for this contact.
     /// </summary>
     public string? DefaultChannel
     {
@@ -54,8 +55,8 @@ public record class ContactUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

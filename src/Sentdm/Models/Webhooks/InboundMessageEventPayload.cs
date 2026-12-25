@@ -99,14 +99,15 @@ public sealed record class InboundMessageEventPayload : JsonModel
 
     /// <summary>
     /// Attachments the contact sent, present only on channels that carry them (mms
-    /// today) and omitted entirely otherwise.              Each url points at the
-    /// carrier's own copy of the file — sent.dm records where the attachment is,
-    /// not the attachment itself. The link is unauthenticated and expires on the
-    /// carrier's schedule, which differs between them: assume days, not months. Download
-    /// what you need on receipt; re-reading the message through GET /v3/messages/{id}
-    /// returns the same stored link, not a fresh one, so once it lapses the entry
-    /// remains with whatever the carrier declared about the file but the file is
-    /// no longer reachable.
+    /// today) and omitted otherwise. Some inbound MMS routes forward text only: their
+    /// attachments are unavailable both here and on the stored message.
+    ///      Each url points at the carrier's own copy of the file — sent.dm records
+    /// where the attachment is, not the attachment itself. The link is unauthenticated
+    /// and expires on the carrier's schedule, which differs between them: assume
+    /// days, not months. Download what you need on receipt; re-reading the message
+    /// through GET /v3/messages/{id} returns the same stored link, not a fresh one,
+    /// so once it lapses the entry remains with whatever the carrier declared about
+    /// the file but the file is no longer reachable.
     /// </summary>
     public IReadOnlyList<InboundMedia>? Media
     {

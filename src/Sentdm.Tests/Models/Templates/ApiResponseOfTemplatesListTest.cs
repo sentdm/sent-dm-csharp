@@ -215,7 +215,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -498,7 +498,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -791,7 +791,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1088,7 +1088,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1378,7 +1378,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         DefinitionVersion = "definitionVersion",
                         Footer = new()
                         {
-                            Template = "template",
+                            Template = "P",
                             Type = "type",
                             Variables =
                             [
@@ -1671,7 +1671,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -1962,7 +1962,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -2249,7 +2249,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -2533,7 +2533,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -2824,7 +2824,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [
@@ -3192,7 +3192,7 @@ public class ApiResponseOfTemplatesListTest : TestBase
                             DefinitionVersion = "definitionVersion",
                             Footer = new()
                             {
-                                Template = "template",
+                                Template = "P",
                                 Type = "type",
                                 Variables =
                                 [

@@ -10,7 +10,8 @@ namespace Sentdm.Models.Users;
 
 /// <summary>
 /// Retrieves detailed information about a specific user in an organization or profile.
-/// Requires developer role or higher.
+/// Any account role can read a member. The owner entry in the list uses the account
+/// ID and has no membership record here.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

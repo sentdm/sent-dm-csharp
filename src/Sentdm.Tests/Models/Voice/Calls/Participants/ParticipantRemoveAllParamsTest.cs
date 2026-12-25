@@ -12,12 +12,12 @@ public class ParticipantRemoveAllParamsTest : TestBase
         var parameters = new ParticipantRemoveAllParams
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedID = "call_9f2ab000-0000-4000-8000-000000000001";
-        bool expectedSandbox = false;
+        bool expectedSandbox = true;
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedID, parameters.ID);
@@ -101,7 +101,7 @@ public class ParticipantRemoveAllParamsTest : TestBase
         var parameters = new ParticipantRemoveAllParams
         {
             ID = "call_9f2ab000-0000-4000-8000-000000000001",
-            Sandbox = false,
+            Sandbox = true,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
