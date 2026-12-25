@@ -132,7 +132,7 @@ public sealed class MessageService : IMessageService
 
     /// <inheritdoc/>
     public async Task<MessageSendResponse> Send(
-        MessageSendParams parameters,
+        MessageSendParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
@@ -341,10 +341,12 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
 
     /// <inheritdoc/>
     public async Task<HttpResponse<MessageSendResponse>> Send(
-        MessageSendParams parameters,
+        MessageSendParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         HttpRequest<MessageSendParams> request = new()
         {
             Method = HttpMethod.Post,

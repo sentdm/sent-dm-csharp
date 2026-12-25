@@ -1,7 +1,4 @@
-using System.Collections.Generic;
 using System.Threading.Tasks;
-using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Services;
 
@@ -55,45 +52,7 @@ public class MessageServiceTest : TestBase
     public async Task Send_Works()
     {
         var messageSendResponse = await this.client.Messages.Send(
-            new()
-            {
-                Body = new()
-                {
-                    Sandbox = true,
-                    Template = new UnionMember0()
-                    {
-                        ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-                        Name = "name",
-                        Parameters = new Dictionary<string, string>()
-                        {
-                            { "name", "John Doe" },
-                            { "order_id", "12345" },
-                        },
-                        Slug = "slug",
-                    },
-                    AgentID = null,
-                    Channel = ["sms", "whatsapp"],
-                    Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>()
-                    {
-                        {
-                            "foo",
-                            [
-                                new()
-                                {
-                                    Country = "country",
-                                    From = ["S?oC\"5\"7pRt9"],
-                                    Strategy = "strategy",
-                                },
-                            ]
-                        },
-                    },
-                    MediaUrls = ["string"],
-                    ScheduledAt = null,
-                    Subject = null,
-                    Text = null,
-                    To = ["+14155551234", "+14155555678"],
-                },
-            },
+            new(),
             TestContext.Current.CancellationToken
         );
         messageSendResponse.Validate();

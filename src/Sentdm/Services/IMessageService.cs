@@ -229,7 +229,7 @@ public interface IMessageService
     /// transactional send does not count against the agent's spend cap.
     /// </summary>
     Task<MessageSendResponse> Send(
-        MessageSendParams parameters,
+        MessageSendParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }
@@ -313,10 +313,10 @@ public interface IMessageServiceWithRawResponse
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v3/messages</c>, but is otherwise the
-    /// same as <see cref="IMessageService.Send(MessageSendParams, CancellationToken)"/>.
+    /// same as <see cref="IMessageService.Send(MessageSendParams?, CancellationToken)"/>.
     /// </summary>
     Task<HttpResponse<MessageSendResponse>> Send(
-        MessageSendParams parameters,
+        MessageSendParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

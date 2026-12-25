@@ -17,7 +17,7 @@ public sealed record class MessageRecipient : JsonModel
     /// Body preview when available. Automatic routing can show an SMS preview before
     /// the final channel is selected. Simulated recipients can omit it.
     /// </summary>
-    public required string? Body
+    public string? Body
     {
         get
         {
@@ -31,7 +31,7 @@ public sealed record class MessageRecipient : JsonModel
     /// Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent
     /// on live requests and can be null in sandbox.
     /// </summary>
-    public required string? Channel
+    public string? Channel
     {
         get
         {
@@ -44,27 +44,43 @@ public sealed record class MessageRecipient : JsonModel
     /// <summary>
     /// Identifier for tracking this recipient's message.
     /// </summary>
-    public required string MessageID
+    public string? MessageID
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("message_id");
+            return this._rawData.GetNullableClass<string>("message_id");
         }
-        init { this._rawData.Set("message_id", value); }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("message_id", value);
+        }
     }
 
     /// <summary>
     /// Recipient as supplied, which can omit the leading plus.
     /// </summary>
-    public required string To
+    public string? To
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("to");
+            return this._rawData.GetNullableClass<string>("to");
         }
-        init { this._rawData.Set("to", value); }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("to", value);
+        }
     }
 
     /// <inheritdoc/>

@@ -66,16 +66,16 @@ public record class MarketAddNumbersParams : ParamsBase
     /// to cover every number already held, since none is ever released. The sum of
     /// all quantities must not exceed 49.
     /// </summary>
-    public required IReadOnlyList<SmsNumberRequest> Numbers
+    public required IReadOnlyList<SmsNumberRequest?> Numbers
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullStruct<ImmutableArray<SmsNumberRequest>>("numbers");
+            return this._rawBodyData.GetNotNullStruct<ImmutableArray<SmsNumberRequest?>>("numbers");
         }
         init
         {
-            this._rawBodyData.Set<ImmutableArray<SmsNumberRequest>>(
+            this._rawBodyData.Set<ImmutableArray<SmsNumberRequest?>>(
                 "numbers",
                 ImmutableArray.ToImmutableArray(value)
             );

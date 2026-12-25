@@ -27,59 +27,28 @@ using System;
 using System.Collections.Generic;
 using Sentdm;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
 
 SentClient client = new();
 
 MessageSendParams parameters = new()
 {
-    Body = new()
+    Channel =
+    [
+        "sms", "whatsapp"
+    ],
+    Template = new()
     {
-        Sandbox = true,
-        Template = new UnionMember0()
+        ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
+        Name = "order_confirmation",
+        Parameters = new Dictionary<string, string>()
         {
-            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-            Name = "name",
-            Parameters = new Dictionary<string, string>()
-            {
-                { "name", "John Doe" }, { "order_id", "12345" }
-            },
-            Slug = "slug",
+            { "name", "John Doe" }, { "order_id", "12345" }
         },
-        AgentID = null,
-        Channel =
-        [
-            "sms", "whatsapp"
-        ],
-        Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-        )
-        {
-            { "foo",
-            [
-                new()
-                {
-                    Country = "country",
-                    From =
-                    [
-                        "S?oC\"5\"7pRt9"
-                    ],
-                    Strategy = "strategy",
-                },
-            ] },
-        },
-        MediaUrls =
-        [
-            "string"
-        ],
-        ScheduledAt = null,
-        Subject = null,
-        Text = null,
-        To =
-        [
-            "+14155551234", "+14155555678"
-        ],
     },
+    To =
+    [
+        "+14155551234", "+14155555678"
+    ],
 };
 
 var messageSendResponse = await client.Messages.Send(parameters);
@@ -152,7 +121,7 @@ The SDK defines methods that deserialize responses into instances of C# classes.
 To access this data, prefix any HTTP method call on a client or service with `WithRawResponse`:
 
 ```csharp
-var response = await client.WithRawResponse.Messages.Send(parameters);
+var response = await client.WithRawResponse.Messages.Send();
 var statusCode = response.StatusCode;
 var headers = response.Headers;
 ```
@@ -165,7 +134,7 @@ For non-streaming responses, you can deserialize the response into an instance o
 using System;
 using Sentdm.Models.Messages;
 
-var response = await client.WithRawResponse.Messages.Send(parameters);
+var response = await client.WithRawResponse.Messages.Send();
 MessageSendResponse deserialized = await response.Deserialize();
 Console.WriteLine(deserialized);
 ```
@@ -332,7 +301,6 @@ To set undocumented parameters, a constructor exists that accepts dictionaries f
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
 
 MessageSendParams parameters = new
 (
@@ -354,53 +322,7 @@ MessageSendParams parameters = new
 {
     // Documented properties can still be added here.
     // In case of conflict, these parameters take precedence over the custom parameters.
-    Body = new()
-    {
-        Sandbox = true,
-        Template = new UnionMember0()
-        {
-            ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-            Name = "name",
-            Parameters = new Dictionary<string, string>()
-            {
-                { "name", "John Doe" }, { "order_id", "12345" }
-            },
-            Slug = "slug",
-        },
-        AgentID = null,
-        Channel =
-        [
-            "sms", "whatsapp"
-        ],
-        Channels = new Dictionary<string, IReadOnlyList<MessageChannelOptions>>(
-
-        )
-        {
-            { "foo",
-            [
-                new()
-                {
-                    Country = "country",
-                    From =
-                    [
-                        "S?oC\"5\"7pRt9"
-                    ],
-                    Strategy = "strategy",
-                },
-            ] },
-        },
-        MediaUrls =
-        [
-            "string"
-        ],
-        ScheduledAt = null,
-        Subject = null,
-        Text = null,
-        To =
-        [
-            "+14155551234", "+14155555678"
-        ],
-    },
+    Sandbox = false
 };
 ```
 
@@ -435,11 +357,11 @@ Undocumented properties, or undocumented values of documented properties, on nes
 ```csharp
 using System.Collections.Generic;
 using System.Text.Json;
-using Sentdm.Models.Webhooks;
+using Sentdm.Models.Messages;
 
-WebhookCreateParams parameters = new()
+MessageSendParams parameters = new()
 {
-    SenderProfile = new
+    Template = new
     (
         new Dictionary<string, JsonElement>
         {
@@ -454,11 +376,12 @@ Required properties on the nested parameter can also be changed or omitted using
 ```csharp
 using System.Collections.Generic;
 using System.Text.Json;
-using Sentdm.Models.Webhooks;
+using Sentdm.Models.Messages;
+using Sentdm.Models.Templates;
 
-WebhookCreateParams parameters = new()
+MessageSendParams parameters = new()
 {
-    SenderProfile = WebhookSenderProfileConfig.FromRawUnchecked
+    Template = TemplateRef.FromRawUnchecked
     (
         new Dictionary<string, JsonElement>
         {
@@ -475,7 +398,7 @@ To access undocumented response properties, the `RawData` property can be used:
 ```csharp
 using System.Text.Json;
 
-var response = client.Messages.Send(parameters)
+var response = client.Messages.Send()
 if (response.RawData.TryGetValue("my_custom_key", out JsonElement value))
 {
     // Do something with `value`
@@ -493,7 +416,7 @@ By default, the SDK will not throw an exception in this case. It will throw `Sen
 If you would prefer to check that the response is completely well-typed upfront, then either call `Validate`:
 
 ```csharp
-var messageSendResponse = client.Messages.Send(parameters);
+var messageSendResponse = client.Messages.Send();
 messageSendResponse.Validate();
 ```
 

@@ -1,10 +1,9 @@
 using System.Text.Json;
 using Sentdm.Exceptions;
+using Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Sms.TenDlc;
-using Sentdm.Models.Messages;
 using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
-using Markets = Sentdm.Models.Channels.Markets;
 using Rcs = Sentdm.Models.Channels.Rcs;
 using Sms = Sentdm.Models.Channels.Sms;
 using Voice = Sentdm.Models.Channels.Voice;
@@ -38,9 +37,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, MessagingUseCaseUs>(),
             new ApiEnumConverter<string, Sms::EntityType>(),
             new ApiEnumConverter<string, Sms::UseCaseUseCase>(),
-            new ApiEnumConverter<bool, Success>(),
             new ApiEnumConverter<string, Status>(),
-            new ApiEnumConverter<string, Markets::Status>(),
             new ApiEnumConverter<string, Sms::NumberType>(),
             new ApiEnumConverter<string, UseCase>(),
             new ApiEnumConverter<string, Rcs::Status>(),

@@ -63,10 +63,10 @@ public interface ITenDlcService
     /// <para>## What to send</para>
     ///
     /// <para>The new campaign's fields, at the top level of the body: use cases,
-    /// consent narrative, volume, sample messages and keywords, under their keys
-    /// (`description`, `message_flow`, `use_cases`, `volume`, …). It has to be
-    /// complete. A rejected field is keyed by its name (`description`). `id` and
-    /// `inherit` are ignored, so an entry of `campaigns` can be sent as read.</para>
+    /// consent narrative, daily volume, sample messages and keywords, under their keys
+    /// (`description`, `message_flow`, `use_cases`, `volume`, …). Send `volume` as a
+    /// positive whole number in a string, e.g. `"1000"`. Supply all required fields.
+    /// Errors name the rejected field. `id` and `inherit` are ignored.</para>
     ///
     /// <para>The identity is the market's and is not sent here. A market whose identity
     /// has no registration yet, or one not yet submitted for review, is `400`.</para>
@@ -84,9 +84,9 @@ public interface ITenDlcService
     /// unclear, check the market before retrying.</para>
     ///
     /// <para>To change a campaign, use `PATCH
-    /// /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`; `PATCH
-    /// /v3/channels/sms/US/TEN_DLC` changes the brand and documents only, and refuses a
-    /// campaign or numbers (`400`).</para>
+    /// /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`. `PATCH
+    /// /v3/channels/sms/US/TEN_DLC` changes brand fields, answers and documents. It
+    /// rejects `compliance.campaign` and `numbers` (`400`).</para>
     ///
     /// <para>Returns **the market**, in the shape `GET /v3/channels/sms/US/TEN_DLC`
     /// returns, with `202`.</para>
