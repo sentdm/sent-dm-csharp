@@ -52,7 +52,7 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Whether number changes are allowed during onboarding
+    /// Whether number changes are allowed during onboarding. Populated on writes only.
     /// </summary>
     public bool? AllowNumberChangeDuringOnboarding
     {
@@ -297,7 +297,7 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Direct SMS phone number
+    /// SMS number when available on create or update. Unset on list and detail reads.
     /// </summary>
     public string? SendingPhoneNumber
     {
@@ -360,7 +360,7 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Profile setup status: incomplete, pending_review, approved, rejected
+    /// Profile setup status: incomplete, processing, pending_review or approved.
     /// </summary>
     public string? Status
     {
@@ -394,8 +394,8 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// WhatsApp Business Account ID associated with this profile. Present whether
-    /// the WABA is inherited from the organization or configured directly.
+    /// WhatsApp Business Account ID on live creation with supplied credentials.
+    /// Unset on reads and updates.
     /// </summary>
     public string? WabaID
     {
@@ -408,7 +408,7 @@ public sealed record class ProfileDetail : JsonModel
     }
 
     /// <summary>
-    /// Direct WhatsApp phone number
+    /// WhatsApp number when available on create or update. Unset on list and detail reads.
     /// </summary>
     public string? WhatsappPhoneNumber
     {

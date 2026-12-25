@@ -51,8 +51,7 @@ public sealed record class TemplateEvent : JsonModel
     }
 
     /// <summary>
-    /// Body of a template status event. Delivered when a template's review outcome
-    /// changes, so you can react without polling.
+    /// Template review, category change, quality change or deletion.
     /// </summary>
     public TemplateEventPayload? Payload
     {
@@ -65,7 +64,9 @@ public sealed record class TemplateEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Groups every delivery that came from one action, so a subscriber can batch
+    /// without the feed having to send an aggregate event that averages several states.
+    /// Omitted on families that do not set it.
     /// </summary>
     public string? RequestID
     {

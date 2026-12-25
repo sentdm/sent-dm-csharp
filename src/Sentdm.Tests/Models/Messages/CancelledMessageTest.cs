@@ -67,11 +67,11 @@ public class CancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -128,11 +128,11 @@ public class CancelledMessageTest : TestBase
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedRegionCode = "region_code";
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateCategory = "template_category";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
-        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedActiveContactPrice, model.ActiveContactPrice);
@@ -155,11 +155,11 @@ public class CancelledMessageTest : TestBase
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedReasonCode, model.ReasonCode);
         Assert.Equal(expectedRegionCode, model.RegionCode);
+        Assert.Equal(expectedScheduledAt, model.ScheduledAt);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedTemplateCategory, model.TemplateCategory);
         Assert.Equal(expectedTemplateID, model.TemplateID);
         Assert.Equal(expectedTemplateName, model.TemplateName);
-        Assert.Equal(expectedScheduledAt, model.ScheduledAt);
     }
 
     [Fact]
@@ -221,11 +221,11 @@ public class CancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -296,11 +296,11 @@ public class CancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -364,11 +364,11 @@ public class CancelledMessageTest : TestBase
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
         string expectedRegionCode = "region_code";
+        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedStatus = "status";
         string expectedTemplateCategory = "template_category";
         string expectedTemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedTemplateName = "template_name";
-        DateTimeOffset expectedScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedActiveContactPrice, deserialized.ActiveContactPrice);
@@ -391,11 +391,11 @@ public class CancelledMessageTest : TestBase
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedReasonCode, deserialized.ReasonCode);
         Assert.Equal(expectedRegionCode, deserialized.RegionCode);
+        Assert.Equal(expectedScheduledAt, deserialized.ScheduledAt);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedTemplateCategory, deserialized.TemplateCategory);
         Assert.Equal(expectedTemplateID, deserialized.TemplateID);
         Assert.Equal(expectedTemplateName, deserialized.TemplateName);
-        Assert.Equal(expectedScheduledAt, deserialized.ScheduledAt);
     }
 
     [Fact]
@@ -457,11 +457,11 @@ public class CancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -488,10 +488,10 @@ public class CancelledMessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.ID);
@@ -539,10 +539,10 @@ public class CancelledMessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -569,10 +569,10 @@ public class CancelledMessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -633,10 +633,10 @@ public class CancelledMessageTest : TestBase
             Price = 0,
             Reason = "reason",
             ReasonCode = "reason_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
             ID = null,
@@ -713,14 +713,14 @@ public class CancelledMessageTest : TestBase
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.False(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.ScheduledAt);
+        Assert.False(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.TemplateCategory);
         Assert.False(model.RawData.ContainsKey("template_category"));
         Assert.Null(model.TemplateID);
         Assert.False(model.RawData.ContainsKey("template_id"));
         Assert.Null(model.TemplateName);
         Assert.False(model.RawData.ContainsKey("template_name"));
-        Assert.Null(model.ScheduledAt);
-        Assert.False(model.RawData.ContainsKey("scheduled_at"));
     }
 
     [Fact]
@@ -823,10 +823,10 @@ public class CancelledMessageTest : TestBase
             Price = null,
             Reason = null,
             ReasonCode = null,
+            ScheduledAt = null,
             TemplateCategory = null,
             TemplateID = null,
             TemplateName = null,
-            ScheduledAt = null,
         };
 
         Assert.Null(model.ActiveContactPrice);
@@ -841,14 +841,14 @@ public class CancelledMessageTest : TestBase
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.True(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.ScheduledAt);
+        Assert.True(model.RawData.ContainsKey("scheduled_at"));
         Assert.Null(model.TemplateCategory);
         Assert.True(model.RawData.ContainsKey("template_category"));
         Assert.Null(model.TemplateID);
         Assert.True(model.RawData.ContainsKey("template_id"));
         Assert.Null(model.TemplateName);
         Assert.True(model.RawData.ContainsKey("template_name"));
-        Assert.Null(model.ScheduledAt);
-        Assert.True(model.RawData.ContainsKey("scheduled_at"));
     }
 
     [Fact]
@@ -902,10 +902,10 @@ public class CancelledMessageTest : TestBase
             Price = null,
             Reason = null,
             ReasonCode = null,
+            ScheduledAt = null,
             TemplateCategory = null,
             TemplateID = null,
             TemplateName = null,
-            ScheduledAt = null,
         };
 
         model.Validate();
@@ -970,11 +970,11 @@ public class CancelledMessageTest : TestBase
             Reason = "reason",
             ReasonCode = "reason_code",
             RegionCode = "region_code",
+            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = "status",
             TemplateCategory = "template_category",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
-            ScheduledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         CancelledMessage copied = new(model);

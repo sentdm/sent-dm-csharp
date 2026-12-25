@@ -39,7 +39,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
             Sandbox = false,
             IdempotencyKey = "req_abc123_retry1",
@@ -74,7 +74,7 @@ public class CampaignUpdateParamsTest : TestBase
             OptoutMessage = "optoutMessage",
             PrivacyPolicyLink = "https://example.com",
             TermsAndConditionsLink = "https://example.com",
-            Volume = "volume",
+            Volume = "\n\u000b\t\r\r \t",
         };
         bool expectedSandbox = false;
         string expectedIdempotencyKey = "req_abc123_retry1";
@@ -121,7 +121,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
         };
 
@@ -166,7 +166,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
 
             // Null should be interpreted as omitted for these properties
@@ -216,7 +216,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
         };
 
@@ -266,7 +266,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -314,7 +314,7 @@ public class CampaignUpdateParamsTest : TestBase
                 OptoutMessage = "optoutMessage",
                 PrivacyPolicyLink = "https://example.com",
                 TermsAndConditionsLink = "https://example.com",
-                Volume = "volume",
+                Volume = "\n\u000b\t\r\r \t",
             },
             Sandbox = false,
             IdempotencyKey = "req_abc123_retry1",

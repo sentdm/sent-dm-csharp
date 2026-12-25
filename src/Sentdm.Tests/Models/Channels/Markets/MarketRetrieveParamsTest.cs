@@ -13,13 +13,13 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
         string expectedChannel = "sms";
         string expectedCountry = "US";
-        string expectedType = "ten_dlc";
+        string expectedType = "TEN_DLC";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedChannel, parameters.Channel);
@@ -35,7 +35,7 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
         };
 
         Assert.Null(parameters.XProfileID);
@@ -49,7 +49,7 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
 
             // Null should be interpreted as omitted for these properties
             XProfileID = null,
@@ -66,13 +66,13 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
-            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/ten_dlc"), url)
+            TestBase.UrisEqual(new Uri("https://api.sent.dm/v3/channels/sms/US/TEN_DLC"), url)
         );
     }
 
@@ -84,7 +84,7 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -103,7 +103,7 @@ public class MarketRetrieveParamsTest : TestBase
         {
             Channel = "sms",
             Country = "US",
-            Type = "ten_dlc",
+            Type = "TEN_DLC",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
