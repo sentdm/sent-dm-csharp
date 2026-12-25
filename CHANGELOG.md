@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.50.0...v0.51.0) (2026-12-25)
+
+
+### Features
+
+* **api:** messages return scheduled_at and take agent_id, and numbers return sender_id ([6dbad48](https://github.com/sentdm/sent-dm-csharp/commit/6dbad48c25019cf015cc15baa6855e74d3307108))
+
 ## [0.50.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.49.0...v0.50.0) (2026-12-11)
 
 
