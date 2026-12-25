@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.51.0...v0.52.0) (2026-12-25)
+
+
+### Features
+
+* **api:** sync OpenAPI spec from production ([f1a0037](https://github.com/sentdm/sent-dm-csharp/commit/f1a00373fa2fbb595409675909cbcd327500aff0))
+
 ## [0.51.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.50.0...v0.51.0) (2026-12-25)
 
 
