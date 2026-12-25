@@ -13,12 +13,12 @@ public class MessageChannelOptionsTest : TestBase
         var model = new MessageChannelOptions
         {
             Country = "country",
-            From = ["string"],
+            From = ["S?oC\"5\"7pRt9"],
             Strategy = "strategy",
         };
 
         string expectedCountry = "country";
-        List<string> expectedFrom = ["string"];
+        List<string> expectedFrom = ["S?oC\"5\"7pRt9"];
         string expectedStrategy = "strategy";
 
         Assert.Equal(expectedCountry, model.Country);
@@ -37,7 +37,7 @@ public class MessageChannelOptionsTest : TestBase
         var model = new MessageChannelOptions
         {
             Country = "country",
-            From = ["string"],
+            From = ["S?oC\"5\"7pRt9"],
             Strategy = "strategy",
         };
 
@@ -56,7 +56,7 @@ public class MessageChannelOptionsTest : TestBase
         var model = new MessageChannelOptions
         {
             Country = "country",
-            From = ["string"],
+            From = ["S?oC\"5\"7pRt9"],
             Strategy = "strategy",
         };
 
@@ -68,7 +68,7 @@ public class MessageChannelOptionsTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedCountry = "country";
-        List<string> expectedFrom = ["string"];
+        List<string> expectedFrom = ["S?oC\"5\"7pRt9"];
         string expectedStrategy = "strategy";
 
         Assert.Equal(expectedCountry, deserialized.Country);
@@ -87,7 +87,7 @@ public class MessageChannelOptionsTest : TestBase
         var model = new MessageChannelOptions
         {
             Country = "country",
-            From = ["string"],
+            From = ["S?oC\"5\"7pRt9"],
             Strategy = "strategy",
         };
 
@@ -152,7 +152,7 @@ public class MessageChannelOptionsTest : TestBase
         var model = new MessageChannelOptions
         {
             Country = "country",
-            From = ["string"],
+            From = ["S?oC\"5\"7pRt9"],
             Strategy = "strategy",
         };
 

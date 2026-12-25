@@ -80,7 +80,9 @@ public sealed record class LinkEvent : JsonModel
     }
 
     /// <summary>
-    /// The event-specific body.
+    /// Groups every delivery that came from one action, so a subscriber can batch
+    /// without the feed having to send an aggregate event that averages several states.
+    /// Omitted on families that do not set it.
     /// </summary>
     public string? RequestID
     {

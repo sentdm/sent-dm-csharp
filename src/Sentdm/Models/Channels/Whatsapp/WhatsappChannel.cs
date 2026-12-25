@@ -10,13 +10,14 @@ using Sentdm.Exceptions;
 namespace Sentdm.Models.Channels.Whatsapp;
 
 /// <summary>
-/// The profile's WhatsApp account. Its status is Meta's verification state.
+/// Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account
+/// or             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<WhatsappChannel, WhatsappChannelFromRaw>))]
 public sealed record class WhatsappChannel : JsonModel
 {
     /// <summary>
-    /// Derived from the organization's shared-account listing, like SolutionId.
+    /// Owner business from the organization's shared-account listing.
     /// </summary>
     public string? OwnerBusinessID
     {
@@ -30,8 +31,7 @@ public sealed record class WhatsappChannel : JsonModel
 
     /// <summary>
     /// The Meta phone-number id the profile sends from, or null when the account
-    /// is connected but no number has been named yet — which is what a provisioning
-    /// status means here.
+    /// is connected but no number has been named yet. Select a number to resolve ACTION_NEEDED.
     /// </summary>
     public string? PhoneNumberID
     {
@@ -73,9 +73,7 @@ public sealed record class WhatsappChannel : JsonModel
     }
 
     /// <summary>
-    /// Derived, not echoed. The request no longer accepts this — it is read off
-    /// the organization's shared-account listing at connect time and reported back
-    /// so a caller can see which partnership the account actually arrived through.
+    /// The organization's recorded solution for a shared account. Null for its own account.
     /// </summary>
     public string? SolutionID
     {
@@ -183,9 +181,7 @@ public enum Status
     ActionNeeded,
 
     /// <summary>
-    /// With a regulator or carrier — filed, or assembled and queued for us to file
-    /// — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`.
-    /// Nothing on your side changes it. Days for SMS, weeks for RCS.
+    /// Legacy value retained for compatibility.
     /// </summary>
     PendingReview,
 
@@ -196,10 +192,7 @@ public enum Status
     Active,
 
     /// <summary>
-    /// **It had a working sender and no longer does** — the number was released,
-    /// or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means
-    /// it has never sent yet: the same absence of a sender, opposite news. Sends
-    /// will fail until it returns to `ACTIVE`.
+    /// Legacy value retained for compatibility.
     /// </summary>
     Inactive,
 }

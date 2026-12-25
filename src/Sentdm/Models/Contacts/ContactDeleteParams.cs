@@ -14,10 +14,9 @@ namespace Sentdm.Models.Contacts;
 /// and expect this to be removed in a future release. It still behaves exactly as
 /// before, so nothing needs to change today.
 ///
-/// <para>Opting a contact out stops every send to them, which is what deleting one
-/// was mostly used for — and it keeps the record of who they were and that they asked.
-/// A delete discards the consent history along with the contact, which is the part
-/// you need if anyone ever asks why you stopped, or why you started again.</para>
+/// <para>Opting out stops sends while keeping the contact visible. Deletion removes
+/// the association. Sent retains opt-out history and restores the opt-out when the
+/// contact is added again.</para>
 ///
 /// <para>Dissociates a contact from the authenticated customer.</para>
 ///
@@ -37,8 +36,8 @@ public record class ContactDeleteParams : ParamsBase
     public string? ID { get; init; }
 
     /// <summary>
-    /// Sandbox flag - when true, the operation is simulated without side effects
-    /// Useful for testing integrations without actual execution
+    /// Set to true to simulate this change. Validation can read live data. Rate limits
+    /// and replay handling still apply.
     /// </summary>
     public bool? Sandbox
     {

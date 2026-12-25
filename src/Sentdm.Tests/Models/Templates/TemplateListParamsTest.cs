@@ -13,8 +13,8 @@ public class TemplateListParamsTest : TestBase
         {
             Category = "category",
             IsWelcomePlayground = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
             Status = "status",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -22,8 +22,8 @@ public class TemplateListParamsTest : TestBase
 
         string expectedCategory = "category";
         bool expectedIsWelcomePlayground = true;
-        int expectedPage = 0;
-        int expectedPageSize = 0;
+        int expectedPage = 1;
+        int expectedPageSize = 1;
         string expectedSearch = "search";
         string expectedStatus = "status";
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
@@ -85,8 +85,8 @@ public class TemplateListParamsTest : TestBase
     {
         var parameters = new TemplateListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
@@ -105,8 +105,8 @@ public class TemplateListParamsTest : TestBase
     {
         var parameters = new TemplateListParams
         {
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Category = null,
@@ -132,8 +132,8 @@ public class TemplateListParamsTest : TestBase
         {
             Category = "category",
             IsWelcomePlayground = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
             Status = "status",
         };
@@ -143,7 +143,7 @@ public class TemplateListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/templates?category=category&is_welcome_playground=true&page=0&page_size=0&search=search&status=status"
+                    "https://api.sent.dm/v3/templates?category=category&is_welcome_playground=true&page=1&page_size=1&search=search&status=status"
                 ),
                 url
             )
@@ -174,8 +174,8 @@ public class TemplateListParamsTest : TestBase
         {
             Category = "category",
             IsWelcomePlayground = true,
-            Page = 0,
-            PageSize = 0,
+            Page = 1,
+            PageSize = 1,
             Search = "search",
             Status = "status",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

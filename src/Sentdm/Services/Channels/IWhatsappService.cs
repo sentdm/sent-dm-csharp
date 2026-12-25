@@ -55,7 +55,8 @@ public interface IWhatsappService
     /// <summary>
     /// Connects a WhatsApp Business Account shared with us through a Multi-Partner
     /// Solution to the calling sender profile. Send `x-profile-id` for the profile the
-    /// account belongs to.
+    /// account belongs to. Sandbox checks the profile and simulates the connection
+    /// without contacting Meta.
     ///
     /// <para>**Two fields, because everything else is derived.** `waba_id` says which
     /// of your organization's shared accounts this is — you hold one per client, and
