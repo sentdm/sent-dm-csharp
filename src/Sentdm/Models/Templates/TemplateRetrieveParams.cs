@@ -9,8 +9,16 @@ using Sentdm.Core;
 namespace Sentdm.Models.Templates;
 
 /// <summary>
-/// Retrieves a specific template by its ID. Returns template details including name,
-/// category, language, status, and definition.
+/// Retrieves a specific template by its ID. `status` and `definition` describe what
+/// the template sends now; for a template written as content (STL, `content_format:
+/// content`), `definition` is the STL document, null until a version is approved.
+/// `versions` lists the latest version and each older one a channel still needs,
+/// newest first, with its content and its review on each channel: `live` says which
+/// version a channel sends. An edit not submitted yet is listed as `DRAFT`. The `version`
+/// query parameter returns that version alone in `versions` (404 when the template
+/// has no such version, 400 for a number below 1). A legacy template keeps no earlier
+/// versions and lists the current one as version 1. Example: `"definition": { "stlVersion":
+/// "1.0", "body": "Your order shipped" }`.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -19,6 +27,21 @@ namespace Sentdm.Models.Templates;
 public record class TemplateRetrieveParams : ParamsBase
 {
     public string? ID { get; init; }
+
+    /// <summary>
+    /// The one version to return in versions, a number from 1. Without it, the latest
+    /// version and each older one a channel still needs. A legacy template has version
+    /// 1 only.
+    /// </summary>
+    public int? Version
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<int>("version");
+        }
+        init { this._rawQueryData.Set("version", value); }
+    }
 
     public string? XProfileID
     {

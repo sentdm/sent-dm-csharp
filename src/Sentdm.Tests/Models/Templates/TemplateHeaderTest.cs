@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -10,7 +10,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -46,7 +46,7 @@ public class TemplateHeaderTest : TestBase
 
         string expectedTemplate = "template";
         string expectedExampleUrl = "example_url";
-        TemplateHeaderLocation expectedLocation = new()
+        Templates::TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
             Latitude = "x",
@@ -55,7 +55,7 @@ public class TemplateHeaderTest : TestBase
         };
         bool expectedStaticResource = true;
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -91,7 +91,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -126,7 +126,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateHeader>(
             json,
             ModelBase.SerializerOptions
         );
@@ -137,7 +137,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -172,7 +172,7 @@ public class TemplateHeaderTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateHeader>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateHeader>(
             element,
             ModelBase.SerializerOptions
         );
@@ -180,7 +180,7 @@ public class TemplateHeaderTest : TestBase
 
         string expectedTemplate = "template";
         string expectedExampleUrl = "example_url";
-        TemplateHeaderLocation expectedLocation = new()
+        Templates::TemplateHeaderLocation expectedLocation = new()
         {
             Address = "x",
             Latitude = "x",
@@ -189,7 +189,7 @@ public class TemplateHeaderTest : TestBase
         };
         bool expectedStaticResource = true;
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -225,7 +225,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -265,7 +265,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -305,7 +305,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -344,7 +344,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -387,7 +387,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -429,7 +429,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateHeader { Template = "template", StaticResource = true };
+        var model = new Templates::TemplateHeader { Template = "template", StaticResource = true };
 
         Assert.Null(model.ExampleUrl);
         Assert.False(model.RawData.ContainsKey("example_url"));
@@ -444,7 +444,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateHeader { Template = "template", StaticResource = true };
+        var model = new Templates::TemplateHeader { Template = "template", StaticResource = true };
 
         model.Validate();
     }
@@ -452,7 +452,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             StaticResource = true,
@@ -476,7 +476,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             StaticResource = true,
@@ -493,7 +493,7 @@ public class TemplateHeaderTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateHeader
+        var model = new Templates::TemplateHeader
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -527,7 +527,7 @@ public class TemplateHeaderTest : TestBase
             ],
         };
 
-        TemplateHeader copied = new(model);
+        Templates::TemplateHeader copied = new(model);
 
         Assert.Equal(model, copied);
     }

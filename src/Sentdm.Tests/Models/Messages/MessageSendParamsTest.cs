@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using Sentdm.Models.Messages;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Messages;
 
@@ -67,7 +67,7 @@ public class MessageSendParamsTest : TestBase
         };
         List<string> expectedMediaUrls = ["string"];
         bool expectedSandbox = false;
-        TemplateRef expectedTemplate = new()
+        Templates::TemplateRef expectedTemplate = new()
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Name = "name",

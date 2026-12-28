@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -10,7 +10,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
             Type = "type",
@@ -39,7 +39,7 @@ public class TemplateMmsBodyContentTest : TestBase
 
         string expectedTemplate = "template";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -58,7 +58,10 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<Templates::TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "url" },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, model.Template);
@@ -81,7 +84,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
             Type = "type",
@@ -109,7 +112,7 @@ public class TemplateMmsBodyContentTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateMmsBodyContent>(
             json,
             ModelBase.SerializerOptions
         );
@@ -120,7 +123,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
             Type = "type",
@@ -148,7 +151,7 @@ public class TemplateMmsBodyContentTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateMmsBodyContent>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateMmsBodyContent>(
             element,
             ModelBase.SerializerOptions
         );
@@ -156,7 +159,7 @@ public class TemplateMmsBodyContentTest : TestBase
 
         string expectedTemplate = "template";
         string expectedType = "type";
-        List<TemplateVariable> expectedVariables =
+        List<Templates::TemplateVariable> expectedVariables =
         [
             new()
             {
@@ -175,7 +178,10 @@ public class TemplateMmsBodyContentTest : TestBase
                 ID = 0,
             },
         ];
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<Templates::TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "url" },
+        ];
         string expectedSubject = "subject";
 
         Assert.Equal(expectedTemplate, deserialized.Template);
@@ -198,7 +204,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
             Type = "type",
@@ -231,7 +237,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateMmsBodyContent { Template = "template" };
+        var model = new Templates::TemplateMmsBodyContent { Template = "template" };
 
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
@@ -246,7 +252,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateMmsBodyContent { Template = "template" };
+        var model = new Templates::TemplateMmsBodyContent { Template = "template" };
 
         model.Validate();
     }
@@ -254,7 +260,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
 
@@ -277,7 +283,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
 
@@ -293,7 +299,7 @@ public class TemplateMmsBodyContentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateMmsBodyContent
+        var model = new Templates::TemplateMmsBodyContent
         {
             Template = "template",
             Type = "type",
@@ -320,7 +326,7 @@ public class TemplateMmsBodyContentTest : TestBase
             Subject = "subject",
         };
 
-        TemplateMmsBodyContent copied = new(model);
+        Templates::TemplateMmsBodyContent copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -331,13 +337,16 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
         };
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<Templates::TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "url" },
+        ];
         string expectedSubject = "subject";
 
         Assert.NotNull(model.Media);
@@ -352,7 +361,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
@@ -360,7 +369,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
+            JsonSerializer.Deserialize<Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
                 json,
                 ModelBase.SerializerOptions
             );
@@ -371,7 +380,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
@@ -379,13 +388,16 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
+            JsonSerializer.Deserialize<Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties>(
                 element,
                 ModelBase.SerializerOptions
             );
         Assert.NotNull(deserialized);
 
-        List<TemplateMediaItem> expectedMedia = [new() { MediaType = "mediaType", Url = "url" }];
+        List<Templates::TemplateMediaItem> expectedMedia =
+        [
+            new() { MediaType = "mediaType", Url = "url" },
+        ];
         string expectedSubject = "subject";
 
         Assert.NotNull(deserialized.Media);
@@ -400,7 +412,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void Validation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
@@ -412,7 +424,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
 
         Assert.Null(model.Media);
         Assert.False(model.RawData.ContainsKey("media"));
@@ -423,7 +435,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties { };
 
         model.Validate();
     }
@@ -431,7 +443,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = null,
             Subject = null,
@@ -446,7 +458,7 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = null,
             Subject = null,
@@ -458,13 +470,13 @@ public class SentDmServicesCommonEntitiesTemplateMmsBodyContentPropertiesTest : 
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
+        var model = new Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties
         {
             Media = [new() { MediaType = "mediaType", Url = "url" }],
             Subject = "subject",
         };
 
-        SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties copied = new(model);
+        Templates::SentDmServicesCommonEntitiesTemplateMmsBodyContentProperties copied = new(model);
 
         Assert.Equal(model, copied);
     }

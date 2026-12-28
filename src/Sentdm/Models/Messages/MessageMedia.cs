@@ -81,6 +81,20 @@ public sealed record class MessageMedia : JsonModel
     }
 
     /// <summary>
+    /// Outbound RCS only: the picture the phone shows while the file loads. Null
+    /// when none was given.
+    /// </summary>
+    public string? ThumbnailUrl
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("thumbnailUrl");
+        }
+        init { this._rawData.Set("thumbnailUrl", value); }
+    }
+
+    /// <summary>
     /// Where the file lives. Outbound: the URL the customer gave us and the carrier
     /// fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
     /// </summary>
@@ -101,6 +115,7 @@ public sealed record class MessageMedia : JsonModel
         _ = this.MimeType;
         _ = this.SizeBytes;
         _ = this.SourceHashSha256;
+        _ = this.ThumbnailUrl;
         _ = this.Url;
     }
 
