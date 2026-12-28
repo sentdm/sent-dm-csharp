@@ -13,7 +13,10 @@ namespace Sentdm.Models.Templates;
 /// Soft-deletes a template and can remove its automatic profile copies. Protected
 /// onboarding and required auto-reply templates return 400 BUSINESS_030. `delete_from_meta:
 /// true` requests best-effort Meta cleanup, skipped for non-imported drafts and
-/// previously deleted templates. A 204 confirms local deletion only.
+/// previously deleted templates. An STL template's Meta templates (one for each version
+/// registered with Meta) are deleted only with `delete_from_meta: true`; one another
+/// template still sends with (an account sharing the WhatsApp Business Account),
+/// or one Meta fails to delete, is left at Meta. A 204 confirms local deletion only.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

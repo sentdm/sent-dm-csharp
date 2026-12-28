@@ -9,10 +9,14 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = "x", WabaID = "P" };
+        var model = new SenderProfileWhatsapp
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
-        string expectedPhoneNumberID = "x";
-        string expectedWabaID = "P";
+        string expectedPhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t";
+        string expectedWabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t";
 
         Assert.Equal(expectedPhoneNumberID, model.PhoneNumberID);
         Assert.Equal(expectedWabaID, model.WabaID);
@@ -21,7 +25,11 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = "x", WabaID = "P" };
+        var model = new SenderProfileWhatsapp
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(
@@ -35,7 +43,11 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = "x", WabaID = "P" };
+        var model = new SenderProfileWhatsapp
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<SenderProfileWhatsapp>(
@@ -44,8 +56,8 @@ public class SenderProfileWhatsappTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedPhoneNumberID = "x";
-        string expectedWabaID = "P";
+        string expectedPhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t";
+        string expectedWabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t";
 
         Assert.Equal(expectedPhoneNumberID, deserialized.PhoneNumberID);
         Assert.Equal(expectedWabaID, deserialized.WabaID);
@@ -54,7 +66,11 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = "x", WabaID = "P" };
+        var model = new SenderProfileWhatsapp
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         model.Validate();
     }
@@ -100,7 +116,11 @@ public class SenderProfileWhatsappTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SenderProfileWhatsapp { PhoneNumberID = "x", WabaID = "P" };
+        var model = new SenderProfileWhatsapp
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         SenderProfileWhatsapp copied = new(model);
 
