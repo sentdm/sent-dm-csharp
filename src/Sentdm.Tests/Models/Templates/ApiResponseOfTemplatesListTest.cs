@@ -36,9 +36,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -319,9 +330,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                     AutoReplyNumberType = "auto_reply_number_type",
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
+                    ChannelStatuses =
+                    [
+                        new()
+                        {
+                            Channel = "channel",
+                            Reason = "reason",
+                            Status = "status",
+                            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        },
+                    ],
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -612,9 +634,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -909,9 +942,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -1199,9 +1243,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                     AutoReplyNumberType = "auto_reply_number_type",
                     AutoReplySender = "auto_reply_sender",
                     Category = "category",
+                    ChannelStatuses =
+                    [
+                        new()
+                        {
+                            Channel = "channel",
+                            Reason = "reason",
+                            Status = "status",
+                            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        },
+                    ],
                     Channels = ["string"],
+                    ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1492,9 +1547,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -1783,9 +1849,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -2070,9 +2147,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -2354,9 +2442,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -2645,9 +2744,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -3013,9 +3123,20 @@ public class ApiResponseOfTemplatesListTest : TestBase
                         AutoReplyNumberType = "auto_reply_number_type",
                         AutoReplySender = "auto_reply_sender",
                         Category = "category",
+                        ChannelStatuses =
+                        [
+                            new()
+                            {
+                                Channel = "channel",
+                                Reason = "reason",
+                                Status = "status",
+                                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            },
+                        ],
                         Channels = ["string"],
+                        ContentFormat = "content_format",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        Definition = new()
+                        Definition = new TemplateTemplateDefinition()
                         {
                             Body = new()
                             {

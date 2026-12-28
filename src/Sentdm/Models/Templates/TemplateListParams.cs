@@ -10,7 +10,10 @@ namespace Sentdm.Models.Templates;
 
 /// <summary>
 /// Retrieves a paginated list of message templates for the authenticated customer.
-/// Supports filtering by status, category, and search term.
+/// Supports filtering by status, category, and search term. Each template's `channel_statuses`
+/// says where it stands on each channel it was submitted for; `definition` is what
+/// the template sends now, null for a template written as content (STL) until a
+/// version is approved. `GET /v3/templates/{id}` has its versions and their content.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

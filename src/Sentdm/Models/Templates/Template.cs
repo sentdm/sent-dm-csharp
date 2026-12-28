@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,6 +5,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Sentdm.Core;
+using Sentdm.Exceptions;
+using System = System;
 
 namespace Sentdm.Models.Templates;
 
@@ -159,14 +160,35 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
-    /// When the template was created
+    /// legacy for a template with a definition, or content for one written as content (STL)
     /// </summary>
-    public DateTimeOffset? CreatedAt
+    public string? ContentFormat
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNullableClass<string>("content_format");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("content_format", value);
+        }
+    }
+
+    /// <summary>
+    /// When the template was created
+    /// </summary>
+    public System::DateTimeOffset? CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("created_at");
         }
         init
         {
@@ -180,8 +202,11 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
-    /// Complete definition of a message template including header, body, footer,
-    /// and buttons
+    /// What the template sends, in the shape a create or an update takes, so a caller
+    /// can read what the template says before it sends it. For a template written
+    /// as content (STL), the document of the newest version some channel sends,
+    /// null while none does. versions on GET /v3/templates/{id} has each version's,
+    /// and says which one a channel sends.
     /// </summary>
     public TemplateDefinition? Definition
     {
@@ -274,7 +299,10 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or REVOKED.
     /// A template created with submit_for_review: false starts as DRAFT and stays
-    /// there until it is submitted.
+    /// there until it is submitted.              Describes what the template sends,
+    /// as do channels and variables: while an edit of an approved template is in
+    /// review, or after it was rejected, the template stays APPROVED and keeps sending
+    /// its approved content, and GET /v3/templates/{id} lists the edit in versions.
     /// </summary>
     public string? Status
     {
@@ -297,12 +325,12 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// When the template was last updated
     /// </summary>
-    public DateTimeOffset? UpdatedAt
+    public System::DateTimeOffset? UpdatedAt
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("updated_at");
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("updated_at");
         }
         init { this._rawData.Set("updated_at", value); }
     }
@@ -326,6 +354,35 @@ public sealed record class Template : JsonModel
         }
     }
 
+    /// <summary>
+    /// The template's versions, newest first, with the content of each and its review
+    /// on each channel: the latest version, each older one a channel still needs
+    /// (it sends it, or its newest review is there) with only those channels, and
+    /// the draft when it was not submitted or was edited since. GET /v3/templates/{id}?version=
+    /// lists that version alone. A legacy template keeps no earlier versions, so
+    /// it lists one, number 1: the template as it is now.
+    /// </summary>
+    public IReadOnlyList<TemplateVersion>? Versions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVersion>>("versions");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<TemplateVersion>?>(
+                "versions",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -337,6 +394,7 @@ public sealed record class Template : JsonModel
         _ = this.AutoReplySender;
         _ = this.Category;
         _ = this.Channels;
+        _ = this.ContentFormat;
         _ = this.CreatedAt;
         this.Definition?.Validate();
         _ = this.IsPublished;
@@ -346,6 +404,10 @@ public sealed record class Template : JsonModel
         _ = this.Status;
         _ = this.UpdatedAt;
         _ = this.Variables;
+        foreach (var item in this.Versions ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public Template() { }
@@ -388,4 +450,270 @@ class TemplateFromRaw : IFromRawJson<Template>
     /// <inheritdoc/>
     public Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Template.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// What the template sends, in the shape a create or an update takes, so a caller
+/// can read what the template says before it sends it. For a template written as
+/// content (STL), the document of the newest version some channel sends, null while
+/// none does. versions on GET /v3/templates/{id} has each version's, and says which
+/// one a channel sends.
+/// </summary>
+[JsonConverter(typeof(TemplateDefinitionConverter))]
+public record class TemplateDefinition : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public TemplateDefinition(TemplateTemplateDefinition value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public TemplateDefinition(StlDocument value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public TemplateDefinition(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="TemplateTemplateDefinition"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTemplate(out var value)) {
+    ///     // `value` is of type `TemplateTemplateDefinition`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTemplate([NotNullWhen(true)] out TemplateTemplateDefinition? value)
+    {
+        value = this.Value as TemplateTemplateDefinition;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="StlDocument"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickStlDocument(out var value)) {
+    ///     // `value` is of type `StlDocument`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickStlDocument([NotNullWhen(true)] out StlDocument? value)
+    {
+        value = this.Value as StlDocument;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="SentInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
+    ///     (StlDocument value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<TemplateTemplateDefinition> template,
+        System::Action<StlDocument> stlDocument
+    )
+    {
+        switch (this.Value)
+        {
+            case TemplateTemplateDefinition value:
+                template(value);
+                break;
+            case StlDocument value:
+                stlDocument(value);
+                break;
+            default:
+                throw new SentInvalidDataException(
+                    "Data did not match any variant of TemplateDefinition"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="SentInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
+    ///     (StlDocument value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<TemplateTemplateDefinition, T> template,
+        System::Func<StlDocument, T> stlDocument
+    )
+    {
+        return this.Value switch
+        {
+            TemplateTemplateDefinition value => template(value),
+            StlDocument value => stlDocument(value),
+            _ => throw new SentInvalidDataException(
+                "Data did not match any variant of TemplateDefinition"
+            ),
+        };
+    }
+
+    public static implicit operator TemplateDefinition(TemplateTemplateDefinition value) =>
+        new(value);
+
+    public static implicit operator TemplateDefinition(StlDocument value) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="SentInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new SentInvalidDataException(
+                "Data did not match any variant of TemplateDefinition"
+            );
+        }
+        this.Switch((template) => template.Validate(), (stlDocument) => stlDocument.Validate());
+    }
+
+    public virtual bool Equals(TemplateDefinition? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            TemplateTemplateDefinition _ => 0,
+            StlDocument _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class TemplateDefinitionConverter : JsonConverter<TemplateDefinition?>
+{
+    public override TemplateDefinition? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<StlDocument>(element, options);
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is SentInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+                element,
+                options
+            );
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is SentInvalidDataException)
+        {
+            // ignore
+        }
+
+        return new(element);
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        TemplateDefinition? value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value?.Json, options);
+    }
 }
