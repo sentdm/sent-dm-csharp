@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.52.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.51.0...v0.52.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** templates take and return STL documents and list their versions
+
+### Features
+
+* **api:** sync OpenAPI spec from production ([f1a0037](https://github.com/sentdm/sent-dm-csharp/commit/f1a00373fa2fbb595409675909cbcd327500aff0))
+* **api:** templates take and return STL documents and list their versions ([fc28bdc](https://github.com/sentdm/sent-dm-csharp/commit/fc28bdc5d83a844d18b7c245ccfa4ed4fd07cda0))
+
 ## [0.51.0](https://github.com/sentdm/sent-dm-csharp/compare/v0.50.0...v0.51.0) (2026-12-25)
 
 
