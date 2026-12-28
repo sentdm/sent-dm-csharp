@@ -201,6 +201,21 @@ public sealed record class TemplateEventPayload : JsonModel
         }
     }
 
+    /// <summary>
+    /// The template version the event is about: the edit a review decided, while
+    /// an approved version keeps sending until each channel approves the edit. Omitted
+    /// when the event is not about a version.
+    /// </summary>
+    public int? Version
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("version");
+        }
+        init { this._rawData.Set("version", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -214,6 +229,7 @@ public sealed record class TemplateEventPayload : JsonModel
         _ = this.Reason;
         _ = this.TemplateID;
         _ = this.TemplateName;
+        _ = this.Version;
     }
 
     public TemplateEventPayload() { }

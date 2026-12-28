@@ -98,6 +98,19 @@ public sealed record class InboundMessageEventPayload : JsonModel
     }
 
     /// <summary>
+    /// The answers to a WhatsApp Flow and the message whose Flow was submitted.
+    /// </summary>
+    public FlowResponse? FlowResponse
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FlowResponse>("flow_response");
+        }
+        init { this._rawData.Set("flow_response", value); }
+    }
+
+    /// <summary>
     /// Attachments the contact sent, present only on channels that carry them (mms
     /// today) and omitted otherwise. Some inbound MMS routes forward text only: their
     /// attachments are unavailable both here and on the stored message.
@@ -287,6 +300,7 @@ public sealed record class InboundMessageEventPayload : JsonModel
         _ = this.AccountID;
         _ = this.Channel;
         _ = this.Currency;
+        this.FlowResponse?.Validate();
         foreach (var item in this.Media ?? [])
         {
             item.Validate();
@@ -338,4 +352,109 @@ class InboundMessageEventPayloadFromRaw : IFromRawJson<InboundMessageEventPayloa
     public InboundMessageEventPayload FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => InboundMessageEventPayload.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The answers to a WhatsApp Flow and the message whose Flow was submitted.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<FlowResponse, FlowResponseFromRaw>))]
+public sealed record class FlowResponse : JsonModel
+{
+    /// <summary>
+    /// The answers as WhatsApp returns them, keyed by the Flow's own field names.
+    /// </summary>
+    public JsonElement? Answers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<JsonElement>("answers");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("answers", value);
+        }
+    }
+
+    public string? FlowID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("flow_id");
+        }
+        init { this._rawData.Set("flow_id", value); }
+    }
+
+    /// <summary>
+    /// The Sent message whose Flow was submitted; null when the reply names none
+    /// this account sent.
+    /// </summary>
+    public string? InReplyTo
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("in_reply_to");
+        }
+        init { this._rawData.Set("in_reply_to", value); }
+    }
+
+    public string? TemplateID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("template_id");
+        }
+        init { this._rawData.Set("template_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Answers;
+        _ = this.FlowID;
+        _ = this.InReplyTo;
+        _ = this.TemplateID;
+    }
+
+    public FlowResponse() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public FlowResponse(FlowResponse flowResponse)
+        : base(flowResponse) { }
+#pragma warning restore CS8618
+
+    public FlowResponse(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    FlowResponse(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="FlowResponseFromRaw.FromRawUnchecked"/>
+    public static FlowResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class FlowResponseFromRaw : IFromRawJson<FlowResponse>
+{
+    /// <inheritdoc/>
+    public FlowResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        FlowResponse.FromRawUnchecked(rawData);
 }

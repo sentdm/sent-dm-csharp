@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Sentdm.Models.Templates;
+using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
-public class TemplateTest : TestBase
+public class TemplateListItemTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -20,9 +20,20 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -271,154 +282,28 @@ public class TemplateTest : TestBase
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
+        List<Templates::TemplateChannelStatus> expectedChannelStatuses =
+        [
+            new()
+            {
+                Channel = "channel",
+                Reason = "reason",
+                Status = "status",
+                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
+        ];
         List<string> expectedChannels = ["string"];
+        string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        TemplateDefinition expectedDefinition = new()
-        {
-            Body = new()
+        Templates::TemplateListItemDefinition expectedDefinition =
+            new Templates::TemplateDefinition()
             {
-                Mms = new()
+                Body = new()
                 {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
-                    Subject = "subject",
-                },
-                MultiChannel = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Rcs = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Sms = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Whatsapp = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new()
-                {
-                    Props = new()
+                    Mms = new()
                     {
-                        ActiveFor = 1,
-                        CountryCode = "x",
-                        OfferCode = "x",
-                        PhoneNumber = "x",
-                        QuickReplyType = "x",
-                        Text = "text",
-                        Url = "url",
-                        UrlType = "x",
+                        Template = "template",
+                        Type = "type",
                         Variables =
                         [
                             new()
@@ -438,74 +323,212 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Subject = "subject",
                     },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new()
+                    MultiChannel = new()
                     {
-                        Name = "x",
-                        Props = new()
-                        {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
-                        },
-                        Type = "x",
-                        ID = 0,
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
                     },
-                ],
-            },
-            Header = new()
-            {
-                Template = "template",
-                ExampleUrl = "example_url",
-                Location = new()
+                    Rcs = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Sms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Whatsapp = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                },
+                AuthenticationConfig = new()
                 {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
+                    AddSecurityRecommendation = true,
+                    CodeExpirationMinutes = 0,
                 },
-                StaticResource = true,
-                Type = "type",
-                Variables =
+                Buttons =
                 [
                     new()
                     {
-                        Name = "x",
                         Props = new()
                         {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
+                            ActiveFor = 1,
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            Text = "text",
+                            Url = "url",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        MediaType = "x",
+                                        Sample = "x",
+                                        Url = "x",
+                                        VariableType = "x",
+                                        Alt = "alt",
+                                        Regex = "regex",
+                                        ShortUrl = "shortUrl",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                            AutofillText = "autofillText",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-        };
+                DefinitionVersion = "definitionVersion",
+                Footer = new()
+                {
+                    Template = "P",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Header = new()
+                {
+                    Template = "template",
+                    ExampleUrl = "example_url",
+                    Location = new()
+                    {
+                        Address = "x",
+                        Latitude = "x",
+                        Longitude = "x",
+                        Name = "x",
+                    },
+                    StaticResource = true,
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            };
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
@@ -521,12 +544,19 @@ public class TemplateTest : TestBase
         Assert.Equal(expectedAutoReplyNumberType, model.AutoReplyNumberType);
         Assert.Equal(expectedAutoReplySender, model.AutoReplySender);
         Assert.Equal(expectedCategory, model.Category);
+        Assert.NotNull(model.ChannelStatuses);
+        Assert.Equal(expectedChannelStatuses.Count, model.ChannelStatuses.Count);
+        for (int i = 0; i < expectedChannelStatuses.Count; i++)
+        {
+            Assert.Equal(expectedChannelStatuses[i], model.ChannelStatuses[i]);
+        }
         Assert.NotNull(model.Channels);
         Assert.Equal(expectedChannels.Count, model.Channels.Count);
         for (int i = 0; i < expectedChannels.Count; i++)
         {
             Assert.Equal(expectedChannels[i], model.Channels[i]);
         }
+        Assert.Equal(expectedContentFormat, model.ContentFormat);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedDefinition, model.Definition);
         Assert.Equal(expectedIsPublished, model.IsPublished);
@@ -546,7 +576,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -555,9 +585,20 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -800,7 +841,10 @@ public class TemplateTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Template>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateListItem>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -808,7 +852,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -817,9 +861,20 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1062,7 +1117,7 @@ public class TemplateTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Template>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateListItem>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1075,154 +1130,28 @@ public class TemplateTest : TestBase
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
+        List<Templates::TemplateChannelStatus> expectedChannelStatuses =
+        [
+            new()
+            {
+                Channel = "channel",
+                Reason = "reason",
+                Status = "status",
+                UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
+        ];
         List<string> expectedChannels = ["string"];
+        string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        TemplateDefinition expectedDefinition = new()
-        {
-            Body = new()
+        Templates::TemplateListItemDefinition expectedDefinition =
+            new Templates::TemplateDefinition()
             {
-                Mms = new()
+                Body = new()
                 {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
-                    Subject = "subject",
-                },
-                MultiChannel = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Rcs = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Sms = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Whatsapp = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new()
-                {
-                    Props = new()
+                    Mms = new()
                     {
-                        ActiveFor = 1,
-                        CountryCode = "x",
-                        OfferCode = "x",
-                        PhoneNumber = "x",
-                        QuickReplyType = "x",
-                        Text = "text",
-                        Url = "url",
-                        UrlType = "x",
+                        Template = "template",
+                        Type = "type",
                         Variables =
                         [
                             new()
@@ -1242,74 +1171,212 @@ public class TemplateTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Subject = "subject",
                     },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new()
+                    MultiChannel = new()
                     {
-                        Name = "x",
-                        Props = new()
-                        {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
-                        },
-                        Type = "x",
-                        ID = 0,
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
                     },
-                ],
-            },
-            Header = new()
-            {
-                Template = "template",
-                ExampleUrl = "example_url",
-                Location = new()
+                    Rcs = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Sms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Whatsapp = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                },
+                AuthenticationConfig = new()
                 {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
+                    AddSecurityRecommendation = true,
+                    CodeExpirationMinutes = 0,
                 },
-                StaticResource = true,
-                Type = "type",
-                Variables =
+                Buttons =
                 [
                     new()
                     {
-                        Name = "x",
                         Props = new()
                         {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
+                            ActiveFor = 1,
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            Text = "text",
+                            Url = "url",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        MediaType = "x",
+                                        Sample = "x",
+                                        Url = "x",
+                                        VariableType = "x",
+                                        Alt = "alt",
+                                        Regex = "regex",
+                                        ShortUrl = "shortUrl",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                            AutofillText = "autofillText",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-        };
+                DefinitionVersion = "definitionVersion",
+                Footer = new()
+                {
+                    Template = "P",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Header = new()
+                {
+                    Template = "template",
+                    ExampleUrl = "example_url",
+                    Location = new()
+                    {
+                        Address = "x",
+                        Latitude = "x",
+                        Longitude = "x",
+                        Name = "x",
+                    },
+                    StaticResource = true,
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            };
         bool expectedIsPublished = true;
         string expectedLanguage = "language";
         string expectedName = "name";
@@ -1325,12 +1392,19 @@ public class TemplateTest : TestBase
         Assert.Equal(expectedAutoReplyNumberType, deserialized.AutoReplyNumberType);
         Assert.Equal(expectedAutoReplySender, deserialized.AutoReplySender);
         Assert.Equal(expectedCategory, deserialized.Category);
+        Assert.NotNull(deserialized.ChannelStatuses);
+        Assert.Equal(expectedChannelStatuses.Count, deserialized.ChannelStatuses.Count);
+        for (int i = 0; i < expectedChannelStatuses.Count; i++)
+        {
+            Assert.Equal(expectedChannelStatuses[i], deserialized.ChannelStatuses[i]);
+        }
         Assert.NotNull(deserialized.Channels);
         Assert.Equal(expectedChannels.Count, deserialized.Channels.Count);
         for (int i = 0; i < expectedChannels.Count; i++)
         {
             Assert.Equal(expectedChannels[i], deserialized.Channels[i]);
         }
+        Assert.Equal(expectedContentFormat, deserialized.ContentFormat);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedDefinition, deserialized.Definition);
         Assert.Equal(expectedIsPublished, deserialized.IsPublished);
@@ -1350,7 +1424,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1359,9 +1433,20 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1609,7 +1694,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -1617,7 +1702,7 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1859,6 +1944,10 @@ public class TemplateTest : TestBase
         Assert.False(model.RawData.ContainsKey("id"));
         Assert.Null(model.Category);
         Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ChannelStatuses);
+        Assert.False(model.RawData.ContainsKey("channel_statuses"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("created_at"));
         Assert.Null(model.IsPublished);
@@ -1874,7 +1963,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -1882,7 +1971,7 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -2126,7 +2215,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -2134,7 +2223,7 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -2374,6 +2463,8 @@ public class TemplateTest : TestBase
             // Null should be interpreted as omitted for these properties
             ID = null,
             Category = null,
+            ChannelStatuses = null,
+            ContentFormat = null,
             CreatedAt = null,
             IsPublished = null,
             Language = null,
@@ -2385,6 +2476,10 @@ public class TemplateTest : TestBase
         Assert.False(model.RawData.ContainsKey("id"));
         Assert.Null(model.Category);
         Assert.False(model.RawData.ContainsKey("category"));
+        Assert.Null(model.ChannelStatuses);
+        Assert.False(model.RawData.ContainsKey("channel_statuses"));
+        Assert.Null(model.ContentFormat);
+        Assert.False(model.RawData.ContainsKey("content_format"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("created_at"));
         Assert.Null(model.IsPublished);
@@ -2400,7 +2495,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -2408,7 +2503,7 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -2648,6 +2743,8 @@ public class TemplateTest : TestBase
             // Null should be interpreted as omitted for these properties
             ID = null,
             Category = null,
+            ChannelStatuses = null,
+            ContentFormat = null,
             CreatedAt = null,
             IsPublished = null,
             Language = null,
@@ -2661,11 +2758,22 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2696,11 +2804,22 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2714,11 +2833,22 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2759,11 +2889,22 @@ public class TemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPublished = true,
             Language = "language",
@@ -2787,7 +2928,7 @@ public class TemplateTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Template
+        var model = new Templates::TemplateListItem
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -2796,9 +2937,20 @@ public class TemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
+            ChannelStatuses =
+            [
+                new()
+                {
+                    Channel = "channel",
+                    Reason = "reason",
+                    Status = "status",
+                    UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
+            ],
             Channels = ["string"],
+            ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new()
+            Definition = new Templates::TemplateDefinition()
             {
                 Body = new()
                 {
@@ -3040,8 +3192,1005 @@ public class TemplateTest : TestBase
             Variables = ["string"],
         };
 
-        Template copied = new(model);
+        Templates::TemplateListItem copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class TemplateListItemDefinitionTest : TestBase
+{
+    [Fact]
+    public void TemplateValidationWorks()
+    {
+        Templates::TemplateListItemDefinition value = new Templates::TemplateDefinition()
+        {
+            Body = new()
+            {
+                Mms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Subject = "subject",
+                },
+                MultiChannel = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Rcs = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Sms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Whatsapp = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            },
+            AuthenticationConfig = new()
+            {
+                AddSecurityRecommendation = true,
+                CodeExpirationMinutes = 0,
+            },
+            Buttons =
+            [
+                new()
+                {
+                    Props = new()
+                    {
+                        ActiveFor = 1,
+                        CountryCode = "x",
+                        OfferCode = "x",
+                        PhoneNumber = "x",
+                        QuickReplyType = "x",
+                        Text = "text",
+                        Url = "url",
+                        UrlType = "x",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        AutofillText = "autofillText",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
+                        SignatureHash = "signatureHash",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+            DefinitionVersion = "definitionVersion",
+            Footer = new()
+            {
+                Template = "P",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            MediaType = "x",
+                            Sample = "x",
+                            Url = "x",
+                            VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },
+            Header = new()
+            {
+                Template = "template",
+                ExampleUrl = "example_url",
+                Location = new()
+                {
+                    Address = "x",
+                    Latitude = "x",
+                    Longitude = "x",
+                    Name = "x",
+                },
+                StaticResource = true,
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            MediaType = "x",
+                            Sample = "x",
+                            Url = "x",
+                            VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void StlDocumentValidationWorks()
+    {
+        Templates::TemplateListItemDefinition value = new Templates::StlDocument()
+        {
+            Body = "x",
+            StlVersion = Templates::StlVersion.V1_0,
+            Auth = new()
+            {
+                Code = "code",
+                Method = Templates::Method.Otp,
+                Apps =
+                [
+                    new()
+                    {
+                        PackageName = "nx0.jbbU0.a_jv__aH0.O6L__4.Bj.D93_.w_.h8.a",
+                        SignatureHash = "+6fxAv1b/zE",
+                    },
+                ],
+                Delivery = Templates::Delivery.CopyCode,
+                ExpiryMinutes = 1,
+                Label = "label",
+                SecurityNote = true,
+            },
+            Buttons =
+            [
+                new()
+                {
+                    Label = "x",
+                    Type = Templates::Type.Reply,
+                    Code = "code",
+                    Event = new()
+                    {
+                        End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Title = "title",
+                        Body = "body",
+                    },
+                    FlowID = "269125115713",
+                    Location = new()
+                    {
+                        Latitude = -90,
+                        Longitude = -180,
+                        Address = "address",
+                        Name = "name",
+                    },
+                    Open = Templates::Open.Browser,
+                    Payload = "payload",
+                    Phone = "phone",
+                    Size = Templates::Size.Full,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                },
+            ],
+            Card = new()
+            {
+                Body = "body",
+                Buttons =
+                [
+                    new()
+                    {
+                        Label = "x",
+                        Type = Templates::CardButtonType.Reply,
+                        Code = "code",
+                        Event = new()
+                        {
+                            End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Title = "title",
+                            Body = "body",
+                        },
+                        FlowID = "269125115713",
+                        Location = new()
+                        {
+                            Latitude = -90,
+                            Longitude = -180,
+                            Address = "address",
+                            Name = "name",
+                        },
+                        Open = Templates::CardButtonOpen.Browser,
+                        Payload = "payload",
+                        Phone = "phone",
+                        Size = Templates::CardButtonSize.Full,
+                        Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    },
+                ],
+                Layout = new()
+                {
+                    MediaHeight = Templates::MediaHeight.Short,
+                    Orientation = Templates::Orientation.Vertical,
+                },
+                Media = new()
+                {
+                    Type = Templates::MediaType.Image,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Thumbnail = "https://example.com",
+                },
+                Title = "title",
+            },
+            Carousel = new()
+            {
+                Cards =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Buttons =
+                        [
+                            new()
+                            {
+                                Label = "x",
+                                Type = Templates::CarouselCardButtonType.Reply,
+                                Code = "code",
+                                Event = new()
+                                {
+                                    End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Title = "title",
+                                    Body = "body",
+                                },
+                                FlowID = "269125115713",
+                                Location = new()
+                                {
+                                    Latitude = -90,
+                                    Longitude = -180,
+                                    Address = "address",
+                                    Name = "name",
+                                },
+                                Open = Templates::CarouselCardButtonOpen.Browser,
+                                Payload = "payload",
+                                Phone = "phone",
+                                Size = Templates::CarouselCardButtonSize.Full,
+                                Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            },
+                        ],
+                        Media = new()
+                        {
+                            Type = Templates::CarouselCardMediaType.Image,
+                            Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            Thumbnail = "https://example.com",
+                        },
+                        Title = "title",
+                    },
+                    new()
+                    {
+                        Body = "body",
+                        Buttons =
+                        [
+                            new()
+                            {
+                                Label = "x",
+                                Type = Templates::CarouselCardButtonType.Reply,
+                                Code = "code",
+                                Event = new()
+                                {
+                                    End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Title = "title",
+                                    Body = "body",
+                                },
+                                FlowID = "269125115713",
+                                Location = new()
+                                {
+                                    Latitude = -90,
+                                    Longitude = -180,
+                                    Address = "address",
+                                    Name = "name",
+                                },
+                                Open = Templates::CarouselCardButtonOpen.Browser,
+                                Payload = "payload",
+                                Phone = "phone",
+                                Size = Templates::CarouselCardButtonSize.Full,
+                                Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            },
+                        ],
+                        Media = new()
+                        {
+                            Type = Templates::CarouselCardMediaType.Image,
+                            Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            Thumbnail = "https://example.com",
+                        },
+                        Title = "title",
+                    },
+                ],
+                Width = Templates::Width.Small,
+            },
+            Contact = new() { Name = "name", Phone = "phone" },
+            Footer = "footer",
+            Format = Templates::Format.Plain,
+            Header = "header",
+            Link = new("https://example.com"),
+            List = new(
+                [
+                    new()
+                    {
+                        Items =
+                        [
+                            new()
+                            {
+                                ID = "id",
+                                Title = "title",
+                                Image = "https://example.com",
+                                Subtitle = "subtitle",
+                            },
+                        ],
+                        Multiple = true,
+                        Title = "title",
+                    },
+                ]
+            ),
+            Location = new()
+            {
+                Latitude = -90,
+                Longitude = -180,
+                Address = "address",
+                Name = "name",
+            },
+            Media =
+            [
+                new()
+                {
+                    Type = Templates::StlDocumentMediaType.Image,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Thumbnail = "https://example.com",
+                },
+            ],
+            Offer = new()
+            {
+                Countdown = true,
+                Expiry = JsonSerializer.Deserialize<JsonElement>("{}"),
+            },
+            Subject = "x",
+            Template = new()
+            {
+                Category = Templates::Category.Marketing,
+                Name = "name",
+                Variables = new Dictionary<string, Templates::VariablesItem>()
+                {
+                    {
+                        "foo",
+                        new()
+                        {
+                            Example = "example",
+                            Default = "default",
+                            Pattern = "x",
+                        }
+                    },
+                },
+            },
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void TemplateSerializationRoundtripWorks()
+    {
+        Templates::TemplateListItemDefinition value = new Templates::TemplateDefinition()
+        {
+            Body = new()
+            {
+                Mms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                    Media = [new() { MediaType = "mediaType", Url = "url" }],
+                    Subject = "subject",
+                },
+                MultiChannel = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Rcs = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Sms = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Whatsapp = new()
+                {
+                    Template = "template",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            },
+            AuthenticationConfig = new()
+            {
+                AddSecurityRecommendation = true,
+                CodeExpirationMinutes = 0,
+            },
+            Buttons =
+            [
+                new()
+                {
+                    Props = new()
+                    {
+                        ActiveFor = 1,
+                        CountryCode = "x",
+                        OfferCode = "x",
+                        PhoneNumber = "x",
+                        QuickReplyType = "x",
+                        Text = "text",
+                        Url = "url",
+                        UrlType = "x",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                        AutofillText = "autofillText",
+                        OtpType = "otpType",
+                        PackageName = "packageName",
+                        SignatureHash = "signatureHash",
+                    },
+                    Type = "x",
+                    ID = 0,
+                },
+            ],
+            DefinitionVersion = "definitionVersion",
+            Footer = new()
+            {
+                Template = "P",
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            MediaType = "x",
+                            Sample = "x",
+                            Url = "x",
+                            VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },
+            Header = new()
+            {
+                Template = "template",
+                ExampleUrl = "example_url",
+                Location = new()
+                {
+                    Address = "x",
+                    Latitude = "x",
+                    Longitude = "x",
+                    Name = "x",
+                },
+                StaticResource = true,
+                Type = "type",
+                Variables =
+                [
+                    new()
+                    {
+                        Name = "x",
+                        Props = new()
+                        {
+                            MediaType = "x",
+                            Sample = "x",
+                            Url = "x",
+                            VariableType = "x",
+                            Alt = "alt",
+                            Regex = "regex",
+                            ShortUrl = "shortUrl",
+                        },
+                        Type = "x",
+                        ID = 0,
+                    },
+                ],
+            },
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateListItemDefinition>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void StlDocumentSerializationRoundtripWorks()
+    {
+        Templates::TemplateListItemDefinition value = new Templates::StlDocument()
+        {
+            Body = "x",
+            StlVersion = Templates::StlVersion.V1_0,
+            Auth = new()
+            {
+                Code = "code",
+                Method = Templates::Method.Otp,
+                Apps =
+                [
+                    new()
+                    {
+                        PackageName = "nx0.jbbU0.a_jv__aH0.O6L__4.Bj.D93_.w_.h8.a",
+                        SignatureHash = "+6fxAv1b/zE",
+                    },
+                ],
+                Delivery = Templates::Delivery.CopyCode,
+                ExpiryMinutes = 1,
+                Label = "label",
+                SecurityNote = true,
+            },
+            Buttons =
+            [
+                new()
+                {
+                    Label = "x",
+                    Type = Templates::Type.Reply,
+                    Code = "code",
+                    Event = new()
+                    {
+                        End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Title = "title",
+                        Body = "body",
+                    },
+                    FlowID = "269125115713",
+                    Location = new()
+                    {
+                        Latitude = -90,
+                        Longitude = -180,
+                        Address = "address",
+                        Name = "name",
+                    },
+                    Open = Templates::Open.Browser,
+                    Payload = "payload",
+                    Phone = "phone",
+                    Size = Templates::Size.Full,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                },
+            ],
+            Card = new()
+            {
+                Body = "body",
+                Buttons =
+                [
+                    new()
+                    {
+                        Label = "x",
+                        Type = Templates::CardButtonType.Reply,
+                        Code = "code",
+                        Event = new()
+                        {
+                            End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Title = "title",
+                            Body = "body",
+                        },
+                        FlowID = "269125115713",
+                        Location = new()
+                        {
+                            Latitude = -90,
+                            Longitude = -180,
+                            Address = "address",
+                            Name = "name",
+                        },
+                        Open = Templates::CardButtonOpen.Browser,
+                        Payload = "payload",
+                        Phone = "phone",
+                        Size = Templates::CardButtonSize.Full,
+                        Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    },
+                ],
+                Layout = new()
+                {
+                    MediaHeight = Templates::MediaHeight.Short,
+                    Orientation = Templates::Orientation.Vertical,
+                },
+                Media = new()
+                {
+                    Type = Templates::MediaType.Image,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Thumbnail = "https://example.com",
+                },
+                Title = "title",
+            },
+            Carousel = new()
+            {
+                Cards =
+                [
+                    new()
+                    {
+                        Body = "body",
+                        Buttons =
+                        [
+                            new()
+                            {
+                                Label = "x",
+                                Type = Templates::CarouselCardButtonType.Reply,
+                                Code = "code",
+                                Event = new()
+                                {
+                                    End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Title = "title",
+                                    Body = "body",
+                                },
+                                FlowID = "269125115713",
+                                Location = new()
+                                {
+                                    Latitude = -90,
+                                    Longitude = -180,
+                                    Address = "address",
+                                    Name = "name",
+                                },
+                                Open = Templates::CarouselCardButtonOpen.Browser,
+                                Payload = "payload",
+                                Phone = "phone",
+                                Size = Templates::CarouselCardButtonSize.Full,
+                                Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            },
+                        ],
+                        Media = new()
+                        {
+                            Type = Templates::CarouselCardMediaType.Image,
+                            Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            Thumbnail = "https://example.com",
+                        },
+                        Title = "title",
+                    },
+                    new()
+                    {
+                        Body = "body",
+                        Buttons =
+                        [
+                            new()
+                            {
+                                Label = "x",
+                                Type = Templates::CarouselCardButtonType.Reply,
+                                Code = "code",
+                                Event = new()
+                                {
+                                    End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                                    Title = "title",
+                                    Body = "body",
+                                },
+                                FlowID = "269125115713",
+                                Location = new()
+                                {
+                                    Latitude = -90,
+                                    Longitude = -180,
+                                    Address = "address",
+                                    Name = "name",
+                                },
+                                Open = Templates::CarouselCardButtonOpen.Browser,
+                                Payload = "payload",
+                                Phone = "phone",
+                                Size = Templates::CarouselCardButtonSize.Full,
+                                Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            },
+                        ],
+                        Media = new()
+                        {
+                            Type = Templates::CarouselCardMediaType.Image,
+                            Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            Thumbnail = "https://example.com",
+                        },
+                        Title = "title",
+                    },
+                ],
+                Width = Templates::Width.Small,
+            },
+            Contact = new() { Name = "name", Phone = "phone" },
+            Footer = "footer",
+            Format = Templates::Format.Plain,
+            Header = "header",
+            Link = new("https://example.com"),
+            List = new(
+                [
+                    new()
+                    {
+                        Items =
+                        [
+                            new()
+                            {
+                                ID = "id",
+                                Title = "title",
+                                Image = "https://example.com",
+                                Subtitle = "subtitle",
+                            },
+                        ],
+                        Multiple = true,
+                        Title = "title",
+                    },
+                ]
+            ),
+            Location = new()
+            {
+                Latitude = -90,
+                Longitude = -180,
+                Address = "address",
+                Name = "name",
+            },
+            Media =
+            [
+                new()
+                {
+                    Type = Templates::StlDocumentMediaType.Image,
+                    Url = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    Thumbnail = "https://example.com",
+                },
+            ],
+            Offer = new()
+            {
+                Countdown = true,
+                Expiry = JsonSerializer.Deserialize<JsonElement>("{}"),
+            },
+            Subject = "x",
+            Template = new()
+            {
+                Category = Templates::Category.Marketing,
+                Name = "name",
+                Variables = new Dictionary<string, Templates::VariablesItem>()
+                {
+                    {
+                        "foo",
+                        new()
+                        {
+                            Example = "example",
+                            Default = "default",
+                            Pattern = "x",
+                        }
+                    },
+                },
+            },
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateListItemDefinition>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
     }
 }
