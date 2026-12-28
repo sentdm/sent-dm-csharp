@@ -13,8 +13,8 @@ namespace Sentdm.Models.Templates;
 /// <summary>
 /// Template response for v3 API
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<TemplateTemplate, TemplateTemplateFromRaw>))]
-public sealed record class TemplateTemplate : JsonModel
+[JsonConverter(typeof(JsonModelConverter<Template, TemplateFromRaw>))]
+public sealed record class Template : JsonModel
 {
     /// <summary>
     /// Which customer owns this — the key's own, or the profile named in x-profile-id.
@@ -208,12 +208,12 @@ public sealed record class TemplateTemplate : JsonModel
     /// null while none does. versions on GET /v3/templates/{id} has each version's,
     /// and says which one a channel sends.
     /// </summary>
-    public TemplateTemplateDefinition? Definition
+    public TemplateDefinition? Definition
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateTemplateDefinition>("definition");
+            return this._rawData.GetNullableClass<TemplateDefinition>("definition");
         }
         init { this._rawData.Set("definition", value); }
     }
@@ -410,48 +410,46 @@ public sealed record class TemplateTemplate : JsonModel
         }
     }
 
-    public TemplateTemplate() { }
+    public Template() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateTemplate(TemplateTemplate templateTemplate)
-        : base(templateTemplate) { }
+    public Template(Template template)
+        : base(template) { }
 #pragma warning restore CS8618
 
-    public TemplateTemplate(IReadOnlyDictionary<string, JsonElement> rawData)
+    public Template(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateTemplate(FrozenDictionary<string, JsonElement> rawData)
+    Template(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TemplateTemplateFromRaw.FromRawUnchecked"/>
-    public static TemplateTemplate FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="TemplateFromRaw.FromRawUnchecked"/>
+    public static Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 
     [SetsRequiredMembers]
-    public TemplateTemplate(string customerID)
+    public Template(string customerID)
         : this()
     {
         this.CustomerID = customerID;
     }
 }
 
-class TemplateTemplateFromRaw : IFromRawJson<TemplateTemplate>
+class TemplateFromRaw : IFromRawJson<Template>
 {
     /// <inheritdoc/>
-    public TemplateTemplate FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TemplateTemplate.FromRawUnchecked(rawData);
+    public Template FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Template.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -461,8 +459,8 @@ class TemplateTemplateFromRaw : IFromRawJson<TemplateTemplate>
 /// none does. versions on GET /v3/templates/{id} has each version's, and says which
 /// one a channel sends.
 /// </summary>
-[JsonConverter(typeof(TemplateTemplateDefinitionConverter))]
-public record class TemplateTemplateDefinition : ModelBase
+[JsonConverter(typeof(TemplateDefinitionConverter))]
+public record class TemplateDefinition : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -479,41 +477,41 @@ public record class TemplateTemplateDefinition : ModelBase
         }
     }
 
-    public TemplateTemplateDefinition(TemplateDefinition value, JsonElement? element = null)
+    public TemplateDefinition(TemplateTemplateDefinition value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public TemplateTemplateDefinition(StlDocument value, JsonElement? element = null)
+    public TemplateDefinition(StlDocument value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public TemplateTemplateDefinition(JsonElement element)
+    public TemplateDefinition(JsonElement element)
     {
         this._element = element;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TemplateDefinition"/>.
+    /// type <see cref="TemplateTemplateDefinition"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTemplate(out var value)) {
-    ///     // `value` is of type `TemplateDefinition`
+    ///     // `value` is of type `TemplateTemplateDefinition`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickTemplate([NotNullWhen(true)] out TemplateDefinition? value)
+    public bool TryPickTemplate([NotNullWhen(true)] out TemplateTemplateDefinition? value)
     {
-        value = this.Value as TemplateDefinition;
+        value = this.Value as TemplateTemplateDefinition;
         return value != null;
     }
 
@@ -552,20 +550,20 @@ public record class TemplateTemplateDefinition : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        System::Action<TemplateDefinition> template,
+        System::Action<TemplateTemplateDefinition> template,
         System::Action<StlDocument> stlDocument
     )
     {
         switch (this.Value)
         {
-            case TemplateDefinition value:
+            case TemplateTemplateDefinition value:
                 template(value);
                 break;
             case StlDocument value:
@@ -573,7 +571,7 @@ public record class TemplateTemplateDefinition : ModelBase
                 break;
             default:
                 throw new SentInvalidDataException(
-                    "Data did not match any variant of TemplateTemplateDefinition"
+                    "Data did not match any variant of TemplateDefinition"
                 );
         }
     }
@@ -593,31 +591,31 @@ public record class TemplateTemplateDefinition : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        System::Func<TemplateDefinition, T> template,
+        System::Func<TemplateTemplateDefinition, T> template,
         System::Func<StlDocument, T> stlDocument
     )
     {
         return this.Value switch
         {
-            TemplateDefinition value => template(value),
+            TemplateTemplateDefinition value => template(value),
             StlDocument value => stlDocument(value),
             _ => throw new SentInvalidDataException(
-                "Data did not match any variant of TemplateTemplateDefinition"
+                "Data did not match any variant of TemplateDefinition"
             ),
         };
     }
 
-    public static implicit operator TemplateTemplateDefinition(TemplateDefinition value) =>
+    public static implicit operator TemplateDefinition(TemplateTemplateDefinition value) =>
         new(value);
 
-    public static implicit operator TemplateTemplateDefinition(StlDocument value) => new(value);
+    public static implicit operator TemplateDefinition(StlDocument value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -634,13 +632,13 @@ public record class TemplateTemplateDefinition : ModelBase
         if (this.Value == null)
         {
             throw new SentInvalidDataException(
-                "Data did not match any variant of TemplateTemplateDefinition"
+                "Data did not match any variant of TemplateDefinition"
             );
         }
         this.Switch((template) => template.Validate(), (stlDocument) => stlDocument.Validate());
     }
 
-    public virtual bool Equals(TemplateTemplateDefinition? other) =>
+    public virtual bool Equals(TemplateDefinition? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -660,16 +658,16 @@ public record class TemplateTemplateDefinition : ModelBase
     {
         return this.Value switch
         {
-            TemplateDefinition _ => 0,
+            TemplateTemplateDefinition _ => 0,
             StlDocument _ => 1,
             _ => -1,
         };
     }
 }
 
-sealed class TemplateTemplateDefinitionConverter : JsonConverter<TemplateTemplateDefinition?>
+sealed class TemplateDefinitionConverter : JsonConverter<TemplateDefinition?>
 {
-    public override TemplateTemplateDefinition? Read(
+    public override TemplateDefinition? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -692,7 +690,10 @@ sealed class TemplateTemplateDefinitionConverter : JsonConverter<TemplateTemplat
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(element, options);
+            var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -709,7 +710,7 @@ sealed class TemplateTemplateDefinitionConverter : JsonConverter<TemplateTemplat
 
     public override void Write(
         Utf8JsonWriter writer,
-        TemplateTemplateDefinition? value,
+        TemplateDefinition? value,
         JsonSerializerOptions options
     )
     {

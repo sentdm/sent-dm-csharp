@@ -20,7 +20,7 @@ public class TemplateUpdateParamsTest : TestBase
             {
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -268,7 +268,7 @@ public class TemplateUpdateParamsTest : TestBase
             { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
         };
         Templates::TemplateUpdateParamsDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -547,7 +547,7 @@ public class TemplateUpdateParamsTest : TestBase
             {
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -805,7 +805,7 @@ public class TemplateUpdateParamsTest : TestBase
             {
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1161,7 +1161,7 @@ public class TemplateUpdateParamsTest : TestBase
             {
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1413,152 +1413,15 @@ public class TemplateUpdateParamsDefinitionTest : TestBase
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::TemplateUpdateParamsDefinition value = new Templates::TemplateDefinition()
-        {
-            Body = new()
+        Templates::TemplateUpdateParamsDefinition value =
+            new Templates::TemplateTemplateDefinition()
             {
-                Mms = new()
+                Body = new()
                 {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
-                    Subject = "subject",
-                },
-                MultiChannel = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Rcs = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Sms = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Whatsapp = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new()
-                {
-                    Props = new()
+                    Mms = new()
                     {
-                        ActiveFor = 1,
-                        CountryCode = "x",
-                        OfferCode = "x",
-                        PhoneNumber = "x",
-                        QuickReplyType = "x",
-                        Text = "text",
-                        Url = "url",
-                        UrlType = "x",
+                        Template = "template",
+                        Type = "type",
                         Variables =
                         [
                             new()
@@ -1578,74 +1441,212 @@ public class TemplateUpdateParamsDefinitionTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Subject = "subject",
                     },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new()
+                    MultiChannel = new()
                     {
-                        Name = "x",
-                        Props = new()
-                        {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
-                        },
-                        Type = "x",
-                        ID = 0,
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
                     },
-                ],
-            },
-            Header = new()
-            {
-                Template = "template",
-                ExampleUrl = "example_url",
-                Location = new()
+                    Rcs = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Sms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Whatsapp = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                },
+                AuthenticationConfig = new()
                 {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
+                    AddSecurityRecommendation = true,
+                    CodeExpirationMinutes = 0,
                 },
-                StaticResource = true,
-                Type = "type",
-                Variables =
+                Buttons =
                 [
                     new()
                     {
-                        Name = "x",
                         Props = new()
                         {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
+                            ActiveFor = 1,
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            Text = "text",
+                            Url = "url",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        MediaType = "x",
+                                        Sample = "x",
+                                        Url = "x",
+                                        VariableType = "x",
+                                        Alt = "alt",
+                                        Regex = "regex",
+                                        ShortUrl = "shortUrl",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                            AutofillText = "autofillText",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-        };
+                DefinitionVersion = "definitionVersion",
+                Footer = new()
+                {
+                    Template = "P",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Header = new()
+                {
+                    Template = "template",
+                    ExampleUrl = "example_url",
+                    Location = new()
+                    {
+                        Address = "x",
+                        Latitude = "x",
+                        Longitude = "x",
+                        Name = "x",
+                    },
+                    StaticResource = true,
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            };
         value.Validate();
     }
 
@@ -1904,152 +1905,15 @@ public class TemplateUpdateParamsDefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::TemplateUpdateParamsDefinition value = new Templates::TemplateDefinition()
-        {
-            Body = new()
+        Templates::TemplateUpdateParamsDefinition value =
+            new Templates::TemplateTemplateDefinition()
             {
-                Mms = new()
+                Body = new()
                 {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                    Media = [new() { MediaType = "mediaType", Url = "url" }],
-                    Subject = "subject",
-                },
-                MultiChannel = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Rcs = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Sms = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-                Whatsapp = new()
-                {
-                    Template = "template",
-                    Type = "type",
-                    Variables =
-                    [
-                        new()
-                        {
-                            Name = "x",
-                            Props = new()
-                            {
-                                MediaType = "x",
-                                Sample = "x",
-                                Url = "x",
-                                VariableType = "x",
-                                Alt = "alt",
-                                Regex = "regex",
-                                ShortUrl = "shortUrl",
-                            },
-                            Type = "x",
-                            ID = 0,
-                        },
-                    ],
-                },
-            },
-            AuthenticationConfig = new()
-            {
-                AddSecurityRecommendation = true,
-                CodeExpirationMinutes = 0,
-            },
-            Buttons =
-            [
-                new()
-                {
-                    Props = new()
+                    Mms = new()
                     {
-                        ActiveFor = 1,
-                        CountryCode = "x",
-                        OfferCode = "x",
-                        PhoneNumber = "x",
-                        QuickReplyType = "x",
-                        Text = "text",
-                        Url = "url",
-                        UrlType = "x",
+                        Template = "template",
+                        Type = "type",
                         Variables =
                         [
                             new()
@@ -2069,74 +1933,212 @@ public class TemplateUpdateParamsDefinitionTest : TestBase
                                 ID = 0,
                             },
                         ],
-                        AutofillText = "autofillText",
-                        OtpType = "otpType",
-                        PackageName = "packageName",
-                        SignatureHash = "signatureHash",
+                        Media = [new() { MediaType = "mediaType", Url = "url" }],
+                        Subject = "subject",
                     },
-                    Type = "x",
-                    ID = 0,
-                },
-            ],
-            DefinitionVersion = "definitionVersion",
-            Footer = new()
-            {
-                Template = "P",
-                Type = "type",
-                Variables =
-                [
-                    new()
+                    MultiChannel = new()
                     {
-                        Name = "x",
-                        Props = new()
-                        {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
-                        },
-                        Type = "x",
-                        ID = 0,
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
                     },
-                ],
-            },
-            Header = new()
-            {
-                Template = "template",
-                ExampleUrl = "example_url",
-                Location = new()
+                    Rcs = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Sms = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                    Whatsapp = new()
+                    {
+                        Template = "template",
+                        Type = "type",
+                        Variables =
+                        [
+                            new()
+                            {
+                                Name = "x",
+                                Props = new()
+                                {
+                                    MediaType = "x",
+                                    Sample = "x",
+                                    Url = "x",
+                                    VariableType = "x",
+                                    Alt = "alt",
+                                    Regex = "regex",
+                                    ShortUrl = "shortUrl",
+                                },
+                                Type = "x",
+                                ID = 0,
+                            },
+                        ],
+                    },
+                },
+                AuthenticationConfig = new()
                 {
-                    Address = "x",
-                    Latitude = "x",
-                    Longitude = "x",
-                    Name = "x",
+                    AddSecurityRecommendation = true,
+                    CodeExpirationMinutes = 0,
                 },
-                StaticResource = true,
-                Type = "type",
-                Variables =
+                Buttons =
                 [
                     new()
                     {
-                        Name = "x",
                         Props = new()
                         {
-                            MediaType = "x",
-                            Sample = "x",
-                            Url = "x",
-                            VariableType = "x",
-                            Alt = "alt",
-                            Regex = "regex",
-                            ShortUrl = "shortUrl",
+                            ActiveFor = 1,
+                            CountryCode = "x",
+                            OfferCode = "x",
+                            PhoneNumber = "x",
+                            QuickReplyType = "x",
+                            Text = "text",
+                            Url = "url",
+                            UrlType = "x",
+                            Variables =
+                            [
+                                new()
+                                {
+                                    Name = "x",
+                                    Props = new()
+                                    {
+                                        MediaType = "x",
+                                        Sample = "x",
+                                        Url = "x",
+                                        VariableType = "x",
+                                        Alt = "alt",
+                                        Regex = "regex",
+                                        ShortUrl = "shortUrl",
+                                    },
+                                    Type = "x",
+                                    ID = 0,
+                                },
+                            ],
+                            AutofillText = "autofillText",
+                            OtpType = "otpType",
+                            PackageName = "packageName",
+                            SignatureHash = "signatureHash",
                         },
                         Type = "x",
                         ID = 0,
                     },
                 ],
-            },
-        };
+                DefinitionVersion = "definitionVersion",
+                Footer = new()
+                {
+                    Template = "P",
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+                Header = new()
+                {
+                    Template = "template",
+                    ExampleUrl = "example_url",
+                    Location = new()
+                    {
+                        Address = "x",
+                        Latitude = "x",
+                        Longitude = "x",
+                        Name = "x",
+                    },
+                    StaticResource = true,
+                    Type = "type",
+                    Variables =
+                    [
+                        new()
+                        {
+                            Name = "x",
+                            Props = new()
+                            {
+                                MediaType = "x",
+                                Sample = "x",
+                                Url = "x",
+                                VariableType = "x",
+                                Alt = "alt",
+                                Regex = "regex",
+                                ShortUrl = "shortUrl",
+                            },
+                            Type = "x",
+                            ID = 0,
+                        },
+                    ],
+                },
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Templates::TemplateUpdateParamsDefinition>(
             element,

@@ -17,7 +17,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -263,7 +263,7 @@ public class TemplateVersionTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -505,7 +505,7 @@ public class TemplateVersionTest : TestBase
         {
             {
                 "foo",
-                new Templates::TemplateDefinition()
+                new Templates::TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -752,7 +752,7 @@ public class TemplateVersionTest : TestBase
             },
         ];
         Templates::TemplateVersionDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1018,7 +1018,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1264,7 +1264,7 @@ public class TemplateVersionTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1520,7 +1520,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1766,7 +1766,7 @@ public class TemplateVersionTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2015,7 +2015,7 @@ public class TemplateVersionTest : TestBase
         {
             {
                 "foo",
-                new Templates::TemplateDefinition()
+                new Templates::TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -2262,7 +2262,7 @@ public class TemplateVersionTest : TestBase
             },
         ];
         Templates::TemplateVersionDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2528,7 +2528,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -2774,7 +2774,7 @@ public class TemplateVersionTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -3024,7 +3024,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -3259,7 +3259,7 @@ public class TemplateVersionTest : TestBase
                     }
                 },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -3512,7 +3512,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -3747,7 +3747,7 @@ public class TemplateVersionTest : TestBase
                     }
                 },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -3995,7 +3995,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -4230,7 +4230,7 @@ public class TemplateVersionTest : TestBase
                     }
                 },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -4488,7 +4488,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -4723,7 +4723,7 @@ public class TemplateVersionTest : TestBase
                     }
                 },
             },
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -5086,7 +5086,7 @@ public class TemplateVersionTest : TestBase
             {
                 {
                     "foo",
-                    new Templates::TemplateDefinition()
+                    new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -5332,7 +5332,7 @@ public class TemplateVersionTest : TestBase
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
             ],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -5581,7 +5581,7 @@ public class ChannelDefinitionTest : TestBase
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::ChannelDefinition value = new Templates::TemplateDefinition()
+        Templates::ChannelDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -6072,7 +6072,7 @@ public class ChannelDefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::ChannelDefinition value = new Templates::TemplateDefinition()
+        Templates::ChannelDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -6578,7 +6578,7 @@ public class TemplateVersionDefinitionTest : TestBase
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::TemplateVersionDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateVersionDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -7069,7 +7069,7 @@ public class TemplateVersionDefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::TemplateVersionDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateVersionDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {

@@ -47,7 +47,7 @@ public class TemplatesListTest : TestBase
                     Channels = ["string"],
                     ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new TemplateDefinition()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -324,7 +324,7 @@ public class TemplatesListTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateDefinition()
+                Definition = new TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -614,7 +614,7 @@ public class TemplatesListTest : TestBase
                     Channels = ["string"],
                     ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new TemplateDefinition()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -905,7 +905,7 @@ public class TemplatesListTest : TestBase
                     Channels = ["string"],
                     ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new TemplateDefinition()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1189,7 +1189,7 @@ public class TemplatesListTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateDefinition()
+                Definition = new TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -1479,7 +1479,7 @@ public class TemplatesListTest : TestBase
                     Channels = ["string"],
                     ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new TemplateDefinition()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1812,7 +1812,7 @@ public class TemplatesListTest : TestBase
                     Channels = ["string"],
                     ContentFormat = "content_format",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Definition = new TemplateDefinition()
+                    Definition = new TemplateTemplateDefinition()
                     {
                         Body = new()
                         {

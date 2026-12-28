@@ -33,7 +33,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -296,7 +296,7 @@ public class TemplateListItemTest : TestBase
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Templates::TemplateListItemDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -598,7 +598,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -874,7 +874,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1144,7 +1144,7 @@ public class TemplateListItemTest : TestBase
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Templates::TemplateListItemDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1446,7 +1446,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1702,7 +1702,7 @@ public class TemplateListItemTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1971,7 +1971,7 @@ public class TemplateListItemTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2223,7 +2223,7 @@ public class TemplateListItemTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2503,7 +2503,7 @@ public class TemplateListItemTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2950,7 +2950,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -3203,7 +3203,7 @@ public class TemplateListItemDefinitionTest : TestBase
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::TemplateListItemDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateListItemDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -3694,7 +3694,7 @@ public class TemplateListItemDefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::TemplateListItemDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateListItemDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {

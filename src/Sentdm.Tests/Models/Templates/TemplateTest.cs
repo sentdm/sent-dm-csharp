@@ -6,12 +6,12 @@ using Templates = Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
-public class TemplateTemplateTest : TestBase
+public class TemplateTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -23,7 +23,7 @@ public class TemplateTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -271,7 +271,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -517,7 +517,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -767,8 +767,8 @@ public class TemplateTemplateTest : TestBase
         List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        Templates::TemplateTemplateDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+        Templates::TemplateDefinition expectedDefinition =
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1016,7 +1016,7 @@ public class TemplateTemplateTest : TestBase
                 {
                     {
                         "foo",
-                        new Templates::TemplateDefinition()
+                        new Templates::TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -1262,7 +1262,7 @@ public class TemplateTemplateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Definition = new Templates::TemplateDefinition()
+                Definition = new Templates::TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -1540,7 +1540,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1552,7 +1552,7 @@ public class TemplateTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1800,7 +1800,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -2046,7 +2046,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -2287,7 +2287,7 @@ public class TemplateTemplateTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateTemplate>(
+        var deserialized = JsonSerializer.Deserialize<Templates::Template>(
             json,
             ModelBase.SerializerOptions
         );
@@ -2298,7 +2298,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -2310,7 +2310,7 @@ public class TemplateTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -2558,7 +2558,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -2804,7 +2804,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -3045,7 +3045,7 @@ public class TemplateTemplateTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateTemplate>(
+        var deserialized = JsonSerializer.Deserialize<Templates::Template>(
             element,
             ModelBase.SerializerOptions
         );
@@ -3061,8 +3061,8 @@ public class TemplateTemplateTest : TestBase
         List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        Templates::TemplateTemplateDefinition expectedDefinition =
-            new Templates::TemplateDefinition()
+        Templates::TemplateDefinition expectedDefinition =
+            new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -3310,7 +3310,7 @@ public class TemplateTemplateTest : TestBase
                 {
                     {
                         "foo",
-                        new Templates::TemplateDefinition()
+                        new Templates::TemplateTemplateDefinition()
                         {
                             Body = new()
                             {
@@ -3556,7 +3556,7 @@ public class TemplateTemplateTest : TestBase
                         UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     },
                 ],
-                Definition = new Templates::TemplateDefinition()
+                Definition = new Templates::TemplateTemplateDefinition()
                 {
                     Body = new()
                     {
@@ -3834,7 +3834,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -3846,7 +3846,7 @@ public class TemplateTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -4094,7 +4094,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -4340,7 +4340,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -4586,7 +4586,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -4594,7 +4594,7 @@ public class TemplateTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -4855,7 +4855,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -4863,7 +4863,7 @@ public class TemplateTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -5107,7 +5107,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -5115,7 +5115,7 @@ public class TemplateTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -5387,7 +5387,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
@@ -5395,7 +5395,7 @@ public class TemplateTemplateTest : TestBase
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -5650,7 +5650,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -5669,7 +5669,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -5915,7 +5915,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -6178,7 +6178,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -6197,7 +6197,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -6443,7 +6443,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -6689,7 +6689,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -6708,7 +6708,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -6954,7 +6954,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -7227,7 +7227,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -7246,7 +7246,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -7492,7 +7492,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -7748,7 +7748,7 @@ public class TemplateTemplateTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Templates::TemplateTemplate
+        var model = new Templates::Template
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -7760,7 +7760,7 @@ public class TemplateTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -8008,7 +8008,7 @@ public class TemplateTemplateTest : TestBase
                     {
                         {
                             "foo",
-                            new Templates::TemplateDefinition()
+                            new Templates::TemplateTemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -8254,7 +8254,7 @@ public class TemplateTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new Templates::TemplateDefinition()
+                    Definition = new Templates::TemplateTemplateDefinition()
                     {
                         Body = new()
                         {
@@ -8494,18 +8494,18 @@ public class TemplateTemplateTest : TestBase
             ],
         };
 
-        Templates::TemplateTemplate copied = new(model);
+        Templates::Template copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TemplateTemplateDefinitionTest : TestBase
+public class TemplateDefinitionTest : TestBase
 {
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::TemplateTemplateDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -8744,7 +8744,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void StlDocumentValidationWorks()
     {
-        Templates::TemplateTemplateDefinition value = new Templates::StlDocument()
+        Templates::TemplateDefinition value = new Templates::StlDocument()
         {
             Body = "x",
             StlVersion = Templates::StlVersion.V1_0,
@@ -8996,7 +8996,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::TemplateTemplateDefinition value = new Templates::TemplateDefinition()
+        Templates::TemplateDefinition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -9230,7 +9230,7 @@ public class TemplateTemplateDefinitionTest : TestBase
             },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateTemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(
             element,
             ModelBase.SerializerOptions
         );
@@ -9241,7 +9241,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void StlDocumentSerializationRoundtripWorks()
     {
-        Templates::TemplateTemplateDefinition value = new Templates::StlDocument()
+        Templates::TemplateDefinition value = new Templates::StlDocument()
         {
             Body = "x",
             StlVersion = Templates::StlVersion.V1_0,
@@ -9488,7 +9488,7 @@ public class TemplateTemplateDefinitionTest : TestBase
             },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateTemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(
             element,
             ModelBase.SerializerOptions
         );

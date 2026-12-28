@@ -21,7 +21,7 @@ public class TemplateCreateParamsTest : TestBase
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
             CreationSource = null,
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -285,7 +285,7 @@ public class TemplateCreateParamsTest : TestBase
         {
             { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
         };
-        Templates::Definition expectedDefinition = new Templates::TemplateDefinition()
+        Templates::Definition expectedDefinition = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -644,7 +644,7 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new Templates::TemplateCreateParams
         {
             AutoCreateForSp = false,
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -918,7 +918,7 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new Templates::TemplateCreateParams
         {
             AutoCreateForSp = false,
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1233,7 +1233,7 @@ public class TemplateCreateParamsTest : TestBase
                 { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
             },
             CreationSource = null,
-            Definition = new Templates::TemplateDefinition()
+            Definition = new Templates::TemplateTemplateDefinition()
             {
                 Body = new()
                 {
@@ -1502,7 +1502,7 @@ public class DefinitionTest : TestBase
     [Fact]
     public void TemplateValidationWorks()
     {
-        Templates::Definition value = new Templates::TemplateDefinition()
+        Templates::Definition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {
@@ -1993,7 +1993,7 @@ public class DefinitionTest : TestBase
     [Fact]
     public void TemplateSerializationRoundtripWorks()
     {
-        Templates::Definition value = new Templates::TemplateDefinition()
+        Templates::Definition value = new Templates::TemplateTemplateDefinition()
         {
             Body = new()
             {

@@ -217,7 +217,7 @@ public record class ChannelDefinition : ModelBase
         }
     }
 
-    public ChannelDefinition(TemplateDefinition value, JsonElement? element = null)
+    public ChannelDefinition(TemplateTemplateDefinition value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -236,22 +236,22 @@ public record class ChannelDefinition : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TemplateDefinition"/>.
+    /// type <see cref="TemplateTemplateDefinition"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTemplate(out var value)) {
-    ///     // `value` is of type `TemplateDefinition`
+    ///     // `value` is of type `TemplateTemplateDefinition`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickTemplate([NotNullWhen(true)] out TemplateDefinition? value)
+    public bool TryPickTemplate([NotNullWhen(true)] out TemplateTemplateDefinition? value)
     {
-        value = this.Value as TemplateDefinition;
+        value = this.Value as TemplateTemplateDefinition;
         return value != null;
     }
 
@@ -290,20 +290,20 @@ public record class ChannelDefinition : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        System::Action<TemplateDefinition> template,
+        System::Action<TemplateTemplateDefinition> template,
         System::Action<StlDocument> stlDocument
     )
     {
         switch (this.Value)
         {
-            case TemplateDefinition value:
+            case TemplateTemplateDefinition value:
                 template(value);
                 break;
             case StlDocument value:
@@ -331,20 +331,20 @@ public record class ChannelDefinition : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        System::Func<TemplateDefinition, T> template,
+        System::Func<TemplateTemplateDefinition, T> template,
         System::Func<StlDocument, T> stlDocument
     )
     {
         return this.Value switch
         {
-            TemplateDefinition value => template(value),
+            TemplateTemplateDefinition value => template(value),
             StlDocument value => stlDocument(value),
             _ => throw new SentInvalidDataException(
                 "Data did not match any variant of ChannelDefinition"
@@ -352,7 +352,8 @@ public record class ChannelDefinition : ModelBase
         };
     }
 
-    public static implicit operator ChannelDefinition(TemplateDefinition value) => new(value);
+    public static implicit operator ChannelDefinition(TemplateTemplateDefinition value) =>
+        new(value);
 
     public static implicit operator ChannelDefinition(StlDocument value) => new(value);
 
@@ -397,7 +398,7 @@ public record class ChannelDefinition : ModelBase
     {
         return this.Value switch
         {
-            TemplateDefinition _ => 0,
+            TemplateTemplateDefinition _ => 0,
             StlDocument _ => 1,
             _ => -1,
         };
@@ -429,7 +430,10 @@ sealed class ChannelDefinitionConverter : JsonConverter<ChannelDefinition>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(element, options);
+            var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -475,7 +479,7 @@ public record class TemplateVersionDefinition : ModelBase
         }
     }
 
-    public TemplateVersionDefinition(TemplateDefinition value, JsonElement? element = null)
+    public TemplateVersionDefinition(TemplateTemplateDefinition value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -494,22 +498,22 @@ public record class TemplateVersionDefinition : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TemplateDefinition"/>.
+    /// type <see cref="TemplateTemplateDefinition"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTemplate(out var value)) {
-    ///     // `value` is of type `TemplateDefinition`
+    ///     // `value` is of type `TemplateTemplateDefinition`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickTemplate([NotNullWhen(true)] out TemplateDefinition? value)
+    public bool TryPickTemplate([NotNullWhen(true)] out TemplateTemplateDefinition? value)
     {
-        value = this.Value as TemplateDefinition;
+        value = this.Value as TemplateTemplateDefinition;
         return value != null;
     }
 
@@ -548,20 +552,20 @@ public record class TemplateVersionDefinition : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        System::Action<TemplateDefinition> template,
+        System::Action<TemplateTemplateDefinition> template,
         System::Action<StlDocument> stlDocument
     )
     {
         switch (this.Value)
         {
-            case TemplateDefinition value:
+            case TemplateTemplateDefinition value:
                 template(value);
                 break;
             case StlDocument value:
@@ -589,20 +593,20 @@ public record class TemplateVersionDefinition : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (TemplateDefinition value) =&gt; {...},
+    ///     (TemplateTemplateDefinition value) =&gt; {...},
     ///     (StlDocument value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        System::Func<TemplateDefinition, T> template,
+        System::Func<TemplateTemplateDefinition, T> template,
         System::Func<StlDocument, T> stlDocument
     )
     {
         return this.Value switch
         {
-            TemplateDefinition value => template(value),
+            TemplateTemplateDefinition value => template(value),
             StlDocument value => stlDocument(value),
             _ => throw new SentInvalidDataException(
                 "Data did not match any variant of TemplateVersionDefinition"
@@ -610,7 +614,7 @@ public record class TemplateVersionDefinition : ModelBase
         };
     }
 
-    public static implicit operator TemplateVersionDefinition(TemplateDefinition value) =>
+    public static implicit operator TemplateVersionDefinition(TemplateTemplateDefinition value) =>
         new(value);
 
     public static implicit operator TemplateVersionDefinition(StlDocument value) => new(value);
@@ -656,7 +660,7 @@ public record class TemplateVersionDefinition : ModelBase
     {
         return this.Value switch
         {
-            TemplateDefinition _ => 0,
+            TemplateTemplateDefinition _ => 0,
             StlDocument _ => 1,
             _ => -1,
         };
@@ -688,7 +692,10 @@ sealed class TemplateVersionDefinitionConverter : JsonConverter<TemplateVersionD
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(element, options);
+            var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
