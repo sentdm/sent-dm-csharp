@@ -13,7 +13,21 @@ namespace Sentdm.Models.Templates;
 /// Creates a new message template with header, body, footer, and buttons. The template
 /// can be submitted for review immediately or saved as draft for later submission.
 /// `name` is optional: when omitted or blank, a name is generated from the template's
-/// content. It can be changed afterwards with `PUT /v3/templates/{id}`.
+/// content. It can be changed afterwards with `PUT /v3/templates/{id}`. `definition`
+/// is either a legacy definition or an STL document (an object with `stlVersion`,
+/// see stl.schema.json). An STL template left without `name` or `language` (or with
+/// `language` set to `AUTO`) gets them from its text, and one left without `category`
+/// gets one too; its optional `channel_definitions` gives channels STL documents
+/// of their own (for example `sms`), and `submit_for_review` submits it. It answers
+/// `content_format: content` with the STL under `pending` until a version is approved.
+/// An STL template's `language` can be changed with `PUT /v3/templates/{id}`; WhatsApp
+/// takes it with the next version submitted. An STL document that is not valid answers
+/// 400 VALIDATION_001 with `details` keyed by the path inside it (for example `definition.buttons.0.url`,
+/// or `channel_definitions.sms.body` for a channel's own).
+///
+/// <para>Legacy definitions are deprecated and stop being accepted on 1 March 2027;
+/// write templates as STL (an object with `stlVersion`). A request whose `definition`
+/// is a legacy one is answered with the headers `Deprecation: true` and `Link: &lt;https://sent.dm/stl/1.0/stl.schema.json&gt;; rel="successor-version"`.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -65,6 +79,29 @@ public record class TemplateCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// STL documents of channels that send content of their own instead of definition,
+    /// by channel name (for example sms). Only with an STL definition; a null value
+    /// gives that channel nothing of its own.
+    /// </summary>
+    public IReadOnlyDictionary<string, JsonElement?>? ChannelDefinitions
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<FrozenDictionary<string, JsonElement?>>(
+                "channel_definitions"
+            );
+        }
+        init
+        {
+            this._rawBodyData.Set<FrozenDictionary<string, JsonElement?>?>(
+                "channel_definitions",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// Reserved after trimming, ignoring case: from-org-template, from-inherited-template,
     /// from-agent and from-mcp.
     /// </summary>
@@ -79,15 +116,15 @@ public record class TemplateCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Complete definition of a message template including header, body, footer,
-    /// and buttons
+    /// What a template sends: a legacy definition, or an STL document (an object
+    /// with `stlVersion`).
     /// </summary>
-    public TemplateDefinition? Definition
+    public AnyTemplateDefinition? Definition
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<TemplateDefinition>("definition");
+            return this._rawBodyData.GetNullableClass<AnyTemplateDefinition>("definition");
         }
         init
         {

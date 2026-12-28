@@ -25,6 +25,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -44,6 +45,7 @@ public class TemplateEventTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
         string expectedRequestID = "request_id";
         string expectedTimestamp = "timestamp";
@@ -74,6 +76,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -107,6 +110,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -133,6 +137,7 @@ public class TemplateEventTest : TestBase
             Reason = "reason",
             TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             TemplateName = "template_name",
+            Version = 0,
         };
         string expectedRequestID = "request_id";
         string expectedTimestamp = "timestamp";
@@ -163,6 +168,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -189,6 +195,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
         };
@@ -217,6 +224,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
         };
@@ -242,6 +250,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
 
@@ -274,6 +283,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
 
@@ -362,6 +372,7 @@ public class TemplateEventTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",

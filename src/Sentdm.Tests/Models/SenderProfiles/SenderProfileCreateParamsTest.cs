@@ -62,7 +62,11 @@ public class SenderProfileCreateParamsTest : TestBase
                     Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                    WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                },
             },
             Compliance = new()
             {
@@ -165,7 +169,11 @@ public class SenderProfileCreateParamsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
         MarketCompliance expectedCompliance = new()
         {
@@ -283,7 +291,11 @@ public class SenderProfileCreateParamsTest : TestBase
                     Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                    WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                },
             },
             Description = null,
             Notifications = null,
@@ -355,7 +367,11 @@ public class SenderProfileCreateParamsTest : TestBase
                     Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                    WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                },
             },
             Description = null,
             Notifications = null,
@@ -597,7 +613,11 @@ public class SenderProfileCreateParamsTest : TestBase
                     Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                     SenderValue = "sender_value",
                 },
-                Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+                Whatsapp = new()
+                {
+                    PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                    WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                },
             },
             Compliance = new()
             {

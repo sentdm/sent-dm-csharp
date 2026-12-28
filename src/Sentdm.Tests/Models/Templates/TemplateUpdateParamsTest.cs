@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
@@ -13,7 +15,11 @@ public class TemplateUpdateParamsTest : TestBase
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Category = "MARKETING",
-            Definition = new()
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -256,7 +262,11 @@ public class TemplateUpdateParamsTest : TestBase
 
         string expectedID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8";
         string expectedCategory = "MARKETING";
-        TemplateDefinition expectedDefinition = new()
+        Dictionary<string, JsonElement?> expectedChannelDefinitions = new()
+        {
+            { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+        };
+        AnyTemplateDefinition expectedDefinition = new TemplateDefinition()
         {
             Body = new()
             {
@@ -497,6 +507,24 @@ public class TemplateUpdateParamsTest : TestBase
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedCategory, parameters.Category);
+        Assert.NotNull(parameters.ChannelDefinitions);
+        Assert.Equal(expectedChannelDefinitions.Count, parameters.ChannelDefinitions.Count);
+        foreach (var item in expectedChannelDefinitions)
+        {
+            Assert.True(parameters.ChannelDefinitions.TryGetValue(item.Key, out var value));
+
+            Assert.True(
+                (value == null && parameters.ChannelDefinitions[item.Key] == null)
+                    || (
+                        value != null
+                        && parameters.ChannelDefinitions[item.Key] != null
+                        && JsonElement.DeepEquals(
+                            value!.Value,
+                            parameters.ChannelDefinitions[item.Key]!.Value
+                        )
+                    )
+            );
+        }
         Assert.Equal(expectedDefinition, parameters.Definition);
         Assert.Null(parameters.Language);
         Assert.Equal(expectedName, parameters.Name);
@@ -513,7 +541,11 @@ public class TemplateUpdateParamsTest : TestBase
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Category = "MARKETING",
-            Definition = new()
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -767,7 +799,11 @@ public class TemplateUpdateParamsTest : TestBase
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Category = "MARKETING",
-            Definition = new()
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1034,6 +1070,8 @@ public class TemplateUpdateParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.False(parameters.RawBodyData.ContainsKey("category"));
+        Assert.Null(parameters.ChannelDefinitions);
+        Assert.False(parameters.RawBodyData.ContainsKey("channel_definitions"));
         Assert.Null(parameters.Definition);
         Assert.False(parameters.RawBodyData.ContainsKey("definition"));
         Assert.Null(parameters.Language);
@@ -1054,6 +1092,7 @@ public class TemplateUpdateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Category = null,
+            ChannelDefinitions = null,
             Definition = null,
             Language = null,
             Name = null,
@@ -1061,6 +1100,8 @@ public class TemplateUpdateParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.True(parameters.RawBodyData.ContainsKey("category"));
+        Assert.Null(parameters.ChannelDefinitions);
+        Assert.True(parameters.RawBodyData.ContainsKey("channel_definitions"));
         Assert.Null(parameters.Definition);
         Assert.True(parameters.RawBodyData.ContainsKey("definition"));
         Assert.Null(parameters.Language);
@@ -1111,7 +1152,11 @@ public class TemplateUpdateParamsTest : TestBase
         {
             ID = "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
             Category = "MARKETING",
-            Definition = new()
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {

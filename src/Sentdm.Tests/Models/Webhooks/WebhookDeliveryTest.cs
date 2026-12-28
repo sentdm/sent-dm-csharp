@@ -756,6 +756,13 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -801,6 +808,7 @@ public class EventDataTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",
@@ -1033,6 +1041,13 @@ public class EventDataTest : TestBase
                 AccountID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Channel = "channel",
                 Currency = "currency",
+                FlowResponse = new()
+                {
+                    Answers = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    FlowID = "flow_id",
+                    InReplyTo = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
                 Media =
                 [
                     new()
@@ -1084,6 +1099,7 @@ public class EventDataTest : TestBase
                 Reason = "reason",
                 TemplateID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 TemplateName = "template_name",
+                Version = 0,
             },
             RequestID = "request_id",
             Timestamp = "timestamp",

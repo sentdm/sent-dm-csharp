@@ -159,6 +159,27 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
+    /// legacy for a template with a definition, or content for one written as content (STL)
+    /// </summary>
+    public string? ContentFormat
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("content_format");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("content_format", value);
+        }
+    }
+
+    /// <summary>
     /// When the template was created
     /// </summary>
     public DateTimeOffset? CreatedAt
@@ -180,15 +201,15 @@ public sealed record class Template : JsonModel
     }
 
     /// <summary>
-    /// Complete definition of a message template including header, body, footer,
-    /// and buttons
+    /// What a template sends: a legacy definition, or an STL document (an object
+    /// with `stlVersion`).
     /// </summary>
-    public TemplateDefinition? Definition
+    public AnyTemplateDefinition? Definition
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateDefinition>("definition");
+            return this._rawData.GetNullableClass<AnyTemplateDefinition>("definition");
         }
         init { this._rawData.Set("definition", value); }
     }
@@ -274,7 +295,10 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or REVOKED.
     /// A template created with submit_for_review: false starts as DRAFT and stays
-    /// there until it is submitted.
+    /// there until it is submitted.              Describes what the template sends,
+    /// as do channels and variables: while an edit of an approved template is in
+    /// review, or after it was rejected, the template stays APPROVED and keeps sending
+    /// its approved content, and GET /v3/templates/{id} lists the edit in versions.
     /// </summary>
     public string? Status
     {
@@ -326,6 +350,35 @@ public sealed record class Template : JsonModel
         }
     }
 
+    /// <summary>
+    /// The template's versions, newest first, with the content of each and its review
+    /// on each channel: the latest version, each older one a channel still needs
+    /// (it sends it, or its newest review is there) with only those channels, and
+    /// the draft when it was not submitted or was edited since. GET /v3/templates/{id}?version=
+    /// lists that version alone. A legacy template keeps no earlier versions, so
+    /// it lists one, number 1: the template as it is now.
+    /// </summary>
+    public IReadOnlyList<TemplateVersion>? Versions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<TemplateVersion>>("versions");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<TemplateVersion>?>(
+                "versions",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -337,6 +390,7 @@ public sealed record class Template : JsonModel
         _ = this.AutoReplySender;
         _ = this.Category;
         _ = this.Channels;
+        _ = this.ContentFormat;
         _ = this.CreatedAt;
         this.Definition?.Validate();
         _ = this.IsPublished;
@@ -346,6 +400,10 @@ public sealed record class Template : JsonModel
         _ = this.Status;
         _ = this.UpdatedAt;
         _ = this.Variables;
+        foreach (var item in this.Versions ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public Template() { }
