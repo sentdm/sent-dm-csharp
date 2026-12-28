@@ -26,7 +26,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -270,11 +270,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -523,7 +523,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -790,7 +790,7 @@ public class ApiResponseTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new TemplateTemplateDefinition()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1034,11 +1034,11 @@ public class ApiResponseTemplateTest : TestBase
             [
                 new()
                 {
-                    ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                    ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                     {
                         {
                             "foo",
-                            new TemplateTemplateDefinition()
+                            new TemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -1284,7 +1284,7 @@ public class ApiResponseTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new TemplateTemplateDefinition()
+                    Definition = new TemplateDefinition()
                     {
                         Body = new()
                         {
@@ -1561,7 +1561,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -1805,11 +1805,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -2058,7 +2058,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -2339,7 +2339,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -2583,11 +2583,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -2836,7 +2836,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -3110,7 +3110,7 @@ public class ApiResponseTemplateTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Definition = new TemplateTemplateDefinition()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -3354,11 +3354,11 @@ public class ApiResponseTemplateTest : TestBase
             [
                 new()
                 {
-                    ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                    ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                     {
                         {
                             "foo",
-                            new TemplateTemplateDefinition()
+                            new TemplateDefinition()
                             {
                                 Body = new()
                                 {
@@ -3604,7 +3604,7 @@ public class ApiResponseTemplateTest : TestBase
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
                     ],
-                    Definition = new TemplateTemplateDefinition()
+                    Definition = new TemplateDefinition()
                     {
                         Body = new()
                         {
@@ -3881,7 +3881,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -4125,11 +4125,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -4378,7 +4378,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -4653,7 +4653,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -4897,11 +4897,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -5150,7 +5150,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -5421,7 +5421,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -5665,11 +5665,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -5918,7 +5918,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -6186,7 +6186,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -6430,11 +6430,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -6683,7 +6683,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -6958,7 +6958,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -7202,11 +7202,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -7455,7 +7455,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {
@@ -7807,7 +7807,7 @@ public class ApiResponseTemplateTest : TestBase
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Definition = new TemplateTemplateDefinition()
+                Definition = new TemplateDefinition()
                 {
                     Body = new()
                     {
@@ -8051,11 +8051,11 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
-                                new TemplateTemplateDefinition()
+                                new TemplateDefinition()
                                 {
                                     Body = new()
                                     {
@@ -8304,7 +8304,7 @@ public class ApiResponseTemplateTest : TestBase
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
                         ],
-                        Definition = new TemplateTemplateDefinition()
+                        Definition = new TemplateDefinition()
                         {
                             Body = new()
                             {

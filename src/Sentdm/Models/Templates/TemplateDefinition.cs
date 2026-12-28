@@ -13,10 +13,8 @@ namespace Sentdm.Models.Templates;
 /// buttons (the legacy definition). Legacy definitions are deprecated and stop being
 /// accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<TemplateTemplateDefinition, TemplateTemplateDefinitionFromRaw>)
-)]
-public sealed record class TemplateTemplateDefinition : JsonModel
+[JsonConverter(typeof(JsonModelConverter<TemplateDefinition, TemplateDefinitionFromRaw>))]
+public sealed record class TemplateDefinition : JsonModel
 {
     /// <summary>
     /// Body section of a message template.              A body picks one of two
@@ -122,29 +120,29 @@ public sealed record class TemplateTemplateDefinition : JsonModel
         this.Header?.Validate();
     }
 
-    public TemplateTemplateDefinition() { }
+    public TemplateDefinition() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TemplateTemplateDefinition(TemplateTemplateDefinition templateTemplateDefinition)
-        : base(templateTemplateDefinition) { }
+    public TemplateDefinition(TemplateDefinition templateDefinition)
+        : base(templateDefinition) { }
 #pragma warning restore CS8618
 
-    public TemplateTemplateDefinition(IReadOnlyDictionary<string, JsonElement> rawData)
+    public TemplateDefinition(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TemplateTemplateDefinition(FrozenDictionary<string, JsonElement> rawData)
+    TemplateDefinition(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TemplateTemplateDefinitionFromRaw.FromRawUnchecked"/>
-    public static TemplateTemplateDefinition FromRawUnchecked(
+    /// <inheritdoc cref="TemplateDefinitionFromRaw.FromRawUnchecked"/>
+    public static TemplateDefinition FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -152,17 +150,16 @@ public sealed record class TemplateTemplateDefinition : JsonModel
     }
 
     [SetsRequiredMembers]
-    public TemplateTemplateDefinition(TemplateBody body)
+    public TemplateDefinition(TemplateBody body)
         : this()
     {
         this.Body = body;
     }
 }
 
-class TemplateTemplateDefinitionFromRaw : IFromRawJson<TemplateTemplateDefinition>
+class TemplateDefinitionFromRaw : IFromRawJson<TemplateDefinition>
 {
     /// <inheritdoc/>
-    public TemplateTemplateDefinition FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TemplateTemplateDefinition.FromRawUnchecked(rawData);
+    public TemplateDefinition FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TemplateDefinition.FromRawUnchecked(rawData);
 }

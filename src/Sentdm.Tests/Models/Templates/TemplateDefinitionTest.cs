@@ -5,12 +5,12 @@ using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
-public class TemplateTemplateDefinitionTest : TestBase
+public class TemplateDefinitionTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -491,7 +491,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -726,7 +726,7 @@ public class TemplateTemplateDefinitionTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
             json,
             ModelBase.SerializerOptions
         );
@@ -737,7 +737,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -972,7 +972,7 @@ public class TemplateTemplateDefinitionTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TemplateTemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1225,7 +1225,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1465,7 +1465,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1609,7 +1609,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1744,7 +1744,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1894,7 +1894,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -2035,7 +2035,7 @@ public class TemplateTemplateDefinitionTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TemplateTemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -2269,7 +2269,7 @@ public class TemplateTemplateDefinitionTest : TestBase
             },
         };
 
-        TemplateTemplateDefinition copied = new(model);
+        TemplateDefinition copied = new(model);
 
         Assert.Equal(model, copied);
     }
