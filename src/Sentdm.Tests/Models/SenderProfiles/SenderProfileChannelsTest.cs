@@ -56,7 +56,11 @@ public class SenderProfileChannelsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
 
         SenderProfileRcs expectedRcs = new()
@@ -104,7 +108,11 @@ public class SenderProfileChannelsTest : TestBase
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
-        SenderProfileWhatsapp expectedWhatsapp = new() { PhoneNumberID = "x", WabaID = "P" };
+        SenderProfileWhatsapp expectedWhatsapp = new()
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         Assert.Equal(expectedRcs, model.Rcs);
         Assert.Equal(expectedSms, model.Sms);
@@ -161,7 +169,11 @@ public class SenderProfileChannelsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -223,7 +235,11 @@ public class SenderProfileChannelsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -278,7 +294,11 @@ public class SenderProfileChannelsTest : TestBase
             Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
             SenderValue = "sender_value",
         };
-        SenderProfileWhatsapp expectedWhatsapp = new() { PhoneNumberID = "x", WabaID = "P" };
+        SenderProfileWhatsapp expectedWhatsapp = new()
+        {
+            PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+        };
 
         Assert.Equal(expectedRcs, deserialized.Rcs);
         Assert.Equal(expectedSms, deserialized.Sms);
@@ -335,7 +355,11 @@ public class SenderProfileChannelsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
 
         model.Validate();
@@ -443,7 +467,11 @@ public class SenderProfileChannelsTest : TestBase
                 Numbers = [new() { AreaCode = "area_code", Quantity = 1 }],
                 SenderValue = "sender_value",
             },
-            Whatsapp = new() { PhoneNumberID = "x", WabaID = "P" },
+            Whatsapp = new()
+            {
+                PhoneNumberID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+                WabaID = "\n\u000b22511571\u000b\r \r\f\u000b\r\n\t\t",
+            },
         };
 
         SenderProfileChannels copied = new(model);

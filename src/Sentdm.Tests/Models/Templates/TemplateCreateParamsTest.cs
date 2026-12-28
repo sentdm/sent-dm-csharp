@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
@@ -13,8 +15,12 @@ public class TemplateCreateParamsTest : TestBase
         {
             AutoCreateForSp = false,
             Category = "MARKETING",
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
             CreationSource = null,
-            Definition = new()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -274,7 +280,11 @@ public class TemplateCreateParamsTest : TestBase
 
         bool expectedAutoCreateForSp = false;
         string expectedCategory = "MARKETING";
-        TemplateDefinition expectedDefinition = new()
+        Dictionary<string, JsonElement?> expectedChannelDefinitions = new()
+        {
+            { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+        };
+        AnyTemplateDefinition expectedDefinition = new TemplateDefinition()
         {
             Body = new()
             {
@@ -533,6 +543,24 @@ public class TemplateCreateParamsTest : TestBase
 
         Assert.Equal(expectedAutoCreateForSp, parameters.AutoCreateForSp);
         Assert.Equal(expectedCategory, parameters.Category);
+        Assert.NotNull(parameters.ChannelDefinitions);
+        Assert.Equal(expectedChannelDefinitions.Count, parameters.ChannelDefinitions.Count);
+        foreach (var item in expectedChannelDefinitions)
+        {
+            Assert.True(parameters.ChannelDefinitions.TryGetValue(item.Key, out var value));
+
+            Assert.True(
+                (value == null && parameters.ChannelDefinitions[item.Key] == null)
+                    || (
+                        value != null
+                        && parameters.ChannelDefinitions[item.Key] != null
+                        && JsonElement.DeepEquals(
+                            value!.Value,
+                            parameters.ChannelDefinitions[item.Key]!.Value
+                        )
+                    )
+            );
+        }
         Assert.Null(parameters.CreationSource);
         Assert.Equal(expectedDefinition, parameters.Definition);
         Assert.Equal(expectedLanguage, parameters.Language);
@@ -549,6 +577,10 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             Category = "MARKETING",
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
             CreationSource = null,
             Language = "en_US",
             Name = "Welcome Message",
@@ -574,6 +606,10 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             Category = "MARKETING",
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
             CreationSource = null,
             Language = "en_US",
             Name = "Welcome Message",
@@ -607,7 +643,7 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             AutoCreateForSp = false,
-            Definition = new()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -865,6 +901,8 @@ public class TemplateCreateParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.False(parameters.RawBodyData.ContainsKey("category"));
+        Assert.Null(parameters.ChannelDefinitions);
+        Assert.False(parameters.RawBodyData.ContainsKey("channel_definitions"));
         Assert.Null(parameters.CreationSource);
         Assert.False(parameters.RawBodyData.ContainsKey("creation_source"));
         Assert.Null(parameters.Language);
@@ -879,7 +917,7 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             AutoCreateForSp = false,
-            Definition = new()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {
@@ -1135,6 +1173,7 @@ public class TemplateCreateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Category = null,
+            ChannelDefinitions = null,
             CreationSource = null,
             Language = null,
             Name = null,
@@ -1142,6 +1181,8 @@ public class TemplateCreateParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.True(parameters.RawBodyData.ContainsKey("category"));
+        Assert.Null(parameters.ChannelDefinitions);
+        Assert.True(parameters.RawBodyData.ContainsKey("channel_definitions"));
         Assert.Null(parameters.CreationSource);
         Assert.True(parameters.RawBodyData.ContainsKey("creation_source"));
         Assert.Null(parameters.Language);
@@ -1186,8 +1227,12 @@ public class TemplateCreateParamsTest : TestBase
         {
             AutoCreateForSp = false,
             Category = "MARKETING",
+            ChannelDefinitions = new Dictionary<string, JsonElement?>()
+            {
+                { "foo", JsonSerializer.Deserialize<JsonElement>("{}") },
+            },
             CreationSource = null,
-            Definition = new()
+            Definition = new TemplateDefinition()
             {
                 Body = new()
                 {

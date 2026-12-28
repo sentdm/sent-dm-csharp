@@ -4,6 +4,7 @@ using Sentdm.Models.Channels.Markets;
 using Sentdm.Models.Channels.Sms.TenDlc;
 using Sentdm.Models.Profiles;
 using Sentdm.Models.Profiles.Campaigns;
+using Sentdm.Models.Templates;
 using Rcs = Sentdm.Models.Channels.Rcs;
 using Sms = Sentdm.Models.Channels.Sms;
 using Voice = Sentdm.Models.Channels.Voice;
@@ -28,6 +29,26 @@ public abstract record class ModelBase
         Converters =
         {
             new FrozenDictionaryConverterFactory(),
+            new ApiEnumConverter<string, StlVersion>(),
+            new ApiEnumConverter<string, Method>(),
+            new ApiEnumConverter<string, Delivery>(),
+            new ApiEnumConverter<string, Type>(),
+            new ApiEnumConverter<string, Open>(),
+            new ApiEnumConverter<string, Size>(),
+            new ApiEnumConverter<string, CardButtonType>(),
+            new ApiEnumConverter<string, CardButtonOpen>(),
+            new ApiEnumConverter<string, CardButtonSize>(),
+            new ApiEnumConverter<string, MediaHeight>(),
+            new ApiEnumConverter<string, Orientation>(),
+            new ApiEnumConverter<string, MediaType>(),
+            new ApiEnumConverter<string, CarouselCardButtonType>(),
+            new ApiEnumConverter<string, CarouselCardButtonOpen>(),
+            new ApiEnumConverter<string, CarouselCardButtonSize>(),
+            new ApiEnumConverter<string, CarouselCardMediaType>(),
+            new ApiEnumConverter<string, Width>(),
+            new ApiEnumConverter<string, Format>(),
+            new ApiEnumConverter<string, StlDocumentMediaType>(),
+            new ApiEnumConverter<string, Category>(),
             new ApiEnumConverter<string, EntityType>(),
             new ApiEnumConverter<string, TcrBrandIdentityStatus>(),
             new ApiEnumConverter<string, TcrBrandRelationship>(),
