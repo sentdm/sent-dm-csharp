@@ -73,6 +73,20 @@ public sealed record class WhatsappChannel : JsonModel
     }
 
     /// <summary>
+    /// The WhatsApp sender's UUID, usable in agent channels.sender_ids. Omitted where
+    /// nothing is stored yet, as in a sandbox answer.
+    /// </summary>
+    public string? SenderID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("sender_id");
+        }
+        init { this._rawData.Set("sender_id", value); }
+    }
+
+    /// <summary>
     /// The organization's recorded solution for a shared account. Null for its own account.
     /// </summary>
     public string? SolutionID
@@ -117,6 +131,7 @@ public sealed record class WhatsappChannel : JsonModel
         _ = this.PhoneNumberID;
         _ = this.Reason;
         _ = this.ReasonCode;
+        _ = this.SenderID;
         _ = this.SolutionID;
         this.Status?.Validate();
         _ = this.WabaID;

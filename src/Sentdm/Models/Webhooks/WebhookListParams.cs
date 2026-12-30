@@ -30,6 +30,19 @@ public record class WebhookListParams : ParamsBase
         init { this._rawQueryData.Set("agent_id", value); }
     }
 
+    /// <summary>
+    /// Only webhooks this agent created. Use `none` for webhooks no agent created.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawQueryData.Set("created_by_agent_id", value); }
+    }
+
     public bool? IsActive
     {
         get

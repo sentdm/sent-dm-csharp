@@ -12,6 +12,7 @@ public class TemplateListParamsTest : TestBase
         var parameters = new TemplateListParams
         {
             Category = "category",
+            CreatedByAgentID = "created_by_agent_id",
             IsWelcomePlayground = true,
             Page = 1,
             PageSize = 1,
@@ -21,6 +22,7 @@ public class TemplateListParamsTest : TestBase
         };
 
         string expectedCategory = "category";
+        string expectedCreatedByAgentID = "created_by_agent_id";
         bool expectedIsWelcomePlayground = true;
         int expectedPage = 1;
         int expectedPageSize = 1;
@@ -29,6 +31,7 @@ public class TemplateListParamsTest : TestBase
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedCategory, parameters.Category);
+        Assert.Equal(expectedCreatedByAgentID, parameters.CreatedByAgentID);
         Assert.Equal(expectedIsWelcomePlayground, parameters.IsWelcomePlayground);
         Assert.Equal(expectedPage, parameters.Page);
         Assert.Equal(expectedPageSize, parameters.PageSize);
@@ -43,6 +46,7 @@ public class TemplateListParamsTest : TestBase
         var parameters = new TemplateListParams
         {
             Category = "category",
+            CreatedByAgentID = "created_by_agent_id",
             IsWelcomePlayground = true,
             Search = "search",
             Status = "status",
@@ -62,6 +66,7 @@ public class TemplateListParamsTest : TestBase
         var parameters = new TemplateListParams
         {
             Category = "category",
+            CreatedByAgentID = "created_by_agent_id",
             IsWelcomePlayground = true,
             Search = "search",
             Status = "status",
@@ -92,6 +97,8 @@ public class TemplateListParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.False(parameters.RawQueryData.ContainsKey("category"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.False(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.IsWelcomePlayground);
         Assert.False(parameters.RawQueryData.ContainsKey("is_welcome_playground"));
         Assert.Null(parameters.Search);
@@ -110,6 +117,7 @@ public class TemplateListParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Category = null,
+            CreatedByAgentID = null,
             IsWelcomePlayground = null,
             Search = null,
             Status = null,
@@ -117,6 +125,8 @@ public class TemplateListParamsTest : TestBase
 
         Assert.Null(parameters.Category);
         Assert.True(parameters.RawQueryData.ContainsKey("category"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.True(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.IsWelcomePlayground);
         Assert.True(parameters.RawQueryData.ContainsKey("is_welcome_playground"));
         Assert.Null(parameters.Search);
@@ -131,6 +141,7 @@ public class TemplateListParamsTest : TestBase
         TemplateListParams parameters = new()
         {
             Category = "category",
+            CreatedByAgentID = "created_by_agent_id",
             IsWelcomePlayground = true,
             Page = 1,
             PageSize = 1,
@@ -143,7 +154,7 @@ public class TemplateListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/templates?category=category&is_welcome_playground=true&page=1&page_size=1&search=search&status=status"
+                    "https://api.sent.dm/v3/templates?category=category&created_by_agent_id=created_by_agent_id&is_welcome_playground=true&page=1&page_size=1&search=search&status=status"
                 ),
                 url
             )
@@ -173,6 +184,7 @@ public class TemplateListParamsTest : TestBase
         var parameters = new TemplateListParams
         {
             Category = "category",
+            CreatedByAgentID = "created_by_agent_id",
             IsWelcomePlayground = true,
             Page = 1,
             PageSize = 1,

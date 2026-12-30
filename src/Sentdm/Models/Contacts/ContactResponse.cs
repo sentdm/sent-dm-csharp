@@ -99,6 +99,20 @@ public sealed record class ContactResponse : JsonModel
     }
 
     /// <summary>
+    /// The agent that created this contact, or null when no agent is recorded, which
+    /// includes every contact from before this was recorded. Read-only.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawData.Set("created_by_agent_id", value); }
+    }
+
+    /// <summary>
     /// Which customer owns this — the key's own, or the profile named in x-profile-id.
     /// Says whose resource this is, which the resource's own id does not.
     /// </summary>
@@ -335,6 +349,7 @@ public sealed record class ContactResponse : JsonModel
         _ = this.AvailableChannels;
         _ = this.CountryCode;
         _ = this.CreatedAt;
+        _ = this.CreatedByAgentID;
         _ = this.CustomerID;
         _ = this.DefaultChannel;
         _ = this.FormatE164;

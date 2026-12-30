@@ -53,7 +53,10 @@ public interface IProfileService
     /// <para>To connect WhatsApp, provide `whatsapp_business_account` with `waba_id`
     /// and `access_token`. You can also supply `phone_number_id` for an existing
     /// number. Obtain these from Meta Business Manager by creating a System User with
-    /// `whatsapp_business_messaging` and `whatsapp_business_management` permissions.</para>
+    /// `whatsapp_business_messaging` and `whatsapp_business_management` permissions.
+    /// With a number, Sent’s Meta app must be subscribed to the account’s webhooks:
+    /// Sent subscribes it with your `access_token`, which has to be issued for Sent’s
+    /// app. The request fails when the subscription cannot be confirmed.</para>
     ///
     /// <para>Omit the object to create a profile without WhatsApp. The organization’s
     /// account is never inherited. Only creation with credentials returns a live
@@ -138,11 +141,13 @@ public interface IProfileService
     ///
     /// <para>Only `billing_model` changes billing. Switching to `profile` or
     /// `profile_and_organization` requires `billing_contact`. It is validated for
-    /// compatibility but does not change the invoice recipient. Sandbox checks billing
-    /// transitions only for an existing profile you administer in this organization. A
-    /// request with only `billing_contact` returns `400`. Do not send
-    /// `payment_details`: this route does not register a card. Manage payment methods
-    /// in the dashboard.</para>
+    /// compatibility but does not change the invoice recipient. A change of payer
+    /// returns `400` while the current payer has a negative balance. Sandbox checks
+    /// billing transitions only for an existing profile you administer in this
+    /// organization, and does not check the payer's balance: a change it accepts can
+    /// still return `400` live. A request with only `billing_contact` returns `400`. Do
+    /// not send `payment_details`: this route does not register a card. Manage payment
+    /// methods in the dashboard.</para>
     ///
     /// <para>## Deprecated fields</para>
     ///
@@ -180,7 +185,8 @@ public interface IProfileService
     /// <para>Retrieves all sender profiles within an organization, including brand
     /// information for each profile. Profiles represent different brands, departments,
     /// or use cases within an organization, each with their own messaging
-    /// configuration.</para>
+    /// configuration. When authenticated as a specific sender profile, only that
+    /// profile is returned.</para>
     /// </summary>
     [Obsolete("deprecated")]
     Task<ApiResponseOfProfilesList> List(

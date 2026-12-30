@@ -20,12 +20,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -270,7 +272,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -516,9 +518,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -758,7 +761,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -778,18 +781,20 @@ public class ApiResponseTemplateTest : TestBase
             Success = true,
         };
 
-        TemplateTemplate expectedData = new()
+        Template expectedData = new()
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -1034,7 +1039,7 @@ public class ApiResponseTemplateTest : TestBase
             [
                 new()
                 {
-                    ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                    ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                     {
                         {
                             "foo",
@@ -1277,9 +1282,10 @@ public class ApiResponseTemplateTest : TestBase
                     [
                         new()
                         {
-                            ChannelValue = "channel",
+                            Channel = "channel",
                             Live = true,
                             Reason = "reason",
+                            Reviewer = "reviewer",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -1519,7 +1525,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Status = "status",
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    VersionValue = 0,
+                    Version = 0,
                 },
             ],
         };
@@ -1555,12 +1561,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -1805,7 +1813,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -2051,9 +2059,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -2293,7 +2302,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -2333,12 +2342,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -2583,7 +2594,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -2829,9 +2840,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -3071,7 +3083,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -3098,18 +3110,20 @@ public class ApiResponseTemplateTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        TemplateTemplate expectedData = new()
+        Template expectedData = new()
         {
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -3354,7 +3368,7 @@ public class ApiResponseTemplateTest : TestBase
             [
                 new()
                 {
-                    ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                    ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                     {
                         {
                             "foo",
@@ -3597,9 +3611,10 @@ public class ApiResponseTemplateTest : TestBase
                     [
                         new()
                         {
-                            ChannelValue = "channel",
+                            Channel = "channel",
                             Live = true,
                             Reason = "reason",
+                            Reviewer = "reviewer",
                             Status = "status",
                             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         },
@@ -3839,7 +3854,7 @@ public class ApiResponseTemplateTest : TestBase
                     },
                     Status = "status",
                     SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    VersionValue = 0,
+                    Version = 0,
                 },
             ],
         };
@@ -3875,12 +3890,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -4125,7 +4142,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -4371,9 +4388,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -4613,7 +4631,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -4647,12 +4665,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -4897,7 +4917,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -5143,9 +5163,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -5385,7 +5406,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -5415,12 +5436,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -5665,7 +5688,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -5911,9 +5934,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -6153,7 +6177,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -6180,12 +6204,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -6430,7 +6456,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -6676,9 +6702,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -6918,7 +6945,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -6952,12 +6979,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -7202,7 +7231,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -7448,9 +7477,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -7690,7 +7720,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },
@@ -7801,12 +7831,14 @@ public class ApiResponseTemplateTest : TestBase
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 AutoReplyAction = "auto_reply_action",
                 AutoReplyChannel = "auto_reply_channel",
+                AutoReplyKeywords = ["string"],
                 AutoReplyNumberType = "auto_reply_number_type",
                 AutoReplySender = "auto_reply_sender",
                 Category = "category",
                 Channels = ["string"],
                 ContentFormat = "content_format",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 Definition = new TemplateDefinition()
                 {
                     Body = new()
@@ -8051,7 +8083,7 @@ public class ApiResponseTemplateTest : TestBase
                 [
                     new()
                     {
-                        ChannelDefinitions = new Dictionary<string, ChannelDefinition>()
+                        ChannelDefinitions = new Dictionary<string, AnyTemplateDefinition>()
                         {
                             {
                                 "foo",
@@ -8297,9 +8329,10 @@ public class ApiResponseTemplateTest : TestBase
                         [
                             new()
                             {
-                                ChannelValue = "channel",
+                                Channel = "channel",
                                 Live = true,
                                 Reason = "reason",
+                                Reviewer = "reviewer",
                                 Status = "status",
                                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             },
@@ -8539,7 +8572,7 @@ public class ApiResponseTemplateTest : TestBase
                         },
                         Status = "status",
                         SubmittedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                        VersionValue = 0,
+                        Version = 0,
                     },
                 ],
             },

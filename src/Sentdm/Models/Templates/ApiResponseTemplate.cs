@@ -17,12 +17,12 @@ public sealed record class ApiResponseTemplate : JsonModel
     /// <summary>
     /// Template response for v3 API
     /// </summary>
-    public TemplateTemplate? Data
+    public Template? Data
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TemplateTemplate>("data");
+            return this._rawData.GetNullableClass<Template>("data");
         }
         init { this._rawData.Set("data", value); }
     }

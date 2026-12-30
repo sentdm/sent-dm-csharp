@@ -15,10 +15,10 @@ public sealed class TemplateListPage(
     ITemplateServiceWithRawResponse service,
     TemplateListParams parameters,
     ApiResponseOfTemplatesList response
-) : IPage<TemplatesListTemplate>
+) : IPage<TemplateListItem>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<TemplatesListTemplate> Items
+    public IReadOnlyList<TemplateListItem> Items
     {
         get { return response.Data?.Templates ?? []; }
     }
@@ -30,7 +30,7 @@ public sealed class TemplateListPage(
     }
 
     /// <inheritdoc/>
-    async Task<IPage<TemplatesListTemplate>> IPage<TemplatesListTemplate>.Next(
+    async Task<IPage<TemplateListItem>> IPage<TemplateListItem>.Next(
         CancellationToken cancellationToken
     ) => await this.Next(cancellationToken).ConfigureAwait(false);
 

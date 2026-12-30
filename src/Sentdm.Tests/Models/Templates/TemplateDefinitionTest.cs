@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Sentdm.Core;
-using Templates = Sentdm.Models.Templates;
+using Sentdm.Models.Templates;
 
 namespace Sentdm.Tests.Models.Templates;
 
@@ -10,7 +10,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -244,7 +244,7 @@ public class TemplateDefinitionTest : TestBase
             },
         };
 
-        Templates::TemplateBody expectedBody = new()
+        TemplateBody expectedBody = new()
         {
             Mms = new()
             {
@@ -369,12 +369,12 @@ public class TemplateDefinitionTest : TestBase
                 ],
             },
         };
-        Templates::AuthenticationConfig expectedAuthenticationConfig = new()
+        AuthenticationConfig expectedAuthenticationConfig = new()
         {
             AddSecurityRecommendation = true,
             CodeExpirationMinutes = 0,
         };
-        List<Templates::TemplateButton> expectedButtons =
+        List<TemplateButton> expectedButtons =
         [
             new()
             {
@@ -417,7 +417,7 @@ public class TemplateDefinitionTest : TestBase
             },
         ];
         string expectedDefinitionVersion = "definitionVersion";
-        Templates::TemplateFooter expectedFooter = new()
+        TemplateFooter expectedFooter = new()
         {
             Template = "P",
             Type = "type",
@@ -441,7 +441,7 @@ public class TemplateDefinitionTest : TestBase
                 },
             ],
         };
-        Templates::TemplateHeader expectedHeader = new()
+        TemplateHeader expectedHeader = new()
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -491,7 +491,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -726,7 +726,7 @@ public class TemplateDefinitionTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
             json,
             ModelBase.SerializerOptions
         );
@@ -737,7 +737,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -972,13 +972,13 @@ public class TemplateDefinitionTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Templates::TemplateDefinition>(
+        var deserialized = JsonSerializer.Deserialize<TemplateDefinition>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        Templates::TemplateBody expectedBody = new()
+        TemplateBody expectedBody = new()
         {
             Mms = new()
             {
@@ -1103,12 +1103,12 @@ public class TemplateDefinitionTest : TestBase
                 ],
             },
         };
-        Templates::AuthenticationConfig expectedAuthenticationConfig = new()
+        AuthenticationConfig expectedAuthenticationConfig = new()
         {
             AddSecurityRecommendation = true,
             CodeExpirationMinutes = 0,
         };
-        List<Templates::TemplateButton> expectedButtons =
+        List<TemplateButton> expectedButtons =
         [
             new()
             {
@@ -1151,7 +1151,7 @@ public class TemplateDefinitionTest : TestBase
             },
         ];
         string expectedDefinitionVersion = "definitionVersion";
-        Templates::TemplateFooter expectedFooter = new()
+        TemplateFooter expectedFooter = new()
         {
             Template = "P",
             Type = "type",
@@ -1175,7 +1175,7 @@ public class TemplateDefinitionTest : TestBase
                 },
             ],
         };
-        Templates::TemplateHeader expectedHeader = new()
+        TemplateHeader expectedHeader = new()
         {
             Template = "template",
             ExampleUrl = "example_url",
@@ -1225,7 +1225,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1465,7 +1465,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1609,7 +1609,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1744,7 +1744,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -1894,7 +1894,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -2035,7 +2035,7 @@ public class TemplateDefinitionTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Templates::TemplateDefinition
+        var model = new TemplateDefinition
         {
             Body = new()
             {
@@ -2269,7 +2269,7 @@ public class TemplateDefinitionTest : TestBase
             },
         };
 
-        Templates::TemplateDefinition copied = new(model);
+        TemplateDefinition copied = new(model);
 
         Assert.Equal(model, copied);
     }
