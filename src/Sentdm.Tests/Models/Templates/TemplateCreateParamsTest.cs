@@ -14,6 +14,11 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             AutoCreateForSp = false,
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyKeywords = ["string"],
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Category = "MARKETING",
             ChannelDefinitions = new Dictionary<string, JsonElement?>()
             {
@@ -279,6 +284,7 @@ public class TemplateCreateParamsTest : TestBase
         };
 
         bool expectedAutoCreateForSp = false;
+        List<string> expectedAutoReplyKeywords = ["string"];
         string expectedCategory = "MARKETING";
         Dictionary<string, JsonElement?> expectedChannelDefinitions = new()
         {
@@ -542,6 +548,16 @@ public class TemplateCreateParamsTest : TestBase
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedAutoCreateForSp, parameters.AutoCreateForSp);
+        Assert.Null(parameters.AutoReplyAction);
+        Assert.Null(parameters.AutoReplyChannel);
+        Assert.NotNull(parameters.AutoReplyKeywords);
+        Assert.Equal(expectedAutoReplyKeywords.Count, parameters.AutoReplyKeywords.Count);
+        for (int i = 0; i < expectedAutoReplyKeywords.Count; i++)
+        {
+            Assert.Equal(expectedAutoReplyKeywords[i], parameters.AutoReplyKeywords[i]);
+        }
+        Assert.Null(parameters.AutoReplyNumberType);
+        Assert.Null(parameters.AutoReplySender);
         Assert.Equal(expectedCategory, parameters.Category);
         Assert.NotNull(parameters.ChannelDefinitions);
         Assert.Equal(expectedChannelDefinitions.Count, parameters.ChannelDefinitions.Count);
@@ -576,6 +592,11 @@ public class TemplateCreateParamsTest : TestBase
     {
         var parameters = new TemplateCreateParams
         {
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyKeywords = ["string"],
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Category = "MARKETING",
             ChannelDefinitions = new Dictionary<string, JsonElement?>()
             {
@@ -605,6 +626,11 @@ public class TemplateCreateParamsTest : TestBase
     {
         var parameters = new TemplateCreateParams
         {
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyKeywords = ["string"],
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Category = "MARKETING",
             ChannelDefinitions = new Dictionary<string, JsonElement?>()
             {
@@ -899,6 +925,16 @@ public class TemplateCreateParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         };
 
+        Assert.Null(parameters.AutoReplyAction);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_reply_action"));
+        Assert.Null(parameters.AutoReplyChannel);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_reply_channel"));
+        Assert.Null(parameters.AutoReplyKeywords);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_reply_keywords"));
+        Assert.Null(parameters.AutoReplyNumberType);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(parameters.AutoReplySender);
+        Assert.False(parameters.RawBodyData.ContainsKey("auto_reply_sender"));
         Assert.Null(parameters.Category);
         Assert.False(parameters.RawBodyData.ContainsKey("category"));
         Assert.Null(parameters.ChannelDefinitions);
@@ -1172,6 +1208,11 @@ public class TemplateCreateParamsTest : TestBase
             IdempotencyKey = "req_abc123_retry1",
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyKeywords = null,
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Category = null,
             ChannelDefinitions = null,
             CreationSource = null,
@@ -1179,6 +1220,16 @@ public class TemplateCreateParamsTest : TestBase
             Name = null,
         };
 
+        Assert.Null(parameters.AutoReplyAction);
+        Assert.True(parameters.RawBodyData.ContainsKey("auto_reply_action"));
+        Assert.Null(parameters.AutoReplyChannel);
+        Assert.True(parameters.RawBodyData.ContainsKey("auto_reply_channel"));
+        Assert.Null(parameters.AutoReplyKeywords);
+        Assert.True(parameters.RawBodyData.ContainsKey("auto_reply_keywords"));
+        Assert.Null(parameters.AutoReplyNumberType);
+        Assert.True(parameters.RawBodyData.ContainsKey("auto_reply_number_type"));
+        Assert.Null(parameters.AutoReplySender);
+        Assert.True(parameters.RawBodyData.ContainsKey("auto_reply_sender"));
         Assert.Null(parameters.Category);
         Assert.True(parameters.RawBodyData.ContainsKey("category"));
         Assert.Null(parameters.ChannelDefinitions);
@@ -1226,6 +1277,11 @@ public class TemplateCreateParamsTest : TestBase
         var parameters = new TemplateCreateParams
         {
             AutoCreateForSp = false,
+            AutoReplyAction = null,
+            AutoReplyChannel = null,
+            AutoReplyKeywords = ["string"],
+            AutoReplyNumberType = null,
+            AutoReplySender = null,
             Category = "MARKETING",
             ChannelDefinitions = new Dictionary<string, JsonElement?>()
             {

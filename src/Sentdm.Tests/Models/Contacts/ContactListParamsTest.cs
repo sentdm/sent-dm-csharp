@@ -12,6 +12,7 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
+            CreatedByAgentID = "created_by_agent_id",
             Page = 1,
             PageSize = 1,
             Phone = "phone",
@@ -20,6 +21,7 @@ public class ContactListParamsTest : TestBase
         };
 
         string expectedChannel = "channel";
+        string expectedCreatedByAgentID = "created_by_agent_id";
         int expectedPage = 1;
         int expectedPageSize = 1;
         string expectedPhone = "phone";
@@ -27,6 +29,7 @@ public class ContactListParamsTest : TestBase
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedChannel, parameters.Channel);
+        Assert.Equal(expectedCreatedByAgentID, parameters.CreatedByAgentID);
         Assert.Equal(expectedPage, parameters.Page);
         Assert.Equal(expectedPageSize, parameters.PageSize);
         Assert.Equal(expectedPhone, parameters.Phone);
@@ -40,6 +43,7 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
+            CreatedByAgentID = "created_by_agent_id",
             Phone = "phone",
             Search = "search",
         };
@@ -58,6 +62,7 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
+            CreatedByAgentID = "created_by_agent_id",
             Phone = "phone",
             Search = "search",
 
@@ -87,6 +92,8 @@ public class ContactListParamsTest : TestBase
 
         Assert.Null(parameters.Channel);
         Assert.False(parameters.RawQueryData.ContainsKey("channel"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.False(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.Phone);
         Assert.False(parameters.RawQueryData.ContainsKey("phone"));
         Assert.Null(parameters.Search);
@@ -103,12 +110,15 @@ public class ContactListParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             Channel = null,
+            CreatedByAgentID = null,
             Phone = null,
             Search = null,
         };
 
         Assert.Null(parameters.Channel);
         Assert.True(parameters.RawQueryData.ContainsKey("channel"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.True(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.Phone);
         Assert.True(parameters.RawQueryData.ContainsKey("phone"));
         Assert.Null(parameters.Search);
@@ -121,6 +131,7 @@ public class ContactListParamsTest : TestBase
         ContactListParams parameters = new()
         {
             Channel = "channel",
+            CreatedByAgentID = "created_by_agent_id",
             Page = 1,
             PageSize = 1,
             Phone = "phone",
@@ -132,7 +143,7 @@ public class ContactListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/contacts?channel=channel&page=1&page_size=1&phone=phone&search=search"
+                    "https://api.sent.dm/v3/contacts?channel=channel&created_by_agent_id=created_by_agent_id&page=1&page_size=1&phone=phone&search=search"
                 ),
                 url
             )
@@ -162,6 +173,7 @@ public class ContactListParamsTest : TestBase
         var parameters = new ContactListParams
         {
             Channel = "channel",
+            CreatedByAgentID = "created_by_agent_id",
             Page = 1,
             PageSize = 1,
             Phone = "phone",

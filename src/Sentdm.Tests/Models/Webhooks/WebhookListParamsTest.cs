@@ -12,6 +12,7 @@ public class WebhookListParamsTest : TestBase
         var parameters = new WebhookListParams
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "created_by_agent_id",
             IsActive = true,
             Page = 1,
             PageSize = 1,
@@ -20,6 +21,7 @@ public class WebhookListParamsTest : TestBase
         };
 
         string expectedAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        string expectedCreatedByAgentID = "created_by_agent_id";
         bool expectedIsActive = true;
         int expectedPage = 1;
         int expectedPageSize = 1;
@@ -27,6 +29,7 @@ public class WebhookListParamsTest : TestBase
         string expectedXProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
 
         Assert.Equal(expectedAgentID, parameters.AgentID);
+        Assert.Equal(expectedCreatedByAgentID, parameters.CreatedByAgentID);
         Assert.Equal(expectedIsActive, parameters.IsActive);
         Assert.Equal(expectedPage, parameters.Page);
         Assert.Equal(expectedPageSize, parameters.PageSize);
@@ -40,6 +43,7 @@ public class WebhookListParamsTest : TestBase
         var parameters = new WebhookListParams
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "created_by_agent_id",
             IsActive = true,
             Search = "search",
         };
@@ -58,6 +62,7 @@ public class WebhookListParamsTest : TestBase
         var parameters = new WebhookListParams
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "created_by_agent_id",
             IsActive = true,
             Search = "search",
 
@@ -87,6 +92,8 @@ public class WebhookListParamsTest : TestBase
 
         Assert.Null(parameters.AgentID);
         Assert.False(parameters.RawQueryData.ContainsKey("agent_id"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.False(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.IsActive);
         Assert.False(parameters.RawQueryData.ContainsKey("is_active"));
         Assert.Null(parameters.Search);
@@ -103,12 +110,15 @@ public class WebhookListParamsTest : TestBase
             XProfileID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 
             AgentID = null,
+            CreatedByAgentID = null,
             IsActive = null,
             Search = null,
         };
 
         Assert.Null(parameters.AgentID);
         Assert.True(parameters.RawQueryData.ContainsKey("agent_id"));
+        Assert.Null(parameters.CreatedByAgentID);
+        Assert.True(parameters.RawQueryData.ContainsKey("created_by_agent_id"));
         Assert.Null(parameters.IsActive);
         Assert.True(parameters.RawQueryData.ContainsKey("is_active"));
         Assert.Null(parameters.Search);
@@ -121,6 +131,7 @@ public class WebhookListParamsTest : TestBase
         WebhookListParams parameters = new()
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "created_by_agent_id",
             IsActive = true,
             Page = 1,
             PageSize = 1,
@@ -132,7 +143,7 @@ public class WebhookListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.sent.dm/v3/webhooks?agent_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&is_active=true&page=1&page_size=1&search=search"
+                    "https://api.sent.dm/v3/webhooks?agent_id=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&created_by_agent_id=created_by_agent_id&is_active=true&page=1&page_size=1&search=search"
                 ),
                 url
             )
@@ -162,6 +173,7 @@ public class WebhookListParamsTest : TestBase
         var parameters = new WebhookListParams
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "created_by_agent_id",
             IsActive = true,
             Page = 1,
             PageSize = 1,

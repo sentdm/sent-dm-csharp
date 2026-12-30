@@ -11,9 +11,10 @@ namespace Sentdm.Models.Templates;
 
 /// <summary>
 /// Updates an existing template's name, category, language, definition, or submits
-/// it for review. While a legacy template is in review (status PENDING, or any channel
-/// awaiting a verdict) its definition, category and language are frozen and a resubmission
-/// is refused — those requests answer 409 CONFLICT_006. The display name stays editable throughout.
+/// it for review. `created_by_agent_id` is read-only: no update changes it. While
+/// a legacy template is in review (status PENDING, or any channel awaiting a verdict)
+/// its definition, category and language are frozen and a resubmission is refused
+/// — those requests answer 409 CONFLICT_006. The display name stays editable throughout.
 ///
 /// <para>A legacy template's `definition`, `category` and `language` are editable
 /// only from status DRAFT, REJECTED or APPROVED. An edit to any of them on a legacy
@@ -23,11 +24,14 @@ namespace Sentdm.Models.Templates;
 /// on a PAUSED, DISABLED or REVOKED template is accepted and answers 200, but opens
 /// no review and does not move the status — only the reviewer can reinstate it.</para>
 ///
-/// <para>For legacy templates, save edits first and request review separately. `submit_for_review:
-/// true` submits the stored version and can return 200 without applying other edits.
-/// Changes to approved content take effect immediately. Channels in re-review stop
-/// sending until approved again. A requested AUTHENTICATION category becomes UTILITY
-/// when the new or retained definition has a header.</para>
+/// <para>For DRAFT and REJECTED legacy templates, save edits first and request review
+/// separately. `submit_for_review: true` submits the stored version and can return
+/// 200 without applying other edits. A change to the `definition`, `category` or
+/// `language` of an APPROVED legacy template is always submitted for review, also
+/// without `submit_for_review`: the template stops sending until it is approved
+/// again. An edit that cannot be submitted is refused, and the template keeps sending
+/// what was approved. A requested AUTHENTICATION category becomes UTILITY when the
+/// new or retained definition has a header.</para>
 ///
 /// <para>Protected onboarding templates can return 400 BUSINESS_030. Legacy display
 /// names reserve the `sent_` prefix.</para>
