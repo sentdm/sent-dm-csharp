@@ -31,11 +31,18 @@ namespace Sentdm.Models.Channels.Voice;
 /// | left exactly as it is |</para>
 ///
 /// <para>A plain Sent agent UUID also works as `agent_id`. A live request can provision
-/// its backing voice agent. When disabling a number, `default_for_app_calls: true`
-/// does not make the disabled number the default. `status` is matched ignoring case.
-/// `status: "ACTIVE"` with `default_for_app_calls: true` turns a number on as the
-/// new default, and a `callback_url` sent with either status is written too. Agent
-/// binding runs before the other requested changes. A body with no changes is refused.</para>
+/// its backing voice agent, and the number is added to the agent's draft senders;
+/// unbinding takes it out again. An agent that messages without a sender of its
+/// own only gains the `voice` channel: the number is not added to its draft senders.
+/// If the draft cannot be changed just then, for example while the Composer is writing
+/// it, the number is still bound or unbound. Once an agent is deployed with the number
+/// among its senders, the number is the agent's: stopping the agent unbinds it, and
+/// calls to it go to `callback_url`, or are declined when it has none. When disabling
+/// a number, `default_for_app_calls: true` does not make the disabled number the
+/// default. `status` is matched ignoring case. `status: "ACTIVE"` with `default_for_app_calls:
+/// true` turns a number on as the new default, and a `callback_url` sent with either
+/// status is written too. Agent binding runs before the other requested changes.
+/// A body with no changes is refused.</para>
 ///
 /// <para>A number can be on without a callback URL: calls placed from your app then
 /// connect straight to the number or user they dial, and calls to the number are declined.</para>

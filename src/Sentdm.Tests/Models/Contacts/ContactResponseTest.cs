@@ -16,6 +16,7 @@ public class ContactResponseTest : TestBase
             AvailableChannels = "available_channels",
             CountryCode = "country_code",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DefaultChannel = "default_channel",
             FormatE164 = "format_e164",
@@ -33,6 +34,7 @@ public class ContactResponseTest : TestBase
         string expectedAvailableChannels = "available_channels";
         string expectedCountryCode = "country_code";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedDefaultChannel = "default_channel";
         string expectedFormatE164 = "format_e164";
@@ -49,6 +51,7 @@ public class ContactResponseTest : TestBase
         Assert.Equal(expectedAvailableChannels, model.AvailableChannels);
         Assert.Equal(expectedCountryCode, model.CountryCode);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, model.CreatedByAgentID);
         Assert.Equal(expectedCustomerID, model.CustomerID);
         Assert.Equal(expectedDefaultChannel, model.DefaultChannel);
         Assert.Equal(expectedFormatE164, model.FormatE164);
@@ -71,6 +74,7 @@ public class ContactResponseTest : TestBase
             AvailableChannels = "available_channels",
             CountryCode = "country_code",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DefaultChannel = "default_channel",
             FormatE164 = "format_e164",
@@ -102,6 +106,7 @@ public class ContactResponseTest : TestBase
             AvailableChannels = "available_channels",
             CountryCode = "country_code",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DefaultChannel = "default_channel",
             FormatE164 = "format_e164",
@@ -126,6 +131,7 @@ public class ContactResponseTest : TestBase
         string expectedAvailableChannels = "available_channels";
         string expectedCountryCode = "country_code";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedDefaultChannel = "default_channel";
         string expectedFormatE164 = "format_e164";
@@ -142,6 +148,7 @@ public class ContactResponseTest : TestBase
         Assert.Equal(expectedAvailableChannels, deserialized.AvailableChannels);
         Assert.Equal(expectedCountryCode, deserialized.CountryCode);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, deserialized.CreatedByAgentID);
         Assert.Equal(expectedCustomerID, deserialized.CustomerID);
         Assert.Equal(expectedDefaultChannel, deserialized.DefaultChannel);
         Assert.Equal(expectedFormatE164, deserialized.FormatE164);
@@ -164,6 +171,7 @@ public class ContactResponseTest : TestBase
             AvailableChannels = "available_channels",
             CountryCode = "country_code",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DefaultChannel = "default_channel",
             FormatE164 = "format_e164",
@@ -185,6 +193,7 @@ public class ContactResponseTest : TestBase
     {
         var model = new ContactResponse
         {
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
@@ -223,6 +232,7 @@ public class ContactResponseTest : TestBase
     {
         var model = new ContactResponse
         {
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
@@ -234,6 +244,7 @@ public class ContactResponseTest : TestBase
     {
         var model = new ContactResponse
         {
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
@@ -288,6 +299,7 @@ public class ContactResponseTest : TestBase
     {
         var model = new ContactResponse
         {
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             // Null should be interpreted as omitted for these properties
@@ -331,6 +343,8 @@ public class ContactResponseTest : TestBase
             RegionCode = "region_code",
         };
 
+        Assert.Null(model.CreatedByAgentID);
+        Assert.False(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.UpdatedAt);
         Assert.False(model.RawData.ContainsKey("updated_at"));
     }
@@ -379,9 +393,12 @@ public class ContactResponseTest : TestBase
             PhoneNumber = "phone_number",
             RegionCode = "region_code",
 
+            CreatedByAgentID = null,
             UpdatedAt = null,
         };
 
+        Assert.Null(model.CreatedByAgentID);
+        Assert.True(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.UpdatedAt);
         Assert.True(model.RawData.ContainsKey("updated_at"));
     }
@@ -406,6 +423,7 @@ public class ContactResponseTest : TestBase
             PhoneNumber = "phone_number",
             RegionCode = "region_code",
 
+            CreatedByAgentID = null,
             UpdatedAt = null,
         };
 
@@ -421,6 +439,7 @@ public class ContactResponseTest : TestBase
             AvailableChannels = "available_channels",
             CountryCode = "country_code",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DefaultChannel = "default_channel",
             FormatE164 = "format_e164",

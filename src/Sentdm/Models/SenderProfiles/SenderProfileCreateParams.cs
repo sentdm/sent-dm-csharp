@@ -172,13 +172,15 @@ namespace Sentdm.Models.SenderProfiles;
 ///
 /// <para>`201` when the profile is complete on return. `202` when something is still
 /// provisioning. Check the channel status before sending. `409` when the WhatsApp
-/// account supplied is already recorded. `400` covers a wrong value as well as a
-/// missing one: a missing brand under `TEN_DLC`, a brand or campaign inherited under
-/// `TEN_DLC` that your organization does not have yet, an unknown compliance key,
-/// a bad type, a sender id the market does not allow, a `waba_id` that is not one
-/// of the accounts shared into your organization, or a WhatsApp account Meta rejects.
-/// `502` when Meta could not be reached to verify the WhatsApp account; nothing
-/// was created, so retry.</para>
+/// account supplied is already recorded (`RESOURCE_007`), or when the numbers asked
+/// for would take your organization and its sender profiles past the most phone
+/// numbers they may hold (`BUSINESS_038`); nothing is created either way. `400` covers
+/// a wrong value as well as a missing one: a missing brand under `TEN_DLC`, a brand
+/// or campaign inherited under `TEN_DLC` that your organization does not have yet,
+/// an unknown compliance key, a bad type, a sender id the market does not allow,
+/// a `waba_id` that is not one of the accounts shared into your organization, or
+/// a WhatsApp account Meta rejects. `502` when Meta could not be reached to verify
+/// the WhatsApp account; nothing was created, so retry.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

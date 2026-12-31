@@ -15,7 +15,8 @@ namespace Sentdm.Models.Profiles;
 ///
 /// <para>Retrieves all sender profiles within an organization, including brand information
 /// for each profile. Profiles represent different brands, departments, or use cases
-/// within an organization, each with their own messaging configuration.</para>
+/// within an organization, each with their own messaging configuration. When authenticated
+/// as a specific sender profile, only that profile is returned.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

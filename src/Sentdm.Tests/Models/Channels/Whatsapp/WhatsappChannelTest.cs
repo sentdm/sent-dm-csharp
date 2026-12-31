@@ -16,6 +16,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = "phone_number_id",
             Reason = "reason",
             ReasonCode = "reason_code",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SolutionID = "solution_id",
             Status = Status.Provisioning,
             WabaID = "waba_id",
@@ -25,6 +26,7 @@ public class WhatsappChannelTest : TestBase
         string expectedPhoneNumberID = "phone_number_id";
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
+        string expectedSenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedSolutionID = "solution_id";
         ApiEnum<string, Status> expectedStatus = Status.Provisioning;
         string expectedWabaID = "waba_id";
@@ -33,6 +35,7 @@ public class WhatsappChannelTest : TestBase
         Assert.Equal(expectedPhoneNumberID, model.PhoneNumberID);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedReasonCode, model.ReasonCode);
+        Assert.Equal(expectedSenderID, model.SenderID);
         Assert.Equal(expectedSolutionID, model.SolutionID);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedWabaID, model.WabaID);
@@ -47,6 +50,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = "phone_number_id",
             Reason = "reason",
             ReasonCode = "reason_code",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SolutionID = "solution_id",
             Status = Status.Provisioning,
             WabaID = "waba_id",
@@ -70,6 +74,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = "phone_number_id",
             Reason = "reason",
             ReasonCode = "reason_code",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SolutionID = "solution_id",
             Status = Status.Provisioning,
             WabaID = "waba_id",
@@ -86,6 +91,7 @@ public class WhatsappChannelTest : TestBase
         string expectedPhoneNumberID = "phone_number_id";
         string expectedReason = "reason";
         string expectedReasonCode = "reason_code";
+        string expectedSenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedSolutionID = "solution_id";
         ApiEnum<string, Status> expectedStatus = Status.Provisioning;
         string expectedWabaID = "waba_id";
@@ -94,6 +100,7 @@ public class WhatsappChannelTest : TestBase
         Assert.Equal(expectedPhoneNumberID, deserialized.PhoneNumberID);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedReasonCode, deserialized.ReasonCode);
+        Assert.Equal(expectedSenderID, deserialized.SenderID);
         Assert.Equal(expectedSolutionID, deserialized.SolutionID);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedWabaID, deserialized.WabaID);
@@ -108,6 +115,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = "phone_number_id",
             Reason = "reason",
             ReasonCode = "reason_code",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SolutionID = "solution_id",
             Status = Status.Provisioning,
             WabaID = "waba_id",
@@ -129,6 +137,8 @@ public class WhatsappChannelTest : TestBase
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.False(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.SenderID);
+        Assert.False(model.RawData.ContainsKey("sender_id"));
         Assert.Null(model.SolutionID);
         Assert.False(model.RawData.ContainsKey("solution_id"));
         Assert.Null(model.Status);
@@ -154,6 +164,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = null,
             Reason = null,
             ReasonCode = null,
+            SenderID = null,
             SolutionID = null,
             Status = null,
             WabaID = null,
@@ -167,6 +178,8 @@ public class WhatsappChannelTest : TestBase
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.ReasonCode);
         Assert.True(model.RawData.ContainsKey("reason_code"));
+        Assert.Null(model.SenderID);
+        Assert.True(model.RawData.ContainsKey("sender_id"));
         Assert.Null(model.SolutionID);
         Assert.True(model.RawData.ContainsKey("solution_id"));
         Assert.Null(model.Status);
@@ -184,6 +197,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = null,
             Reason = null,
             ReasonCode = null,
+            SenderID = null,
             SolutionID = null,
             Status = null,
             WabaID = null,
@@ -201,6 +215,7 @@ public class WhatsappChannelTest : TestBase
             PhoneNumberID = "phone_number_id",
             Reason = "reason",
             ReasonCode = "reason_code",
+            SenderID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             SolutionID = "solution_id",
             Status = Status.Provisioning,
             WabaID = "waba_id",

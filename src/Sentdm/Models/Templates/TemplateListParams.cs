@@ -14,6 +14,9 @@ namespace Sentdm.Models.Templates;
 /// says where it stands on each channel it was submitted for; `definition` is what
 /// the template sends now, null for a template written as content (STL) until a
 /// version is approved. `GET /v3/templates/{id}` has its versions and their content.
+/// `created_by_agent_id` lists the templates one agent created; `created_by_agent_id=none`
+/// lists the templates no agent created. Every caller, a deployed agent included,
+/// lists and can use every template of its account; the filter only narrows the list.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -32,6 +35,21 @@ public record class TemplateListParams : ParamsBase
             return this._rawQueryData.GetNullableClass<string>("category");
         }
         init { this._rawQueryData.Set("category", value); }
+    }
+
+    /// <summary>
+    /// Optional creator filter: an agent id lists the templates that agent created;
+    /// `none` lists the templates no agent created, which every agent of the account
+    /// can use.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawQueryData.Set("created_by_agent_id", value); }
     }
 
     /// <summary>
