@@ -15,26 +15,27 @@ namespace Sentdm.Models.Messages;
 /// Sends a template or plain text to one or more recipients. A `202` confirms acceptance.
 /// A missing SMS route can cause a later delivery failure. Supports multi-channel
 /// broadcast — when multiple channels are specified (e.g. ["sms", "whatsapp"]), a
-/// separate message is created for each (recipient, channel) pair. To choose which
-/// of your own numbers a send goes out from, use 'channels': {"sms": [{"from": ["+12125550000",
-/// "+14155550000"]}]}. Each channel holds a list of entries, each with 'from' and
-/// optionally 'country' and 'strategy'; 'country' and 'strategy' are stored but
-/// not acted on yet, so every entry's numbers apply to every recipient on that channel.
-/// Every number listed must be an active sender on your account. Like the other account-level
-/// preconditions below, that is checked per message rather than when the request
-/// is received: the request is still accepted with 202, and each affected message
-/// is reported as BLOCKED with error code BUSINESS_029 on GET /v3/messages/{id}
-/// and the message.blocked webhook. Each channel's numbers restrict which numbers
-/// that channel may use; it does not choose channels — 'channel' does, and the two
-/// can be combined. With 'channel' left at auto-detect, a recipient best served by
-/// a channel you listed no numbers for still goes out on it. Where several of the
-/// listed numbers could serve a recipient, routing prefers the one whose area code
-/// matches theirs. Keys: sms, whatsapp, rcs, mms. Returns immediately with per-recipient
-/// message IDs for async tracking via webhooks or the GET /v3/messages/{id} endpoint.
-/// Use sandbox: true to simulate without template lookup, message storage, queueing,
-/// callbacks or charges. An omitted or false flag allows delivery. On a live send,
-/// an unknown template returns 404 (RESOURCE_002), and an explicitly requested channel
-/// without template approval can return 400 (BUSINESS_012). Later preconditions include
+/// separate message is created for each distinct (recipient, channel) pair: a recipient
+/// or channel listed twice is sent once. To choose which of your own numbers a send
+/// goes out from, use 'channels': {"sms": [{"from": ["+12125550000", "+14155550000"]}]}.
+/// Each channel holds a list of entries, each with 'from' and optionally 'country'
+/// and 'strategy'; 'country' and 'strategy' are stored but not acted on yet, so every
+/// entry's numbers apply to every recipient on that channel. Every number listed
+/// must be an active sender on your account. Like the other account-level preconditions
+/// below, that is checked per message rather than when the request is received:
+/// the request is still accepted with 202, and each affected message is reported
+/// as BLOCKED with error code BUSINESS_029 on GET /v3/messages/{id} and the message.blocked
+/// webhook. Each channel's numbers restrict which numbers that channel may use;
+/// it does not choose channels — 'channel' does, and the two can be combined. With
+/// 'channel' left at auto-detect, a recipient best served by a channel you listed
+/// no numbers for still goes out on it. Where several of the listed numbers could
+/// serve a recipient, routing prefers the one whose area code matches theirs. Keys:
+/// sms, whatsapp, rcs, mms. Returns immediately with per-recipient message IDs for
+/// async tracking via webhooks or the GET /v3/messages/{id} endpoint. Use sandbox:
+/// true to simulate without template lookup, message storage, queueing, callbacks
+/// or charges. An omitted or false flag allows delivery. On a live send, an unknown
+/// template returns 404 (RESOURCE_002), and an explicitly requested channel without
+/// template approval can return 400 (BUSINESS_012). Later preconditions include
 /// insufficient balance, a template not approved for sending, or free-form content
 /// with no open conversation with the contact. These later gates can produce BLOCKED
 /// after 202 on GET /v3/messages/{id} and the message.blocked webhook. To send later,
@@ -92,8 +93,9 @@ public record class MessageSendParams : ParamsBase
 
     /// <summary>
     /// Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces
-    /// a separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
-    /// (auto-detect) if omitted.
+    /// a separate message per recipient. A channel listed more than once is sent
+    /// on once, so each recipient gets at most one message per distinct channel.
+    /// "sent" = auto-detect. Defaults to ["sent"] (auto-detect) if omitted.
     /// </summary>
     public IReadOnlyList<string>? Channel
     {
@@ -271,7 +273,8 @@ public record class MessageSendParams : ParamsBase
     }
 
     /// <summary>
-    /// Plain-text (free-form) message body. Provide either Template or this.
+    /// Plain-text (free-form) message body, at most 4,096 characters. Provide either
+    /// Template or this.
     /// </summary>
     public string? Text
     {
@@ -285,8 +288,8 @@ public record class MessageSendParams : ParamsBase
 
     /// <summary>
     /// Recipient numbers that can be normalized to E.164. Responses can echo the
-    /// input without a leading plus. The deployment's recipient limit applies (default
-    /// 1,000 per request).
+    /// input without a leading plus. A number listed more than once, in any format,
+    /// is sent to once. The deployment's recipient limit applies (default 1,000 per request).
     /// </summary>
     public IReadOnlyList<string>? To
     {

@@ -66,7 +66,8 @@ public sealed record class Call : JsonModel
 
     /// <summary>
     /// The caller id shown on the phone leg, in E.164 format: the one your answer
-    /// chose, or the owning number when it chose none. Null for a call with no phone leg
+    /// chose, which may be the number that called, or the owning number when it chose
+    /// none. Null for a call with no phone leg
     /// </summary>
     public string? CallerIDUsed
     {
@@ -143,7 +144,8 @@ public sealed record class Call : JsonModel
     /// <summary>
     /// Why the call did not complete: callback_timeout, invalid_answer, insufficient_balance,
     /// payment_method_missing, destination_blocked, callback_not_configured, concurrent_call_limit,
-    /// rejected, no_answer, or for an agent call agent_busy or agent_unreachable.
+    /// rejected, no_answer, or for an agent call agent_busy, agent_unreachable or
+    /// caller_excluded (every agent on the number excludes the caller's country).
     /// Null while the call is live, when it completed, and when it failed without
     /// a recorded reason.
     /// </summary>

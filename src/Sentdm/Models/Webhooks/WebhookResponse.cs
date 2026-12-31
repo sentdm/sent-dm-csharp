@@ -84,6 +84,21 @@ public sealed record class WebhookResponse : JsonModel
     }
 
     /// <summary>
+    /// The agent that created this webhook, or null when no agent did, which includes
+    /// every webhook from before this was recorded. Read-only, and only a label:
+    /// it does not limit the events the webhook receives.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawData.Set("created_by_agent_id", value); }
+    }
+
+    /// <summary>
     /// Customer that owns the webhook. An inherited webhook belongs to the organization,
     /// even when a sender profile reads it.
     /// </summary>
@@ -361,6 +376,7 @@ public sealed record class WebhookResponse : JsonModel
         _ = this.AgentID;
         _ = this.ConsecutiveFailures;
         _ = this.CreatedAt;
+        _ = this.CreatedByAgentID;
         _ = this.CustomerID;
         _ = this.DisplayName;
         _ = this.EndpointUrl;

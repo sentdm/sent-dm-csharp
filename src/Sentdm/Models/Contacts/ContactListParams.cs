@@ -9,8 +9,9 @@ using Sentdm.Core;
 namespace Sentdm.Models.Contacts;
 
 /// <summary>
-/// Lists contacts by search term and channel. A nonblank `phone` selects a single
-/// contact instead, bypassing those filters and paging. An unmatched phone returns 404.
+/// Lists contacts by search term, channel and the agent that created them. A nonblank
+/// `phone` selects a single contact instead, bypassing those filters and paging.
+/// An unmatched phone returns 404.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -29,6 +30,19 @@ public record class ContactListParams : ParamsBase
             return this._rawQueryData.GetNullableClass<string>("channel");
         }
         init { this._rawQueryData.Set("channel", value); }
+    }
+
+    /// <summary>
+    /// Only contacts this agent created. Use `none` for contacts with no agent recorded.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawQueryData.Set("created_by_agent_id", value); }
     }
 
     /// <summary>

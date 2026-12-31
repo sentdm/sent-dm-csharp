@@ -43,6 +43,9 @@ public sealed record class TemplateRef : JsonModel
     /// <summary>
     /// Values by variable name. Omit or leave blank to use a configured default.
     /// Missing media slots are required only when all resolved channels are WhatsApp.
+    /// At most 100 values of up to 4,096 characters each, and 32,768 characters
+    /// over all names and values. A value is inserted as it is: a placeholder written
+    /// inside one is sent as text.
     /// </summary>
     public IReadOnlyDictionary<string, string>? Parameters
     {

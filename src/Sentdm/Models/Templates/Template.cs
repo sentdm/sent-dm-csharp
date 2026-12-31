@@ -76,8 +76,8 @@ public sealed record class Template : JsonModel
     /// <summary>
     /// Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
     /// the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one
-    /// of the account's own numbers. All absent: the whole account. Read-only here;
-    /// set in the dashboard.
+    /// of the account's own numbers. All absent: the whole account. Set when the
+    /// auto-reply is created, and fixed after.
     /// </summary>
     public string? AutoReplyChannel
     {
@@ -87,6 +87,26 @@ public sealed record class Template : JsonModel
             return this._rawData.GetNullableClass<string>("auto_reply_channel");
         }
         init { this._rawData.Set("auto_reply_channel", value); }
+    }
+
+    /// <summary>
+    /// The words that trigger the auto-reply, in upper case. Omitted for an ordinary
+    /// template, like auto_reply_action.
+    /// </summary>
+    public IReadOnlyList<string>? AutoReplyKeywords
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("auto_reply_keywords");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "auto_reply_keywords",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
     }
 
     public string? AutoReplyNumberType
@@ -198,6 +218,21 @@ public sealed record class Template : JsonModel
 
             this._rawData.Set("created_at", value);
         }
+    }
+
+    /// <summary>
+    /// The agent that created this template, or null when every agent of the account
+    /// can use it. Read-only: set by Sent when a deployed agent, or the Composer
+    /// for the agent it builds, creates the template, and never changed afterwards.
+    /// </summary>
+    public string? CreatedByAgentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("created_by_agent_id");
+        }
+        init { this._rawData.Set("created_by_agent_id", value); }
     }
 
     /// <summary>
@@ -386,12 +421,14 @@ public sealed record class Template : JsonModel
         _ = this.ID;
         _ = this.AutoReplyAction;
         _ = this.AutoReplyChannel;
+        _ = this.AutoReplyKeywords;
         _ = this.AutoReplyNumberType;
         _ = this.AutoReplySender;
         _ = this.Category;
         _ = this.Channels;
         _ = this.ContentFormat;
         _ = this.CreatedAt;
+        _ = this.CreatedByAgentID;
         this.Definition?.Validate();
         _ = this.IsPublished;
         _ = this.Language;
