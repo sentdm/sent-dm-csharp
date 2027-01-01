@@ -282,7 +282,9 @@ public record class SmsCreateParams : ParamsBase
 
     /// <summary>
     /// The sender's identity where the caller chooses it. Required when number_type
-    /// is ALPHANUMERIC; optional for carrier-assigned types, which are procured afterwards.
+    /// is ALPHANUMERIC, with at least one letter; optional for carrier-assigned types,
+    /// which are procured afterwards. A number is accepted only when this account
+    /// already holds it.
     /// </summary>
     public string? SenderValue
     {

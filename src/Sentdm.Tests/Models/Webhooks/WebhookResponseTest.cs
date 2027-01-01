@@ -17,6 +17,7 @@ public class WebhookResponseTest : TestBase
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ConsecutiveFailures = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -48,6 +49,7 @@ public class WebhookResponseTest : TestBase
         string expectedAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         int expectedConsecutiveFailures = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
@@ -79,6 +81,7 @@ public class WebhookResponseTest : TestBase
         Assert.Equal(expectedAgentID, model.AgentID);
         Assert.Equal(expectedConsecutiveFailures, model.ConsecutiveFailures);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, model.CreatedByAgentID);
         Assert.Equal(expectedCustomerID, model.CustomerID);
         Assert.Equal(expectedDisplayName, model.DisplayName);
         Assert.Equal(expectedEndpointUrl, model.EndpointUrl);
@@ -121,6 +124,7 @@ public class WebhookResponseTest : TestBase
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ConsecutiveFailures = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -166,6 +170,7 @@ public class WebhookResponseTest : TestBase
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ConsecutiveFailures = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -204,6 +209,7 @@ public class WebhookResponseTest : TestBase
         string expectedAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         int expectedConsecutiveFailures = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedCustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
@@ -235,6 +241,7 @@ public class WebhookResponseTest : TestBase
         Assert.Equal(expectedAgentID, deserialized.AgentID);
         Assert.Equal(expectedConsecutiveFailures, deserialized.ConsecutiveFailures);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, deserialized.CreatedByAgentID);
         Assert.Equal(expectedCustomerID, deserialized.CustomerID);
         Assert.Equal(expectedDisplayName, deserialized.DisplayName);
         Assert.Equal(expectedEndpointUrl, deserialized.EndpointUrl);
@@ -277,6 +284,7 @@ public class WebhookResponseTest : TestBase
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ConsecutiveFailures = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -313,6 +321,7 @@ public class WebhookResponseTest : TestBase
         var model = new WebhookResponse
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -363,6 +372,7 @@ public class WebhookResponseTest : TestBase
         var model = new WebhookResponse
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -390,6 +400,7 @@ public class WebhookResponseTest : TestBase
         var model = new WebhookResponse
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -454,6 +465,7 @@ public class WebhookResponseTest : TestBase
         var model = new WebhookResponse
         {
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             EventFilters = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -510,6 +522,8 @@ public class WebhookResponseTest : TestBase
 
         Assert.Null(model.AgentID);
         Assert.False(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.CreatedByAgentID);
+        Assert.False(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.EventFilters);
         Assert.False(model.RawData.ContainsKey("event_filters"));
         Assert.Null(model.LastDeliveryAttemptAt);
@@ -565,6 +579,7 @@ public class WebhookResponseTest : TestBase
             WebhookVersion = 0,
 
             AgentID = null,
+            CreatedByAgentID = null,
             EventFilters = null,
             LastDeliveryAttemptAt = null,
             LastSuccessfulDeliveryAt = null,
@@ -575,6 +590,8 @@ public class WebhookResponseTest : TestBase
 
         Assert.Null(model.AgentID);
         Assert.True(model.RawData.ContainsKey("agent_id"));
+        Assert.Null(model.CreatedByAgentID);
+        Assert.True(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.EventFilters);
         Assert.True(model.RawData.ContainsKey("event_filters"));
         Assert.Null(model.LastDeliveryAttemptAt);
@@ -608,6 +625,7 @@ public class WebhookResponseTest : TestBase
             WebhookVersion = 0,
 
             AgentID = null,
+            CreatedByAgentID = null,
             EventFilters = null,
             LastDeliveryAttemptAt = null,
             LastSuccessfulDeliveryAt = null,
@@ -628,6 +646,7 @@ public class WebhookResponseTest : TestBase
             AgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ConsecutiveFailures = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",

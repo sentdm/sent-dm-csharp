@@ -43,8 +43,10 @@ namespace Sentdm.Models.Profiles;
 ///
 /// <para>Only `billing_model` changes billing. Switching to `profile` or `profile_and_organization`
 /// requires `billing_contact`. It is validated for compatibility but does not change
-/// the invoice recipient. Sandbox checks billing transitions only for an existing
-/// profile you administer in this organization. A request with only `billing_contact`
+/// the invoice recipient. A change of payer returns `400` while the current payer
+/// has a negative balance. Sandbox checks billing transitions only for an existing
+/// profile you administer in this organization, and does not check the payer's balance:
+/// a change it accepts can still return `400` live. A request with only `billing_contact`
 /// returns `400`. Do not send `payment_details`: this route does not register a
 /// card. Manage payment methods in the dashboard.</para>
 ///

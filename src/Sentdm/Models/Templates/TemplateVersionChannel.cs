@@ -72,6 +72,21 @@ public sealed record class TemplateVersionChannel : JsonModel
     }
 
     /// <summary>
+    /// Who a channel in review is waiting on: meta once it was submitted to Meta,
+    /// or sent for Sent's own review. Null for a channel not in review, and for
+    /// WhatsApp while it was not submitted to Meta
+    /// </summary>
+    public string? Reviewer
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reviewer");
+        }
+        init { this._rawData.Set("reviewer", value); }
+    }
+
+    /// <summary>
     /// PENDING, APPROVED, REJECTED, REVOKED when an approval was withdrawn, SUPERSEDED
     /// when a newer version replaced it before a decision, or the state WhatsApp
     /// reports for the template (PAUSED, DISABLED, DELETED and the like)
@@ -121,6 +136,7 @@ public sealed record class TemplateVersionChannel : JsonModel
         _ = this.Channel;
         _ = this.Live;
         _ = this.Reason;
+        _ = this.Reviewer;
         _ = this.Status;
         _ = this.UpdatedAt;
     }

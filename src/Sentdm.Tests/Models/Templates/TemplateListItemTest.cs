@@ -17,6 +17,7 @@ public class TemplateListItemTest : TestBase
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
@@ -26,6 +27,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -33,6 +35,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -279,6 +282,7 @@ public class TemplateListItemTest : TestBase
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAutoReplyAction = "auto_reply_action";
         string expectedAutoReplyChannel = "auto_reply_channel";
+        List<string> expectedAutoReplyKeywords = ["string"];
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
@@ -288,6 +292,7 @@ public class TemplateListItemTest : TestBase
             {
                 Channel = "channel",
                 Reason = "reason",
+                Reviewer = "reviewer",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
@@ -295,6 +300,7 @@ public class TemplateListItemTest : TestBase
         List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         AnyTemplateDefinition expectedDefinition = new TemplateDefinition()
         {
             Body = new()
@@ -540,6 +546,12 @@ public class TemplateListItemTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAutoReplyAction, model.AutoReplyAction);
         Assert.Equal(expectedAutoReplyChannel, model.AutoReplyChannel);
+        Assert.NotNull(model.AutoReplyKeywords);
+        Assert.Equal(expectedAutoReplyKeywords.Count, model.AutoReplyKeywords.Count);
+        for (int i = 0; i < expectedAutoReplyKeywords.Count; i++)
+        {
+            Assert.Equal(expectedAutoReplyKeywords[i], model.AutoReplyKeywords[i]);
+        }
         Assert.Equal(expectedAutoReplyNumberType, model.AutoReplyNumberType);
         Assert.Equal(expectedAutoReplySender, model.AutoReplySender);
         Assert.Equal(expectedCategory, model.Category);
@@ -557,6 +569,7 @@ public class TemplateListItemTest : TestBase
         }
         Assert.Equal(expectedContentFormat, model.ContentFormat);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, model.CreatedByAgentID);
         Assert.Equal(expectedDefinition, model.Definition);
         Assert.Equal(expectedIsPublished, model.IsPublished);
         Assert.Equal(expectedLanguage, model.Language);
@@ -581,6 +594,7 @@ public class TemplateListItemTest : TestBase
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
@@ -590,6 +604,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -597,6 +612,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -857,6 +873,7 @@ public class TemplateListItemTest : TestBase
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
@@ -866,6 +883,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -873,6 +891,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -1126,6 +1145,7 @@ public class TemplateListItemTest : TestBase
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         string expectedAutoReplyAction = "auto_reply_action";
         string expectedAutoReplyChannel = "auto_reply_channel";
+        List<string> expectedAutoReplyKeywords = ["string"];
         string expectedAutoReplyNumberType = "auto_reply_number_type";
         string expectedAutoReplySender = "auto_reply_sender";
         string expectedCategory = "category";
@@ -1135,6 +1155,7 @@ public class TemplateListItemTest : TestBase
             {
                 Channel = "channel",
                 Reason = "reason",
+                Reviewer = "reviewer",
                 Status = "status",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             },
@@ -1142,6 +1163,7 @@ public class TemplateListItemTest : TestBase
         List<string> expectedChannels = ["string"];
         string expectedContentFormat = "content_format";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
         AnyTemplateDefinition expectedDefinition = new TemplateDefinition()
         {
             Body = new()
@@ -1387,6 +1409,12 @@ public class TemplateListItemTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAutoReplyAction, deserialized.AutoReplyAction);
         Assert.Equal(expectedAutoReplyChannel, deserialized.AutoReplyChannel);
+        Assert.NotNull(deserialized.AutoReplyKeywords);
+        Assert.Equal(expectedAutoReplyKeywords.Count, deserialized.AutoReplyKeywords.Count);
+        for (int i = 0; i < expectedAutoReplyKeywords.Count; i++)
+        {
+            Assert.Equal(expectedAutoReplyKeywords[i], deserialized.AutoReplyKeywords[i]);
+        }
         Assert.Equal(expectedAutoReplyNumberType, deserialized.AutoReplyNumberType);
         Assert.Equal(expectedAutoReplySender, deserialized.AutoReplySender);
         Assert.Equal(expectedCategory, deserialized.Category);
@@ -1404,6 +1432,7 @@ public class TemplateListItemTest : TestBase
         }
         Assert.Equal(expectedContentFormat, deserialized.ContentFormat);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCreatedByAgentID, deserialized.CreatedByAgentID);
         Assert.Equal(expectedDefinition, deserialized.Definition);
         Assert.Equal(expectedIsPublished, deserialized.IsPublished);
         Assert.Equal(expectedLanguage, deserialized.Language);
@@ -1428,6 +1457,7 @@ public class TemplateListItemTest : TestBase
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
@@ -1437,6 +1467,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -1444,6 +1475,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -1697,9 +1729,11 @@ public class TemplateListItemTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -1966,9 +2000,11 @@ public class TemplateListItemTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -2218,9 +2254,11 @@ public class TemplateListItemTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -2498,9 +2536,11 @@ public class TemplateListItemTest : TestBase
             CustomerID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Channels = ["string"],
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()
@@ -2767,6 +2807,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -2783,12 +2824,16 @@ public class TemplateListItemTest : TestBase
         Assert.False(model.RawData.ContainsKey("auto_reply_action"));
         Assert.Null(model.AutoReplyChannel);
         Assert.False(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyKeywords);
+        Assert.False(model.RawData.ContainsKey("auto_reply_keywords"));
         Assert.Null(model.AutoReplyNumberType);
         Assert.False(model.RawData.ContainsKey("auto_reply_number_type"));
         Assert.Null(model.AutoReplySender);
         Assert.False(model.RawData.ContainsKey("auto_reply_sender"));
         Assert.Null(model.Channels);
         Assert.False(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.CreatedByAgentID);
+        Assert.False(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.Definition);
         Assert.False(model.RawData.ContainsKey("definition"));
         Assert.Null(model.Slug);
@@ -2813,6 +2858,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -2842,6 +2888,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -2855,9 +2902,11 @@ public class TemplateListItemTest : TestBase
 
             AutoReplyAction = null,
             AutoReplyChannel = null,
+            AutoReplyKeywords = null,
             AutoReplyNumberType = null,
             AutoReplySender = null,
             Channels = null,
+            CreatedByAgentID = null,
             Definition = null,
             Slug = null,
             UpdatedAt = null,
@@ -2868,12 +2917,16 @@ public class TemplateListItemTest : TestBase
         Assert.True(model.RawData.ContainsKey("auto_reply_action"));
         Assert.Null(model.AutoReplyChannel);
         Assert.True(model.RawData.ContainsKey("auto_reply_channel"));
+        Assert.Null(model.AutoReplyKeywords);
+        Assert.True(model.RawData.ContainsKey("auto_reply_keywords"));
         Assert.Null(model.AutoReplyNumberType);
         Assert.True(model.RawData.ContainsKey("auto_reply_number_type"));
         Assert.Null(model.AutoReplySender);
         Assert.True(model.RawData.ContainsKey("auto_reply_sender"));
         Assert.Null(model.Channels);
         Assert.True(model.RawData.ContainsKey("channels"));
+        Assert.Null(model.CreatedByAgentID);
+        Assert.True(model.RawData.ContainsKey("created_by_agent_id"));
         Assert.Null(model.Definition);
         Assert.True(model.RawData.ContainsKey("definition"));
         Assert.Null(model.Slug);
@@ -2898,6 +2951,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -2911,9 +2965,11 @@ public class TemplateListItemTest : TestBase
 
             AutoReplyAction = null,
             AutoReplyChannel = null,
+            AutoReplyKeywords = null,
             AutoReplyNumberType = null,
             AutoReplySender = null,
             Channels = null,
+            CreatedByAgentID = null,
             Definition = null,
             Slug = null,
             UpdatedAt = null,
@@ -2932,6 +2988,7 @@ public class TemplateListItemTest : TestBase
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             AutoReplyAction = "auto_reply_action",
             AutoReplyChannel = "auto_reply_channel",
+            AutoReplyKeywords = ["string"],
             AutoReplyNumberType = "auto_reply_number_type",
             AutoReplySender = "auto_reply_sender",
             Category = "category",
@@ -2941,6 +2998,7 @@ public class TemplateListItemTest : TestBase
                 {
                     Channel = "channel",
                     Reason = "reason",
+                    Reviewer = "reviewer",
                     Status = "status",
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 },
@@ -2948,6 +3006,7 @@ public class TemplateListItemTest : TestBase
             Channels = ["string"],
             ContentFormat = "content_format",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreatedByAgentID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             Definition = new TemplateDefinition()
             {
                 Body = new()

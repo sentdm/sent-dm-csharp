@@ -14,17 +14,20 @@ public class TemplateChannelStatusTest : TestBase
         {
             Channel = "channel",
             Reason = "reason",
+            Reviewer = "reviewer",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedChannel = "channel";
         string expectedReason = "reason";
+        string expectedReviewer = "reviewer";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedChannel, model.Channel);
         Assert.Equal(expectedReason, model.Reason);
+        Assert.Equal(expectedReviewer, model.Reviewer);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
     }
@@ -36,6 +39,7 @@ public class TemplateChannelStatusTest : TestBase
         {
             Channel = "channel",
             Reason = "reason",
+            Reviewer = "reviewer",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -56,6 +60,7 @@ public class TemplateChannelStatusTest : TestBase
         {
             Channel = "channel",
             Reason = "reason",
+            Reviewer = "reviewer",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -69,11 +74,13 @@ public class TemplateChannelStatusTest : TestBase
 
         string expectedChannel = "channel";
         string expectedReason = "reason";
+        string expectedReviewer = "reviewer";
         string expectedStatus = "status";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedChannel, deserialized.Channel);
         Assert.Equal(expectedReason, deserialized.Reason);
+        Assert.Equal(expectedReviewer, deserialized.Reviewer);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
     }
@@ -85,6 +92,7 @@ public class TemplateChannelStatusTest : TestBase
         {
             Channel = "channel",
             Reason = "reason",
+            Reviewer = "reviewer",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -95,7 +103,7 @@ public class TemplateChannelStatusTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TemplateChannelStatus { Reason = "reason" };
+        var model = new TemplateChannelStatus { Reason = "reason", Reviewer = "reviewer" };
 
         Assert.Null(model.Channel);
         Assert.False(model.RawData.ContainsKey("channel"));
@@ -108,7 +116,7 @@ public class TemplateChannelStatusTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TemplateChannelStatus { Reason = "reason" };
+        var model = new TemplateChannelStatus { Reason = "reason", Reviewer = "reviewer" };
 
         model.Validate();
     }
@@ -119,6 +127,7 @@ public class TemplateChannelStatusTest : TestBase
         var model = new TemplateChannelStatus
         {
             Reason = "reason",
+            Reviewer = "reviewer",
 
             // Null should be interpreted as omitted for these properties
             Channel = null,
@@ -140,6 +149,7 @@ public class TemplateChannelStatusTest : TestBase
         var model = new TemplateChannelStatus
         {
             Reason = "reason",
+            Reviewer = "reviewer",
 
             // Null should be interpreted as omitted for these properties
             Channel = null,
@@ -162,6 +172,8 @@ public class TemplateChannelStatusTest : TestBase
 
         Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.Reviewer);
+        Assert.False(model.RawData.ContainsKey("reviewer"));
     }
 
     [Fact]
@@ -187,10 +199,13 @@ public class TemplateChannelStatusTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             Reason = null,
+            Reviewer = null,
         };
 
         Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.Reviewer);
+        Assert.True(model.RawData.ContainsKey("reviewer"));
     }
 
     [Fact]
@@ -203,6 +218,7 @@ public class TemplateChannelStatusTest : TestBase
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             Reason = null,
+            Reviewer = null,
         };
 
         model.Validate();
@@ -215,6 +231,7 @@ public class TemplateChannelStatusTest : TestBase
         {
             Channel = "channel",
             Reason = "reason",
+            Reviewer = "reviewer",
             Status = "status",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
